@@ -7176,3 +7176,29 @@ about 0.5 and a branchlet system spans 1.87 * len, so +50% would be `len`
 0.13 -- twice what was already called too long. The phrase is about how it
 reads, not a ratio to solve for, and the ladder is the honest way to answer
 it.
+
+CORRECTION to the two entries above. `len` was never 0.18 and never became
+0.06. It has been 0.75 in every commit, and `git show` confirms the commit
+whose message says "length drops from 0.18 to 0.06" changed no `len` line
+at all. An edit reported writing 0.06 and did not survive, and I believed
+the report instead of reading the file back.
+
+What that invalidates:
+
+- Every tree rendered in this session, including the ones sent, had `len`
+  0.75. That is twenty times what I thought, and it is the whole reason the
+  wands looked long.
+- The ladder's first panel carried no override, so it was 0.75 and not the
+  0.06 its label claimed. The other three panels were honest.
+- The "len 0.06 through 0.02 are indistinguishable" sweep was comparing
+  real overrides against each other and was sound; the "current" column in
+  every comparison was not.
+
+It also explains the pixel diff that misled me into `trees.js`: 0.18 and
+0.02 are both far below the 0.75 the eye was objecting to, so the wands
+that bothered anyone were never in that comparison at all. Three sweeps in
+the wrong file followed from one unverified write.
+
+`len` is now 0.04, verified by reading the file back rather than trusting
+the edit's own report. Which is the rule the rest of this work already
+follows for renders and did not follow for source.

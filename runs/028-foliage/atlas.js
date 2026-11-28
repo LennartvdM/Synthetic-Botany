@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 214,
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 92,
     broad: 0.34, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -154,23 +154,47 @@
     x.save(); x.beginPath(); x.rect(ox, oy, 512, 512); x.clip();
     x.translate(CX, CY); x.scale(1, 1 / A); x.translate(-CX, -CY);
 
-    // A CLUMP, and only a clump. The percolation cluster lived here while the card was thirteen leaves
-    // across; at the card's absolute size it is about four, and a four-by-four lattice has no structure in it
-    // -- there is no ramified anything to be drawn in four leaves. The ramification belongs to the canopy
-    // now, in the row of clumps down each twig and the gaps between the twigs, which is where it can have the
-    // room. The cell's whole job is to be one knot of leaves, as dense as its gradation asks.
+    // A PERCOLATION CLUSTER. It lived here before and had to go when the card shrank to four leaves across --
+    // a four-by-four lattice has nothing ramified in it. The card is sixteen across now, because there are
+    // forty of them on a tree instead of seven hundred, and it has room again.
     //
-    // Nothing is radially darkened here any more. A card's middle is the part facing you, which is where the
-    // light is; darkening it was a habit left over from when the cell had to carry the shading itself, and it
-    // read as a parasol with a shadow painted in its centre. Depth is the crown's job -- `shade` in twigs.js,
-    // from how buried each card is in the foliage around it.
-    const R = LEAF * 0.86;
-    const n = Math.max(2, Math.round((5 + rnd() * 4) * (0.3 + 0.7 * d)));
+    // It earns its place at this size for a reason it did not have before: a shell this big reads as a SHEET
+    // whenever it turns edge-on, and a sheet with holes through it does not. The voids are the point.
+    //
+    // Sites are occupied with a probability that falls from the middle outward. The connected component
+    // through the middle is the mass; everything else occupied is an island. Solid where p is above the
+    // lattice's threshold near 0.59, ramified with fjords where p is near it, loose islands below.
+    const SPREAD = 200, KNOT = LEAF * 0.62, G = Math.max(7, KNOT * 0.72);
+    const NX = Math.max(3, Math.round(2 * SPREAD / G) | 1);
+    const NY = Math.max(3, Math.round(2 * SPREAD * A / G) | 1);
+    const hx = (NX - 1) / 2, hy = (NY - 1) / 2;
+    const pmax = 0.62 + 0.52 * d, open = [];
+    for (let i = 0; i < NX; i++) { open.push([]);
+      for (let j = 0; j < NY; j++) {
+        const dx = (i - hx) * G / SPREAD, dy = (j - hy) * G / (SPREAD * A);
+        open[i].push(rnd() < pmax * (1 - Math.pow(Math.min(1, Math.hypot(dx, dy)), 1.55)));
+      }
+    }
+    const seen = open.map((c) => c.map(() => false)), stack = [[hx, hy]];
+    if (open[hx][hy]) seen[hx][hy] = true;
+    while (stack.length) {
+      const [i, j] = stack.pop();
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const a2 = i + di, b2 = j + dj;
+        if (a2 < 0 || b2 < 0 || a2 >= NX || b2 >= NY || seen[a2][b2] || !open[a2][b2]) continue;
+        seen[a2][b2] = true; stack.push([a2, b2]);
+      }
+    }
     const lit = 226 - deep;
-    for (let i = 0; i < n; i++) {
-      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.55) * R * 0.5;
-      x.save(); x.translate(CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * A);
-      drawKnot(x, R * (0.6 + 0.5 * rnd()), 2 + Math.floor(rnd() * 3), rnd, lit - 10 + rnd() * 20, 46);
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+      if (!open[i][j]) continue;
+      const px = CX + (i - hx) * G + (rnd() - 0.5) * G * 0.5;
+      const py = CY + (j - hy) * G + (rnd() - 0.5) * G * 0.5;
+      x.save(); x.translate(px, py);
+      // a knot reaches well past its own lattice step, so neighbouring sites run together into mass and
+      // only a site with no occupied neighbour stands alone as an island
+      drawKnot(x, KNOT * (1.05 + 0.75 * rnd()), 3 + Math.floor(rnd() * 4), rnd,
+        lit - (seen[i][j] ? 14 : 0) + rnd() * 20, 46);
       x.restore();
     }
     x.restore();

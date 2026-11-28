@@ -6541,3 +6541,35 @@ very nearly a stack of horizontal planes -- which is exactly the
 "repeated parallel angles of opaque layers" fault from before, put back
 by the dial that lifted the plumes off their branches. The foliage
 hides it; the axes do not.
+
+## Too many points
+
+Drawing the axes made it plain: seven hundred and twenty clusters is
+not a composition, it is a fog. Nothing that many can be balanced, and
+no shape can be made of pieces nobody can see one of.
+
+Fewer and bigger, and the cell rebuilt to suit, because a bigger card
+holds more leaves ACROSS and the clump's knot count was tied to the
+leaf rather than to the cell -- a card made four times larger drew the
+same few knots and came out empty.
+
+      720 clusters of 0.32 world   ->   243 of 0.74
+
+### And the percolation cluster comes back
+
+It had to go when the card shrank to four leaves across, because a
+four-by-four lattice has nothing ramified in it. At 0.74 the card is
+twelve across and there is room again -- and at this size it earns its
+place for a reason it did not have before: a shell this big reads as a
+SHEET whenever it turns edge-on, and a sheet with holes through it does
+not. The voids are the point.
+
+### Where the floor is
+
+Pushed to 44 clusters it overshoots badly. The cards are then so large
+that the eye reads the CARD, and the canopy is a stack of feathered
+plates. 81 still shows card silhouettes. Around 120 they stop being
+individually readable and by 240 it is foliage again.
+
+So the instinct was right about 720 and the floor is higher than it
+looks: somewhere near 120, below which the unit becomes the subject.

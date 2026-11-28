@@ -6024,3 +6024,36 @@ That is also the first real evidence on the shortcut: at core 1.6 the
 tree carries 994 blocker cards where it carried 3976, a quarter of the
 sheets for a denser and better-broken canopy. The cost is that a card
 that big is a visibly flat plane when it catches the light edge-on.
+
+## The fringe was still a pipe cleaner, and why
+
+Checked first whether the last pass had landed: the committed defaults
+render byte-identical to the picture I had sent. It landed. The fault
+was in what was built.
+
+A round core with islands scattered evenly by angle in a band outside
+it has a CHARACTERISTIC RADIUS. That is what a pipe cleaner is --
+bristles at one distance from an axis -- and hardening the islands'
+edges does not touch it. The structure was a fuzzy ring with sharp
+pieces in it.
+
+Percolation has no characteristic radius. Sites on a lattice are
+occupied with a probability that falls from the middle outward, and
+what comes out is the connected component: solid where p is above the
+lattice's threshold near 0.59, ramified with fjords cutting into it
+where p is near it, loose islands where p is below. The holes inside
+are as much the shape as the edge is, and no two directions out of the
+middle look alike. The plume cell is that now -- one lattice of about
+thirteen sites across, each occupied site a knot of leaves a little
+wider than the lattice step, so neighbours run together into mass and a
+site with no occupied neighbour stands alone.
+
+      pmax  0.62 + 0.52 d     the four gradations, from well above the
+                              threshold to hovering at it
+
+### The knots were pinwheels
+
+Leaves spaced evenly around a point make a star, and a star repeated
+across a lattice is a pattern you read instead of the foliage. Angles
+are drawn rather than spaced now, and the leaves' roots are scattered
+over a small disc, so a knot has no centre to point at.

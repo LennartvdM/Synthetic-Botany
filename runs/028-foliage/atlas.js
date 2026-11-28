@@ -86,11 +86,13 @@
   // off a twig and wrong when it is meant to be a lump of mass at a given spot. Everything in the fringe is
   // a knot, so where it is put is where it is.
   function drawKnot(x, R, n, rnd, base, span) {
-    const a0 = rnd() * Math.PI * 2;
+    // angles drawn, not spaced. Evenly spaced leaves make a pinwheel, and a pinwheel repeated across a
+    // lattice is a pattern you read instead of the foliage. Their roots are scattered over a small disc too,
+    // so a knot has no centre to point at.
     for (let i = 0; i < n; i++) {
-      const a = a0 + (i / n) * Math.PI * 2 + (rnd() - 0.5) * 1.1;
-      const ll = R * (0.72 + 0.5 * rnd());
-      x.save(); x.rotate(a); x.translate(R * 0.12 * rnd(), 0);
+      const a = rnd() * Math.PI * 2, ll = R * (0.66 + 0.6 * rnd());
+      const ox = (rnd() - 0.5) * R * 0.55, oy = (rnd() - 0.5) * R * 0.55;
+      x.save(); x.translate(ox, oy); x.rotate(a);
       x.fillStyle = leafTone(rnd, base, span);
       drawLeaf(x, ll, ll * TEX.broad * (0.82 + 0.36 * rnd()));
       x.restore();
@@ -172,115 +174,82 @@
       g.addColorStop(1, 'rgba(' + col + ',0)');
       x.fillStyle = g; x.fillRect(px - R, py - R, R * 2, R * 2);
     };
-    // Clumps, not a rosette. Scattered evenly by angle the cell comes out radially symmetric, a snowflake,
-    // and foliage is lumpy: a few knots of leaves that run together where they meet. The same five knots at
-    // every density, so a thin plume is a thin version of the SAME bush and not a smaller one.
-    const CL = 5, CORE = TEX.core * (0.76 + 0.24 * d), hub = [[CX, CY, CORE * 0.52 + rnd() * 12]];
-    for (let i = 1; i < CL; i++) {
-      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * CORE * 0.78;
-      hub.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95, CORE * 0.4 + rnd() * 14]);
-    }
-    const at = (reach) => { const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.6) * h[2] * reach;
-      return [h[0] + Math.cos(a) * rr, h[1] + Math.sin(a) * rr * 0.95]; };
-    const fall = (px, py) => Math.min(1, Math.hypot(px - CX, py - CY) / 120);
-    // the fronds themselves thin with the cell: fewer pairs along the rachis, and more of those simply gone
-    const pairsAt = (r) => Math.max(3, Math.round((6 + r() * 5) * (0.42 + 0.58 * d)));
-    const dropAt = 0.08 + 0.5 * (1 - d);
 
-    // 1. THE LEAVES UNDER. Full size, every which way, enough of them to be a thicket.
-    const n = Math.round(26 * TEX.grain * Math.pow(d, 1.3));
-    for (let i = 0; i < n; i++) {
-      const p = at(1.0), H = LEAF * (0.86 + 0.34 * rnd());
-      // placed by its MIDDLE, not its base. A frond drawn from where it is put runs a whole length outward
-      // from there, so at this leaf size anything off-centre hangs over the cell edge and alphaTest cuts it
-      // off square -- a straight edge across a leaf, which is the one thing a leaf must not have.
-      x.save(); x.translate(p[0], p[1]); x.rotate(rnd() * Math.PI * 2); x.translate(0, H * 0.5);
-      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), pairsAt(rnd), rnd,
-        226 - deep - TEX.heart * (1 - fall(p[0], p[1])) * 0.8, 50, dropAt);
+    // AN ACTUAL PERCOLATION CLUSTER, not a core with a fringe round it.
+    //
+    // The fringe version was still a pipe cleaner, and the reason is that it had a characteristic radius: a
+    // round core with islands scattered evenly by angle in a band outside it, which is a fuzzy ring however
+    // hard the islands' own edges are. A pipe cleaner is bristles at one distance from an axis; so is that.
+    //
+    // Percolation has no characteristic radius. Sites are occupied at a probability that falls from the
+    // middle outward, and what you get is the connected component: solid where p is above the lattice's
+    // threshold near 0.59, ramified with fjords cutting into it where p is near it, and loose islands where
+    // p is below. The holes inside are as much the shape as the edge is, and no two directions out of the
+    // middle look alike.
+    const RAD = 214, G = Math.max(8, LEAF * 0.5), N = Math.round(2 * RAD / G) | 1, half = (N - 1) / 2;
+    const pmax = 0.62 + 0.52 * d, open = [];
+    for (let i = 0; i < N; i++) { open.push([]);
+      for (let j = 0; j < N; j++) {
+        const dx = (i - half) * G, dy = (j - half) * G, rr = Math.hypot(dx, dy * 1.06) / RAD;
+        const p = pmax * (1 - Math.pow(Math.min(1, rr), 1.55));
+        open[i].push(rnd() < p);
+      }
+    }
+    // the connected component through the middle: that is the mass. Everything else occupied is an island.
+    const seen = open.map((c) => c.map(() => false));
+    const stack = [[half, half]]; let found = open[half][half];
+    if (found) seen[half][half] = true;
+    while (stack.length) {
+      const [i, j] = stack.pop();
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const a2 = i + di, b2 = j + dj;
+        if (a2 < 0 || b2 < 0 || a2 >= N || b2 >= N || seen[a2][b2] || !open[a2][b2]) continue;
+        seen[a2][b2] = true; stack.push([a2, b2]);
+      }
+    }
+
+    // every occupied site is a knot of leaves the size of the lattice step, so neighbouring sites run
+    // together into one mass and a lone site stands as one lump
+    const put = (i, j, joined) => {
+      const px = CX + (i - half) * G + (rnd() - 0.5) * G * 0.5;
+      const py = CY + (j - half) * G + (rnd() - 0.5) * G * 0.5;
+      const rr = Math.min(1, Math.hypot(px - CX, py - CY) / RAD);
+      const base = 226 - deep - (joined ? TEX.heart * (1 - rr) * 0.9 : -12);
+      x.save(); x.translate(px, py);
+      // a knot reaches well past its own lattice step, so neighbouring sites run together into one mass
+      // and only a site with no occupied neighbour stands alone
+      drawKnot(x, G * (1.15 + 0.5 * rnd()), 4 + Math.floor(rnd() * 4), rnd, base, 46);
       x.restore();
+      return [px, py, rr];
+    };
+    const joinedAt = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      if (!open[i][j]) continue;
+      const q = put(i, j, seen[i][j]);
+      if (seen[i][j]) joinedAt.push(q);
     }
 
-    // 2. THE VEIL. Airbrushed over what is already there so the leaves inside DISSOLVE into a mass while the
-    // ones at the edge keep their shape. It is darker than they are, being the part of the mass no light
-    // reaches, and being continuous it can hold a gradient -- which is where the shading goes, rather than in
-    // the step from one leaf to the next.
-    // Held to the MIDDLE. Spread evenly a veil softens the silhouette too, and the silhouette is the one part
-    // that has to stay sharp: a bush is soft where it is deep and hard where it ends. It pulls in as the
-    // plume thins, because a thin bush has less depth to be soft in.
-    const reach = 150 * TEX.melt * (0.52 + 0.48 * d);
-    const core = (px, py) => { const q = Math.hypot(px - CX, py - CY) / reach;
-      return q >= 1 ? 0 : (1 - q * q) * (1 - q * q); };
-    // laid with `source-atop`, so it can only tint what is already drawn and never adds alpha of its own.
-    // Painted normally it puts its soft gradient onto bare canvas too, alphaTest keeps whatever rises past
-    // the threshold, and the plume wears a glowing disc of fog around it -- a gradient where the boundary
-    // should be clean. The veil's job is the INSIDE melting together; the edge belongs to the leaves.
+    // THE VEIL, over the connected mass only, and with `source-atop` so it can only tint what is drawn and
+    // never adds alpha of its own. Painted normally it lays its gradient on bare canvas, alphaTest keeps
+    // whatever rises past the threshold, and the plume wears a disc of fog -- a gradient where the boundary
+    // should be clean. Its job is the inside melting together; the edge belongs to the leaves, and the
+    // islands get none of it at all.
     x.save(); x.globalCompositeOperation = 'source-atop';
-    for (let i = 0; i < Math.round(330 * TEX.body * Math.pow(d, 1.7)); i++) {
-      const p = at(1.1), k = core(p[0], p[1]); if (k <= 0.004) continue;
-      const f = fall(p[0], p[1]);
-      dab(p[0], p[1], 34 + rnd() * 56,
-        226 - deep - TEX.under - TEX.heart * (1 - f) + Math.floor(rnd() * 16), 0.46 * k);
+    for (let i = 0; i < Math.round(26 * TEX.body * joinedAt.length * Math.pow(d, 0.6)); i++) {
+      const q = joinedAt[Math.floor(rnd() * joinedAt.length)];
+      if (!q) break;
+      dab(q[0] + (rnd() - 0.5) * G, q[1] + (rnd() - 0.5) * G, G * (0.8 + 1.1 * rnd()),
+        226 - deep - TEX.under - TEX.heart * (1 - q[2]) + Math.floor(rnd() * 16), 0.26);
     }
-    for (let i = 0; i < Math.round(850 * TEX.spray * Math.pow(d, 1.45)); i++) {
-      const p = at(1.25), k = core(p[0], p[1]); if (k <= 0.004) continue;
-      const f = fall(p[0], p[1]);
-      dab(p[0], p[1], 2 + rnd() * 7, 226 - deep - 16 - TEX.heart * (1 - f) + Math.floor(rnd() * 34), 0.52 * k);
+    for (let i = 0; i < Math.round(9 * TEX.spray * joinedAt.length); i++) {
+      const q = joinedAt[Math.floor(rnd() * joinedAt.length)];
+      if (!q) break;
+      dab(q[0] + (rnd() - 0.5) * G, q[1] + (rnd() - 0.5) * G, 2 + rnd() * 7,
+        226 - deep - 16 - TEX.heart * (1 - q[2]) + Math.floor(rnd() * 34), 0.5);
     }
     x.restore();
 
-    // 3. THE LEAVES OVER. Two in three at the rim of a clump, turned outward, where a leaf has a silhouette
-    // to break; the rest anywhere, so the middle keeps leaves standing ON the mass. These thin far less than
-    // the rest: a bush loses its body before it loses its outline.
-    const m = Math.round(16 * TEX.grain * Math.pow(d, 0.72));
-    for (let i = 0; i < m; i++) {
-      const rim = i % 3 !== 0 || d < 0.5;
-      const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2;
-      const k = rim ? h[2] * (1.02 + 0.34 * rnd()) : Math.pow(rnd(), 0.6) * h[2] * 0.9;
-      const px = h[0] + Math.cos(a) * k, py = h[1] + Math.sin(a) * k * 0.95;
-      const out = Math.atan2(py - CY, px - CX), H = LEAF * (0.9 + 0.3 * rnd());
-      x.save(); x.translate(px, py);
-      x.rotate(rim ? out + Math.PI / 2 + (rnd() - 0.5) * 2.2 : rnd() * Math.PI * 2);
-      // centred like the others. Offset along its own axis as well as outward, a rim leaf reaches a third
-      // of a length further than its placement says, and goes over the cell edge to be cut off square.
-      x.translate(0, H * 0.46);
-      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), pairsAt(rnd), rnd,
-        226 - deep + (rim ? 14 : -TEX.heart * (1 - fall(px, py)) * 0.8), 50, dropAt);
-      x.restore();
-    }
-
-    // 4. THE FRINGE, which is where a plume stops being a pipe cleaner.
-    //
-    // A mass with a clean outline and leaf-tips sticking out of it is a bottle brush: the silhouette is one
-    // closed curve with fuzz on it, and no amount of fuzz makes it read as foliage. What a canopy does at its
-    // edge is COME APART -- the mass thins until it is islands, the islands thin until they are specks, and
-    // the specks stop. The eye reads the whole transition, not the outline.
-    //
-    // So the edge is built as islands rather than as leaves: each one a knot of two or three fronds with its
-    // own dab of veil holding them together, so it reads as a piece of the mass that has broken off, not as
-    // loose leaves. They shrink and thin with distance. `edge` is how far they reach past the core and
-    // `isles` how many are thrown.
-    const REACH = Math.min(232, CORE * (1 + TEX.edge * (0.55 + 0.45 * d)));
-    const ISL = Math.round(TEX.isles * 34 * (0.4 + 0.6 * d));
-    for (let i = 0; i < ISL; i++) {
-      // t from 0 at the core's rim to 1 at the fringe's end; drawn so most islands fall near the core, and
-      // rejected harder the further out, so the thinning is in both the size AND the spacing
-      const t = Math.pow(rnd(), 0.62);
-      if (rnd() > Math.pow(1 - t, 0.9)) continue;
-      const a = rnd() * Math.PI * 2, rr = CORE * 1.12 + (REACH - CORE * 1.12) * t;
-      const px = CX + Math.cos(a) * rr, py = CY + Math.sin(a) * rr * 0.95;
-      const shrink = Math.pow(1 - t, 1.25) * (0.55 + 0.6 * rnd());
-      // NO veil on an island. Percolation is not dissolving -- it is the opposite: discrete pieces with
-      // hard boundaries and real gaps between them. A soft dab under each one piles into a halo that
-      // alphaTest keeps as a glowing disc, and a fringe that fades is a fringe that has gone back to being
-      // an outline with fuzz on it.
-      const base = 226 - deep + 10 - TEX.heart * 0.2;
-      const R = LEAF * (0.1 + 0.34 * shrink);
-      x.save(); x.translate(px, py);
-      drawKnot(x, R, Math.max(1, Math.round(2 + 4 * shrink)), rnd, base, 46);
-      x.restore();
-    }
-
-    // 5. and a continuous fall into the middle over the top of it all
+    // and a continuous fall into the middle over the top of it all
     const gr = x.createRadialGradient(CX, CY - 16, 10, CX, CY, 200);
     const al = (v) => 'rgba(0,0,0,' + (v * (0.45 + 0.55 * d)).toFixed(3) + ')';
     gr.addColorStop(0, al(0.58)); gr.addColorStop(0.5, al(0.28)); gr.addColorStop(1, 'rgba(0,0,0,0)');

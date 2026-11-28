@@ -5895,3 +5895,53 @@ branch, and the other three buy it by thinning what is attached.
 Pushed the other way (`from` 0.6) the foliage climbs the trunk itself
 and the crown loses its dome; 0.45 is where the limbs stay bare and the
 plumes still sit ON them.
+
+## Density and volume, not dark and light
+
+Light and dark are a consequence. A canopy reads dark because you
+cannot see through it; painting the leaves dark gives a dark THIN
+thing, which is a different object. I had spent a round on `lift`,
+chasing the luminance statistic rather than what produces it.
+
+### What the measures ruled out
+
+Sky surviving inside the crown's own outline, against three references:
+
+      reference 68, the dense night tree    1.4%
+      reference 70, green tree on blue     10.6%
+      reference 71, shrub on a grey card   30.7%
+      mine                                 25.8%
+
+So there is no one right density: the references span from almost solid
+to more open than mine, and mine is not categorically wrong. The
+measure did its job by ruling out the hypothesis it was built to test.
+
+And five times the cards changed nothing: 7445 plumes against 1050, and
+the sky through the body went 25.8% to 25.4%. Each branchlet grows
+outward into empty air, so more foliage makes the crown BIGGER rather
+than denser. Density per unit of volume is roughly invariant under
+pouring more on, which is worth knowing before ever reaching for that
+lever again.
+
+### What it was
+
+What all three references share is that leaves deeper in the mass are
+darker, so the eye reads a front and a back. Mine had no such ordering:
+a flat field of leaves at one value, however many layers deep.
+
+The crowding term was supposed to do this and could not, because it
+read the SEATS. Seats sit on the wood: they say how much branch is
+nearby, not how much leaf. The cards are what fill the volume and what
+a card is buried in. Measured against every card in the tree -- cores
+and sprigs both -- a card at the surface has few neighbours and one
+inside has many, and the canopy gets a lit outside and a dark middle
+without a single leaf being painted darker.
+
+      shade   0.62 -> 1.2    how much being buried costs a card
+      rim     0.8  -> 0.4    foliage in the crown's body, not only its shell
+      prune   0.75 -> 0.3    and less of it cut away
+      lift    132  -> 95     the leaves themselves back toward where they were
+
+The branches now read as dark structure INSIDE the mass rather than as
+gaps in it, which is what "bleeding through" should have meant three
+rounds ago when I answered it with holes.

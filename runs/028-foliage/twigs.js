@@ -39,7 +39,7 @@
       orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 0.9, cores: 3, bend: 0, ride: 0, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.196, wide: 0.0115, seed: 23, R0: 0.2,
-      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0.6, prune: 0.75, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.2, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -240,7 +240,7 @@
       // the crown's own shade, times the branchlet's own tone. Every piece in a crowded part of the crown is
       // dark and every piece standing clear of its neighbours is lit, whatever its texture says, so the cards
       // reinforce one another into a mass instead of each reading as its own little ball.
-      pa.tone = (1 + o.vary * (r() - 0.5)) * (1 + o.shade * (0.5 - Math.pow(pa.occ || 0, o.curve)));
+      pa.tone = 1 + o.vary * (r() - 0.5);
       const away = unit([pa.pts[0][0] - mid[0], pa.pts[0][1] - mid[1] + 0.05, pa.pts[0][2] - mid[2]]);
       for (let i = 0; i < N; i++) {
         const u = i / (N - 1);
@@ -310,10 +310,53 @@
       }
     }
     const COLS = o.bend > 0 ? 3 : 2, CV = COLS * 2, CI = (COLS - 1) * 6;
+    // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
+    //
+    // The crowding term read the SEATS, and seats sit on the wood: they say how much branch is nearby, not
+    // how much leaf. The cards are what fill the canopy's volume, and they are what a card is buried in.
+    // Measured against every card in the tree, a card at the mass's surface has few neighbours and one inside
+    // it has many -- which is the difference between a flat field of leaves at one value, however many layers
+    // deep it goes, and a mass with a lit outside and a dark middle.
+    //
+    // It is also why five times the cards changed nothing: each branchlet grows outward into empty air, so
+    // more foliage makes the crown BIGGER rather than denser, and the sky measured through the render stayed
+    // at a quarter whatever was poured on. Depth has to be read, not assumed from the count.
+    const cloud = [];
+    for (const C of coreAt) cloud.push(C.p);
+    for (const L of leafAt) cloud.push(L.p);
+    let shadeAt = () => 0;
+    if (cloud.length > 8) {
+      const rad = Math.max(1e-4, o.len * o.span), inv = 1 / rad, grid = new Map();
+      const key = (x, y, z) => (Math.floor(x * inv) * 73856093 ^ Math.floor(y * inv) * 19349663 ^ Math.floor(z * inv) * 83492791);
+      cloud.forEach((p, i) => { const k = key(p[0], p[1], p[2]); const g = grid.get(k); if (g) g.push(i); else grid.set(k, [i]); });
+      const near = (p) => {
+        let d = 0;
+        for (let ax = -1; ax <= 1; ax++) for (let ay = -1; ay <= 1; ay++) for (let az = -1; az <= 1; az++) {
+          const g = grid.get(key(p[0] + ax * rad, p[1] + ay * rad, p[2] + az * rad));
+          if (!g) continue;
+          for (const j of g) {
+            const q = H(p[0] - cloud[j][0], p[1] - cloud[j][1], p[2] - cloud[j][2]);
+            if (q < rad) { const w = 1 - q * inv; d += w * w; }
+          }
+        }
+        return d;
+      };
+      // sampled, sorted, stretched between two quantiles, so the open quarter is fully lit and only the
+      // buried end goes dark -- a scale read off this tree rather than a number carried in from another
+      const step = Math.max(1, Math.floor(cloud.length / 900)), sam = [];
+      for (let i = 0; i < cloud.length; i += step) sam.push(near(cloud[i]));
+      sam.sort((a, b) => a - b);
+      const at = (q) => sam[Math.min(sam.length - 1, Math.floor(sam.length * q))];
+      const lo = at(0.25), hi = Math.max(lo + 1e-6, at(0.92));
+      shadeAt = (p) => Math.max(0, Math.min(1, (near(p) - lo) / (hi - lo)));
+    }
+    const buried = (p) => 1 + o.shade * (0.5 - Math.pow(shadeAt(p), o.curve));
+
     const nC = coreAt.length, cp = new Float32Array(nC * CV * 3), cn = new Float32Array(nC * CV * 3), cuv = new Float32Array(nC * CV * 2), cc = new Float32Array(nC * CV * 3), ct = new Float32Array(nC * CV * 3), cidx = new Uint32Array(nC * CI);
     const cb = new Float32Array(nC * CV), cvp = new Float32Array(nC * CV * 3), cax = new Float32Array(nC * CV * 3);
     let cv = 0, ci = 0, cm = 0;
     for (const C of coreAt) {
+      C.bury = buried(C.p);
       // sized against the twig that carries it, not against the first order, so a plume on a child is a child's
       // plume and `core` means one thing wherever it is read
       const sz = C.L * o.core * (0.78 + 0.5 * r());
@@ -343,7 +386,7 @@
             cp[k * 3 + i] = C.p[i] + across[i] * sz * 0.62 * fx + upc[i] * sz * 0.62 * o.long * sy + out[i] * (sz * 0.1 + outAmt);
             cn[k * 3 + i] = unit([0, 1, 2].map((j) => out[j] + across[j] * fx * o.bend * 0.8))[i];
             cc[k * 3 + i] = i === 0 ? C.u : i === 1 ? flut : phase;
-            ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]);
+            ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury;
             cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
           }
           // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
@@ -376,6 +419,7 @@
     const lb = new Float32Array(nL * TU * 4), lvp = new Float32Array(nL * TU * 12), lax = new Float32Array(nL * TU * 12);
     let v = 0, ii = 0, made = 0;
     for (const L of leafAt) {
+      L.bury = buried(L.p);
       const sz = o.size * (0.62 + 0.7 * r()) * (L.small ? 0.78 : 1);
       const u0 = unit(cross3(L.t, L.n)), v0 = L.n;
       const face = [0, 1, 2].map((i) => u0[i] * Math.cos(L.roll) + v0[i] * Math.sin(L.roll));
@@ -405,7 +449,7 @@
             lp[k * 3 + i] = L.p[i] + alongA[i] * sz * 1.7 * sy + wide[i] * sz * 0.85 * sx;
             ln[k * 3 + i] = unit([0, 1, 2].map((j) => nrm[j] + (L.away[j] - nrm[j]) * o.norm))[i];
             lc[k * 3 + i] = i === 0 ? L.u : i === 1 ? L.flut : L.phase;
-            lt[k * 3 + i] = (L.tone === undefined ? 1 : L.tone) * tuck((L.t0 + L.u) / 2.2) * sky(L.p[1]);
+            lt[k * 3 + i] = (L.tone === undefined ? 1 : L.tone) * tuck((L.t0 + L.u) / 2.2) * sky(L.p[1]) * L.bury;
             lvp[k * 3 + i] = L.p[i]; lax[k * 3 + i] = wide[i];
           }
           lu[k * 2] = cu + (((w === 0 || w === 3) !== mir) ? 0 : 0.5); lu[k * 2 + 1] = cv + (sy ? 0.5 : 0);

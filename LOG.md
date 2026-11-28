@@ -7275,3 +7275,41 @@ Not addressed: horizontal POSITION, as distinct from extent. Where the
 shapes sit across the crown still comes from furthest-point sampling over
 the branchlet seats, so the canopy inherits whatever lopsidedness the wood
 has. Worth separating from extent before touching it.
+
+---
+
+## The same rule, applied around the branches: a dome falls out
+
+"Same rule +50% around the branches, that should give you a wide dome" is a
+change of rule, not of number, and it is the one that was wanted all along.
+
+The old sizing, crownR / sqrt(N), asks how big a shape must be to tile a
+crown of that radius. It is global: it knows the crown's extent and nothing
+about where inside it the wood runs. A shape beside a thick cluster of
+branches comes out the same size as one on a limb reaching into open air,
+the canopy fills the crown's bounding volume, and what it makes is a BALL
+with the tree somewhere inside it. Every complaint in the last few rounds
+was a consequence -- too tall, too wide, lopsided by seed -- and each was
+being answered by moving the ball rather than by changing what made it.
+
+Sized from the distance to the nearest other shape, the number is local.
+Where branches crowd it is small; along a lone limb it is large. Each shape
+covers its own patch of branch and reaches a little past it, so the canopy
+is the branch skeleton DILATED. The branches fan outward and down, so the
+dilation closes into a wide dome by itself. Nothing shapes the dome; it is
+what dilating that skeleton looks like.
+
+What it fixed without being asked to: `fan`, which existed only to pull a
+too-wide ball back in, is back at 1.0 and the spread is right without it.
+The vertical and horizontal fits stopped fighting, because they were two
+symptoms of one wrong rule rather than two quantities to balance.
+
+A note on the measures, which have now outlived their question twice. `up`
+is taken from the trunk's foot, so the trunk's own height sits in the
+denominator: with the canopy hugging the branches, +12% does not mean the
+foliage barely clears the wood, it means the wood is mostly trunk. It was a
+fair proxy while the canopy floated above everything and is measuring
+something else now. The pictures carried this sweep.
+
+Settled: bulbs 12, bulb 3.2, fan 1. 91 cards, a wide dome with the limbs
+reading through it.

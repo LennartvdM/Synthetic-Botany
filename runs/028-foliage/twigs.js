@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 0.26, cores: 9, bend: 0, ride: 1, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, blush: 0.5, coreOn: 2, mid: null,
+      core: 0.26, cores: 9, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -402,16 +402,24 @@
       const roll = r() * Math.PI * 2;
       const u0 = unit(cross3(C.t, C.away)), v0 = cross3(C.t, u0);
       const free = [0, 1, 2].map((i) => u0[i] * Math.cos(roll) + v0[i] * Math.sin(roll));
-      // `ride`: how far the card's long axis is pulled onto the branchlet's own direction. At 0 it spins freely
-      // and a plume is a disc stuck on a stick; at 1 the plume lies along the wood that carries it.
+      // `ride`: how far the card's long axis is pulled onto the branchlet's own direction. At 0 it spins
+      // freely and a plume is a disc stuck on a stick; at 1 the plume lies along the wood -- and at 1 it
+      // OBEYS the wood, tracing whatever the twig does, so a drooping limb wears a hanging sausage of
+      // foliage that curls down with it. The middle is the setting: enough to know where its branch goes,
+      // not so much that it goes there too.
       const dt = C.t[0] * C.away[0] + C.t[1] * C.away[1] + C.t[2] * C.away[2];
       const flat = unit([0, 1, 2].map((i) => C.t[i] - C.away[i] * dt));
       const face = unit([0, 1, 2].map((i) => free[i] + (flat[i] - free[i]) * o.ride));
       // `cant`: how far a card is tilted off the direction out of the canopy. At 0 every card in the tier faces
       // the same way, and the tier is a pane of glass -- a mass from the front and a line from the side. Tilted,
       // the cards of one plume cross each other and the plume has a thickness. A plume is sheets, not a sheet.
-      const per = unit(cross3(C.away, face)), ang = o.cant * (r() - 0.5) * 2;
-      const out = unit([0, 1, 2].map((i) => C.away[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
+      // `seek`: the cluster turns its face toward the SKY rather than merely out of the canopy. Leaves are
+      // held to the light, and a plume that only obeys `away` and `ride` is a plume that obeys its branch --
+      // it traces whatever the twig does, down and round with it, and a drooping limb wears a sausage.
+      const sky0 = [0, 1, 0];
+      const aw = unit([0, 1, 2].map((i) => C.away[i] + (sky0[i] - C.away[i]) * o.seek));
+      const per = unit(cross3(aw, face)), ang = o.cant * (r() - 0.5) * 2;
+      const out = unit([0, 1, 2].map((i) => aw[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
       // the card stands across the view out of the canopy, turned a little so the two on a branchlet do not align
       const across = unit(cross3(out, face)), upc = unit(cross3(across, out));
       const flut = r(), phase = r();
@@ -426,6 +434,9 @@
       // `long` is the card's aspect and MUST match the atlas's `wide`, which pre-squashes the cell by the
       // same factor. They are one number seen twice; if they disagree every leaf is stretched by the
       // difference.
+      // `perk`: and it sits ABOVE the twig that carries it rather than on it, which is the other half of
+      // being held to the light, and what lifts a plume off a branch it would otherwise trace.
+      const lift = [0, o.perk * sz, 0];
       const wide = sz * 0.62, tall = sz * 0.62 * o.long;
       // the bow is scaled by the half-extent of the axis it curves ACROSS, not by the card's overall size.
       // Scaled by the size, a card made short in that axis keeps the same depth and rolls up into a tube --
@@ -437,9 +448,9 @@
         // zero at the rim, deepest in the middle. Across always; along only as far as `dish` asks, so at 0
         // it is a trough that can lie down a twig and at 1 a bowl.
         const d = deep * (1 - sv * sv) * (1 - o.dish * su * su);
-        grid.push([C.p[0] + across[0] * wide * su + upc[0] * tall * sv + out[0] * (sz * 0.1 + d),
-                   C.p[1] + across[1] * wide * su + upc[1] * tall * sv + out[1] * (sz * 0.1 + d),
-                   C.p[2] + across[2] * wide * su + upc[2] * tall * sv + out[2] * (sz * 0.1 + d)]);
+        grid.push([C.p[0] + lift[0] + across[0] * wide * su + upc[0] * tall * sv + out[0] * (sz * 0.1 + d),
+                   C.p[1] + lift[1] + across[1] * wide * su + upc[1] * tall * sv + out[1] * (sz * 0.1 + d),
+                   C.p[2] + lift[2] + across[2] * wide * su + upc[2] * tall * sv + out[2] * (sz * 0.1 + d)]);
       }
       const at2 = (iu, iv) => grid[Math.max(0, Math.min(NU - 1, iu)) * NV + Math.max(0, Math.min(NV - 1, iv))];
       // THE TEXTURE IS LAID BY ARC LENGTH, not by the patch's parameter. A curved patch covers more surface

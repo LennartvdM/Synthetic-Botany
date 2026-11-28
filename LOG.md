@@ -6491,3 +6491,28 @@ card's own height and every shell rolled up into a tube -- the crown
 filled with vertical spikes and I first read it as stretched leaves.
 Measuring the cards said otherwise: the aspects agreed exactly, 0.42
 against 0.42, so the stretch was not where I was looking.
+
+## Lifted off the branch
+
+A limb that drooped wore a hanging sausage of foliage that curled down
+and round with it: the plume was obeying its branch rather than
+sitting on it.
+
+The cause was `ride` at 1. It was put there so a plume would lie along
+the wood instead of being a disc stuck on a stick, and at 1 it does
+that and then keeps going -- the cluster's long axis IS the twig's
+direction, so the mass traces whatever the twig does. 0.4 is the
+setting: enough to know where its branch goes, not so much that it
+goes there too.
+
+Two rules added with it, both the same fact about plants -- leaves are
+held to the light:
+
+      seek   the cluster turns its face toward the SKY rather than
+             merely out of the canopy
+      perk   and sits above the twig that carries it rather than on it
+
+Each alone lifts the mass a little and it still traces; `ride` is what
+unhooks it. Which is worth remembering: the dial that caused a fault is
+not always the one that looks like it should fix it, and two plausible
+new rules did less than halving one old one.

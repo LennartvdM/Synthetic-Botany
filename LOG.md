@@ -5814,3 +5814,38 @@ half its vertices sit on the far edge, and counting vertices rather
 than cards put half of every card in the next cell along. The renders
 it made me doubt were fine -- re-shot, they differ by 0.06 of a grey
 level.
+
+## Pruned until the prime branches show
+
+The note was that until the main limbs start bleeding through the
+crown, there are too many leaves -- and that it is both where foliage
+is allowed to sit AND how thick each plume is. Both, together:
+
+      distal   2.2  -> 3.5     foliage held toward the branch ends
+      every    0.03 -> 0.038   seats further apart
+      bunch    0    -> 0.5     and clustered, with bare wood between
+      prune    0.45 -> 0.5     each plume a shade thinner with it
+
+600 branchlets to 270, 2255 sprigs to 973, and the trunk, the main
+fork and the limbs crossing the crown all read. The crown is still
+full: what has gone is the even fur over every inch of wood.
+
+`bunch` is usable again because of this. It was off for a round, since
+at `every` 0.03 the gaps were already at the strand's own sample
+spacing -- a gap shorter than that is not shorter, so only the long gap
+could lengthen and the dial thinned the crown instead of clustering it.
+Moving the seats apart to bare the branches is what gave it room.
+
+Either lever alone fails in its own way. Thinning the plumes alone
+leaves an even fur of thin bushes over every branch, which is a dusty
+tree and not a pruned one. Thinning the seats alone leaves solid bushes
+with gaps between them, which is patchy.
+
+### A measure that answered a different question, again
+
+To put a number on "are the prime branches showing", I counted warm
+pixels against cool ones in the crown's box. It read 0.0% to 0.4% wood
+across every variant, including a frame with a limb plainly crossing
+the canopy. The crop was wrong and the thresholds were wrong, and I had
+not checked either against a case whose answer I knew. Thrown away and
+judged by eye instead, which is what the brief says to do anyway.

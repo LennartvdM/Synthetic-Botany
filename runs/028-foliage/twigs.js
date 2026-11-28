@@ -34,12 +34,12 @@
   }
 
   function build(tree, opt) {
-    const o = Object.assign({ from: 0.34, every: 0.03, len: 0.5, fork: 2, droop: 0.42, seg: 6,
+    const o = Object.assign({ from: 0.34, every: 0.038, len: 0.5, fork: 2, droop: 0.42, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
-      orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 2.2, sprout: 0.2, inner: 0.5,
+      orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 3.5, sprout: 0.2, inner: 0.5,
       core: 0.9, cores: 3, bend: 0, ride: 0, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.196, wide: 0.0115, seed: 23, R0: 0.2,
-      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0, prune: 0.45, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0.5, prune: 0.5, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -51,12 +51,12 @@
         const p = [s.X[k * 3], s.X[k * 3 + 1], s.X[k * 3 + 2]];
         const step = H(p[0] - s.X[k * 3 - 3], p[1] - s.X[k * 3 - 2], p[2] - s.X[k * 3 - 1]);
         // `bunch`: the chance the next gap is a short one, so branchlets come in clusters with bare wood
-        // between rather than at a constant interval, which is a comb and not a branch. It works on a stub at
-        // `every` 0.07 -- twos and threes with gaps -- and it is OFF, because at the seat density a crown wants
-        // it cannot work at all. A gap shorter than the strand's own sample spacing is not shorter, and at
-        // `every` 0.03 the gaps are ALREADY at that floor: the short gap cannot shorten, only the long gap can
-        // lengthen, and the dial thins the crown by a quarter instead of clustering it. Clustering needs seats
-        // that are not already as close as the wood can carry them.
+        // between rather than at a constant interval, which is a comb and not a branch.
+        // It was off for a round, because at `every` 0.03 the gaps were ALREADY at the strand's own sample
+        // spacing: a gap shorter than that is not shorter, so the short gap could not shorten, only the long
+        // one could lengthen, and the dial thinned the crown by a quarter instead of clustering it. Moving the
+        // seats apart to bare the prime branches is what made it usable again -- at 0.038 there is room below
+        // the mean for a short gap to be short.
         // Before that it was a heavy-tailed gap, which did not cluster either: powering a uniform draw by 3
         // gives a tail of only 2.2x the mean.
         // drawn ONCE when a seat is taken and held until the next, not redrawn every step: redrawn, the seat

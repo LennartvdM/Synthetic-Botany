@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 1.5, gens: 3, spawn: 3, taper: 0.58, reach: 1.15, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 1.5, gens: 3, spawn: 3, taper: 0.58, reach: 1.15, flare: 1.15, round: 0.95, seek0: 0.2, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -330,30 +330,34 @@
         }
         pick.push(best);
       }
-      // every seat joins its nearest bulb, and the bulb sits at their middle and spans their spread, so a
-      // bulb covers the foliage of the limb it belongs to rather than a sphere of fixed size
-      const sum = pick.map(() => [0, 0, 0, 0]);
-      for (const st of seats) {
-        let bi = 0, bd = Infinity;
-        for (let k = 0; k < pick.length; k++) {
-          const q = seats[pick[k]].p, dd = H(st.p[0] - q[0], st.p[1] - q[1], st.p[2] - q[2]);
-          if (dd < bd) { bd = dd; bi = k; }
-        }
-        st.bulb = bi;
-        for (let i = 0; i < 3; i++) sum[bi][i] += st.p[i];
-        sum[bi][3]++;
-      }
-      const hub = sum.map((q, k) => q[3] ? [q[0] / q[3], q[1] / q[3], q[2] / q[3]] : seats[pick[k]].p.slice());
-      const rad = hub.map(() => 0), cnt = hub.map(() => 0);
-      for (const st of seats) {
-        const h = hub[st.bulb];
-        rad[st.bulb] += H(st.p[0] - h[0], st.p[1] - h[1], st.p[2] - h[2]); cnt[st.bulb]++;
-      }
-      for (let k = 0; k < hub.length; k++) rad[k] = cnt[k] ? rad[k] / cnt[k] : o.len;
+      // The bulbs sit AT the sampled seats, pushed a little outward from the crown's middle by `flare`.
+      //
+      // They sat at the middle of the group of seats that joined each one, which sounds better and is
+      // worse: the centroid of a group pulls inward, and six centroids of six groups that tile a crown
+      // all land near that crown's own middle. Every bulb ended up stacked in the same place, which undid
+      // the furthest-point sampling on the line after it was done. The sampled seat is already spread by
+      // construction; nothing further is needed but to move it out to where the canopy's surface is.
+      const ctr = [0, 0, 0];
+      for (const st of seats) for (let i = 0; i < 3; i++) ctr[i] += st.p[i] / seats.length;
+      let crownR = 1e-6;
+      for (const st of seats) crownR = Math.max(crownR, H(st.p[0] - ctr[0], st.p[1] - ctr[1], st.p[2] - ctr[2]));
+      const hub = pick.map((i) => [0, 1, 2].map((j) => ctr[j] + (seats[i].p[j] - ctr[j]) * o.flare));
+      // Sized to TILE THE CROWN, not to the spread of the seats that joined it. The mean spread of a group
+      // of seats is a measure of how the wood happens to be arranged and has no fixed relation to the size
+      // of the crown; it came out around a fifth of what was needed and no multiplier rescued it, because
+      // what it needed was not to be a multiple of that number at all. N shapes covering a disc of radius
+      // crownR want a radius of about crownR / sqrt(N) each.
+      const rad = hub.map(() => crownR / Math.sqrt(NB));
 
       const grow2 = (p, size, gen, seat) => {
         const away = unit([p[0] - mid[0], p[1] - mid[1] + 0.05, p[2] - mid[2]]);
+        // A bulb is ROUND and does not chase the sky. `long` 0.6 makes a card two-thirds as tall as it is
+        // wide, and `seek` turns its face up; six of those are six horizontal plates stacked through each
+        // other, which is what the first cascade drew. The specks keep both, since a speck IS a leaf spray
+        // and a leaf spray is held to the light; a bulb is a volume and has no business being a plate.
+        const f = gen / Math.max(1, o.gens);
         coreAt.push({ p: p.slice(), t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
+          asp: o.round + (o.long - o.round) * f, sk: o.seek0 + (o.seek - o.seek0) * f,
           tone: 1, far: seat.far || 0, t0: 0 });
         if (gen >= o.gens) return;
         const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
@@ -369,7 +373,7 @@
       };
       for (let k = 0; k < hub.length; k++) {
         const seat = seats[pick[k]];
-        grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat);
+        grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat);  // rad is crownR/sqrt(NB)
       }
     }
 
@@ -469,7 +473,8 @@
       // held to the light, and a plume that only obeys `away` and `ride` is a plume that obeys its branch --
       // it traces whatever the twig does, down and round with it, and a drooping limb wears a sausage.
       const sky0 = [0, 1, 0];
-      const aw = unit([0, 1, 2].map((i) => C.away[i] + (sky0[i] - C.away[i]) * o.seek));
+      const sk = C.sk !== undefined ? C.sk : o.seek;
+      const aw = unit([0, 1, 2].map((i) => C.away[i] + (sky0[i] - C.away[i]) * sk));
       const per = unit(cross3(aw, face)), ang = o.cant * (r() - 0.5) * 2;
       const out = unit([0, 1, 2].map((i) => aw[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
       // the card stands across the view out of the canopy, turned a little so the two on a branchlet do not align
@@ -494,7 +499,8 @@
       // `perk`: and it sits ABOVE the twig that carries it rather than on it, which is the other half of
       // being held to the light, and what lifts a plume off a branch it would otherwise trace.
       const lift = [0, o.perk * sz, 0];
-      const wide = sz * 0.62, tall = sz * 0.62 * o.long;
+      const asp = C.asp !== undefined ? C.asp : o.long;
+      const wide = sz * 0.62, tall = sz * 0.62 * asp;
       // the bow is scaled by the half-extent of the axis it curves ACROSS, not by the card's overall size.
       // Scaled by the size, a card made short in that axis keeps the same depth and rolls up into a tube --
       // at `long` 0.42 the depth came out twice the card's own height, and the crown filled with spikes.

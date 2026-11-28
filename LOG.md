@@ -6661,3 +6661,56 @@ The second of those is the recurring shape of this whole run: a measure that
 was right for one population is wrong the moment the population stops being
 uniform. Burial as a proxy for redundancy assumed every card was
 interchangeable with its neighbours. It is not any more.
+
+---
+
+## Why the cascade's bulbs did not show, and the three faults behind it
+
+The first cascade rendered and the canopy looked exactly as it had before
+it existed: small clumps strung along bare drooping branches. Turning
+`gens` from 3 to 2 took the card count from 186 to 59 and changed the
+picture almost not at all, which said plainly that the cores were not what
+anyone was looking at -- the 490 garnish sprigs were carrying the whole
+canopy on their own.
+
+Drawing the six bulbs with everything else switched off showed three
+separate faults, none of them the one I expected (I had assumed they were
+merely buried).
+
+**They were all in one place.** Furthest-point sampling spread the picked
+seats over the crown, and then each bulb was placed at the centroid of the
+group of seats that joined it. A centroid pulls inward, and the centroids of
+six groups that tile a crown all land near that crown's own middle. The line
+after the sampling undid the sampling. The bulbs now sit at the sampled
+seats themselves, pushed outward from the crown's middle by `flare`.
+
+**They were a fifth of the size needed, and no multiplier fixed it.** Size
+came from the mean spread of each bulb's member seats, which measures how
+the wood happens to be arranged and bears no fixed relation to the crown.
+At `bulb` 4 they were still small. Size is now absolute: N shapes covering a
+crown of radius R want a radius near R/sqrt(N) each.
+
+**They were plates.** `long` 0.6 makes a card two-thirds as tall as wide and
+`seek` 0.7 turns its face to the sky, so six bulbs were six horizontal slabs
+stacked through each other -- one is visible edge-on in the diagnostic as a
+near-black sliver. A bulb is a volume and now takes `round` and `seek0`; a
+speck is a leaf spray held to the light and keeps `long` and `seek`, with
+the generations interpolating between.
+
+And a fourth fault in the texture, which would have kept the bulbs invisible
+even with the first three fixed: a bulb's cell was no denser than a speck's.
+Raising occupancy barely moved it, because density in that cell is set by
+how far a knot reaches against the lattice step, not by `p` -- at gen 0 a
+knot spans about one step and at gen 3 about twelve, so the small-leaf cell
+could not be solid at any occupancy. The leaf count per site was a constant
+guess tuned for one generation; the two ends of the dial wanted opposite
+corrections, which is the sign it was never a constant. It is now set from
+the area a site has to cover. With that and `mass`, occupancy falls from
+well above the lattice threshold at the bulbs to near it at the specks --
+which is the percolation the whole arrangement is named for, and doing it
+within a single cell at a single p never was.
+
+What surprised me: how completely a measurement can be undone by the line
+after it. The sampling was correct, the centroid was reasonable, and
+together they produced the exact opposite of the intent, silently, with no
+error anywhere.

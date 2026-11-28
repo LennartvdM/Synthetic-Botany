@@ -138,8 +138,9 @@
   // has gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the ratio of the two
   // cards' world sizes. Change `size` or `core` in the generator and this has to move with them.
   //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
-  // At size 0.196 and core 0.9 on a branchlet of 0.5 that is 775 and 890 pixels per world unit, so the
-  // garnish's 206 px frond is 0.266 of a unit and belongs here at about 236.
+  // At size 0.098 and core 0.45 on a branchlet of 0.5 that is 1534 and 1784 pixels per world unit, so the
+  // garnish's 206 px frond is 0.134 of a unit and belongs here at about 239.
+  // It survived halving the leaf untouched, because both cards halved and only their RATIO is in it.
   const PLUME = [1, 0.66, 0.4, 0.2];
 
   function plumeCell(x, ox, oy, d, rnd) {

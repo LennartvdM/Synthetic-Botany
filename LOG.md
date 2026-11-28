@@ -5945,3 +5945,29 @@ without a single leaf being painted darker.
 The branches now read as dark structure INSIDE the mass rather than as
 gaps in it, which is what "bleeding through" should have meant three
 rounds ago when I answered it with holes.
+
+## Half the leaf
+
+      size    0.196 -> 0.098    the garnish card
+      core    0.9   -> 0.45     the blocker card
+      cores   3     -> 8        and the counts up to fill what they left
+      sprigs  2     -> 4
+      node    2     -> 1
+      every   0.058 -> 0.04
+
+A card at half the width covers a quarter of the ground, so halving the
+leaf empties the crown unless the counts come up fourfold. They are up
+rather more than that, because matching coverage is not matching
+fullness -- the same lesson as the round that made the leaf bigger,
+only in the other direction.
+
+`leaf`, the plume cell's own leaf size in pixels, did NOT move. It is
+the garnish's 206 scaled by the RATIO of the two cards' world sizes,
+and both cards halved together, so the ratio is unchanged. The comment
+beside it carries the new arithmetic anyway: at size 0.098 and core
+0.45 the two cells run at 1534 and 1784 pixels per world unit, which
+puts the garnish's frond at 0.134 of a unit and asks for 239 here
+against the 230 it has.
+
+Laid beside the reference at the same crown width, a leaf is now about
+the size a leaf is there.

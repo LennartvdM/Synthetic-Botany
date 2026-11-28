@@ -6845,3 +6845,37 @@ The `sheet` dial stays, because resolution should be one number rather than
 a constant buried in a draw call, but it defaults to 1 again. Four times the
 texture memory for a change no one can see is not a trade worth making, and
 I nearly logged it as an improvement on the strength of having expected one.
+
+---
+
+## The grey core was the same fault a third time
+
+Every crown had a dark grey mass sitting in its middle. Predicted cause
+before looking: the burial tint is too strong for shapes this large. Half
+right, and the less interesting half.
+
+The burial neighbourhood radius was `o.len * o.span`, about a seventh of a
+world unit. That counted neighbours sensibly when seven hundred small cards
+sat shoulder to shoulder. The cascade's cards are a few tenths across, sit
+about a card's width apart, and cover a crown some three units wide, so
+almost nothing has a neighbour inside that ball at all. `near` returns near
+zero nearly everywhere, both quantiles land on the same value, and the
+stretch between them turns the little that is left into noise -- which is
+then multiplied by `shade` 1.8 into a near-black patch, since 1.8 puts the
+buried end at 0.1 against a lit end of 1.9, a nineteen-to-one swing.
+
+Measured against the cards' own mean size the ball means the same thing
+whatever the population is. Swept after the fix: the dark patch shrinks
+through `shade` 1.8, 1.2, 0.8 and is gone by 0.5, and widening the ball
+again with `span` 1.6 removes it at 0.8 while keeping more depth than 0.5
+does. `shade` 0.8 with `span` 1.6 is the setting: the interior darkens
+toward the middle, the outer shells stay bright, and the canopy shows its
+volume through shading rather than having a hole in it.
+
+That is three for three. The cull, the leaves per site, and now the burial
+radius were each a quantity tuned against a population of seven hundred
+small cards, each silently wrong the moment the population became thirty
+large ones, and each wrong in a way that looked like a different problem --
+missing bulbs, a diffuse haze, a grey hole. The lesson is not about any of
+the three numbers. It is that changing the scale of the thing a measure is
+taken over invalidates every constant in it, and none of them announce it.

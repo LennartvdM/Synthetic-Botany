@@ -260,7 +260,7 @@
       // a knot reaches well past its own lattice step, so neighbouring sites run together into mass and
       // only a site with no occupied neighbour stands alone as an island
       drawKnot(x, LEN * (0.8 + 0.5 * rnd()), PER + Math.floor(rnd() * 3), rnd,
-        lit - (seen[i][j] ? 14 : 0) - TEX.pack * (enc[i][j] - em), TEX.jit, FILL);
+        lit - (seen[i][j] ? 14 : 0) + rnd() * 20 - TEX.pack * (enc[i][j] - em), TEX.jit, FILL);
       x.restore();
     }
     x.restore();

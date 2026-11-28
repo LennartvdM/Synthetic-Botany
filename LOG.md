@@ -6249,3 +6249,104 @@ and 5.6 of 255 -- which is the signature of a shifted stream and not of
 missing cards. Moved after the draws, the same culls read 0.18 and
 1.27, and the series is monotone in the amount removed, as it should
 be. A cull that reshuffles what it keeps cannot be measured.
+
+## How foliage is actually built, read rather than guessed
+
+Reverse-engineering a screenshot had me rediscovering standard practice
+by collision. What the field actually does, and where each thing lands
+against what is in this repository.
+
+### Normals are transferred from a proxy, not taken from the card
+
+The near-universal technique. Each leaf card's own normals are thrown
+away and replaced with normals from a simple proxy -- a sphere, dome or
+hull over the canopy -- so the whole crown lights as one volume instead
+of as hundreds of separately-facing sheets. Blender does it with a Data
+Transfer modifier; the Maya route is to sit a sphere over the foliage,
+transfer, lock, delete the sphere. SpeedTree has no direct equivalent;
+the nearest is the Leaf generator's Parent Puffiness anchor set to
+Global, which spherizes leaf normals about the canopy centre.
+
+This is `norm` in twigs.js, which blends each card's true normal toward
+the direction out of the canopy. I built a crude version of the
+standard technique without knowing it was one. Two things the field
+knows that I did not:
+
+- it is normally taken much further than 0.7, often all the way
+- taken ALL the way it is a known failure: one practitioner reports
+  sphere-projected normals making shadows too uniform, and preferring a
+  partial smoothing. So it is a dial, and the dial is the answer to the
+  parasol problem -- cards may face any way they like if their shading
+  does not come from their facing.
+
+### The back of a leaf is lit, and thickness is baked
+
+Leaves are drawn double-sided with a WRAPPED diffuse term, so the side
+facing away from the light still receives some. Crysis derives a local
+thickness from an inverted-normal ambient occlusion bake and stores it
+in vertex colour; the cheap form is a negative N.L term times an
+opacity mask.
+
+The burial value this repository computes per card IS that occlusion,
+arrived at independently, and it is currently spent on a tint. Feeding
+it to a translucency term instead is what the field does with it, and
+would let the thin outer foliage glow where the light passes through
+it rather than merely being painted lighter.
+
+Crysis also stores a painted AO in vertex alpha, which is the same
+thing again: baked occlusion as a vertex attribute is the standard, not
+a trick.
+
+### The card is trimmed to its alpha, and this is the waste
+
+A quad that is sixty per cent transparent still rasterises those
+pixels. Practitioners cut the alpha-mapped plane to the shape it
+represents, to keep the amount of alpha on screen as low as possible --
+and report that fragments discarded by the alpha test cost nearly as
+much as fragments that are kept.
+
+This is a SECOND kind of waste from the one `hide` addresses. `hide`
+removes cards that cannot be seen. This removes the empty corners of
+cards that can. Every card here is a rectangle sampling a round-ish
+clump that fills perhaps half of its cell, so something like half of
+every card is being rasterised for nothing.
+
+### Alpha is a distance field, not a coverage mask
+
+Horizon Zero Dawn's vegetation uses signed-distance alpha textures,
+thresholded through the mip chain at 0.5, so the cutout stays clean
+when minified and when magnified. This is exactly the fault noted here
+when the leaves were made large and the cutout's own steps began to
+show. It is not a limit to live with; it is a solved problem.
+
+### Engine-level, for the record
+
+A depth pre-pass followed by a geometry pass with an equal-depth test,
+so only visible pixels are shaded -- at the cost of quad overdraw on
+fine detail. Distance is handled by octahedral impostors (Fortnite's
+default is a 12x12 grid of views at 2048) and, in UE 5.7, by Nanite
+voxels for aggregate distant foliage.
+
+### Where this project is not like the others, and could do better
+
+Every pipeline above bakes a cluster atlas from high-poly leaves
+because an artist cannot place ten thousand leaves by hand. The card
+exists as a COMPRESSION of geometry nobody can afford.
+
+Here the foliage is generated. Which means:
+
+- the proxy for normal transfer need not be a hand-placed sphere. The
+  canopy's own shape is known, so the normal can come from the real
+  surface of the mass rather than from a stand-in for it.
+- the occlusion need not be baked by a renderer. It is already computed
+  from the card cloud, exactly, cheaply, per card.
+- and the card need not be a rectangle. The cluster in the cell is
+  drawn by us, so its silhouette is known: a fitted polygon of six or
+  eight vertices around the drawn alpha would cut the rasterised area
+  roughly in half for a handful of extra triangles. Hand pipelines do
+  this manually, per asset, badly. It is free when the texture is
+  generated with the mesh.
+
+That last one is the thing worth building. It answers the waste
+directly, it is not what anyone else can easily do, and it costs
+nothing in appearance because the removed area is transparent.

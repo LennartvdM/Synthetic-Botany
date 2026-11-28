@@ -37,9 +37,9 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.8, coreOn: 2, mid: null,
+      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.3, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.2, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -440,6 +440,13 @@
     const lb = new Float32Array(nL * TU * 4), lvp = new Float32Array(nL * TU * 12), lax = new Float32Array(nL * TU * 12);
     let v = 0, ii = 0, made = 0;
     for (const L of leafAt) {
+      // THE PINNACLES. The garnish is kept only where the foliage is at its lit surface -- few clusters
+      // around it, and high in the crown -- instead of being scattered evenly through the mass. Scattered,
+      // a lighter tier reads as blossom over the foliage rather than as the part of it the light reaches;
+      // gathered on the crest it is what a canopy's top actually looks like. `crest` is how buried a sprig
+      // may be before it is dropped, and `brow` how much of that is height rather than burial.
+      const bz = shadeAt(L.p), up = Math.max(0, Math.min(1, (L.p[1] - cy0) / span2));
+      if (bz * (1 - o.brow) + (1 - up) * o.brow > o.crest) continue;
       L.bury = buried(L.p);
       const sz = o.size * (0.62 + 0.7 * r()) * (L.small ? 0.78 : 1);
       const u0 = unit(cross3(L.t, L.n)), v0 = L.n;

@@ -6174,3 +6174,44 @@ the trunk running up into the middle.
 
 Its own rng stream, so turning it does not reshuffle every other draw
 in the generator.
+
+## One kind of foliage, and the pinnacles
+
+Three notes, and the second of them finished something I had left half
+done.
+
+**The garnish read as blossom.** It was a pale pinnate frond where the
+blocker is knots of leaves, so the crown held two plants and the
+lighter one scattered over the darker read as flowers. Both cells are
+`drawKnot` now, from the same leaf, at each card's own scale -- the
+garnish card is 0.167 of a world unit and a leaflet is 0.077, so its
+cell holds a tuft of four or five, not a spray.
+
+**The cards were dark in the middle.** A card's middle is the part
+facing you, which is where the light is. `heart` and the radial `wash`
+were a habit from when the cell had to carry the shading itself, and
+they survived the round that moved the depth onto the crown. Both are
+zero now and burial carries all of it, raised to 1.8 to take the work
+the card shading had been doing.
+
+**And they faced every which way.** `cant` 0.8 tilted each card up to
+forty-five degrees off the direction out of the canopy, which is what
+gave the parasol look. It was there to give the tier thickness before
+burial existed; 0.3 now.
+
+**The pinnacles.** Rather than repaint anything, the garnish is PLACED
+where the foliage is at its lit surface -- few clusters around it and
+high in the crown -- instead of scattered evenly through the mass.
+`crest` is how buried a sprig may be before it is dropped and `brow`
+how much of that test is height rather than burial. A lighter tier
+scattered through a mass is blossom; gathered on the crest it is the
+part the light reaches.
+
+### And the percolation cluster had to go
+
+It lived in the cell while the card was thirteen leaves across. The
+card is absolute now, at about four, and a four-by-four lattice has no
+structure in it -- there is nothing ramified that can be drawn in four
+leaves. The cell is one clump again. The ramification belongs to the
+canopy, in the row of clumps down each twig and the gaps between the
+twigs, where there is room for it.

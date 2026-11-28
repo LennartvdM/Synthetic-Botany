@@ -34,8 +34,8 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 62, grain: 2.2, body: 1, spray: 1, leaf: 214,
-    broad: 0.34, melt: 0.58, heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 92, grain: 2.2, body: 1, spray: 1, leaf: 214,
+    broad: 0.34, melt: 0.58, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   function drawLeaf(x, ll, lw) {
@@ -109,161 +109,50 @@
     x.fillStyle = grad; x.fillRect(ox, oy, w, h); x.restore();
   }
 
-  // TIER TWO's cell: one frond, four of them, at a size where a single card is a readable spray.
+  // TIER TWO's cell: four small knots of the SAME leaves, at this card's own scale.
+  //
+  // It was a pinnate frond, pale and crisp, where the blocker is knots of leaves -- so it read as blossom
+  // scattered over foliage rather than as more of the same plant. One kind of foliage, or the crown holds two.
+  // The garnish card is 0.167 of a world unit and a leaflet is 0.077, so a cell holds about two leaves
+  // across: a tuft of four or five, not a spray.
   function frondAtlas() {
     const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
     const rnd = (() => { let s = 90210; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
     for (let cell = 0; cell < 4; cell++) {
-      // the four cells differ in more than how many pairs they carry: a long slender frond and a short broad
-      // one are different leaves, and with the mirror that is eight to draw the garnish from rather than four
-      // near-copies.
-      const H = 196 + cell * 10, reach = 118 - cell * 11;
-      const ox = (cell & 1) * 256, oy = (cell >> 1) * 256, by = oy + 246 - (206 - H) * 0.5;
-      x.save(); x.translate(ox + 128, by);
-      drawFrond(x, H, reach, 7 + cell * 2, rnd, 214, 38);
+      x.save(); x.translate((cell & 1) * 256 + 128, (cell >> 1) * 256 + 128);
+      drawKnot(x, 104 + cell * 7, 4 + (cell % 3), rnd, 214, 44);
       x.restore();
-      // and a soft fall from the stalk upward over the whole spray, so a sprig reads as hanging off the twig
-      // rather than floating free of it
-      const g = x.createLinearGradient(0, by, 0, by - H);
-      g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.45, 'rgba(0,0,0,0.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      wash(x, g, ox, oy, 256, 256);
     }
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 
-  // TIER ONE's cell: a mass, PAINTED, with leaves at the same size as the garnish's standing in and over it.
-  //
-  // It used to be the same frond shrunk and stamped over and over until the cell filled. That is how you get
-  // density out of a stamp and it is not how foliage looks: the inside of a canopy is not made of smaller
-  // leaves than the outside, and a cell full of miniatures reads as a different, finer plant behind the real
-  // one. The plume card and the garnish card carry the same pixels per world unit, so a frond drawn here at
-  // half the garnish's pixel size IS half the size in the tree.
-  //
-  // So the density comes from a body instead. An airbrushed mass is laid down first -- soft dabs built up
-  // until the middle is solid, thinning to a ragged edge -- and the leaves go on at full size, thick enough
-  // round the rim to make the silhouette leafy and scattered enough over the middle to say what the mass is
-  // made of. The body is where the shading goes, because it is the only part of the cell continuous enough to
-  // take a gradient without the step from one leaf to the next reading as the shading itself.
-  // TIER ONE's sheet: FOUR plumes, painted at four densities, on one 1024 texture of 512 cells.
-  //
-  // One plume cannot be pruned. However thin you make the canopy by removing cards, every card left is the
-  // same full bush, so the crown goes patchy rather than thin -- gaps between solid lumps instead of light
-  // through foliage. A thinner card has to be PAINTED thinner: fewer leaves over the same ground, a smaller
-  // and weaker veil, and the rim leaves kept, because the silhouette is the last thing a thinning bush
-  // loses and the first thing you would miss.
-  //
-  // `leaf` is the one number that keeps these leaves the same size as the garnish's, and it is the thing that
-  // has gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the ratio of the two
-  // cards' world sizes. Change `size` or `core` in the generator and this has to move with them.
-  //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
-  // The plume card is ABSOLUTE now -- core x 1.24 across, whatever twig carries it -- so one number serves
-  // every card, which it could not when a card was sized against its twig's length.
-  // At size 0.098 and core 0.26: 1534 and 1588 pixels per world unit, so the garnish's 206 px frond is
-  // 0.134 of a unit and belongs here at about 214.
-  //
-  // The card had to GROW for the fringe to exist at all. At core 0.45 a plume card is 3.7 leaflets across,
-  // and a core with a fringe of islands beyond it needs fifteen or twenty: there is no drawing of it that
-  // fits in four leaves. At core 1.6 the card is thirteen across and the structure has room. The leaves
-  // themselves did not change size -- the card did, and `leaf` came down to match.
+  // TIER ONE's sheet: four plumes at four densities, on one 1024 texture of 512 cells. One plume cannot be
+  // pruned -- however thin you make a canopy by removing CARDS, every card left is the same full bush, so the
+  // crown goes patchy where a thinning tree stays whole.
   const PLUME = [1, 0.66, 0.4, 0.2];
 
   function plumeCell(x, ox, oy, d, rnd) {
     const deep = TEX.deep, LEAF = TEX.leaf, CX = ox + 256, CY = oy + 256;
-    const dab = (px, py, R, t, al) => {
-      const col = leafTone(rnd, t, 0).slice(4, -1), g = x.createRadialGradient(px, py, 0, px, py, R);
-      g.addColorStop(0, 'rgba(' + col + ',' + al + ')');
-      g.addColorStop(0.55, 'rgba(' + col + ',' + (al * 0.46) + ')');
-      g.addColorStop(1, 'rgba(' + col + ',0)');
-      x.fillStyle = g; x.fillRect(px - R, py - R, R * 2, R * 2);
-    };
 
-    // AN ACTUAL PERCOLATION CLUSTER, not a core with a fringe round it.
+    // A CLUMP, and only a clump. The percolation cluster lived here while the card was thirteen leaves
+    // across; at the card's absolute size it is about four, and a four-by-four lattice has no structure in it
+    // -- there is no ramified anything to be drawn in four leaves. The ramification belongs to the canopy
+    // now, in the row of clumps down each twig and the gaps between the twigs, which is where it can have the
+    // room. The cell's whole job is to be one knot of leaves, as dense as its gradation asks.
     //
-    // The fringe version was still a pipe cleaner, and the reason is that it had a characteristic radius: a
-    // round core with islands scattered evenly by angle in a band outside it, which is a fuzzy ring however
-    // hard the islands' own edges are. A pipe cleaner is bristles at one distance from an axis; so is that.
-    //
-    // Percolation has no characteristic radius. Sites are occupied at a probability that falls from the
-    // middle outward, and what you get is the connected component: solid where p is above the lattice's
-    // threshold near 0.59, ramified with fjords cutting into it where p is near it, and loose islands where
-    // p is below. The holes inside are as much the shape as the edge is, and no two directions out of the
-    // middle look alike.
-    // The cluster stays ROUND in the cell and the card stays square. A long foliage unit is made of several
-    // of these in a row along the twig, not of one stretched card: a card that is not square stretches its
-    // cell, so an elongated drawing comes back round on it, and pre-squashing the drawing to compensate
-    // deforms the leaves. The length belongs to the arrangement, not to the sheet.
-    const A = 1, RAD = 214, RADX = RAD / A;
-    const G = Math.max(8, LEAF * 0.5);
-    const NX = Math.max(3, Math.round(2 * RADX / G) | 1), NY = Math.round(2 * RAD / G) | 1;
-    const hx = (NX - 1) / 2, hy = (NY - 1) / 2;
-    const pmax = 0.62 + 0.52 * d, open = [];
-    for (let i = 0; i < NX; i++) { open.push([]);
-      for (let j = 0; j < NY; j++) {
-        const dx = (i - hx) * G / RADX, dy = (j - hy) * G / RAD;
-        const rr = Math.hypot(dx, dy);
-        const p = pmax * (1 - Math.pow(Math.min(1, rr), 1.55));
-        open[i].push(rnd() < p);
-      }
-    }
-    // the connected component through the middle: that is the mass. Everything else occupied is an island.
-    const seen = open.map((c) => c.map(() => false));
-    const stack = [[hx, hy]];
-    if (open[hx][hy]) seen[hx][hy] = true;
-    while (stack.length) {
-      const [i, j] = stack.pop();
-      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        const a2 = i + di, b2 = j + dj;
-        if (a2 < 0 || b2 < 0 || a2 >= NX || b2 >= NY || seen[a2][b2] || !open[a2][b2]) continue;
-        seen[a2][b2] = true; stack.push([a2, b2]);
-      }
-    }
-
-    // every occupied site is a knot of leaves the size of the lattice step, so neighbouring sites run
-    // together into one mass and a lone site stands as one lump
-    const put = (i, j, joined) => {
-      const px = CX + (i - hx) * G + (rnd() - 0.5) * G * 0.5;
-      const py = CY + (j - hy) * G + (rnd() - 0.5) * G * 0.5;
-      const rr = Math.min(1, Math.hypot((px - CX) / RADX, (py - CY) / RAD));
-      const base = 226 - deep - (joined ? TEX.heart * (1 - rr) * 0.9 : -12);
-      x.save(); x.translate(px, py);
-      // a knot reaches well past its own lattice step, so neighbouring sites run together into one mass
-      // and only a site with no occupied neighbour stands alone
-      drawKnot(x, G * (1.15 + 0.5 * rnd()), 4 + Math.floor(rnd() * 4), rnd, base, 46);
+    // Nothing is radially darkened here any more. A card's middle is the part facing you, which is where the
+    // light is; darkening it was a habit left over from when the cell had to carry the shading itself, and it
+    // read as a parasol with a shadow painted in its centre. Depth is the crown's job -- `shade` in twigs.js,
+    // from how buried each card is in the foliage around it.
+    const R = LEAF * 0.86;
+    const n = Math.max(2, Math.round((5 + rnd() * 4) * (0.3 + 0.7 * d)));
+    const lit = 226 - deep;
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.55) * R * 0.5;
+      x.save(); x.translate(CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95);
+      drawKnot(x, R * (0.6 + 0.5 * rnd()), 2 + Math.floor(rnd() * 3), rnd, lit - 10 + rnd() * 20, 46);
       x.restore();
-      return [px, py, rr];
-    };
-    const joinedAt = [];
-    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
-      if (!open[i][j]) continue;
-      const q = put(i, j, seen[i][j]);
-      if (seen[i][j]) joinedAt.push(q);
     }
-
-    // THE VEIL, over the connected mass only, and with `source-atop` so it can only tint what is drawn and
-    // never adds alpha of its own. Painted normally it lays its gradient on bare canvas, alphaTest keeps
-    // whatever rises past the threshold, and the plume wears a disc of fog -- a gradient where the boundary
-    // should be clean. Its job is the inside melting together; the edge belongs to the leaves, and the
-    // islands get none of it at all.
-    x.save(); x.globalCompositeOperation = 'source-atop';
-    for (let i = 0; i < Math.round(26 * TEX.body * joinedAt.length * Math.pow(d, 0.6)); i++) {
-      const q = joinedAt[Math.floor(rnd() * joinedAt.length)];
-      if (!q) break;
-      dab(q[0] + (rnd() - 0.5) * G, q[1] + (rnd() - 0.5) * G, G * (0.8 + 1.1 * rnd()),
-        226 - deep - TEX.under - TEX.heart * (1 - q[2]) + Math.floor(rnd() * 16), 0.26);
-    }
-    for (let i = 0; i < Math.round(9 * TEX.spray * joinedAt.length); i++) {
-      const q = joinedAt[Math.floor(rnd() * joinedAt.length)];
-      if (!q) break;
-      dab(q[0] + (rnd() - 0.5) * G, q[1] + (rnd() - 0.5) * G, 2 + rnd() * 7,
-        226 - deep - 16 - TEX.heart * (1 - q[2]) + Math.floor(rnd() * 34), 0.5);
-    }
-    x.restore();
-
-    // and a continuous fall into the middle over the top of it all
-    const gr = x.createRadialGradient(CX, CY - 16, 10, CX, CY, 200);
-    const al = (v) => 'rgba(0,0,0,' + (v * (0.45 + 0.55 * d)).toFixed(3) + ')';
-    gr.addColorStop(0, al(0.58)); gr.addColorStop(0.5, al(0.28)); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    wash(x, gr, ox, oy, 512, 512);
   }
 
   function plumeAtlas() {

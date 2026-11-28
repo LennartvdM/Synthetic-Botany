@@ -373,6 +373,21 @@
       }
     }
 
+    // A SPOON, not a sheet.
+    //
+    // The sub-plume in the references is a deep curved shell -- a spoon, or a flute -- and several of them
+    // nest into one plume. A flat card cannot be that at any size, and three faults that would not go away
+    // are all the same fault: a flat card has no silhouette edge-on, flat cards stack parallel so the ones
+    // behind pay for nothing, and a flat card has one normal so its shading has to be painted on. A shell
+    // has a silhouette from every angle, shells nest instead of stacking, and a shell's normal turns across
+    // its own surface, which is shading that is there rather than drawn.
+    //
+    //   `bow`    how deep the shell is, as a fraction of its size. 0 is the old flat card.
+    //   `dish`   0 a flute, curved across and straight along; 1 a spoon, curved both ways.
+    //   `facets` how many vertices across. The whole cost of this: 4 vertices become `facets` squared-ish.
+    const NU = Math.max(2, o.facets), NV = Math.max(2, Math.round(o.facets * 0.8));
+    const CV = NU * NV, CI = (NU - 1) * (NV - 1) * 6;
+
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //
     // The crowding term read the SEATS, and seats sit on the wood: they say how much branch is nearby, not

@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, lift: 95, range: 1, green: 0, rake: 1.0, deep: 62, grain: 1, body: 1, spray: 1, leaf: 230,
+  const TEX = { blunt: 0.88, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 62, grain: 2.2, body: 1, spray: 1, leaf: 67,
     broad: 0.34, melt: 0.58, heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -79,6 +79,22 @@
     x.fillStyle = leafTone(rnd, base, span);
     const tl = reach0 * 0.52 * (0.85 + 0.3 * rnd()); drawLeaf(x, tl, tl * TEX.broad * 0.9);
     x.restore();
+  }
+
+  // A knot: leaflets radiating from where it is put, and NO stalk. A frond is drawn along a rachis, so the
+  // leaves of one sit a long way from the point it was placed at -- which is fine when it is a spray hanging
+  // off a twig and wrong when it is meant to be a lump of mass at a given spot. Everything in the fringe is
+  // a knot, so where it is put is where it is.
+  function drawKnot(x, R, n, rnd, base, span) {
+    const a0 = rnd() * Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (i / n) * Math.PI * 2 + (rnd() - 0.5) * 1.1;
+      const ll = R * (0.72 + 0.5 * rnd());
+      x.save(); x.rotate(a); x.translate(R * 0.12 * rnd(), 0);
+      x.fillStyle = leafTone(rnd, base, span);
+      drawLeaf(x, ll, ll * TEX.broad * (0.82 + 0.36 * rnd()));
+      x.restore();
+    }
   }
 
   // A wash laid over what has already been drawn and NOWHERE else. `source-atop` keeps it inside the leaves'
@@ -138,9 +154,13 @@
   // has gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the ratio of the two
   // cards' world sizes. Change `size` or `core` in the generator and this has to move with them.
   //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
-  // At size 0.098 and core 0.45 on a branchlet of 0.5 that is 1534 and 1784 pixels per world unit, so the
-  // garnish's 206 px frond is 0.134 of a unit and belongs here at about 239.
-  // It survived halving the leaf untouched, because both cards halved and only their RATIO is in it.
+  // At size 0.098 and core 1.6 on a branchlet of 0.5 that is 1534 and 501 pixels per world unit, so the
+  // garnish's 206 px frond is 0.134 of a unit and belongs here at about 67.
+  //
+  // The card had to GROW for the fringe to exist at all. At core 0.45 a plume card is 3.7 leaflets across,
+  // and a core with a fringe of islands beyond it needs fifteen or twenty: there is no drawing of it that
+  // fits in four leaves. At core 1.6 the card is thirteen across and the structure has room. The leaves
+  // themselves did not change size -- the card did, and `leaf` came down to match.
   const PLUME = [1, 0.66, 0.4, 0.2];
 
   function plumeCell(x, ox, oy, d, rnd) {
@@ -155,10 +175,10 @@
     // Clumps, not a rosette. Scattered evenly by angle the cell comes out radially symmetric, a snowflake,
     // and foliage is lumpy: a few knots of leaves that run together where they meet. The same five knots at
     // every density, so a thin plume is a thin version of the SAME bush and not a smaller one.
-    const CL = 5, hub = [[CX, CY, 34 + rnd() * 16]];
+    const CL = 5, CORE = TEX.core * (0.76 + 0.24 * d), hub = [[CX, CY, CORE * 0.52 + rnd() * 12]];
     for (let i = 1; i < CL; i++) {
-      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * 52;
-      hub.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95, 26 + rnd() * 18]);
+      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * CORE * 0.78;
+      hub.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95, CORE * 0.4 + rnd() * 14]);
     }
     const at = (reach) => { const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.6) * h[2] * reach;
       return [h[0] + Math.cos(a) * rr, h[1] + Math.sin(a) * rr * 0.95]; };
@@ -190,6 +210,11 @@
     const reach = 150 * TEX.melt * (0.52 + 0.48 * d);
     const core = (px, py) => { const q = Math.hypot(px - CX, py - CY) / reach;
       return q >= 1 ? 0 : (1 - q * q) * (1 - q * q); };
+    // laid with `source-atop`, so it can only tint what is already drawn and never adds alpha of its own.
+    // Painted normally it puts its soft gradient onto bare canvas too, alphaTest keeps whatever rises past
+    // the threshold, and the plume wears a glowing disc of fog around it -- a gradient where the boundary
+    // should be clean. The veil's job is the INSIDE melting together; the edge belongs to the leaves.
+    x.save(); x.globalCompositeOperation = 'source-atop';
     for (let i = 0; i < Math.round(330 * TEX.body * Math.pow(d, 1.7)); i++) {
       const p = at(1.1), k = core(p[0], p[1]); if (k <= 0.004) continue;
       const f = fall(p[0], p[1]);
@@ -201,6 +226,7 @@
       const f = fall(p[0], p[1]);
       dab(p[0], p[1], 2 + rnd() * 7, 226 - deep - 16 - TEX.heart * (1 - f) + Math.floor(rnd() * 34), 0.52 * k);
     }
+    x.restore();
 
     // 3. THE LEAVES OVER. Two in three at the rim of a clump, turned outward, where a leaf has a silhouette
     // to break; the rest anywhere, so the middle keeps leaves standing ON the mass. These thin far less than
@@ -222,7 +248,39 @@
       x.restore();
     }
 
-    // 4. and a continuous fall into the middle over the top of it all
+    // 4. THE FRINGE, which is where a plume stops being a pipe cleaner.
+    //
+    // A mass with a clean outline and leaf-tips sticking out of it is a bottle brush: the silhouette is one
+    // closed curve with fuzz on it, and no amount of fuzz makes it read as foliage. What a canopy does at its
+    // edge is COME APART -- the mass thins until it is islands, the islands thin until they are specks, and
+    // the specks stop. The eye reads the whole transition, not the outline.
+    //
+    // So the edge is built as islands rather than as leaves: each one a knot of two or three fronds with its
+    // own dab of veil holding them together, so it reads as a piece of the mass that has broken off, not as
+    // loose leaves. They shrink and thin with distance. `edge` is how far they reach past the core and
+    // `isles` how many are thrown.
+    const REACH = Math.min(232, CORE * (1 + TEX.edge * (0.55 + 0.45 * d)));
+    const ISL = Math.round(TEX.isles * 34 * (0.4 + 0.6 * d));
+    for (let i = 0; i < ISL; i++) {
+      // t from 0 at the core's rim to 1 at the fringe's end; drawn so most islands fall near the core, and
+      // rejected harder the further out, so the thinning is in both the size AND the spacing
+      const t = Math.pow(rnd(), 0.62);
+      if (rnd() > Math.pow(1 - t, 0.9)) continue;
+      const a = rnd() * Math.PI * 2, rr = CORE * 1.12 + (REACH - CORE * 1.12) * t;
+      const px = CX + Math.cos(a) * rr, py = CY + Math.sin(a) * rr * 0.95;
+      const shrink = Math.pow(1 - t, 1.25) * (0.55 + 0.6 * rnd());
+      // NO veil on an island. Percolation is not dissolving -- it is the opposite: discrete pieces with
+      // hard boundaries and real gaps between them. A soft dab under each one piles into a halo that
+      // alphaTest keeps as a glowing disc, and a fringe that fades is a fringe that has gone back to being
+      // an outline with fuzz on it.
+      const base = 226 - deep + 10 - TEX.heart * 0.2;
+      const R = LEAF * (0.1 + 0.34 * shrink);
+      x.save(); x.translate(px, py);
+      drawKnot(x, R, Math.max(1, Math.round(2 + 4 * shrink)), rnd, base, 46);
+      x.restore();
+    }
+
+    // 5. and a continuous fall into the middle over the top of it all
     const gr = x.createRadialGradient(CX, CY - 16, 10, CX, CY, 200);
     const al = (v) => 'rgba(0,0,0,' + (v * (0.45 + 0.55 * d)).toFixed(3) + ')';
     gr.addColorStop(0, al(0.58)); gr.addColorStop(0.5, al(0.28)); gr.addColorStop(1, 'rgba(0,0,0,0)');

@@ -5971,3 +5971,56 @@ against the 230 it has.
 
 Laid beside the reference at the same crown width, a leaf is now about
 the size a leaf is there.
+
+## Percolation, and why the card had to grow
+
+The plume read as a pipe cleaner: one closed outline with leaf-tips as
+fuzz on it. What a canopy does at its edge is COME APART -- the mass
+thins into islands, the islands into specks, and the specks stop. The
+eye reads the whole transition, not the outline.
+
+      edge    how far the islands reach past the solid core
+      isles   how many are thrown
+
+They shrink and thin with distance, in size AND in spacing, so the
+thinning is in both.
+
+### Three corrections while building it
+
+**No gradients.** Percolation is not dissolving, it is the opposite:
+discrete pieces with hard boundaries and real gaps. A soft dab under
+each island piled into a halo that alphaTest kept as a glowing disc,
+and a fringe that fades is a fringe that has gone back to being an
+outline with fuzz on it. The islands carry no veil at all.
+
+The same fault was in the CORE and had been all along. The body veil
+was painted normally, so it laid its gradient onto bare canvas too,
+alphaTest kept whatever rose past the threshold, and every plume wore a
+disc of fog. It goes on with `source-atop` now: it can only tint what
+is already drawn and never adds alpha of its own. The veil's job is the
+inside melting together; the edge belongs to the leaves.
+
+**No stalks.** A frond is drawn along a rachis, so the leaves of one
+sit a long way from the point it was placed at. Fine for a spray
+hanging off a twig, wrong for a lump of mass at a given spot -- the
+islands were landing with a bare stalk where the island should be.
+Everything in the fringe is a `drawKnot` now: leaflets radiating from
+where it is put, no rachis, so where it is put is where it is.
+
+### And the card had to grow
+
+      core 0.45  ->  a plume card 3.7 leaflets across
+      core 0.90  ->  7.5
+      core 1.60  ->  13.3
+      core 2.40  ->  20.0
+
+A core with a fringe of islands beyond it needs fifteen or twenty
+leaves of room. There is no drawing of it that fits in four. The leaves
+did not change size -- the card did, from 0.29 of a world unit to 1.02,
+with `leaf` down from 230 px to 67 to keep the leaf itself where it
+was.
+
+That is also the first real evidence on the shortcut: at core 1.6 the
+tree carries 994 blocker cards where it carried 3976, a quarter of the
+sheets for a denser and better-broken canopy. The cost is that a card
+that big is a visibly flat plane when it catches the light edge-on.

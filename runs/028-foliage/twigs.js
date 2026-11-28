@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 1.5, gens: 3, spawn: 3, taper: 0.58, reach: 1.15, flare: 1.15, round: 0.95, seek0: 0.2, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 1.5, gens: 2, spawn: 3, taper: 0.58, reach: 0.55, flare: 1.15, round: 0.95, seek0: 0.2, bow0: 0.25, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -358,6 +358,7 @@
         const f = gen / Math.max(1, o.gens);
         coreAt.push({ p: p.slice(), t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
           asp: o.round + (o.long - o.round) * f, sk: o.seek0 + (o.seek - o.seek0) * f,
+          bw: o.bow0 + (o.bow - o.bow0) * f,
           tone: 1, far: seat.far || 0, t0: 0 });
         if (gen >= o.gens) return;
         const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
@@ -504,7 +505,15 @@
       // the bow is scaled by the half-extent of the axis it curves ACROSS, not by the card's overall size.
       // Scaled by the size, a card made short in that axis keeps the same depth and rolls up into a tube --
       // at `long` 0.42 the depth came out twice the card's own height, and the crown filled with spikes.
-      const deep = o.bow * tall * (0.72 + 0.56 * r());
+      // ...and the SAME fault has a second face. The note above is about a card made short across the bowed
+      // axis, which keeps its depth and rolls into a tube. Making generation zero round made its cards TALL,
+      // and the depth went up with the height until a bulb was a half-cylinder as deep as it was wide. Seen
+      // from outside, such a shell shows its rim as a straight line across the top with the surface falling
+      // away under it and the texture crushed into the fold -- which is the flat top and the drips below it.
+      // A deep spoon is right for a SPECK, which is a sub-plume and is meant to be a flute; a bulb is a
+      // volume and wants a shallow shell, so the depth eases from `bow0` to `bow` outward like the rest.
+      const bw = C.bw !== undefined ? C.bw : o.bow;
+      const deep = bw * tall * (0.72 + 0.56 * r());
       const grid = [];
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;

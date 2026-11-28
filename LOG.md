@@ -6714,3 +6714,45 @@ What surprised me: how completely a measurement can be undone by the line
 after it. The sampling was correct, the centroid was reasonable, and
 together they produced the exact opposite of the intent, silently, with no
 error anywhere.
+
+---
+
+## The flat-topped bulb: the bow fault, seen from its other side
+
+With the bulbs finally large and spread over the crown, every one of them
+was cut dead flat across the top, with the foliage hanging below that line
+in drips. The obvious suspects were all wrong, and ruling them out took
+longer than it should have:
+
+- Not the atlas. Pulled the plume texture out of the running page and split
+  it into its four cells: ragged on all sides, no flat edge anywhere.
+- Not the UV. The card maps the whole cell, corner to corner.
+- Not the aspect. `round` 0.6 and `round` 0.95 both show it; the second is
+  merely taller.
+- Not the garnish, not the cull, not occlusion by a limb.
+
+It is the shell. `deep = bow * tall`, and making generation zero ROUND made
+`tall` nearly equal to `wide`, so the depth rose with the height until a
+bulb was a half-cylinder as deep as it was wide. From outside, a shell like
+that shows its rim as a straight line across the top with the surface
+falling away beneath it and the texture crushed into the fold. The flat top
+is the rim and the drips are the crushed texture.
+
+This is the same fault already written up in that very comment, approached
+from the opposite side. The note there says a card made SHORT across the
+bowed axis keeps its depth and rolls into a tube. I made one TALL and the
+depth followed it up, which rolls it the other way. Both are the same
+mistake: `bow` is a ratio to an extent, and changing the extent silently
+changes the thing the ratio was chosen for. The depth now eases from `bow0`
+at the bulbs to `bow` at the specks, like aspect and sky-seek already do --
+a deep flute is right for a sub-plume and wrong for a volume.
+
+Also settled by the same sweep: `reach` 1.15 compounds to more than twice a
+bulb's radius, so the specks landed in open air and read as confetti. At
+0.55 they sit on the bulb's shoulder and the cascade reads as one object.
+`reach` 0.55 and `gens` 2 are the defaults now.
+
+What broke, and worth saying plainly: four rounds of this were spent
+looking at the texture because that is where I assumed a hard edge must
+come from, when the geometry had been reshaped two commits earlier by me
+and nothing had re-derived what depended on it.

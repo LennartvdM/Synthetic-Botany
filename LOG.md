@@ -7125,3 +7125,54 @@ extreme.
 Also: `foliage.js` now takes sprout dials off the query, so the wood can be
 swept from the harness the way the foliage already could. Each value is a
 different tree and needs its own grow, so they cannot share a page load.
+
+---
+
+## Finding the straggly wands, the long way round
+
+Told the secondary branches were too long, I identified them wrongly twice
+and spent four sweeps on geometry that was not making them.
+
+They are the branchlet stems, which was the first guess. What talked me out
+of it: a pixel diff between `len` 0.18 and 0.02 moved only 670 pixels in one
+small patch, which I read as "the branchlets are not what is visible". The
+diff was right and the inference was wrong -- those renders were half
+resolution with an auto-fitting camera, and a stem is one or two pixels
+wide, so the whole visible population of them amounts to a few hundred
+pixels however long they are.
+
+On that bad inference I went into `trees.js` and swept three dials there:
+
+- `fall`, the exponent by which a shoot shortens as it carries fewer
+  strands. It hits the ratio asked for -- a child goes from 68% of its
+  parent to 52% -- and rebuilds the tree into a top-heavy spire.
+- `twig`, the constant that keeps the lightest shoots long. On paper it
+  shortens a one-strand wand by half while costing the trunk 18%. On the
+  tree it left MORE bare wood showing, not less.
+- `reach`, which scales every shoot. It shortens the branches by shrinking
+  the whole tree, which is not what was asked.
+
+Two instrument faults made all three unreadable. The `whole` camera fits
+itself to the subject, so a tree that got smaller was simply drawn larger
+and nothing looked shorter; and `from` gates seats to wood THINNER than its
+value, so `from: 1.1` -- meant to switch branchlets off -- switched more of
+them on. Both tests came back "no visible change", which I took as evidence
+about the tree rather than about the test. A null result from an instrument
+that cannot move is not a null result.
+
+`from: 0` does bare the tree, but it also removes the foliage, since the
+cards hang off the same seats. That comparison showed a small bare stump
+beside a full canopy at a framing the viewer had rescaled between them.
+
+What settled it: hold the foliage fixed so the bounds cannot move, and go
+to the extreme rather than a plausible middle. At `len` 0.001 against 0.06,
+same framing, full resolution, the wands are plainly there and plainly
+gone. They are branchlet stems and `len` is the dial.
+
+Adopted 0.04, which keeps a stub of secondary wood without the whiskers.
+Noting against the brief's own warning about single numbers: "+50% further
+extension" cannot be read literally against limb length, because a limb is
+about 0.5 and a branchlet system spans 1.87 * len, so +50% would be `len`
+0.13 -- twice what was already called too long. The phrase is about how it
+reads, not a ratio to solve for, and the ladder is the honest way to answer
+it.

@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, lift: 58, range: 1, green: 0, rake: 1.0, deep: 62, grain: 1, body: 1, spray: 1, leaf: 230,
+  const TEX = { blunt: 0.88, lift: 132, range: 1, green: 0, rake: 1.0, deep: 62, grain: 1, body: 1, spray: 1, leaf: 230,
     broad: 0.34, melt: 0.58, heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 

@@ -34,12 +34,12 @@
   }
 
   function build(tree, opt) {
-    const o = Object.assign({ from: 0.34, every: 0.038, len: 0.5, fork: 2, droop: 0.42, seg: 6,
+    const o = Object.assign({ from: 0.45, every: 0.058, len: 0.5, fork: 2, droop: 0.42, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
-      orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 3.5, sprout: 0.2, inner: 0.5,
+      orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 0.9, cores: 3, bend: 0, ride: 0, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.196, wide: 0.0115, seed: 23, R0: 0.2,
-      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0.5, prune: 0.5, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0.6, prune: 0.75, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -63,8 +63,12 @@
         // fires on the smallest of a dozen draws and the dial reads as "more seats" whatever its shape.
         since += step; if (since < gap) continue;
         since = 0; gap = o.bunch ? (r() < o.bunch ? o.every * 0.2 : o.every * (1 + 1.7 * o.bunch)) : o.every;
-        // where along the branch: a tree carries its fine wood at the ends, not evenly down its length. Without
-        // this every branch is furred along its whole run and the tree is a hairy hand.
+        // Where along the branch. A tree carries its fine wood at the ends, not evenly down its length;
+        // without this every branch is furred along its whole run and the tree is a hairy hand. But pushed
+        // too far the other way -- `distal` 3.5, seats only in the last fifth -- the foliage sits BEYOND the
+        // branch and the branch stops at it: a lollipop. A plume should start halfway into its branch and the
+        // branch should end halfway into the plume, which means seats back along the wood, not only at its
+        // tip. What bares the prime branches is `prune`, `bunch` and `every`, not this.
         const tipness = (k - s.root) / Math.max(1, s.K - 1 - s.root);
         if (r() > Math.pow(tipness, o.distal)) continue;
         const q = [s.X[k * 3 - 3], s.X[k * 3 - 2], s.X[k * 3 - 1]];

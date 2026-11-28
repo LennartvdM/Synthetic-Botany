@@ -5849,3 +5849,49 @@ across every variant, including a frame with a limb plainly crossing
 the canopy. The crop was wrong and the thresholds were wrong, and I had
 not checked either against a case whose answer I knew. Thrown away and
 judged by eye instead, which is what the brief says to do anyway.
+
+## Two faults the last round was blind to
+
+It did not look good, and neither of the reasons was what I had been
+tuning.
+
+### The canopy was lighter than the sky
+
+Put beside the reference at the same size and measured:
+
+                        mean   median   95th
+      reference crown     44       37      85
+      mine               123      113     212
+
+Almost the whole of my canopy was brighter than almost the whole of
+the reference's. Foliage is a DARK mass against a bright sky; mine was
+a pale mass against a darker ground, which is why it read as frost and
+has done since the first version. I had been filing the paleness under
+"palette" and leaving it, on the grounds that green would be the only
+colour in the sketchbook -- but value is not hue, and a leaf can be
+dark without being green. `lift` 58 to 132 puts the crown's median at
+77 against the reference's 37, in a scene whose own ground sits at 80.
+
+The comparison is only fair because both were scaled to the same crown
+width first. Absolute luminance across two different scenes means
+nothing; what means something is the canopy against its own sky.
+
+### The plume was a lollipop
+
+`distal` 3.5 put every seat in the last fifth of a branch, so the
+foliage sat BEYOND the wood and the wood stopped where the foliage
+began. A plume should start halfway into its branch and the branch
+should end halfway into the plume. That means seats back along the
+wood, not only at its tip:
+
+      from     0.34 -> 0.45    thicker wood may carry foliage
+      distal   3.5  -> 2.0     and it is not held to the very end
+
+and the prime branches are bared by `prune` 0.75, `bunch` 0.6 and
+`every` 0.058 instead -- which is where that job belonged, since
+`distal` buys branch visibility by detaching the foliage from the
+branch, and the other three buy it by thinning what is attached.
+
+Pushed the other way (`from` 0.6) the foliage climbs the trunk itself
+and the crown loses its dome; 0.45 is where the limbs stay bare and the
+plumes still sit ON them.

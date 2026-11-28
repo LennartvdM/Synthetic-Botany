@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 5, facets0: 28, ribs: 7, lobe: 0.45, fine: 0.55, wob: 0.18, scallop: 0.1, bulbs: 6, bulb: 3.2, gens: 1, spawn: 6, taper: 0.8, reach: 0.6, flare: 1.15, round: 0.95, seek0: 0.2, bow0: 0.25, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 5, facets0: 28, ribs: 7, lobe: 0.45, pocket: 0.35, fine: 0.55, wob: 0.18, scallop: 0.1, bulbs: 6, bulb: 3.2, gens: 1, spawn: 6, taper: 0.8, reach: 0.6, flare: 1.15, round: 0.95, seek0: 0.2, bow0: 0.25, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -545,7 +545,7 @@
       const NU = Math.max(2, Math.round(o.facets0 + (o.facets - o.facets0) * C.f));
       const NV = Math.max(2, Math.round(NU * 0.8));
       const ph1 = r() * Math.PI * 2, ph2 = r() * Math.PI * 2, ph3 = r() * Math.PI * 2;
-      const grid = [];
+      const grid = [], dep = [];
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;
         const rr = Math.min(1, H(su, sv, 0)), th = Math.atan2(sv, su);
@@ -560,6 +560,7 @@
         const wob = Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3);
         const d = deep * (dome + o.lobe * rib + o.wob * wob);
         const g = 1 + o.scallop * Math.cos(o.ribs * th + ph1);
+        dep.push(d);
         grid.push([C.p[0] + lift[0] + across[0] * wide * su * g + upc[0] * tall * sv * g + out[0] * (sz * 0.1 + d),
                    C.p[1] + lift[1] + across[1] * wide * su * g + upc[1] * tall * sv * g + out[1] * (sz * 0.1 + d),
                    C.p[2] + lift[2] + across[2] * wide * su * g + upc[2] * tall * sv * g + out[2] * (sz * 0.1 + d)]);
@@ -585,6 +586,18 @@
       const gspan = Math.max(1e-6, gy1 - gy0);
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const k = cv, P = grid[iu * NV + iv];
+        // `pocket`: how deep this vertex sits against the ring of vertices around it -- a discrete Laplacian
+        // of the shell's own displacement. Positive on a rib's crest, negative in the hollow between two.
+        //
+        // The ribs only showed when the light happened to fall across them, because nothing in the SHADING
+        // knew where they were; the geometry had form the texture could not answer to, since a texture cell
+        // is shared by every card and cannot know what the card it lands on is shaped like. Read off the
+        // surface per vertex it costs nothing, points the right way for every shell in the tree at once,
+        // and holds when the sun moves -- which is the whole argument for baking it rather than lighting it.
+        const dc = dep[iu * NV + iv];
+        const dn = (dep[Math.max(0, iu - 1) * NV + iv] + dep[Math.min(NU - 1, iu + 1) * NV + iv]
+                  + dep[iu * NV + Math.max(0, iv - 1)] + dep[iu * NV + Math.min(NV - 1, iv + 1)]) / 4;
+        const pk = 1 + o.pocket * Math.max(-1, Math.min(1, (dc - dn) / (Math.abs(deep) * 0.25 + 1e-6)));
         // the normal from the SURFACE, by difference against its neighbours, so it turns across the shell.
         // This is the shading the flat card had to have painted into its texture.
         const a1 = at2(iu + 1, iv), a2 = at2(iu - 1, iv), b1 = at2(iu, iv + 1), b2 = at2(iu, iv - 1);
@@ -600,7 +613,7 @@
           // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
           // points down for every shell in the tree, which is the only direction down ever is.
           ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
-            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5));
+            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk;
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas

@@ -6756,3 +6756,48 @@ What broke, and worth saying plainly: four rounds of this were spent
 looking at the texture because that is where I assumed a hard edge must
 come from, when the geometry had been reshaped two commits earlier by me
 and nothing had re-derived what depended on it.
+
+---
+
+## A full canopy at thirty-seven cards
+
+Prediction before the sweep: fullness and card count are not actually tied
+together, and the apparent tie is an artefact of how the cascade was
+tapering. Held at `taper` 0.58, a bulb's children are a third its size and
+its grandchildren a ninth, so the only way to cover a crown was to make
+hundreds of specks -- the generations were spending their cards on things
+too small to cover anything.
+
+Measured first, to be sure the tie was real: at `taper` 0.7-0.8 with two
+generations, 89-96 cards gave a thin tree; at `taper` 0.75 with three
+generations and five children, 696 cards gave the first properly full one;
+at `taper` 0.8, five children, nine bulbs, 1105 cards, fuller still. Across
+that set, fullness tracked card count almost perfectly -- which is exactly
+the curve the work has been stuck on, and exactly the one that made the
+canopy "way too many points" every time it looked right.
+
+Breaking it took keeping the count low and making each shape far larger and
+closely overlapping, rather than many and small:
+
+  bulbs 6, bulb 2.5, gens 1, spawn 6, taper 0.8, reach 0.6
+
+One generation. A bulb and six children, each four-fifths its size, sitting
+at six-tenths of its radius so they overlap it. 42 shapes, 37 after the
+cull, and the canopy is full, layered, ragged at the silhouette, with the
+prime branches bleeding through underneath. The same regime at four bulbs
+and two generations gives 64 cards and a more strongly tiered crown; at
+eight bulbs, 63 and a broader one. Every tree in that sweep was full, and
+the largest was 96 cards.
+
+So the rule is not "more cards, more canopy". It is that a card only counts
+if it is big enough to cover something, and a tapering cascade spends most
+of its cards below that size. Shallow and wide beats deep and fine.
+
+The garnish tier is off by default from here. It existed to add detail the
+blocker could not, and at 480 sprigs against 37 shells it was carrying the
+canopy instead -- which is how the cascade's own faults stayed hidden for
+four rounds. One kind of foliage, as asked.
+
+What is still wrong: the shapes come out strongly horizontal and nearly
+parallel, which is the waste of faces already complained about. `cant` is
+the lever and is being swept now.

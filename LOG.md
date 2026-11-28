@@ -6826,3 +6826,22 @@ every crown. With 37 big shapes instead of 700 small ones, a buried card is
 large and plainly visible, so the burial tint that was invisible before is
 now the most conspicuous thing in the canopy. Another measure that was right
 for a population that no longer exists.
+
+RETRACTED, the entry above: doubling the sheet does nothing visible.
+
+Measured rather than assumed, which I should have done before writing it up:
+the same close shot at 512 and at 1024 per cell differs in 2.7% of its
+pixels, and at 1:1 with no interpolation the stepped edges are identical in
+both. The stepping is far coarser than a texel.
+
+It is the leaf. `drawLeaf` cuts its outline with a triangle wave -- cusps at
+the notches and straight ramps between them, about ten samples to a lobe --
+so a leaf's edge IS a coarse polygon, on purpose, and at the card sizes the
+cascade now uses one leaf is large enough on screen to show it. alphaTest
+then makes it a hard cutout. Nothing is aliasing; the shape is simply being
+seen at the size it is drawn.
+
+The `sheet` dial stays, because resolution should be one number rather than
+a constant buried in a draw call, but it defaults to 1 again. Four times the
+texture memory for a change no one can see is not a trade worth making, and
+I nearly logged it as an improvement on the strength of having expected one.

@@ -35,15 +35,27 @@
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
   const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 214,
-    broad: 0.34, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+    broad: 0.34, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
+  // A LOBED leaf. The smooth blade was fine while a leaf was a few pixels of a cluster; at the size they are
+  // now it reads as an amoeba draped over the shell, because its outline says nothing. A leaf's silhouette is
+  // what makes it legible when it is large, and what gives a clump of them a notched edge instead of a
+  // scalloped one. `lobes` is how many each side carries and `notch` how deep the sinuses cut toward the rib.
   function drawLeaf(x, ll, lw) {
-    const b = TEX.blunt, a1 = 0.2 + 0.06 * b, a2 = 0.5 + 0.36 * b, w2 = 0.34 + 0.72 * b;
+    const b = TEX.blunt, L = TEX.lobes, N = TEX.notch, S = 34;
+    const prof = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.45 + 0.85 * (1 - b));
+    const half = (t) => {
+      // a triangle wave, not a sine: a sine's minima are round and the leaf comes out scalloped, where a
+      // leaf's sinuses are cut. The cusps are the notches and the ramps between them are the lobe edges.
+      const f = L > 0 ? (L * t) % 1 : 0.5;
+      const m = L > 0 ? Math.abs(f * 2 - 1) : 1;
+      return lw * prof(t) * (1 - N * (1 - m));
+    };
     x.beginPath(); x.moveTo(0, 0);
-    x.bezierCurveTo(ll * a1, -lw, ll * a2, -lw * w2, ll, 0);
-    x.bezierCurveTo(ll * a2, lw * w2, ll * a1, lw, 0, 0);
-    x.fill();
+    for (let i = 1; i <= S; i++) { const t = i / S; x.lineTo(ll * t, -half(t)); }
+    for (let i = S - 1; i >= 0; i--) { const t = i / S; x.lineTo(ll * t, half(t)); }
+    x.closePath(); x.fill();
   }
   function leafTone(rnd, base, span) {
     const t = base - TEX.lift + Math.floor(rnd() * span * TEX.range), g = TEX.green;

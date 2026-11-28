@@ -436,6 +436,20 @@
                    C.p[2] + across[2] * wide * su + upc[2] * tall * sv + out[2] * (sz * 0.1 + d)]);
       }
       const at2 = (iu, iv) => grid[Math.max(0, Math.min(NU - 1, iu)) * NV + Math.max(0, Math.min(NV - 1, iv))];
+      // THE TEXTURE IS LAID BY ARC LENGTH, not by the patch's parameter. A curved patch covers more surface
+      // than its chord does, and most of the excess is where the slope is steepest -- at the rim of a bowl.
+      // Mapped by the parameter, a unit of texture is stretched over that excess, so every leaf near the rim
+      // is pulled out of shape and the whole shell reads as distorted. Measured along the surface instead,
+      // a leaf keeps its proportions wherever on the shell it falls.
+      const du = [], dv = [];
+      for (let iv = 0; iv < NV; iv++) { let acc = 0; const row = [0];
+        for (let iu = 1; iu < NU; iu++) { const a = at2(iu - 1, iv), b = at2(iu, iv);
+          acc += H(b[0] - a[0], b[1] - a[1], b[2] - a[2]); row.push(acc); }
+        du.push(row.map((q) => q / (acc || 1))); }
+      for (let iu = 0; iu < NU; iu++) { let acc = 0; const col = [0];
+        for (let iv = 1; iv < NV; iv++) { const a = at2(iu, iv - 1), b = at2(iu, iv);
+          acc += H(b[0] - a[0], b[1] - a[1], b[2] - a[2]); col.push(acc); }
+        dv.push(col.map((q) => q / (acc || 1))); }
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const k = cv, P = grid[iu * NV + iv];
         // the normal from the SURFACE, by difference against its neighbours, so it turns across the shell.
@@ -454,7 +468,7 @@
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
         // is the upper half in v. Held a little inside the cell: a uv on the boundary samples the
         // neighbouring plume once the texture is filtered, and that plume is a different density.
-        const e = 0.004, fu = iu / (NU - 1), fv = iv / (NV - 1);
+        const e = 0.004, fu = du[iv][iu], fv = dv[iu][iv];
         cuv[k * 2] = (C.cell & 1) * 0.5 + e + fu * (0.5 - 2 * e);
         cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + e + fv * (0.5 - 2 * e);
         cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);

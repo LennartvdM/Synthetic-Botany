@@ -6420,3 +6420,35 @@ Whole-tree it is worth almost nothing by the numbers -- mean 116 both
 ways, within a point. Close up it is the whole difference, which is
 another case of a statistic over a whole frame having nothing to say
 about a thing that happens at the scale of one piece.
+
+## The distortion was two things
+
+**The shell's uv was laid by its parameter.** A curved patch covers
+more surface than its chord does, and the excess is where the slope is
+steepest -- at the rim of a bowl. Mapped by the parameter, a unit of
+texture stretches over that excess, so every leaf near a shell's rim is
+pulled out of shape. It is measured along the surface now, by
+cumulative chord length down each row and column, so a leaf keeps its
+proportions wherever on the shell it falls. A fault I introduced with
+the shells and did not look for.
+
+**And the leaf had no silhouette.** A smooth blade was fine while a
+leaf was a few pixels of a cluster. At the size they are now it reads
+as an amoeba draped over the shell, because its outline says nothing. A
+leaf's outline is what makes it legible when it is large, and what
+gives a clump of them a notched edge rather than a scalloped one.
+
+      lobes   how many each side carries
+      notch   how deep the sinuses cut toward the rib
+
+Built with a sine first, which comes out scalloped: a sine's minima are
+round and a leaf's sinuses are cut. A triangle wave gives cusps at the
+notches and straight ramps for the lobe edges, which is the shape.
+
+### What else the reference says, not yet taken
+
+The clusters in it are WIDE and roughly horizontal, not round -- long
+sprays that lie across rather than tufts that sit. And each carries its
+own value structure, dark at its base and light along its top, which is
+a gradient within one cluster rather than between clusters. Both are
+still open here.

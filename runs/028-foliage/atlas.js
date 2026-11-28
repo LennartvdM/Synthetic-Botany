@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, pack: 48, jit: 20, sheet: 1, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, pack: 48, jit: 46, sheet: 1, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
     broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -245,6 +245,12 @@
         enc[i].push(w ? n / w : 0);
       }
     }
+    // centred on the cluster's OWN mean enclosure, so the term redistributes tone instead of subtracting it.
+    // Uncentred it darkened every cell by whatever the average happened to be, which is how a structure
+    // term turns into an exposure change.
+    let em = 0, en = 0;
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) if (open[i][j]) { em += enc[i][j]; en++; }
+    em = en ? em / en : 0;
     const lit = 226 - deep;
     for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
       if (!open[i][j]) continue;
@@ -254,7 +260,7 @@
       // a knot reaches well past its own lattice step, so neighbouring sites run together into mass and
       // only a site with no occupied neighbour stands alone as an island
       drawKnot(x, LEN * (0.8 + 0.5 * rnd()), PER + Math.floor(rnd() * 3), rnd,
-        lit - (seen[i][j] ? 14 : 0) - TEX.pack * enc[i][j] + TEX.pack * 0.4 + rnd() * 10, TEX.jit, FILL);
+        lit - (seen[i][j] ? 14 : 0) - TEX.pack * (enc[i][j] - em), TEX.jit, FILL);
       x.restore();
     }
     x.restore();

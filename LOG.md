@@ -6350,3 +6350,43 @@ Here the foliage is generated. Which means:
 That last one is the thing worth building. It answers the waste
 directly, it is not what anyone else can easily do, and it costs
 nothing in appearance because the removed area is transparent.
+
+## A spoon, not a sheet
+
+Named from the reference: the sub-plume is a deep curved shell -- a
+spoon, or a flute -- and several of them nest into one plume. A flat
+card cannot be that at any size.
+
+Three faults that would not go away turn out to be the same fault:
+
+      a flat card has no silhouette edge-on       -> a shell has one from every angle
+      flat cards stack parallel and pay nothing   -> shells nest instead of stacking
+      a flat card has ONE normal, so its shading  -> a shell's normal turns across its
+      has to be painted into the texture             own surface
+
+That third one is the whole history of this round in one line. `heart`,
+the radial `wash`, the per-card gradients, the dark middles -- all of
+it was painting onto a flat card what a curved one simply has. The
+normal is taken from the surface by difference against its neighbours
+now, so it turns across the shell, and the texture carries no shading
+at all.
+
+      bow     how deep the shell is, as a fraction of its size
+      dish    0 a flute, curved across and straight along, which lies
+              down a twig; 1 a bowl
+      facets  how many vertices across
+
+The hollow faces INTO the canopy and the back of the spoon faces out,
+which is the side anything outside the tree can see.
+
+### What it costs
+
+      flat          4 verts,  2 tris a card    1440 for 720 cards
+      facets 3      6 verts,  4 tris           2880
+      facets 4     12 verts,  8 tris           5760
+      facets 5     20 verts, 24 tris          17280
+
+At 4 triangles there is one bend and almost no benefit. At 8 the shells
+read with real curvature and the crown lobes. At 24 they are smoother
+and not better. 8 it is -- four times a flat card, for the thing that
+makes three separate problems stop being problems.

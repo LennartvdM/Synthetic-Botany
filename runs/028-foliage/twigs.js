@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.3, coreOn: 2, mid: null,
+      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -328,7 +328,20 @@
           cell: Math.max(0, Math.min(3, Math.floor(gx))) });
       }
     }
-    const COLS = o.bend > 0 ? 3 : 2, CV = COLS * 2, CI = (COLS - 1) * 6;
+    // A SPOON, not a sheet.
+    //
+    // The sub-plume in the references is a deep curved shell -- a spoon, or a flute -- and several of them
+    // nest into one plume. A flat card cannot be that at any size, and three faults that would not go away
+    // are all the same fault: a flat card has no silhouette edge-on, flat cards stack parallel so the ones
+    // behind pay for nothing, and a flat card has one normal so its shading has to be painted on. A shell
+    // has a silhouette from every angle, shells nest instead of stacking, and a shell's normal turns across
+    // its own surface, which is shading that is there rather than drawn.
+    //
+    //   `bow`    how deep the shell is, as a fraction of its size. 0 is the old flat card.
+    //   `dish`   0 a flute, curved across and straight along; 1 a spoon, curved both ways.
+    //   `facets` how many vertices across. The whole cost of this: 4 vertices become `facets` squared-ish.
+    const NU = Math.max(2, o.facets), NV = Math.max(2, Math.round(o.facets * 0.8));
+    const CV = NU * NV, CI = (NU - 1) * (NV - 1) * 6;
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //
     // The crowding term read the SEATS, and seats sit on the wood: they say how much branch is nearby, not
@@ -408,36 +421,53 @@
       // the same amount, which is the signature of a shifted stream rather than of missing cards.
       if (C.deep > o.hide) continue;
       const base = cv;
-      for (let cx = 0; cx < COLS; cx++) {
-        const fx = COLS === 2 ? (cx ? 1 : -1) : (cx - 1);        // -1, 0, 1 when bent
-        const outAmt = o.bend * sz * (COLS === 3 && cx === 1 ? 1 : 0);
-        for (let ry = 0; ry < 2; ry++) {
-          const sy = ry ? 1 : -1, k = cv;
-          for (let i = 0; i < 3; i++) {
-            cp[k * 3 + i] = C.p[i] + across[i] * sz * 0.62 * fx + upc[i] * sz * 0.62 * o.long * sy + out[i] * (sz * 0.1 + outAmt);
-            cn[k * 3 + i] = unit([0, 1, 2].map((j) => out[j] + across[j] * fx * o.bend * 0.8))[i];
-            cc[k * 3 + i] = i === 0 ? C.u : i === 1 ? flut : phase;
-            ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury;
-            cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
-          }
-          // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
-          // is the upper half in v. Held a little inside the cell: a uv sitting exactly on the boundary
-          // samples the neighbouring plume once the texture is filtered or mipped, and the plume there is a
-          // different density, so cards would wear a seam of the wrong bush. Nothing is lost -- the painted
-          // blob does not reach its cell's edge.
-          const e = 0.004;
-          cuv[k * 2] = (C.cell & 1) * 0.5 + (fx > 0 ? 0.5 - e : e);
-          cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + (ry ? 0.5 - e : e);
-          cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);
-          cv++;
-        }
+      // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
+      // canopy and the back of the spoon faces out, which is the side anything outside the tree can see.
+      const deep = o.bow * sz * (0.72 + 0.56 * r());
+      const wide = sz * 0.62, tall = sz * 0.62 * o.long;
+      const grid = [];
+      for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
+        const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;
+        // zero at the rim, deepest in the middle. Across always; along only as far as `dish` asks, so at 0
+        // it is a trough that can lie down a twig and at 1 a bowl.
+        const d = deep * (1 - sv * sv) * (1 - o.dish * su * su);
+        grid.push([C.p[0] + across[0] * wide * su + upc[0] * tall * sv + out[0] * (sz * 0.1 + d),
+                   C.p[1] + across[1] * wide * su + upc[1] * tall * sv + out[1] * (sz * 0.1 + d),
+                   C.p[2] + across[2] * wide * su + upc[2] * tall * sv + out[2] * (sz * 0.1 + d)]);
       }
-      // wound so the face looks OUT of the canopy. Wound the other way the card still draws -- it is
-      // double-sided -- but every pixel of it shades with its normal flipped, against the ground instead of
-      // the sky, and the whole blocker tier comes out grey while the garnish on top of it comes out white.
-      for (let cx = 0; cx < COLS - 1; cx++) { const q = base + cx * 2;
-        cidx[ci++] = q; cidx[ci++] = q + 3; cidx[ci++] = q + 2;
-        cidx[ci++] = q; cidx[ci++] = q + 1; cidx[ci++] = q + 3; }
+      const at2 = (iu, iv) => grid[Math.max(0, Math.min(NU - 1, iu)) * NV + Math.max(0, Math.min(NV - 1, iv))];
+      for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
+        const k = cv, P = grid[iu * NV + iv];
+        // the normal from the SURFACE, by difference against its neighbours, so it turns across the shell.
+        // This is the shading the flat card had to have painted into its texture.
+        const a1 = at2(iu + 1, iv), a2 = at2(iu - 1, iv), b1 = at2(iu, iv + 1), b2 = at2(iu, iv - 1);
+        let nn = unit(cross3([a1[0] - a2[0], a1[1] - a2[1], a1[2] - a2[2]],
+                             [b1[0] - b2[0], b1[1] - b2[1], b1[2] - b2[2]]));
+        if (nn[0] * out[0] + nn[1] * out[1] + nn[2] * out[2] < 0) nn = nn.map((q) => -q);
+        for (let i = 0; i < 3; i++) {
+          cp[k * 3 + i] = P[i];
+          cn[k * 3 + i] = nn[i];
+          cc[k * 3 + i] = i === 0 ? C.u : i === 1 ? flut : phase;
+          ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury;
+          cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
+        }
+        // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
+        // is the upper half in v. Held a little inside the cell: a uv on the boundary samples the
+        // neighbouring plume once the texture is filtered, and that plume is a different density.
+        const e = 0.004, fu = iu / (NU - 1), fv = iv / (NV - 1);
+        cuv[k * 2] = (C.cell & 1) * 0.5 + e + fu * (0.5 - 2 * e);
+        cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + e + fv * (0.5 - 2 * e);
+        cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);
+        cv++;
+      }
+      // wound so the face looks OUT of the canopy. Wound the other way the shell still draws -- it is
+      // double-sided -- but every pixel shades with its normal flipped, against the ground instead of the
+      // sky, and the whole tier comes out grey.
+      for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) {
+        const q = base + iu * NV + iv;
+        cidx[ci++] = q; cidx[ci++] = q + NV + 1; cidx[ci++] = q + NV;
+        cidx[ci++] = q; cidx[ci++] = q + 1; cidx[ci++] = q + NV + 1;
+      }
       cm++;
     }
 

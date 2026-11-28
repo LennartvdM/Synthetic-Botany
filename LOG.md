@@ -7238,3 +7238,40 @@ that chose the count.
 
 Settled: bulbs 12, bulb 2.0, spawn 8, taper 0.85, flare 0.9. 86 cards,
 +51%, a full crown with the limbs reading through it.
+
+---
+
+## Across and up, pulled apart
+
+The vertical fit was settled and the canopy still reached too far out, which
+the single radius could not say: it averages the two, so a crown that sits
+correctly in height and sprawls across reads as acceptable. Reported apart,
+the tree that had just been called right in height was +71% across.
+
+`fan` scales each shape's offset from the crown's own middle in x and z and
+leaves y alone. The sweep is as clean a separation as anything in this run:
+
+    fan   across   up
+    1.2    +98%   +52%
+    1.0    +71%   +52%
+    0.85   +51%   +52%
+    0.7    +31%   +52%
+    0.55   +11%   +52%
+
+`up` does not move at all. Card size had welded the two together -- shrinking
+a card pulls the crown in AND down -- which is why every earlier attempt at
+one disturbed the other and why the vertical fit kept needing to be redone.
+Two complaints, two dials, and now each can be answered without unanswering
+the other.
+
+It moves the shapes rather than squashing them, so a card keeps its
+proportions and a leaf keeps its own. A horizontal squash of the cards is
+the fallback if moving them is ever not enough, and it is the second choice
+because it distorts the foliage.
+
+Adopted fan 0.85: across +51%, up +52%.
+
+Not addressed: horizontal POSITION, as distinct from extent. Where the
+shapes sit across the crown still comes from furthest-point sampling over
+the branchlet seats, so the canopy inherits whatever lopsidedness the wood
+has. Worth separating from extent before touching it.

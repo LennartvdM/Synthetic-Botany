@@ -407,9 +407,19 @@
     const cloud = [];
     for (const C of coreAt) cloud.push(C.p);
     for (const L of leafAt) cloud.push(L.p);
+    // THE NEIGHBOURHOOD IS A MULTIPLE OF A CARD, not of a branchlet. `o.len * o.span` is about a seventh of
+    // a world unit, which was a sensible ball to count neighbours in when seven hundred small cards sat
+    // shoulder to shoulder. The cascade's cards are a few tenths across and sit a card's width apart over a
+    // crown some three units wide, so almost nothing has a neighbour inside that ball at all: `near` returns
+    // near zero everywhere, both quantiles collapse onto each other, and the stretch between them turns what
+    // is left into noise -- which is the grey mass sitting in the middle of every crown. Measured against the
+    // cards' own size it keeps meaning whatever the population is.
     let shadeAt = () => 0;
     if (cloud.length > 8) {
-      const rad = Math.max(1e-4, o.len * o.span), inv = 1 / rad, grid = new Map();
+      let msz = 0;
+      for (const C of coreAt) msz += (C.size !== undefined ? C.size : o.core);
+      msz = coreAt.length ? msz / coreAt.length : o.len;
+      const rad = Math.max(1e-4, msz * o.span * 2.5), inv = 1 / rad, grid = new Map();
       const key = (x, y, z) => (Math.floor(x * inv) * 73856093 ^ Math.floor(y * inv) * 19349663 ^ Math.floor(z * inv) * 83492791);
       cloud.forEach((p, i) => { const k = key(p[0], p[1], p[2]); const g = grid.get(k); if (g) g.push(i); else grid.set(k, [i]); });
       const near = (p) => {

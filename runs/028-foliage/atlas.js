@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 62, grain: 2.2, body: 1, spray: 1, leaf: 67,
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 62, grain: 2.2, body: 1, spray: 1, leaf: 214,
     broad: 0.34, melt: 0.58, heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -156,8 +156,10 @@
   // has gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the ratio of the two
   // cards' world sizes. Change `size` or `core` in the generator and this has to move with them.
   //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
-  // At size 0.098 and core 1.6 on a branchlet of 0.5 that is 1534 and 501 pixels per world unit, so the
-  // garnish's 206 px frond is 0.134 of a unit and belongs here at about 67.
+  // The plume card is ABSOLUTE now -- core x 1.24 across, whatever twig carries it -- so one number serves
+  // every card, which it could not when a card was sized against its twig's length.
+  // At size 0.098 and core 0.26: 1534 and 1588 pixels per world unit, so the garnish's 206 px frond is
+  // 0.134 of a unit and belongs here at about 214.
   //
   // The card had to GROW for the fringe to exist at all. At core 0.45 a plume card is 3.7 leaflets across,
   // and a core with a fringe of islands beyond it needs fifteen or twenty: there is no drawing of it that
@@ -186,24 +188,32 @@
     // threshold near 0.59, ramified with fjords cutting into it where p is near it, and loose islands where
     // p is below. The holes inside are as much the shape as the edge is, and no two directions out of the
     // middle look alike.
-    const RAD = 214, G = Math.max(8, LEAF * 0.5), N = Math.round(2 * RAD / G) | 1, half = (N - 1) / 2;
+    // The cluster stays ROUND in the cell and the card stays square. A long foliage unit is made of several
+    // of these in a row along the twig, not of one stretched card: a card that is not square stretches its
+    // cell, so an elongated drawing comes back round on it, and pre-squashing the drawing to compensate
+    // deforms the leaves. The length belongs to the arrangement, not to the sheet.
+    const A = 1, RAD = 214, RADX = RAD / A;
+    const G = Math.max(8, LEAF * 0.5);
+    const NX = Math.max(3, Math.round(2 * RADX / G) | 1), NY = Math.round(2 * RAD / G) | 1;
+    const hx = (NX - 1) / 2, hy = (NY - 1) / 2;
     const pmax = 0.62 + 0.52 * d, open = [];
-    for (let i = 0; i < N; i++) { open.push([]);
-      for (let j = 0; j < N; j++) {
-        const dx = (i - half) * G, dy = (j - half) * G, rr = Math.hypot(dx, dy * 1.06) / RAD;
+    for (let i = 0; i < NX; i++) { open.push([]);
+      for (let j = 0; j < NY; j++) {
+        const dx = (i - hx) * G / RADX, dy = (j - hy) * G / RAD;
+        const rr = Math.hypot(dx, dy);
         const p = pmax * (1 - Math.pow(Math.min(1, rr), 1.55));
         open[i].push(rnd() < p);
       }
     }
     // the connected component through the middle: that is the mass. Everything else occupied is an island.
     const seen = open.map((c) => c.map(() => false));
-    const stack = [[half, half]]; let found = open[half][half];
-    if (found) seen[half][half] = true;
+    const stack = [[hx, hy]];
+    if (open[hx][hy]) seen[hx][hy] = true;
     while (stack.length) {
       const [i, j] = stack.pop();
       for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
         const a2 = i + di, b2 = j + dj;
-        if (a2 < 0 || b2 < 0 || a2 >= N || b2 >= N || seen[a2][b2] || !open[a2][b2]) continue;
+        if (a2 < 0 || b2 < 0 || a2 >= NX || b2 >= NY || seen[a2][b2] || !open[a2][b2]) continue;
         seen[a2][b2] = true; stack.push([a2, b2]);
       }
     }
@@ -211,9 +221,9 @@
     // every occupied site is a knot of leaves the size of the lattice step, so neighbouring sites run
     // together into one mass and a lone site stands as one lump
     const put = (i, j, joined) => {
-      const px = CX + (i - half) * G + (rnd() - 0.5) * G * 0.5;
-      const py = CY + (j - half) * G + (rnd() - 0.5) * G * 0.5;
-      const rr = Math.min(1, Math.hypot(px - CX, py - CY) / RAD);
+      const px = CX + (i - hx) * G + (rnd() - 0.5) * G * 0.5;
+      const py = CY + (j - hy) * G + (rnd() - 0.5) * G * 0.5;
+      const rr = Math.min(1, Math.hypot((px - CX) / RADX, (py - CY) / RAD));
       const base = 226 - deep - (joined ? TEX.heart * (1 - rr) * 0.9 : -12);
       x.save(); x.translate(px, py);
       // a knot reaches well past its own lattice step, so neighbouring sites run together into one mass
@@ -223,7 +233,7 @@
       return [px, py, rr];
     };
     const joinedAt = [];
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
       if (!open[i][j]) continue;
       const q = put(i, j, seen[i][j]);
       if (seen[i][j]) joinedAt.push(q);

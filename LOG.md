@@ -6097,3 +6097,48 @@ branch and reach past its end. That tension is an argument for the
 secondary-branch skeleton rather than against the lower volume: a real
 secondary branch would carry several small tufts ALONG itself, where
 one short branchlet can only carry one at its tip.
+
+## Paltry or a cloud, and the mechanism
+
+Named exactly: the plumage had two settings and nothing between them.
+The mechanism was in one line.
+
+      sz = C.L * o.core        the card sized against its twig's LENGTH
+
+So a long reach forced big cards and small cards forced a short reach.
+There was no way to ask for many small units spread over a wide reach,
+which is precisely the missing middle. It also meant no single atlas
+could match every card: one on a third-order twig was a third the size
+of one on the first, so the cell's `leaf` was right for some cards and
+wrong for the rest, which is why that number kept going stale.
+
+      sz = o.core * (...)      absolute, in world units
+
+And the card count comes from the twig's length instead, so a long
+branchlet wears a ROW of clusters and a short one wears two.
+
+### The unit has to be long, and the length belongs to the arrangement
+
+A crown of ROUND units can only be sparse blobs or overlapping blobs.
+A long unit lies along the twig that carries it and the eye follows the
+line, so it reads as structure at any density -- which is what the
+reference canopies are made of, and what a secondary branch would be.
+
+Stretching the card to get it is wrong, and the arithmetic says so: a
+card that is not square stretches its cell, so an elongated drawing
+comes back round on it, and pre-squashing the drawing to compensate
+deforms the leaves. The length belongs to the ARRANGEMENT -- several
+round clusters in a row down the twig -- not to the sheet.
+
+The clusters also had to be spread along the whole twig. Bunched in its
+middle third, as `coreAt` had them, a row is one blob again.
+
+### Two things ruled out on the way
+
+Fewer, bigger cards does not break the bimodality: at 108 cards of a
+world unit each the crown is as much a cloud as at 994. The holes in a
+percolation cluster do not help when the cards behind fill them.
+
+And shrinking everything (`len` 0.18, two orders) does not either -- it
+only moves the tree to the paltry end, where the foliage is tufts at
+the branch ends and the lollipop is back.

@@ -34,10 +34,10 @@
   }
 
   function build(tree, opt) {
-    const o = Object.assign({ from: 0.45, every: 0.04, len: 0.18, fork: 2, droop: 0.42, seg: 6,
+    const o = Object.assign({ from: 0.45, every: 0.055, len: 0.75, fork: 2, droop: 0.42, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
-      orders: 2, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.0, cores: 2, bend: 0, ride: 0, long: 1, cant: 0.8, coreOn: 2, mid: null,
+      orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
+      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.2, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393);
@@ -295,8 +295,14 @@
       // everything, on the one stretch of the system that has no leaves on it.
       if (pa.depth > o.coreOn) continue;
       const N = pa.pts.length;
-      for (let c = 0; c < o.cores; c++) {
-        const u = 0.35 + 0.42 * (c + r()) / o.cores, i = Math.min(N - 2, Math.max(1, Math.round(u * (N - 1))));
+      // as many clusters as the twig is long, so a long branchlet wears a ROW of them and a short one wears
+      // one or two. `cores` is clusters per half-unit of twig.
+      const many = Math.max(1, Math.round(o.cores * pa.L / 0.5));
+      for (let c = 0; c < many; c++) {
+        // spread along the WHOLE twig, not bunched in its middle third. A row of clusters down the length of
+        // a branchlet is what makes the unit long and directional; crowded into the middle they are one blob
+        // again, and a crown of blobs has only two settings, sparse and solid.
+        const u = 0.1 + 0.85 * (c + 0.15 + 0.7 * r()) / many, i = Math.min(N - 2, Math.max(1, Math.round(u * (N - 1))));
         const t = unit([pa.pts[i + 1][0] - pa.pts[i][0], pa.pts[i + 1][1] - pa.pts[i][1], pa.pts[i + 1][2] - pa.pts[i][2]]);
         const away = unit([pa.pts[i][0] - mid[0], pa.pts[i][1] - mid[1] + 0.05, pa.pts[i][2] - mid[2]]);
         // which of the four plumes this card wears. The sheet holds a dense bush, two thinner ones and a
@@ -357,9 +363,11 @@
     let cv = 0, ci = 0, cm = 0;
     for (const C of coreAt) {
       C.bury = buried(C.p);
-      // sized against the twig that carries it, not against the first order, so a plume on a child is a child's
-      // plume and `core` means one thing wherever it is read
-      const sz = C.L * o.core * (0.78 + 0.5 * r());
+      // ABSOLUTE, in world units, not a multiple of the twig's length. Sized against the twig, a long reach
+      // forces big cards and a small card forces a short reach -- which is exactly why the canopy had only
+      // two settings, paltry and cloud, with nothing in between. It also meant no single atlas could match
+      // every card, since a card on a third-order twig was a third the size of one on the first.
+      const sz = o.core * (0.78 + 0.5 * r());
       const roll = r() * Math.PI * 2;
       const u0 = unit(cross3(C.t, C.away)), v0 = cross3(C.t, u0);
       const free = [0, 1, 2].map((i) => u0[i] * Math.cos(roll) + v0[i] * Math.sin(roll));

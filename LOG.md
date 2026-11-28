@@ -7036,3 +7036,46 @@ could only multiply down and contrast FELL as the dial rose.
 Adopted: pocket 0.6 with lobe 0.6. The larger lobe is safe here only
 because scallop stays low -- lobe moves the surface and scallop moves the
 outline, and it is the outline that shreds at distance.
+
+---
+
+## Interior tone in the plume cell: a negative result, kept as one
+
+The shells had form the shading could not answer to, and `pocket` fixed
+that at the vertex. The remaining idea was the texture's side of it: tone
+within a cluster is a random draw across a band, which is dither -- it
+varies without meaning anything. Tie it to how ENCLOSED each site is
+(occupied sites within two steps, weighted by nearness) and the voids
+should read as light cutting into mass rather than as speckle.
+
+In the atlas cell it does exactly that, plainly. On a tree it does nothing.
+
+Three attempts, each measured rather than eyeballed:
+
+  baseline, random tone            tree sd 28.58   close sd 44.46
+  enclosure, jitter cut to 20            23.80           36.46
+  enclosure centred, jitter back         26.57           40.76
+  enclosure plus the per-site term       28.95           44.85
+
+The first two were my own faults and worth separating from the result. Cutting
+`jit` to buy `pack` traded away variation for no reason -- leaf-level and
+site-level tone are independent. And `pack` was not mean-centred, so it
+darkened every cell by the average enclosure: a structure term acting as an
+exposure change, the third one-sided shading term in this run. The last row
+is the fair test, and it is neutral: +1.3% of spread, and at a zoom where a
+leaf is fifty pixels across the two pictures are indistinguishable.
+
+sd cannot tell structured variation from noise, so the number alone would
+not settle it either way; the pictures agree with it, which is what settles
+it. Reverted. `jit` stays as a dial because a literal 46 buried in a draw
+call should have been one anyway, and it defaults to exactly what it
+replaced.
+
+Why it fails, which is the part worth keeping: by the time a cluster is on a
+shell, its tone has been through `pocket`, the burial term, `blush` and the
+actual light, and those multiply a range the texture only contributes a
+fraction of. In this design volume comes from geometry and baked vertex
+tint; the texture's job is silhouette and density. Adding tonal structure to
+the texture is spending effort where it cannot show, and two earlier rounds
+of this same work -- the painterly-core attempts -- were the same mistake
+without the measurement to catch it.

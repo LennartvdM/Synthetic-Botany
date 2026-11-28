@@ -6905,3 +6905,42 @@ count. The lever that costs nothing was the one I did not predict.
 
 `bulb` 3.2 rather than 3.8: both fix the thin seeds, and the standing
 complaint on this work has been too much volume, not too little.
+
+---
+
+## More polygons in the canopy: the wedge becomes a lumpy shell
+
+The shell was four by three vertices bowed once, which is a wedge however it
+is turned, and the cascade's cards are now large enough on screen that being
+a wedge was all there was to see.
+
+Facets are per generation: a bulb carries a 20x16 mesh, a speck 5x4, and the
+generations run between, so vertices go where they are looked at. Three
+rules give the surface relief, each a function of position on the patch:
+ribs radiating from the middle as a cosine in the angle -- zero at the
+centre, zero at the rim, strongest halfway out, so the shell gains swells
+and hollows without its edge or middle moving -- a slow sway at a per-card
+phase so no two shells agree, and a scalloped rim on the same angular count,
+which makes the outline lobed in GEOMETRY rather than only in the alpha and
+so survives the shell turning edge-on.
+
+The useful negative result, which the sweep was built to catch: 14x11
+facets on a smooth bow is indistinguishable from the old 4x3 wedge. The
+vertices alone change nothing. A smooth bowl is a smooth bowl at any
+tessellation, and all the difference comes from the relief those vertices
+describe. Had I raised `facets` alone and looked at the tree, I would have
+concluded that polygons do not help.
+
+With the ribs in, each mass has light on its swells and shade in its
+hollows and reads as a volume rather than a sheet. The darks that come with
+it are structured -- hollows between ribs -- rather than the flat grey of
+the burial fault earlier, which is the difference between shading that
+reveals volume and shading that hides it.
+
+A second octave of ribs is in, at a frequency deliberately not a multiple of
+the first so the two never line up into a regular flute.
+
+Cost, for the record: a 20x16 bulb is 320 vertices and about 570 triangles,
+six of them per tree, with thirty-odd specks at twenty vertices each --
+some three thousand vertices for a whole canopy. There is a great deal of
+room left here.

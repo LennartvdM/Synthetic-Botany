@@ -6977,3 +6977,31 @@ as broad planes with leafy edges, because the plume texture's interior is
 nearly uniform in tone, so relief only shows where the surface turns far
 enough to catch different light. The geometry now has form the texture does
 not yet answer to.
+
+RETRACTED, the adopted setting in the entry above: facets0 28, ribs 9,
+lobe 0.7, scallop 0.25 is a regression and is not the default.
+
+It was chosen at the new canopy framing, where it is plainly the strongest,
+and I did not look at the tree afterwards. At tree distance it is shredded:
+spiky torn flags instead of broad leafy masses, visibly worse than the
+smooth shells it replaced. Which is the same mistake as the one that entry
+is about, run backwards. The tree view could not resolve the shells, so I
+built a close view -- and then judged entirely from the close view. A canopy
+is looked at from across a clearing and from underneath it, and a setting
+has to survive both; neither framing is the real one.
+
+Swept again with both cameras in the same pass:
+
+  scallop  0.25  shredded at distance        0      broad masses kept
+  lobe     0.7   busy up close               0.45   crest and flank legible
+
+`scallop` is what does the shredding, as pushing a rim in and out on an
+angular count would be expected to: it puts spikes on the silhouette, and
+the silhouette is nearly all there is at distance. `lobe` costs much less
+at distance because it moves the surface rather than the outline.
+
+Adopted instead, strong at both scales: ribs 7, lobe 0.45, scallop 0.1,
+facets0 28, fine 0.55. The rib relief survives; the scalloped rim mostly
+does not, and the argument for it -- that geometry keeps a broken outline
+edge-on where alpha has none -- turns out to be worth far less than the
+cost it imposes on every other view.

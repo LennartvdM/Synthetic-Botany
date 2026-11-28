@@ -28,8 +28,14 @@
   // All of these are much gentler than they were. The depth is the crown's job now (`shade` in twigs.js, which
   // darkens by how deep in the crown a piece sits); the cell's own shading is only the leaf-scale part of it,
   // and when it tried to carry the whole thing it both fought the volume and crushed the darks.
-  const TEX = { blunt: 0.6, lift: 58, range: 1, green: 0, rake: 1.0, deep: 62, grain: 1, body: 1, spray: 1, leaf: 230,
-    heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
+  // `broad` is the leaflet's width against its length. A lance is a hard shape to build a mass out of: it
+  // covers little for its reach and leaves gaps between every neighbour, so the mass has to come from sheer
+  // count. A blade covers, and the references are blades. Thin-leaved trees are a turn of this dial, not the
+  // only thing it can do.
+  // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
+  // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
+  const TEX = { blunt: 0.88, lift: 58, range: 1, green: 0, rake: 1.0, deep: 62, grain: 1, body: 1, spray: 1, leaf: 230,
+    broad: 0.34, melt: 0.58, heart: 34, under: 12, root: 26, wash: 0.3, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   function drawLeaf(x, ll, lw) {
@@ -60,7 +66,7 @@
       for (const sgn of [-1, 1]) {
         if (rnd() < 0.1) continue;
         const tilt = Math.PI / 2 - TEX.rake * (0.78 + 0.44 * rnd());
-        const ll = reach * (0.82 + 0.28 * rnd()), lw = reach * (0.13 + 0.09 * rnd());
+        const ll = reach * (0.82 + 0.28 * rnd()), lw = ll * TEX.broad * (0.82 + 0.36 * rnd());
         x.save(); x.translate(0, y + (rnd() - 0.5) * H * 0.05); x.rotate(sgn > 0 ? -tilt : Math.PI + tilt);
         x.fillStyle = leafTone(rnd, bv, span); drawLeaf(x, ll, lw); x.restore();
       }
@@ -68,7 +74,7 @@
     // a frond ends in a terminal leaflet, not in a bare spike of rachis
     x.save(); x.translate(0, -H * 0.93); x.rotate(-Math.PI / 2);
     x.fillStyle = leafTone(rnd, base, span);
-    drawLeaf(x, reach0 * 0.52 * (0.85 + 0.3 * rnd()), reach0 * 0.11);
+    const tl = reach0 * 0.52 * (0.85 + 0.3 * rnd()); drawLeaf(x, tl, tl * TEX.broad * 0.9);
     x.restore();
   }
 
@@ -140,8 +146,8 @@
     // and foliage is lumpy: a few knots of leaves that run together where they meet.
     const CL = 5, hub = [[256, 256, 34 + rnd() * 16]];
     for (let i = 1; i < CL; i++) {
-      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * 62;
-      hub.push([256 + Math.cos(a) * rr, 256 + Math.sin(a) * rr * 0.95, 28 + rnd() * 22]);
+      const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * 52;
+      hub.push([256 + Math.cos(a) * rr, 256 + Math.sin(a) * rr * 0.95, 26 + rnd() * 18]);
     }
     const at = (reach) => { const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.6) * h[2] * reach;
       return [h[0] + Math.cos(a) * rr, h[1] + Math.sin(a) * rr * 0.95]; };
@@ -166,32 +172,41 @@
     // painting the ones that are there together. It is darker than they are, being the part of the mass no
     // light reaches, and being continuous it can hold a gradient -- which is where the shading goes, rather
     // than in the step from one leaf to the next.
-    for (let i = 0; i < Math.round(420 * TEX.body); i++) {
-      const p = at(1.25), f = fall(p[0], p[1]);
+    // Held to the MIDDLE. Spread evenly a veil softens the silhouette too, and the silhouette is the one part
+    // that has to stay sharp: a bush is soft where it is deep and hard where it ends. `melt` is how far out it
+    // reaches, and it dies to nothing well inside the leaves that make the edge.
+    const core = (px, py) => { const q = Math.hypot(px - 256, py - 256) / (150 * TEX.melt);
+      return q >= 1 ? 0 : (1 - q * q) * (1 - q * q); };
+    for (let i = 0; i < Math.round(300 * TEX.body); i++) {
+      const p = at(1.1), k = core(p[0], p[1]); if (k <= 0.004) continue;
+      const f = fall(p[0], p[1]);
       dab(p[0], p[1], 34 + rnd() * 56,
-        226 - deep - TEX.under - 22 - TEX.heart * (1 - f) + Math.floor(rnd() * 14), 0.44 * (1 - 0.6 * f));
+        226 - deep - TEX.under - TEX.heart * (1 - f) + Math.floor(rnd() * 16), 0.46 * k);
     }
-    for (let i = 0; i < Math.round(700 * TEX.spray); i++) {
-      const p = at(1.5), f = fall(p[0], p[1]);
-      dab(p[0], p[1], 2 + rnd() * 7, 226 - deep - 16 - TEX.heart * (1 - f) + Math.floor(rnd() * 34), 0.45);
+    for (let i = 0; i < Math.round(800 * TEX.spray); i++) {
+      const p = at(1.25), k = core(p[0], p[1]); if (k <= 0.004) continue;
+      const f = fall(p[0], p[1]);
+      dab(p[0], p[1], 2 + rnd() * 7, 226 - deep - 16 - TEX.heart * (1 - f) + Math.floor(rnd() * 34), 0.52 * k);
     }
 
     // 3. THE LEAVES OVER. Half at the rim of a clump, turned outward, where a leaf has a silhouette to break;
     // half anywhere, so the middle keeps leaves standing ON the mass. A veil that leaves nothing showing
     // through it is not a mass of foliage, it is a smudge -- the interior should read as the same leaves,
     // lower in contrast, not as the absence of them.
-    const m = Math.round(14 * TEX.grain);
+    const m = Math.round(20 * TEX.grain);
     for (let i = 0; i < m; i++) {
-      const rim = i % 2 === 0;
+      const rim = i % 3 !== 0;
       const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2;
-      const k = rim ? h[2] * 1.28 : Math.pow(rnd(), 0.6) * h[2] * 0.9;
+      const k = rim ? h[2] * (1.02 + 0.34 * rnd()) : Math.pow(rnd(), 0.6) * h[2] * 0.9;
       const px = h[0] + Math.cos(a) * k, py = h[1] + Math.sin(a) * k * 0.95;
       const out = Math.atan2(py - 256, px - 256), H = LEAF * (0.9 + 0.3 * rnd());
       x.save(); x.translate(px, py);
       x.rotate(rim ? out + Math.PI / 2 + (rnd() - 0.5) * 2.2 : rnd() * Math.PI * 2);
-      x.translate(0, H * (rim ? 0.3 : 0.5));
+      // centred like the others. Offset along its own axis as well as outward, a rim leaf reaches a third
+      // of a length further than its placement says, and goes over the cell edge to be cut off square.
+      x.translate(0, H * 0.46);
       drawFrond(x, H, H * (0.5 + 0.12 * rnd()), 6 + Math.floor(rnd() * 5), rnd,
-        226 - deep - TEX.heart * (1 - fall(px, py)) * (rim ? 0.35 : 0.8), 50);
+        226 - deep + (rim ? 14 : -TEX.heart * (1 - fall(px, py)) * 0.8), 50);
       x.restore();
     }
 

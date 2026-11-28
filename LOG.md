@@ -5713,3 +5713,50 @@ that the cutout's own steps show when the camera is close, because the
 atlas is 512 and one leaflet is a quarter of a cell across. That wants
 a larger atlas, or alpha that is a distance field rather than a
 coverage mask.
+
+## A blade, and a core that melts
+
+Two notes, both right, both about making the job possible rather than
+about getting the numbers right.
+
+**The lance was making it hard.** A thin leaf covers little for its
+reach and leaves a gap against every neighbour, so a mass of them has
+to come from sheer count -- which is how the cell ended up full of
+shrunken stamps in the first place. `broad` is the leaflet's width
+against its length, and it is a blade now: 0.34, with `blunt` 0.88 so
+the tip closes late. 0.18 is the old lance, still there, because
+thin-leaved trees should exist; it is a turn of the dial and not the
+only thing the dial does.
+
+**The veil was spread evenly, so it softened the silhouette too.** The
+silhouette is the one part that has to stay sharp: a bush is soft where
+it is deep and hard where it ends. `melt` is how far out the veil
+reaches, and it now dies to nothing well inside the leaves that make
+the edge --
+
+      melt 0.4    the core still reads as separate leaves
+      melt 0.58   the core runs together, the rim is crisp
+      melt 0.85   the softening eats the edge
+
+and the leaves at the rim go on last, unveiled and a little lighter,
+so the edge is made of distinct leaves standing out of a soft bush
+rather than of the bush's own outline.
+
+### What broke, twice, the same way
+
+A frond is drawn from where it is put and runs a whole length outward
+from there, so anything placed off-centre hangs over the cell edge and
+alphaTest cuts it off square. A straight edge across a leaf is the one
+thing a leaf must not have. Fixed for the body leaves last round and
+then reintroduced for the rim leaves this round, because they are
+pushed outward AND offset along their own axis. Everything in the cell
+is placed by its middle now.
+
+### And a reminder about how to edit this file
+
+Two `replace` calls in an earlier batch were written without assertions
+and silently matched nothing, so the veil kept its old numbers while I
+read the renders as though it had the new ones. Every replacement in
+this file is checked now. A silent no-op is worse than an error,
+because the next three experiments are then run against a file that
+does not say what you think it says.

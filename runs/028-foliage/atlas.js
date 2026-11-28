@@ -57,14 +57,17 @@
   // RIGHT half: the left one has to be turned past the half-circle to face the other way.
   // `root` darkens a frond toward the base of its rachis: the leaflets near the stalk sit under the ones
   // beyond them and under whatever else the branchlet carries, and the tip is what stands in the light.
-  function drawFrond(x, H, reach0, pairs, rnd, base, span) {
+  // `drop` is the chance a leaflet is simply not there. It is how a frond thins: fewer and shorter fronds
+  // only gets you so far, because a frond is already a dense object and eight of them are still a hundred
+  // leaflets. A bush loses leaves, not only branchlets.
+  function drawFrond(x, H, reach0, pairs, rnd, base, span, drop) {
     x.strokeStyle = leafTone(rnd, base - TEX.root * TEX.stalk, span * 0.4); x.lineWidth = Math.max(0.7, H * 0.011);
     x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -H * 0.97); x.stroke();
     for (let i = 0; i < pairs; i++) {
       const v = (i + 0.4) / (pairs + 0.25), y = -v * H, reach = reach0 * Math.pow(1 - v * 0.55, 0.8);
       const bv = base - TEX.root * (1 - v);
       for (const sgn of [-1, 1]) {
-        if (rnd() < 0.1) continue;
+        if (rnd() < (drop === undefined ? 0.1 : drop)) continue;
         const tilt = Math.PI / 2 - TEX.rake * (0.78 + 0.44 * rnd());
         const ll = reach * (0.82 + 0.28 * rnd()), lw = ll * TEX.broad * (0.82 + 0.36 * rnd());
         x.save(); x.translate(0, y + (rnd() - 0.5) * H * 0.05); x.rotate(sgn > 0 ? -tilt : Math.PI + tilt);
@@ -123,18 +126,24 @@
   // round the rim to make the silhouette leafy and scattered enough over the middle to say what the mass is
   // made of. The body is where the shading goes, because it is the only part of the cell continuous enough to
   // take a gradient without the step from one leaf to the next reading as the shading itself.
-  function plumeAtlas() {
-    const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-    const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-    const deep = TEX.deep;
-    // `leaf` is the ONE number that keeps this cell's leaves the same size as the garnish's, and it is the
-    // thing that has now gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the
-    // ratio of the two cards' world sizes. Change `size` or `core` in the generator and this has to move with
-    // them, or the blocker quietly becomes a finer plant standing behind the real one again.
-    //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
-    // At size 0.196 and core 0.9 on a branchlet of 0.5 that is 775 and 890 pixels per world unit, so the
-    // garnish's 206 px frond is 0.266 of a unit and belongs here at about 236.
-    const LEAF = TEX.leaf;
+  // TIER ONE's sheet: FOUR plumes, painted at four densities, on one 1024 texture of 512 cells.
+  //
+  // One plume cannot be pruned. However thin you make the canopy by removing cards, every card left is the
+  // same full bush, so the crown goes patchy rather than thin -- gaps between solid lumps instead of light
+  // through foliage. A thinner card has to be PAINTED thinner: fewer leaves over the same ground, a smaller
+  // and weaker veil, and the rim leaves kept, because the silhouette is the last thing a thinning bush
+  // loses and the first thing you would miss.
+  //
+  // `leaf` is the one number that keeps these leaves the same size as the garnish's, and it is the thing that
+  // has gone wrong twice: it is in pixels, and it has to be the garnish's 206 scaled by the ratio of the two
+  // cards' world sizes. Change `size` or `core` in the generator and this has to move with them.
+  //   garnish card = size x 1.7 across, 256 px        plume card = L x core x 1.03 x 1.24 across, 512 px
+  // At size 0.196 and core 0.9 on a branchlet of 0.5 that is 775 and 890 pixels per world unit, so the
+  // garnish's 206 px frond is 0.266 of a unit and belongs here at about 236.
+  const PLUME = [1, 0.66, 0.4, 0.2];
+
+  function plumeCell(x, ox, oy, d, rnd) {
+    const deep = TEX.deep, LEAF = TEX.leaf, CX = ox + 256, CY = oy + 256;
     const dab = (px, py, R, t, al) => {
       const col = leafTone(rnd, t, 0).slice(4, -1), g = x.createRadialGradient(px, py, 0, px, py, R);
       g.addColorStop(0, 'rgba(' + col + ',' + al + ')');
@@ -143,77 +152,86 @@
       x.fillStyle = g; x.fillRect(px - R, py - R, R * 2, R * 2);
     };
     // Clumps, not a rosette. Scattered evenly by angle the cell comes out radially symmetric, a snowflake,
-    // and foliage is lumpy: a few knots of leaves that run together where they meet.
-    const CL = 5, hub = [[256, 256, 34 + rnd() * 16]];
+    // and foliage is lumpy: a few knots of leaves that run together where they meet. The same five knots at
+    // every density, so a thin plume is a thin version of the SAME bush and not a smaller one.
+    const CL = 5, hub = [[CX, CY, 34 + rnd() * 16]];
     for (let i = 1; i < CL; i++) {
       const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.45) * 52;
-      hub.push([256 + Math.cos(a) * rr, 256 + Math.sin(a) * rr * 0.95, 26 + rnd() * 18]);
+      hub.push([CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95, 26 + rnd() * 18]);
     }
     const at = (reach) => { const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.6) * h[2] * reach;
       return [h[0] + Math.cos(a) * rr, h[1] + Math.sin(a) * rr * 0.95]; };
-    const fall = (px, py) => Math.min(1, Math.hypot(px - 256, py - 256) / 120);
+    const fall = (px, py) => Math.min(1, Math.hypot(px - CX, py - CY) / 120);
+    // the fronds themselves thin with the cell: fewer pairs along the rachis, and more of those simply gone
+    const pairsAt = (r) => Math.max(3, Math.round((6 + r() * 5) * (0.42 + 0.58 * d)));
+    const dropAt = 0.08 + 0.5 * (1 - d);
 
     // 1. THE LEAVES UNDER. Full size, every which way, enough of them to be a thicket.
-    const n = Math.round(18 * TEX.grain);
+    const n = Math.round(26 * TEX.grain * Math.pow(d, 1.3));
     for (let i = 0; i < n; i++) {
       const p = at(1.0), H = LEAF * (0.86 + 0.34 * rnd());
       // placed by its MIDDLE, not its base. A frond drawn from where it is put runs a whole length outward
       // from there, so at this leaf size anything off-centre hangs over the cell edge and alphaTest cuts it
       // off square -- a straight edge across a leaf, which is the one thing a leaf must not have.
       x.save(); x.translate(p[0], p[1]); x.rotate(rnd() * Math.PI * 2); x.translate(0, H * 0.5);
-      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), 6 + Math.floor(rnd() * 5), rnd,
-        226 - deep - TEX.heart * (1 - fall(p[0], p[1])) * 0.8, 50);
+      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), pairsAt(rnd), rnd,
+        226 - deep - TEX.heart * (1 - fall(p[0], p[1])) * 0.8, 50, dropAt);
       x.restore();
     }
 
-    // 2. THE VEIL. Airbrushed over what is already there, thick through the middle and thin at the rim, so
-    // the leaves inside DISSOLVE into a mass while the ones at the edge keep their shape. This is the step
-    // that was missing: the density was coming from more and smaller stamps, where it should come from
-    // painting the ones that are there together. It is darker than they are, being the part of the mass no
-    // light reaches, and being continuous it can hold a gradient -- which is where the shading goes, rather
-    // than in the step from one leaf to the next.
+    // 2. THE VEIL. Airbrushed over what is already there so the leaves inside DISSOLVE into a mass while the
+    // ones at the edge keep their shape. It is darker than they are, being the part of the mass no light
+    // reaches, and being continuous it can hold a gradient -- which is where the shading goes, rather than in
+    // the step from one leaf to the next.
     // Held to the MIDDLE. Spread evenly a veil softens the silhouette too, and the silhouette is the one part
-    // that has to stay sharp: a bush is soft where it is deep and hard where it ends. `melt` is how far out it
-    // reaches, and it dies to nothing well inside the leaves that make the edge.
-    const core = (px, py) => { const q = Math.hypot(px - 256, py - 256) / (150 * TEX.melt);
+    // that has to stay sharp: a bush is soft where it is deep and hard where it ends. It pulls in as the
+    // plume thins, because a thin bush has less depth to be soft in.
+    const reach = 150 * TEX.melt * (0.52 + 0.48 * d);
+    const core = (px, py) => { const q = Math.hypot(px - CX, py - CY) / reach;
       return q >= 1 ? 0 : (1 - q * q) * (1 - q * q); };
-    for (let i = 0; i < Math.round(300 * TEX.body); i++) {
+    for (let i = 0; i < Math.round(330 * TEX.body * Math.pow(d, 1.7)); i++) {
       const p = at(1.1), k = core(p[0], p[1]); if (k <= 0.004) continue;
       const f = fall(p[0], p[1]);
       dab(p[0], p[1], 34 + rnd() * 56,
         226 - deep - TEX.under - TEX.heart * (1 - f) + Math.floor(rnd() * 16), 0.46 * k);
     }
-    for (let i = 0; i < Math.round(800 * TEX.spray); i++) {
+    for (let i = 0; i < Math.round(850 * TEX.spray * Math.pow(d, 1.45)); i++) {
       const p = at(1.25), k = core(p[0], p[1]); if (k <= 0.004) continue;
       const f = fall(p[0], p[1]);
       dab(p[0], p[1], 2 + rnd() * 7, 226 - deep - 16 - TEX.heart * (1 - f) + Math.floor(rnd() * 34), 0.52 * k);
     }
 
-    // 3. THE LEAVES OVER. Half at the rim of a clump, turned outward, where a leaf has a silhouette to break;
-    // half anywhere, so the middle keeps leaves standing ON the mass. A veil that leaves nothing showing
-    // through it is not a mass of foliage, it is a smudge -- the interior should read as the same leaves,
-    // lower in contrast, not as the absence of them.
-    const m = Math.round(20 * TEX.grain);
+    // 3. THE LEAVES OVER. Two in three at the rim of a clump, turned outward, where a leaf has a silhouette
+    // to break; the rest anywhere, so the middle keeps leaves standing ON the mass. These thin far less than
+    // the rest: a bush loses its body before it loses its outline.
+    const m = Math.round(16 * TEX.grain * Math.pow(d, 0.72));
     for (let i = 0; i < m; i++) {
-      const rim = i % 3 !== 0;
+      const rim = i % 3 !== 0 || d < 0.5;
       const h = hub[Math.floor(rnd() * CL)], a = rnd() * Math.PI * 2;
       const k = rim ? h[2] * (1.02 + 0.34 * rnd()) : Math.pow(rnd(), 0.6) * h[2] * 0.9;
       const px = h[0] + Math.cos(a) * k, py = h[1] + Math.sin(a) * k * 0.95;
-      const out = Math.atan2(py - 256, px - 256), H = LEAF * (0.9 + 0.3 * rnd());
+      const out = Math.atan2(py - CY, px - CX), H = LEAF * (0.9 + 0.3 * rnd());
       x.save(); x.translate(px, py);
       x.rotate(rim ? out + Math.PI / 2 + (rnd() - 0.5) * 2.2 : rnd() * Math.PI * 2);
       // centred like the others. Offset along its own axis as well as outward, a rim leaf reaches a third
       // of a length further than its placement says, and goes over the cell edge to be cut off square.
       x.translate(0, H * 0.46);
-      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), 6 + Math.floor(rnd() * 5), rnd,
-        226 - deep + (rim ? 14 : -TEX.heart * (1 - fall(px, py)) * 0.8), 50);
+      drawFrond(x, H, H * (0.5 + 0.12 * rnd()), pairsAt(rnd), rnd,
+        226 - deep + (rim ? 14 : -TEX.heart * (1 - fall(px, py)) * 0.8), 50, dropAt);
       x.restore();
     }
 
     // 4. and a continuous fall into the middle over the top of it all
-    const gr = x.createRadialGradient(256, 240, 10, 256, 256, 200);
-    gr.addColorStop(0, 'rgba(0,0,0,0.58)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.28)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    wash(x, gr, 0, 0, 512, 512);
+    const gr = x.createRadialGradient(CX, CY - 16, 10, CX, CY, 200);
+    const al = (v) => 'rgba(0,0,0,' + (v * (0.45 + 0.55 * d)).toFixed(3) + ')';
+    gr.addColorStop(0, al(0.58)); gr.addColorStop(0.5, al(0.28)); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    wash(x, gr, ox, oy, 512, 512);
+  }
+
+  function plumeAtlas() {
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+    const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
+    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd);
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 

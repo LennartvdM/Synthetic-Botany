@@ -39,7 +39,7 @@
       orders: 3, kids: 3, shrink: 0.56, open: 1.5, distal: 2.2, sprout: 0.2, inner: 0.5,
       core: 0.9, cores: 3, bend: 0, ride: 0, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.196, wide: 0.0115, seed: 23, R0: 0.2,
-      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 2, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.8, vary: 0.12, bunch: 0, prune: 0.45, wave: 0.72, tier: 0.14, shade: 0.62, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -268,7 +268,8 @@
           sidx[b++] = q + 1; sidx[b++] = q2 + 1; sidx[b++] = q2; }
         // sprigs sit along the branchlet, not at its tip, and alternate sides as leaves do
         // leaves ride the outer orders. An inner branchlet is structure; the mass belongs at the ends of it.
-        const share = pa.depth >= o.orders - 1 ? 1 : pa.depth === 0 ? o.inner : 0.45;
+        // the garnish thins with the crown too, or the plumes prune alone and the sprigs keep it solid
+        const share = (pa.depth >= o.orders - 1 ? 1 : pa.depth === 0 ? o.inner : 0.45) * (1 - 0.55 * o.prune);
         // leaves sit at nodes along a twig, not evenly down every millimetre of it. `node` is how many steps
         // apart the nodes are, `turn` how far round the twig each node is turned from the last: 0 leaves it to
         // chance, 0.5 puts the leaves in two ranks, 0.382 winds them up the twig as most plants do.
@@ -294,7 +295,14 @@
         const u = 0.35 + 0.42 * (c + r()) / o.cores, i = Math.min(N - 2, Math.max(1, Math.round(u * (N - 1))));
         const t = unit([pa.pts[i + 1][0] - pa.pts[i][0], pa.pts[i + 1][1] - pa.pts[i][1], pa.pts[i + 1][2] - pa.pts[i][2]]);
         const away = unit([pa.pts[i][0] - mid[0], pa.pts[i][1] - mid[1] + 0.05, pa.pts[i][2] - mid[2]]);
-        coreAt.push({ p: pa.pts[i], t, away, u, L: pa.L, tone: pa.tone, far: pa.far || 0, t0: pa.t0 });
+        // which of the four plumes this card wears. The sheet holds a dense bush, two thinner ones and a
+        // sparse spray; a card in a crowded part of the crown takes a full one and a card standing clear
+        // takes a thin one, with chance either way so neighbours differ. `prune` slides the whole crown along
+        // that scale. One plume cannot be pruned -- removing CARDS makes a crown patchy, gaps between solid
+        // lumps, where a thinning tree stays whole and lets light through.
+        const gx = o.prune * 3.4 + (0.52 - (pa.occ || 0)) * 1.5 + (r() - 0.5) * 1.6;
+        coreAt.push({ p: pa.pts[i], t, away, u, L: pa.L, tone: pa.tone, far: pa.far || 0, t0: pa.t0,
+          cell: Math.max(0, Math.min(3, Math.floor(gx))) });
       }
     }
     const COLS = o.bend > 0 ? 3 : 2, CV = COLS * 2, CI = (COLS - 1) * 6;
@@ -334,7 +342,14 @@
             ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]);
             cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
           }
-          cuv[k * 2] = (fx + 1) / (COLS === 2 ? 2 : 2); cuv[k * 2 + 1] = ry;
+          // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
+          // is the upper half in v. Held a little inside the cell: a uv sitting exactly on the boundary
+          // samples the neighbouring plume once the texture is filtered or mipped, and the plume there is a
+          // different density, so cards would wear a seam of the wrong bush. Nothing is lost -- the painted
+          // blob does not reach its cell's edge.
+          const e = 0.004;
+          cuv[k * 2] = (C.cell & 1) * 0.5 + (fx > 0 ? 0.5 - e : e);
+          cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + (ry ? 0.5 - e : e);
           cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);
           cv++;
         }

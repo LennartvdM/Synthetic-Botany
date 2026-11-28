@@ -5760,3 +5760,57 @@ read the renders as though it had the new ones. Every replacement in
 this file is checked now. A silent no-op is worse than an error,
 because the next three experiments are then run against a file that
 does not say what you think it says.
+
+## Pruning: four plumes, not fewer cards
+
+One plume cannot be pruned. However thin you make the canopy by
+REMOVING cards, every card left is the same full bush, so the crown
+goes patchy -- gaps between solid lumps -- where a thinning tree stays
+whole and lets light through. A thinner card has to be painted thinner.
+
+The blocker sheet is four plumes now, at densities 1, 0.66, 0.4 and
+0.2, as four 512 cells on one 1024 texture. The same five knots of
+leaves in every one, so a thin plume is a thin version of the SAME
+bush and not a smaller one.
+
+      leaves under   26 x d^1.3     the body goes first
+      veil           330 x d^1.7    and its reach pulls in with it
+      spray          850 x d^1.45
+      leaves over    16 x d^0.72    the outline goes last
+      pairs a frond  6-11, x (0.42 + 0.58 d)
+      `drop`         0.08 + 0.5 (1 - d)
+
+The last two were the ones that mattered, and I did not have them at
+first. Scaling only the NUMBER of fronds barely changed the cell: a
+frond is already a dense object, so eight of them are still a hundred
+leaflets and the sparse cell looked much like the full one. A bush
+loses leaves, not only branchlets. `drop` is the chance a leaflet is
+simply not there, and with it the four gradations separate.
+
+The rim leaves thin far less than the body (d^0.72 against d^1.3),
+because a bush loses its body before it loses its outline -- and the
+outline is what says it is still a bush and not a bare twig.
+
+A card chooses its plume from how crowded its part of the crown is,
+with chance either way so neighbours differ, and `prune` slides the
+whole crown along the scale. The garnish thins with it, or the plumes
+would prune alone and the sprigs keep the crown solid.
+
+      prune 0      76 / 24 /  0 /  0   per cent of cards per plume
+      prune 0.3    19 / 59 / 23 /  0
+      prune 0.55    3 / 27 / 53 / 17
+      prune 0.8     0 /  4 / 35 / 61
+      prune 1       0 /  1 /  9 / 90
+
+Also: the card's uv is held a hair inside its cell. A uv exactly on the
+boundary samples the neighbouring plume once the texture is filtered or
+mipped, and the plume there is a different density. Nothing is lost,
+since the painted blob never reaches its cell's edge.
+
+And a caution about the measure that found it. The first histogram of
+which cell each card wore came back 38/62/0/0 and I read it as a bug in
+the uvs. It was a bug in the HISTOGRAM: a card spans its whole cell, so
+half its vertices sit on the far edge, and counting vertices rather
+than cards put half of every card in the next cell along. The renders
+it made me doubt were fine -- re-shot, they differ by 0.06 of a grey
+level.

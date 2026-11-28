@@ -7005,3 +7005,34 @@ facets0 28, fine 0.55. The rib relief survives; the scalloped rim mostly
 does not, and the argument for it -- that geometry keeps a broken outline
 edge-on where alpha has none -- turns out to be worth far less than the
 cost it imposes on every other view.
+
+---
+
+## Shading that knows where the ribs are
+
+With the shells lobed, the ribs showed only where the light happened to
+fall across them. Nothing in the shading knew they were there: a texture
+cell is shared by every card in the tree and cannot know the shape of the
+card it lands on, so the geometry had form the texture could not answer to.
+
+A vertex can know. `pocket` is a discrete Laplacian of the shell's own
+displacement, taken against the four neighbours in the grid -- positive on
+a rib's crest, negative in the hollow between two, zero on anything flat.
+It costs nothing, it points the right way for every shell in the tree at
+once, and it holds when the sun moves, which is the argument for baking it
+rather than leaving it to a light.
+
+Swept at both framings, having learned that lesson the expensive way one
+entry ago. At 0 the shell is a flat pale sheet up close; at 0.35 there is
+a hint; at 0.6 the crest brightens and the hollows darken and the surface
+reads as modelled. At tree scale the whole crown gains internal relief
+rather than noise, because the term follows the geometry instead of a
+random number.
+
+Centred on 1, so it brightens a crest as much as it darkens a hollow. That
+is the same correction an earlier round needed when every shading term
+could only multiply down and contrast FELL as the dial rose.
+
+Adopted: pocket 0.6 with lobe 0.6. The larger lobe is safe here only
+because scallop stays low -- lobe moves the surface and scallop moves the
+outline, and it is the outline that shreds at distance.

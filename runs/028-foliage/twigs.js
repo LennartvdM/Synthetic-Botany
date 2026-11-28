@@ -316,6 +316,7 @@
     // A shape's generation also chooses its plume: cell 0 is drawn dense and fine for the bulbs, cell 3
     // sparse and coarse for the specks, with the leaf the same size in the world throughout.
     const coreAt = [];
+    let nbUsed = 0;
     if (seats.length) {
       // the bulbs' seats, by furthest-point sampling, so they spread over the crown instead of clumping
       // wherever the wood happens to be thickest
@@ -389,6 +390,7 @@
           grow2([p[0] + dir[0] * step, p[1] + dir[1] * step, p[2] + dir[2] * step], size * o.taper, gen + 1, seat);
         }
       };
+      nbUsed = hub.length;
       for (let k = 0; k < hub.length; k++) {
         const seat = seats[pick[k]];
         grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat);  // rad is crownR/sqrt(NB)
@@ -727,7 +729,7 @@
       core: { pos: cp, nrm: cn, uv: cuv, col: cc, tin: ct, bir: cb, piv: cvp, axs: cax, idx: cidx.subarray(0, ci) },
       north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },
-      twigs: paths.length, sprigs: made, cores: cm,
+      twigs: paths.length, sprigs: made, cores: cm, raw: coreAt.length, nb: nbUsed,
       // HOW FAR THE BRANCHLETS REACH PAST THE WOOD THEY GROW ON, as a fraction. The seats sit on the main
       // branches, so the furthest seat is the main branches' own reach; the furthest point of any branchlet
       // is the whole wooden silhouette. Measured across the trunk's axis, because the complaint is about

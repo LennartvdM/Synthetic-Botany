@@ -6390,3 +6390,33 @@ At 4 triangles there is one bend and almost no benefit. At 8 the shells
 read with real curvature and the crown lobes. At 24 they are smoother
 and not better. 8 it is -- four times a flat card, for the thing that
 makes three separate problems stop being problems.
+
+## The silver back
+
+The shells had made the canopy dark, because the paint was still set
+for flat cards that had to carry their own shading: `lift` 95 and
+`deep` 92 on top of a shell that self-shades in its hollow.
+
+Now the form comes from the geometry, the paint does not have to, and
+can go back to being bright.
+
+      lift   95 -> 45       the leaf palette
+      deep   92 -> 55       the blocker against the garnish
+
+Pushed further -- `lift` 20, `deep` 38 -- the mean goes from 116 to 133
+and eleven per cent of the canopy clips to white. That is not more
+brightness, it is form thrown away in the highlights, and the standard
+deviation RISES as it happens, so the spread is no guide. One per cent
+clipped is the keeper.
+
+### And a shell makes specular worth having
+
+On a flat card the highlight is one value across the whole sheet and
+says nothing; the obvious move is to kill it, which is where roughness
+0.84 came from. On a shell it rakes across the curve, and that is what
+the silver IS. `gloss` 0.4 with a little `sheen`.
+
+Whole-tree it is worth almost nothing by the numbers -- mean 116 both
+ways, within a point. Close up it is the whole difference, which is
+another case of a statistic over a whole frame having nothing to say
+about a thing that happens at the scale of one piece.

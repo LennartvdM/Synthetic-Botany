@@ -34,8 +34,8 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 95, range: 1, green: 0, rake: 1.0, deep: 92, grain: 2.2, body: 1, spray: 1, leaf: 214,
-    broad: 0.34, melt: 0.58, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 214,
+    broad: 0.34, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   function drawLeaf(x, ll, lw) {
@@ -245,14 +245,16 @@
     // without each cell overwriting the last one's texture
     make: (over) => {
       Object.assign(TEX, DEF, over || {});
-      const c = unfold(coreMat.clone()); c.map = plumeAtlas();
-      const f = unfold(frondMat.clone()); f.map = frondAtlas();
+      const c = unfold(coreMat.clone()); c.map = plumeAtlas(); c.roughness = TEX.gloss; c.metalness = TEX.sheen;
+      const f = unfold(frondMat.clone()); f.map = frondAtlas(); f.roughness = TEX.gloss; f.metalness = TEX.sheen;
       return { core: c, frond: f };
     },
     redraw: (over) => {
       // reset, then apply: a setting left over from the last variant is how a batch comes back all alike
       Object.assign(TEX, DEF, over || {});
-      coreMat.map.dispose(); coreMat.map = plumeAtlas(); coreMat.needsUpdate = true;
-      frondMat.map.dispose(); frondMat.map = frondAtlas(); frondMat.needsUpdate = true;
+      // a curved shell makes specular worth having: on a flat card the highlight is one flat value over the
+      // whole sheet and says nothing, on a shell it rakes across the curve and is the silver itself
+      coreMat.map.dispose(); coreMat.map = plumeAtlas(); coreMat.roughness = TEX.gloss; coreMat.metalness = TEX.sheen; coreMat.needsUpdate = true;
+      frondMat.map.dispose(); frondMat.map = frondAtlas(); frondMat.roughness = TEX.gloss; frondMat.metalness = TEX.sheen; frondMat.needsUpdate = true;
     } };
 })();

@@ -7079,3 +7079,49 @@ tint; the texture's job is silhouette and density. Adding tonal structure to
 the texture is spending effort where it cannot show, and two earlier rounds
 of this same work -- the painterly-core attempts -- were the same mistake
 without the measurement to catch it.
+
+---
+
+## The long secondaries are the tree's, not the foliage's
+
+Told the branchlets were too long, I shortened the branchlets: 0.18 to 0.06,
+then swept 0.04, 0.03, 0.02. The last four are indistinguishable. At 0.06
+the branchlets are already too small to see, and I had been cutting
+something that stopped mattering several commits ago, when the cascade took
+the foliage off them and put it on bulbs.
+
+The long bare limbs are the TREE's, from `trees.js`:
+
+    length(c) = reach * (twig + sqrt(c / n))
+
+A shoot's length falls as the square root of the strands it carries, so a
+child with a third of its parent's strands still runs about two thirds as
+far. Every limb is nearly as long as the one it left, and the wood keeps
+extending outward. Measured: a primary carrying 9 of 18 runs 1.066 and its
+child carrying 3 runs 0.722 -- an extension of 68%.
+
+The exponent is now a dial, `fall`, defaulting to 0.5 so that every other
+page in the repository grows exactly the tree it grew before:
+
+    fall  primary  secondary  extension
+    0.5    1.066     0.722       68%
+    0.9    0.869     0.482       55%
+    1.1    0.789     0.413       52%
+    1.4    0.720     0.365       51%
+
+The trunk does not move at any setting, since c = n there and the term is
+1 whatever the exponent. The tree keeps its height and loses its reach,
+which is what "the main branches should be indicative" asks for.
+
+A measurement I built and then threw away, which is worth recording as a
+warning: I first tried to express "+50% further extension" as the furthest
+branchlet point over the furthest seat. It reads 4% at the old length and
+0% at every shorter one -- true, and useless, because the seats already run
+out to the branch tips so the denominator contains the thing being
+measured. A number can be correct and still answer a question nobody asked.
+The eye was comparing a whisker to the limb beside it, not to the crown's
+extreme.
+
+Also: `foliage.js` now takes sprout dials off the query, so the wood can be
+swept from the harness the way the foliage already could. Each value is a
+different tree and needs its own grow, so they cannot share a page load.

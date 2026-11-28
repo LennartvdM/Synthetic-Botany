@@ -34,18 +34,23 @@
   }
 
   function build(tree, opt) {
-    const o = Object.assign({ from: 0.45, every: 0.055, len: 0.75, fork: 2, droop: 0.42, seg: 6,
+    const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.8, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.2, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
-    const r = rng(o.seed * 374761393);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.2, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+    const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
     const seats = [];
     for (const s of tree.strands) {
       if (s.loop) continue; let since = 1e9, gap = o.every;
+      // `vigour`: how unevenly limbs carry foliage. Drawn once per strand, so one limb is thick with it and
+      // its neighbour thin. Spread evenly over every branch end the crown averages into one smooth dome;
+      // the references lobe, because each limb pushes a bulge of its own and the gaps between them are as
+      // much the silhouette as the bulges are.
+      const vig = Math.pow(0.12 + 0.88 * rv(), o.vigour);
       for (let k = Math.max(s.root, 1); k < s.K; k++) {
         const rho = s.rho[k]; if (rho > o.from * o.R0) { since = 1e9; continue; }
         const p = [s.X[k * 3], s.X[k * 3 + 1], s.X[k * 3 + 2]];
@@ -70,7 +75,7 @@
         // branch should end halfway into the plume, which means seats back along the wood, not only at its
         // tip. What bares the prime branches is `prune`, `bunch` and `every`, not this.
         const tipness = (k - s.root) / Math.max(1, s.K - 1 - s.root);
-        if (r() > Math.pow(tipness, o.distal)) continue;
+        if (r() > Math.pow(tipness, o.distal) * vig) continue;
         const q = [s.X[k * 3 - 3], s.X[k * 3 - 2], s.X[k * 3 - 1]];
         seats.push({ p, d: unit([p[0] - q[0], p[1] - q[1], p[2] - q[2]]), o: s.O[k] || [0, 1, 0],
           grow: Math.min(1, (1 - rho / (o.from * o.R0)) * 1.3 + 0.25) });
@@ -166,7 +171,15 @@
         const u = i / n;
         // it holds the line it set out on -- `hold` pulls back toward d0 every step -- so a branchlet reads as a
         // continuation of its branch and not as a wire stuck into it. Only droop and a little noise bend it.
-        d = unit([0, 1, 2].map((c) => d[c] + o.hold * (d0[c] - d[c]) + (r() - 0.5) * o.wander - (c === 1 ? o.droop * u * 0.5 : 0)));
+        // Weight. `droop` pulls the branchlet down harder the further out it gets, and `sag` is how much of
+        // that is carried by the WHOLE system rather than only its own stem: a child of a drooping branchlet
+        // starts from a direction that is already falling, so the outer parts of a system hang well below the
+        // twig that holds them. Without it everything radiates out and up, the crown's underside ends flat,
+        // and a canopy reads as a cap set on a trunk rather than a mass hung off it.
+        // `rise` turns the last of a branchlet back up, which is what the end of a real one does and what
+        // keeps a drooping crown from reading as a wilted one.
+        const pull = o.droop * (u * u * (1 + o.sag * depth) - o.rise * Math.pow(u, 6));
+        d = unit([0, 1, 2].map((c) => d[c] + o.hold * (d0[c] - d[c]) + (r() - 0.5) * o.wander - (c === 1 ? pull * 0.9 : 0)));
         p = [p[0] + d[0] * L / n, p[1] + d[1] * L / n, p[2] + d[2] * L / n];
         pts.push(p.slice());
       }

@@ -6142,3 +6142,35 @@ percolation cluster do not help when the cards behind fill them.
 And shrinking everything (`len` 0.18, two orders) does not either -- it
 only moves the tree to the paltry end, where the foliage is tufts at
 the branch ends and the lollipop is back.
+
+## Weight, and limbs that differ
+
+Two things I thought were wrong with it, acted on rather than asked
+about.
+
+**The crown had no weight.** Everything radiated out and up and the
+underside ended flat, so the canopy read as a cap set on a trunk rather
+than a mass hung off it. `droop` now pulls harder the further out a
+branchlet gets, `sag` carries that into its children -- a child of a
+drooping branchlet starts from a direction already falling, so the
+outer parts of a system hang well below the twig that holds them -- and
+`rise` turns the last of it back up, which is what the end of a real
+branchlet does and what keeps a drooping crown from reading as a wilted
+one.
+
+      droop 0.9, sag 0.8, rise 0.5
+
+**The outline was a smooth dome.** Spread evenly over every branch end
+the crown averages out; the references lobe, because each limb pushes a
+bulge of its own and the gaps between them are as much the silhouette
+as the bulges. `vigour` is drawn once per strand, so one limb is thick
+with foliage and its neighbour thin.
+
+The two fight at their extremes: at `vigour` 1.6 with `droop` 1.1 the
+lobes merge into one hanging curtain that buries the trunk, which is
+neither. 0.8 and 0.9, with `light` up to 1.3 to keep the crown off the
+bole, is where both read -- distinct masses with weight in them, and
+the trunk running up into the middle.
+
+Its own rng stream, so turning it does not reshuffle every other draw
+in the generator.

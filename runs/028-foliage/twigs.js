@@ -716,6 +716,20 @@
       // is the whole wooden silhouette. Measured across the trunk's axis, because the complaint is about
       // lateral reach and a branchlet that hangs straight down does not widen anything. Eyeballing this from
       // a render cannot work: the stems are one pixel wide and half of them are in shadow.
+      // HOW FAR THE CANOPY REACHES PAST THE WOOD IT SITS ON. The seats are on the branches, so the furthest
+      // seat from the trunk's foot is the wood's own reach; a card's furthest corner is the canopy's. This
+      // is the number the eye was objecting to all along -- not the branchlets, which are a pixel wide, but
+      // the mass hanging a long way beyond the last wood that could hold it.
+      over: (() => {
+        if (!seats.length || !coreAt.length) return 0;
+        let bx = 0, by = 1e9, bz = 0;
+        for (const st of seats) { bx += st.p[0] / seats.length; bz += st.p[2] / seats.length; by = Math.min(by, st.p[1]); }
+        const far = (q, pad) => H(q[0] - bx, q[1] - by, q[2] - bz) + (pad || 0);
+        let rw = 0, rf = 0;
+        for (const st of seats) rw = Math.max(rw, far(st.p, 0));
+        for (const C of coreAt) rf = Math.max(rf, far(C.p, (C.size || o.core) * 0.62));
+        return rw > 1e-6 ? rf / rw : 0;
+      })(),
       ext: (() => {
         if (!seats.length || !paths.length) return 0;
         let cx = 0, cz = 0;

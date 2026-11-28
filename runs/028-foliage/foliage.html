@@ -121,7 +121,7 @@ function addShape(i) {
         ga.setAttribute('color', new T.BufferAttribute(Z.north.col, 3));
         fol.add(new T.LineSegments(ga, new T.LineBasicMaterial({ vertexColors: true, depthTest: over.axes < 2 })));
       }
-      window.__counts = { twigs: Z.twigs, sprigs: Z.sprigs, cores: Z.cores, ext: Z.ext };
+      window.__counts = { twigs: Z.twigs, sprigs: Z.sprigs, cores: Z.cores, ext: Z.ext, over: Z.over };
       // the leaf's shape and value live in the atlas, not in the geometry, so a hypothesis about either
       // has to redraw the two canvases; they cost nothing beside the tree
       // the cell's squash and the card's aspect are the same number seen twice: if they disagree the leaves

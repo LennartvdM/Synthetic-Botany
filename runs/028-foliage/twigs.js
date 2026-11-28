@@ -387,6 +387,12 @@
     const nC = coreAt.length, cp = new Float32Array(nC * CV * 3), cn = new Float32Array(nC * CV * 3), cuv = new Float32Array(nC * CV * 2), cc = new Float32Array(nC * CV * 3), ct = new Float32Array(nC * CV * 3), cidx = new Uint32Array(nC * CI);
     const cb = new Float32Array(nC * CV), cvp = new Float32Array(nC * CV * 3), cax = new Float32Array(nC * CV * 3);
     let cv = 0, ci = 0, cm = 0;
+    // A line out of each cluster along its own NORTH -- the card's up axis, the direction its long side
+    // points -- and a second along its face. Nothing in the tree depends on these; they are there to be
+    // looked at, because every argument about `ride`, `seek`, `cant` and `perk` has been an argument about
+    // which way these point, conducted by squinting at the foliage that hides them.
+    const axp = new Float32Array(nC * 12), axc = new Float32Array(nC * 12);
+    let ax = 0;
     for (const C of coreAt) {
       // `hide`: drop a cluster that is buried deeper than this in the foliage around it. A card inside the
       // mass is waste by definition -- the cards in front of it are opaque where they draw, so it pays for
@@ -508,6 +514,16 @@
         cidx[ci++] = q; cidx[ci++] = q + NV + 1; cidx[ci++] = q + NV;
         cidx[ci++] = q; cidx[ci++] = q + 1; cidx[ci++] = q + NV + 1;
       }
+      // north, then face
+      const mark = (dir, col, k) => {
+        for (let e = 0; e < 2; e++) for (let i = 0; i < 3; i++) {
+          axp[(ax + e) * 3 + i] = C.p[i] + lift[i] + (e ? dir[i] * sz * k : 0);
+          axc[(ax + e) * 3 + i] = col[i];
+        }
+        ax += 2;
+      };
+      mark(upc, [1.0, 0.72, 0.2], 1.5);
+      mark(out, [0.3, 0.75, 1.0], 1.0);
       cm++;
     }
 
@@ -573,6 +589,7 @@
     return {
       stem: { pos: sp, nrm: sn, uv: su, col: sc, tin: st, bir: sb, piv: svp, axs: sax, idx: sidx.subarray(0, b) },
       core: { pos: cp, nrm: cn, uv: cuv, col: cc, tin: ct, bir: cb, piv: cvp, axs: cax, idx: cidx.subarray(0, ci) },
+      north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },
       twigs: paths.length, sprigs: made, cores: cm };
   }

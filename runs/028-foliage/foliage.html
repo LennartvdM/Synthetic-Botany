@@ -114,6 +114,13 @@ function addShape(i) {
         const mm = new T.Mesh(g2, material); mm.castShadow = cast; mm.receiveShadow = true; mm.customDepthMaterial = Atlas.depthFor(material); fol.add(mm);
       };
       put(Z.stem, stemMat, true); put(Z.core, coreMat, true); put(Z.leaf, frondMat, true);
+      // the clusters' own axes, drawn only when asked: warm along each card's north, cool along its face
+      if (over && over.axes && Z.north && Z.north.pos.length) {
+        const ga = new T.BufferGeometry();
+        ga.setAttribute('position', new T.BufferAttribute(Z.north.pos, 3));
+        ga.setAttribute('color', new T.BufferAttribute(Z.north.col, 3));
+        fol.add(new T.LineSegments(ga, new T.LineBasicMaterial({ vertexColors: true, depthTest: over.axes < 2 })));
+      }
       window.__counts = { twigs: Z.twigs, sprigs: Z.sprigs, cores: Z.cores };
       // the leaf's shape and value live in the atlas, not in the geometry, so a hypothesis about either
       // has to redraw the two canvases; they cost nothing beside the tree

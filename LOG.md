@@ -6516,3 +6516,28 @@ Each alone lifts the mass a little and it still traces; `ride` is what
 unhooks it. Which is worth remembering: the dial that caused a fault is
 not always the one that looks like it should fix it, and two plausible
 new rules did less than halving one old one.
+
+## The clusters' own axes, drawn
+
+`axes` draws a line out of every cluster along its NORTH -- the card's
+long axis -- in warm, and a second along its FACE in cool. Nothing in
+the tree depends on them. They exist because every argument in this log
+about `ride`, `seek`, `cant` and `perk` has been an argument about
+which way these point, conducted by squinting at the foliage that hides
+them.
+
+`axes` 1 draws them over the foliage, 2 through it; with `core` turned
+down to a token and the sprigs off, the canopy is nothing but its axes.
+
+What they say about the tree as it stands:
+
+- the warm norths lie ALONG the limbs and fan out with them, which is
+  `ride` 0.4 still doing most of its work
+- the cool faces are nearly all vertical, because `seek` 0.7 pulls them
+  to the sky and overwhelms the direction out of the canopy
+
+That second one is worth looking at twice. It means the shells are now
+very nearly a stack of horizontal planes -- which is exactly the
+"repeated parallel angles of opaque layers" fault from before, put back
+by the dial that lifted the plumes off their branches. The foliage
+hides it; the axes do not.

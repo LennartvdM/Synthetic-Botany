@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, sheet: 1, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, pack: 48, jit: 20, sheet: 1, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
     broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -225,6 +225,26 @@
         seen[a2][b2] = true; stack.push([a2, b2]);
       }
     }
+    // HOW ENCLOSED EACH SITE IS: occupied sites within two steps, weighted by how near they are. A leaf in
+    // the middle of the mass has leaves on every side of it; one on the edge of a fjord has open ground
+    // beside it. The tone within a cluster was a random draw across a band, which is dither -- it varies
+    // without meaning anything, and a mass made of it reads flat however wide the band. Tied to the
+    // cluster's own structure, the voids and fjords show as light cutting INTO mass, which is what gives a
+    // painted plume its depth, and it follows the percolation rather than a gradient laid over it.
+    const enc = [];
+    for (let i = 0; i < NX; i++) { enc.push([]);
+      for (let j = 0; j < NY; j++) {
+        let n = 0, w = 0;
+        for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) {
+          if (!a && !b) continue;
+          const ww = 1 / (Math.abs(a) + Math.abs(b));
+          w += ww;
+          const ii = i + a, jj = j + b;
+          if (ii >= 0 && jj >= 0 && ii < NX && jj < NY && open[ii][jj]) n += ww;
+        }
+        enc[i].push(w ? n / w : 0);
+      }
+    }
     const lit = 226 - deep;
     for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
       if (!open[i][j]) continue;
@@ -234,7 +254,7 @@
       // a knot reaches well past its own lattice step, so neighbouring sites run together into mass and
       // only a site with no occupied neighbour stands alone as an island
       drawKnot(x, LEN * (0.8 + 0.5 * rnd()), PER + Math.floor(rnd() * 3), rnd,
-        lit - (seen[i][j] ? 14 : 0) + rnd() * 20, 46, FILL);
+        lit - (seen[i][j] ? 14 : 0) - TEX.pack * enc[i][j] + TEX.pack * 0.4 + rnd() * 10, TEX.jit, FILL);
       x.restore();
     }
     x.restore();

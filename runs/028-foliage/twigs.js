@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.3, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -375,6 +375,11 @@
     const cb = new Float32Array(nC * CV), cvp = new Float32Array(nC * CV * 3), cax = new Float32Array(nC * CV * 3);
     let cv = 0, ci = 0, cm = 0;
     for (const C of coreAt) {
+      // `hide`: drop a cluster that is buried deeper than this in the foliage around it. A card inside the
+      // mass is waste by definition -- the cards in front of it are opaque where they draw, so it pays for
+      // itself in triangles and contributes no pixels. With the cards facing out of the canopy they stack
+      // nearly parallel, which makes the occlusion total rather than partial.
+      C.deep = shadeAt(C.p);
       C.bury = buried(C.p);
       // ABSOLUTE, in world units, not a multiple of the twig's length. Sized against the twig, a long reach
       // forces big cards and a small card forces a short reach -- which is exactly why the canopy had only
@@ -397,6 +402,11 @@
       // the card stands across the view out of the canopy, turned a little so the two on a branchlet do not align
       const across = unit(cross3(out, face)), upc = unit(cross3(across, out));
       const flut = r(), phase = r();
+      // the cull goes AFTER every draw, never before one. Skipping a card before it has taken its numbers
+      // shifts the rng for every card behind it, so the render changes everywhere and the measurement says
+      // nothing about what the cull itself cost. Culling 16% and culling 44% both moved the picture by about
+      // the same amount, which is the signature of a shifted stream rather than of missing cards.
+      if (C.deep > o.hide) continue;
       const base = cv;
       for (let cx = 0; cx < COLS; cx++) {
         const fx = COLS === 2 ? (cx ? 1 : -1) : (cx - 1);        // -1, 0, 1 when bent

@@ -6215,3 +6215,37 @@ structure in it -- there is nothing ramified that can be drawn in four
 leaves. The cell is one clump again. The ramification belongs to the
 canopy, in the row of clumps down each twig and the gaps between the
 twigs, where there is room for it.
+
+## Faces that pay for nothing
+
+A card buried inside the mass is waste by definition: the cards in
+front of it are opaque where they draw, so it costs triangles and
+contributes no pixels. With the cards facing out of the canopy they
+stack nearly parallel, which makes that occlusion total rather than
+partial -- which is what "repeated parallel angles of opaque layers"
+names.
+
+`hide` drops a cluster buried deeper than it in the foliage around it,
+using the same measure that shades them. Against the uncut tree:
+
+      hide 0.9    811 of 965 cards   0.07% mean pixel change
+      hide 0.75   720               0.16%
+      hide 0.6    611               0.34%
+      hide 0.35   491               0.57%
+      hide 0.15   342               0.91%
+
+A quarter of the blocker tier goes for a sixth of a grey level. The
+default is 0.75. Below about 0.5 the interior opens and the trunk shows
+through -- visible in the pictures well before the number says much,
+because cards that were hidden change few pixels when they go and the
+holes they leave are narrow.
+
+### The cull has to come after the draws
+
+The first version skipped a card BEFORE it had taken its random
+numbers, which shifted the rng for every card behind it. Culling 16%
+and culling 44% then moved the picture by about the same amount -- 4.3
+and 5.6 of 255 -- which is the signature of a shifted stream and not of
+missing cards. Moved after the draws, the same culls read 0.18 and
+1.27, and the series is monotone in the amount removed, as it should
+be. A cull that reshuffles what it keeps cannot be measured.

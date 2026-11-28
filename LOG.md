@@ -6879,3 +6879,29 @@ large ones, and each wrong in a way that looked like a different problem --
 missing bulbs, a diffuse haze, a grey hole. The lesson is not about any of
 the three numbers. It is that changing the scale of the thing a measure is
 taken over invalidates every constant in it, and none of them announce it.
+
+---
+
+## Seed-to-seed thinness: the prediction was wrong, and wrong cheaply
+
+Seeds 1 and 2 came out noticeably thinner than 4 and 7. Predicted before
+testing: it is the bulb COUNT. Six bulbs are spread over whatever seat
+cloud the tree happens to have, so a crown with fewer branchlets (124
+against 148) gets the same six spread further apart, leaving gaps that one
+generation of six children cannot bridge. Test designed to separate count
+from size: more bulbs, bigger bulbs, more children, and both.
+
+Wrong. It is size, and size is free.
+
+On both thin seeds `bulb` 3.2 gives a visibly fuller crown at the same card
+count -- seed 1 goes 34 to 34, seed 2 goes 37 to 36. Raising `bulbs` to 9
+or `spawn` to 9 buys comparable fullness for fifteen to nineteen extra
+cards. On the seeds that were already full, 2.5 through 3.8 moves from airy
+to full with the count flat at 37-38 and no tipping into a cloud.
+
+So the thinness was never about how many shapes there were. A crown is thin
+when its shapes do not reach each other, and reach is a length, not a
+count. The lever that costs nothing was the one I did not predict.
+
+`bulb` 3.2 rather than 3.8: both fix the thin seeds, and the standing
+complaint on this work has been too much volume, not too little.

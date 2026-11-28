@@ -35,7 +35,7 @@
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
   const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 214,
-    broad: 0.34, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+    broad: 0.34, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   // A LOBED leaf. The smooth blade was fine while a leaf was a few pixels of a cluster; at the size they are
@@ -143,8 +143,16 @@
   // crown goes patchy where a thinning tree stays whole.
   const PLUME = [1, 0.66, 0.4, 0.2];
 
-  function plumeCell(x, ox, oy, d, rnd) {
+  // `wide` is the card's aspect -- how much wider than tall the shell is -- and the cell has to be drawn
+  // PRE-SQUASHED by it, because a card that is not square stretches its cell. Drawn round on a wide card the
+  // leaves come out squashed; drawn tall by the same factor the card's own stretch undoes it exactly, and the
+  // leaf is round again on a cluster that is wide. The clump centres are placed in an ellipse of that aspect
+  // so they fill the cell after the squash rather than before it.
+  function plumeCell(x, ox, oy, d, rnd, wide) {
     const deep = TEX.deep, LEAF = TEX.leaf, CX = ox + 256, CY = oy + 256;
+    const A = Math.max(0.15, wide || 1);
+    x.save(); x.beginPath(); x.rect(ox, oy, 512, 512); x.clip();
+    x.translate(CX, CY); x.scale(1, 1 / A); x.translate(-CX, -CY);
 
     // A CLUMP, and only a clump. The percolation cluster lived here while the card was thirteen leaves
     // across; at the card's absolute size it is about four, and a four-by-four lattice has no structure in it
@@ -161,16 +169,17 @@
     const lit = 226 - deep;
     for (let i = 0; i < n; i++) {
       const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.55) * R * 0.5;
-      x.save(); x.translate(CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * 0.95);
+      x.save(); x.translate(CX + Math.cos(a) * rr, CY + Math.sin(a) * rr * A);
       drawKnot(x, R * (0.6 + 0.5 * rnd()), 2 + Math.floor(rnd() * 3), rnd, lit - 10 + rnd() * 20, 46);
       x.restore();
     }
+    x.restore();
   }
 
   function plumeAtlas() {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
     const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd);
+    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide);
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 

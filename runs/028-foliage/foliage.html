@@ -117,7 +117,11 @@ function addShape(i) {
       window.__counts = { twigs: Z.twigs, sprigs: Z.sprigs, cores: Z.cores };
       // the leaf's shape and value live in the atlas, not in the geometry, so a hypothesis about either
       // has to redraw the two canvases; they cost nothing beside the tree
-      Atlas.redraw(over && over.tex);
+      // the cell's squash and the card's aspect are the same number seen twice: if they disagree the leaves
+      // come out stretched by the difference, so a sweep that moves one moves the other
+      const tex = Object.assign({}, (over && over.tex) || {});
+      if (over && over.long !== undefined && tex.wide === undefined) tex.wide = over.long;
+      Atlas.redraw(tex);
       // a rebuilt canopy that is never drawn is the old canopy: the screenshot would be the frame before it
       if (window.__ready) place();
     };

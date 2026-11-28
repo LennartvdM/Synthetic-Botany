@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 0.26, cores: 9, bend: 0, ride: 1, long: 1, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, coreOn: 2, mid: null,
+      core: 0.26, cores: 9, bend: 0, ride: 1, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, blush: 0.5, coreOn: 2, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -423,8 +423,14 @@
       const base = cv;
       // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
       // canopy and the back of the spoon faces out, which is the side anything outside the tree can see.
-      const deep = o.bow * sz * (0.72 + 0.56 * r());
+      // `long` is the card's aspect and MUST match the atlas's `wide`, which pre-squashes the cell by the
+      // same factor. They are one number seen twice; if they disagree every leaf is stretched by the
+      // difference.
       const wide = sz * 0.62, tall = sz * 0.62 * o.long;
+      // the bow is scaled by the half-extent of the axis it curves ACROSS, not by the card's overall size.
+      // Scaled by the size, a card made short in that axis keeps the same depth and rolls up into a tube --
+      // at `long` 0.42 the depth came out twice the card's own height, and the crown filled with spikes.
+      const deep = o.bow * tall * (0.72 + 0.56 * r());
       const grid = [];
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;
@@ -450,6 +456,10 @@
         for (let iv = 1; iv < NV; iv++) { const a = at2(iu, iv - 1), b = at2(iu, iv);
           acc += H(b[0] - a[0], b[1] - a[1], b[2] - a[2]); col.push(acc); }
         dv.push(col.map((q) => q / (acc || 1))); }
+      // the shell's own y range, for the gradient down it
+      let gy0 = Infinity, gy1 = -Infinity;
+      for (const P of grid) { gy0 = Math.min(gy0, P[1]); gy1 = Math.max(gy1, P[1]); }
+      const gspan = Math.max(1e-6, gy1 - gy0);
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const k = cv, P = grid[iu * NV + iv];
         // the normal from the SURFACE, by difference against its neighbours, so it turns across the shell.
@@ -462,7 +472,12 @@
           cp[k * 3 + i] = P[i];
           cn[k * 3 + i] = nn[i];
           cc[k * 3 + i] = i === 0 ? C.u : i === 1 ? flut : phase;
-          ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury;
+          // `blush`: dark at the shell's own underside, light along its top. In the reference this is painted
+          // into the cluster, and painted it can only ever point where the CARD points -- which is wherever
+          // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
+          // points down for every shell in the tree, which is the only direction down ever is.
+          ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
+            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5));
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas

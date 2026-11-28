@@ -6452,3 +6452,42 @@ sprays that lie across rather than tufts that sit. And each carries its
 own value structure, dark at its base and light along its top, which is
 a gradient within one cluster rather than between clusters. Both are
 still open here.
+
+## Where a thing belongs: the texture or the geometry
+
+Both open items from the reference are the same question, and it has a
+general answer.
+
+A texture can only carry what is true in the LEAF'S OWN FRAME. Anything
+that has to agree with gravity, or with the light, or with the canopy,
+cannot live there, because a card's own axes point wherever its twig
+points. That is why every painted gradient in this log has failed: a
+dark-at-the-base painted into a cell is dark-at-the-base for one card
+in ten and dark-at-the-side for the rest.
+
+      the leaf's shape, its lobes, its colour      -> the texture
+      how the mass is lit, which way is down,
+      how buried it is, how wide the cluster is    -> the geometry
+
+**`blush`** puts the cluster's value structure where it belongs: each
+shell vertex is tinted by its own height within that shell, so every
+shell in the tree is dark underneath and light along its top, and they
+all agree about which way down is. The reference paints this into the
+cluster because a painting has one viewpoint and can afford to.
+
+**`wide`/`long`** makes the cluster wide in the GEOMETRY. A card that
+is not square stretches its cell, so the cell is drawn pre-squashed by
+the same factor and the card's own stretch undoes it exactly -- a leaf
+drawn tall in the cell comes out round on a cluster that is wide. The
+two numbers are one number seen twice and must always match.
+
+### And a bug the wide card exposed
+
+`bow` was scaled by the card's overall size rather than by the
+half-extent of the axis it curves ACROSS. Square, those are the same
+number and nothing showed. Made wide, the bow kept its depth while the
+card got short in that axis, so at `long` 0.42 the depth was twice the
+card's own height and every shell rolled up into a tube -- the crown
+filled with vertical spikes and I first read it as stretched leaves.
+Measuring the cards said otherwise: the aspects agreed exactly, 0.42
+against 0.42, so the stretch was not where I was looking.

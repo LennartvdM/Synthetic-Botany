@@ -6944,3 +6944,36 @@ Cost, for the record: a 20x16 bulb is 320 vertices and about 570 triangles,
 six of them per tree, with thirty-odd specks at twenty vertices each --
 some three thousand vertices for a whole canopy. There is a great deal of
 room left here.
+
+---
+
+## Where the polygons actually go, measured at a framing that can see them
+
+Neither existing close camera could see the thing being swept: `close` and
+`under` both frame wood, and at tree scale a 20x16 lobed shell and a 4x3
+wedge make silhouettes too similar to separate. Three sweeps said
+"difference is subtle" when what they were really saying was "this view
+cannot resolve it". A framing that holds one whole bulb settled it at once.
+
+With that view:
+
+- A 20x16 SMOOTH bow is indistinguishable from the 4x3 wedge. Identical.
+  A smooth bowl is a smooth bowl at any tessellation. This is the control
+  the whole exercise needed, and without it "more polygons" would have been
+  recorded as either a success or a failure on no evidence either way.
+- `ribs` at 7 with `lobe` 0.5 puts a gentle swell across the surface.
+- `ribs` 9 with `lobe` 0.7 at 28x22 gives a real fold: a bright crest and a
+  shaded flank, read off the geometry rather than painted.
+- The second octave (`fine`) is a small effect next to the rib amplitude.
+  Kept, because it costs nothing and breaks the regularity, but it is not
+  what makes the difference and should not be credited with it.
+
+So the answer to "more polygons" is that polygons are necessary and not
+sufficient, and the amplitude of what they describe is the lever. Adopted:
+facets0 28, ribs 9, lobe 0.7, fine 0.55, scallop 0.25.
+
+Still true of the result, and worth saying: at this framing the shells read
+as broad planes with leafy edges, because the plume texture's interior is
+nearly uniform in tone, so relief only shows where the surface turns far
+enough to catch different light. The geometry now has form the texture does
+not yet answer to.

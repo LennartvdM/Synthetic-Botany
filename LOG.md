@@ -6057,3 +6057,43 @@ Leaves spaced evenly around a point make a star, and a star repeated
 across a lattice is a pattern you read instead of the foliage. Angles
 are drawn rather than spaced now, and the leaves' roots are scattered
 over a small disc, so a knot has no centre to point at.
+
+## Too much volume
+
+      len     0.5 -> 0.18    branchlets much shorter
+      orders  3   -> 2       and one fewer level of burst
+      kids    3   -> 2
+      core    1.6 -> 1.0     the cards down with them
+
+497 branchlets to 126, 994 blocker cards to 252, 2047 sprigs to 542.
+
+### A camera that fits its subject cannot show volume
+
+Every whole-tree render in this log was framed by fitting the bounding
+sphere, which normalises size: a crown twice as big fills the same
+frame and reads the same. Comparing volume needs a FIXED camera, and
+with one the differences are plain.
+
+The span measured off those frames is almost useless on its own --
+326 px to 258 px across the range, a fifth, while the mass visibly
+halved. What shrank was the number of overlapping cards, not the
+crown's reach. Volume here is card count and card size far more than
+it is extent.
+
+Two broken measures on the way, both the same mistake of not checking
+against a case whose answer I knew. First the span came back 999 px for
+every variant, because the mask took "not the background colour" and
+the dark sky band across the top of the frame is not the background
+colour. Then at a closer camera it read 999 because the tree filled the
+frame. Isolating the tree by brightness and dropping the sky band gives
+numbers that separate.
+
+### What it costs
+
+At this volume the foliage is back to distinct tufts at the branch
+ends, which is the lollipop again -- the thing `from` and `distal` were
+set to cure. A short branchlet cannot both start halfway along its
+branch and reach past its end. That tension is an argument for the
+secondary-branch skeleton rather than against the lower volume: a real
+secondary branch would carry several small tufts ALONG itself, where
+one short branchlet can only carry one at its tip.

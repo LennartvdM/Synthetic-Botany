@@ -34,8 +34,8 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 92,
-    broad: 0.34, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
+    broad: 0.34, sites: 13, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   // A LOBED leaf. The smooth blade was fine while a leaf was a few pixels of a cluster; at the size they are
@@ -97,13 +97,17 @@
   // leaves of one sit a long way from the point it was placed at -- which is fine when it is a spray hanging
   // off a twig and wrong when it is meant to be a lump of mass at a given spot. Everything in the fringe is
   // a knot, so where it is put is where it is.
-  function drawKnot(x, R, n, rnd, base, span) {
+  // `fill` is how far the leaves of a knot scatter from its middle; `R` is how long each leaf is. Kept
+  // proportional, a knot can only be as big as its leaf, which is why a large card ended up with a lattice
+  // finer than its own structure.
+  function drawKnot(x, R, n, rnd, base, span, fill) {
+    const sp = fill === undefined ? R * 0.55 : fill;
     // angles drawn, not spaced. Evenly spaced leaves make a pinwheel, and a pinwheel repeated across a
     // lattice is a pattern you read instead of the foliage. Their roots are scattered over a small disc too,
     // so a knot has no centre to point at.
     for (let i = 0; i < n; i++) {
       const a = rnd() * Math.PI * 2, ll = R * (0.66 + 0.6 * rnd());
-      const ox = (rnd() - 0.5) * R * 0.55, oy = (rnd() - 0.5) * R * 0.55;
+      const ox = (rnd() - 0.5) * 2 * sp, oy = (rnd() - 0.5) * 2 * sp;
       x.save(); x.translate(ox, oy); x.rotate(a);
       x.fillStyle = leafTone(rnd, base, span);
       drawLeaf(x, ll, ll * TEX.broad * (0.82 + 0.36 * rnd()));
@@ -164,7 +168,20 @@
     // Sites are occupied with a probability that falls from the middle outward. The connected component
     // through the middle is the mass; everything else occupied is an island. Solid where p is above the
     // lattice's threshold near 0.59, ramified with fjords where p is near it, loose islands below.
-    const SPREAD = 200, KNOT = LEAF * 0.62, G = Math.max(7, KNOT * 0.72);
+    // The lattice is pulled in far enough that the knots on its rim still fit INSIDE the cell. At a fixed
+    // 200 they did not: a knot reaches nearly two of its own radii past its site, so with a big leaf the
+    // content ran past 256 and alphaTest cut it off at the cell's edge. The silhouette was then the CARD's
+    // boundary, arced by the shell -- which is why a big cluster read as a plate and why going fewer looked
+    // impossible. The ramified edge has to be the silhouette, and for that it has to fit.
+    // The lattice is a fixed number of sites ACROSS THE CELL, not a multiple of the leaf. Tied to the leaf,
+    // a card made larger got a finer lattice -- the voids shrank with the leaf and the cluster came out solid
+    // with a ragged rim, which is a plate again. Tied to the cell, the voids stay a fraction of the cluster
+    // however big the cluster is, and each site simply holds more leaves.
+    const LEN = LEAF * 0.62;                       // one leaf
+    const SPREAD = Math.max(60, 250 - LEN * 1.9);
+    const G = 2 * SPREAD / TEX.sites;
+    const FILL = G * 0.72;
+    const PER = Math.max(2, Math.min(26, Math.round(2 + 5 * Math.pow(FILL / LEN, 2))));
     const NX = Math.max(3, Math.round(2 * SPREAD / G) | 1);
     const NY = Math.max(3, Math.round(2 * SPREAD * A / G) | 1);
     const hx = (NX - 1) / 2, hy = (NY - 1) / 2;
@@ -193,8 +210,8 @@
       x.save(); x.translate(px, py);
       // a knot reaches well past its own lattice step, so neighbouring sites run together into mass and
       // only a site with no occupied neighbour stands alone as an island
-      drawKnot(x, KNOT * (1.05 + 0.75 * rnd()), 3 + Math.floor(rnd() * 4), rnd,
-        lit - (seen[i][j] ? 14 : 0) + rnd() * 20, 46);
+      drawKnot(x, LEN * (0.8 + 0.5 * rnd()), PER + Math.floor(rnd() * 3), rnd,
+        lit - (seen[i][j] ? 14 : 0) + rnd() * 20, 46, FILL);
       x.restore();
     }
     x.restore();

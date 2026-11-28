@@ -6573,3 +6573,36 @@ individually readable and by 240 it is foliage again.
 
 So the instinct was right about 720 and the floor is higher than it
 looks: somewhere near 120, below which the unit becomes the subject.
+
+## Fewer still, and the two bugs that were stopping it
+
+"The fewer the better" turned out to be right, and twice what looked
+like a floor was a bug.
+
+**The silhouette was the CARD's edge.** A knot reaches nearly two of
+its own radii past its site, and the lattice was laid out to a fixed
+200 of 256 -- so with a big leaf the content ran past the cell and
+alphaTest cut it off square. A big cluster therefore wore the card's
+own boundary, arced by the shell, which is exactly what a plate is. The
+lattice is pulled in by the knot's reach now, so the cluster's ramified
+edge is its silhouette.
+
+**The voids were tied to the leaf.** The lattice step was a multiple of
+the leaf, so a card made larger got a FINER lattice: the holes shrank
+with the leaf and the cluster came out solid with a ragged rim --
+a plate again, by a second route. The lattice is a fixed count of
+sites across the CELL now (`sites` 13), and each site simply holds
+more leaves when the leaf is small against the step. The structure is
+then the same at every leaf size and only the grain changes.
+
+With both fixed:
+
+      720 -> 243 -> 28 clusters on a tree
+
+and 28 reads as big lobed masses with leafy ramified edges, with the
+limbs showing through. The blocker tier is about 240 triangles.
+
+What makes it work at 28 and not before is that the cluster is now a
+SHAPE -- ramified, holed, with an edge of its own -- rather than a
+patch of texture on a quad whose outline does the talking. At that
+point a canopy of two dozen of them is a composition and not a fog.

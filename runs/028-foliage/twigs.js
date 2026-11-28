@@ -710,7 +710,24 @@
       core: { pos: cp, nrm: cn, uv: cuv, col: cc, tin: ct, bir: cb, piv: cvp, axs: cax, idx: cidx.subarray(0, ci) },
       north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },
-      twigs: paths.length, sprigs: made, cores: cm };
+      twigs: paths.length, sprigs: made, cores: cm,
+      // HOW FAR THE BRANCHLETS REACH PAST THE WOOD THEY GROW ON, as a fraction. The seats sit on the main
+      // branches, so the furthest seat is the main branches' own reach; the furthest point of any branchlet
+      // is the whole wooden silhouette. Measured across the trunk's axis, because the complaint is about
+      // lateral reach and a branchlet that hangs straight down does not widen anything. Eyeballing this from
+      // a render cannot work: the stems are one pixel wide and half of them are in shadow.
+      ext: (() => {
+        if (!seats.length || !paths.length) return 0;
+        let cx = 0, cz = 0;
+        for (const st of seats) { cx += st.p[0] / seats.length; cz += st.p[2] / seats.length; }
+        let rs = 0, rt = 0;
+        for (const st of seats) rs = Math.max(rs, H(st.p[0] - cx, st.p[2] - cz, 0));
+        for (const pa of paths) for (const q of pa.pts || pa) {
+          const v = q.p || q;
+          if (v && v.length >= 3) rt = Math.max(rt, H(v[0] - cx, v[2] - cz, 0));
+        }
+        return rs > 1e-6 ? rt / rs : 0;
+      })() };
   }
   window.Twigs = { build, front };
 })();

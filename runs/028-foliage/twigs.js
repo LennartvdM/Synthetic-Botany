@@ -342,12 +342,23 @@
       let crownR = 1e-6;
       for (const st of seats) crownR = Math.max(crownR, H(st.p[0] - ctr[0], st.p[1] - ctr[1], st.p[2] - ctr[2]));
       const hub = pick.map((i) => [0, 1, 2].map((j) => ctr[j] + (seats[i].p[j] - ctr[j]) * o.flare));
-      // Sized to TILE THE CROWN, not to the spread of the seats that joined it. The mean spread of a group
-      // of seats is a measure of how the wood happens to be arranged and has no fixed relation to the size
-      // of the crown; it came out around a fifth of what was needed and no multiplier rescued it, because
-      // what it needed was not to be a multiple of that number at all. N shapes covering a disc of radius
-      // crownR want a radius of about crownR / sqrt(N) each.
-      const rad = hub.map(() => crownR / Math.sqrt(NB));
+      // SIZED FROM ITS OWN NEIGHBOURHOOD, so the canopy dilates the BRANCHES rather than filling a sphere.
+      //
+      // crownR / sqrt(N) is a global number: it asks how big a shape must be to tile a crown of that radius
+      // and takes no account of where the wood runs. Shapes near a thick cluster of branches come out the
+      // same size as one on a limb reaching into open air, the canopy fills the crown's bounding volume, and
+      // the result is a ball with the wood somewhere inside it.
+      //
+      // The distance to the nearest other shape is a local number. Where branches crowd it is small and the
+      // shapes are small; along a limb on its own it is large and the shape is large. Every shape covers its
+      // own patch of branch and reaches a bit past it, so the canopy is the wood dilated -- and because the
+      // branches fan outward and down, what that dilation makes is a wide dome rather than a ball.
+      const rad = hub.map((h, k) => {
+        let dn = Infinity;
+        for (let j = 0; j < hub.length; j++) if (j !== k)
+          dn = Math.min(dn, H(h[0] - hub[j][0], h[1] - hub[j][1], h[2] - hub[j][2]));
+        return isFinite(dn) && dn > 1e-6 ? dn * 0.5 : crownR / Math.sqrt(NB);
+      });
 
       const grow2 = (p, size, gen, seat) => {
         const away = unit([p[0] - mid[0], p[1] - mid[1] + 0.05, p[2] - mid[2]]);

@@ -7202,3 +7202,39 @@ the wrong file followed from one unverified write.
 `len` is now 0.04, verified by reading the file back rather than trusting
 the edit's own report. Which is the rule the rest of this work already
 follows for renders and did not follow for source.
+
+---
+
+## The overshoot was the canopy, and +50% is now a number the generator reports
+
+"+300%, not +50%" named the thing exactly, and it was never the branchlets.
+The trunk and its limbs stop a third of the way up the picture and the
+foliage mass extends about three times that beyond them. The branchlets are
+a pixel wide; they could not have been what anyone was answering.
+
+The generator reports it now: the furthest seat from the trunk's foot is
+the wood's own reach, a card's furthest corner is the canopy's, and the
+ratio is the overshoot. Measured against the eye it tracks well -- the
+setting that looked like a canopy sitting on its branches read +47%, and the
+one that looked like a cloud on a stick read +130%.
+
+    bulb  3.2  +130%   (what was there)
+    bulb  2.0   +82%
+    bulb  1.4   +58%
+    bulb  1.0   +42%
+
+Traceable cause, worth recording because it is the same shape as several
+faults in this run: `bulb` was raised to 3.2 when the canopy looked thin,
+and that judgement was made on trees whose branchlets were 0.75 -- long
+wands filling the space between bulbs. Remove the wands and the bulbs are
+carrying the crown alone, at a size chosen for a tree that no longer exists.
+
+Density and overshoot are not independent. A bulb is sized crownR/sqrt(N),
+so adding bulbs fills the crown AND pulls it inward: 6 bulbs read +47% and
+12 read +31% at the same `bulb`. Coverage therefore has to be bought with
+more shapes and then paid back with a larger `bulb`, which is why the final
+value was tuned at the final count rather than carried over from the sweep
+that chose the count.
+
+Settled: bulbs 12, bulb 2.0, spawn 8, taper 0.85, flare 0.9. 86 cards,
++51%, a full crown with the limbs reading through it.

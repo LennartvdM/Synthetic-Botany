@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 0.3, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 1.5, gens: 3, spawn: 3, taper: 0.58, reach: 1.15, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 2, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 1.8, curve: 1.1, span: 0.8, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -302,46 +302,77 @@
     // TIER ONE: the core. A few big cards with the dense plume cell, sitting inside each branchlet system where
     // its wood is thickest. They are the mass -- they block, they hold the silhouette, they give the canopy a
     // solid middle. Nothing finer can do that job: a sparse sprig blown up only reads as a bigger sparse sprig.
+    // THE CANOPY AS A CASCADE: a few large crude bulbs that ARE the body of it, and smaller shapes thrown
+    // outward from each to break the edge up. The ramification belongs here, in space, where there is room
+    // for it -- not inside a 512-pixel cell, which is where it has been living and where it never had the
+    // room to be more than a fringe.
+    //
+    //   bulbs   how many big shapes carry the canopy
+    //   gens    how many generations of smaller shapes come off each
+    //   spawn   how many children a shape throws
+    //   taper   how much smaller each generation is
+    //   reach   how far a child sits from its parent, in parent radii
+    //
+    // A shape's generation also chooses its plume: cell 0 is drawn dense and fine for the bulbs, cell 3
+    // sparse and coarse for the specks, with the leaf the same size in the world throughout.
     const coreAt = [];
-    for (const pa of paths) {
-      // `coreOn`: the deepest order that carries a plume. Kept to the first order the mass sits inboard of
-      // everything, on the one stretch of the system that has no leaves on it.
-      if (pa.depth > o.coreOn) continue;
-      const N = pa.pts.length;
-      // as many clusters as the twig is long, so a long branchlet wears a ROW of them and a short one wears
-      // one or two. `cores` is clusters per half-unit of twig.
-      const many = Math.max(1, Math.round(o.cores * pa.L / 0.5));
-      for (let c = 0; c < many; c++) {
-        // spread along the WHOLE twig, not bunched in its middle third. A row of clusters down the length of
-        // a branchlet is what makes the unit long and directional; crowded into the middle they are one blob
-        // again, and a crown of blobs has only two settings, sparse and solid.
-        const u = 0.1 + 0.85 * (c + 0.15 + 0.7 * r()) / many, i = Math.min(N - 2, Math.max(1, Math.round(u * (N - 1))));
-        const t = unit([pa.pts[i + 1][0] - pa.pts[i][0], pa.pts[i + 1][1] - pa.pts[i][1], pa.pts[i + 1][2] - pa.pts[i][2]]);
-        const away = unit([pa.pts[i][0] - mid[0], pa.pts[i][1] - mid[1] + 0.05, pa.pts[i][2] - mid[2]]);
-        // which of the four plumes this card wears. The sheet holds a dense bush, two thinner ones and a
-        // sparse spray; a card in a crowded part of the crown takes a full one and a card standing clear
-        // takes a thin one, with chance either way so neighbours differ. `prune` slides the whole crown along
-        // that scale. One plume cannot be pruned -- removing CARDS makes a crown patchy, gaps between solid
-        // lumps, where a thinning tree stays whole and lets light through.
-        const gx = o.prune * 3.4 + (0.52 - (pa.occ || 0)) * 1.5 + (r() - 0.5) * 1.6;
-        coreAt.push({ p: pa.pts[i], t, away, u, L: pa.L, tone: pa.tone, far: pa.far || 0, t0: pa.t0,
-          cell: Math.max(0, Math.min(3, Math.floor(gx))) });
+    if (seats.length) {
+      // the bulbs' seats, by furthest-point sampling, so they spread over the crown instead of clumping
+      // wherever the wood happens to be thickest
+      const NB = Math.max(1, Math.min(o.bulbs, seats.length));
+      const pick = [Math.floor(rv() * seats.length)];
+      while (pick.length < NB) {
+        let best = 0, bd = -1;
+        for (let i = 0; i < seats.length; i++) {
+          let dm = Infinity;
+          for (const j of pick) dm = Math.min(dm, H(seats[i].p[0] - seats[j].p[0], seats[i].p[1] - seats[j].p[1], seats[i].p[2] - seats[j].p[2]));
+          if (dm > bd) { bd = dm; best = i; }
+        }
+        pick.push(best);
+      }
+      // every seat joins its nearest bulb, and the bulb sits at their middle and spans their spread, so a
+      // bulb covers the foliage of the limb it belongs to rather than a sphere of fixed size
+      const sum = pick.map(() => [0, 0, 0, 0]);
+      for (const st of seats) {
+        let bi = 0, bd = Infinity;
+        for (let k = 0; k < pick.length; k++) {
+          const q = seats[pick[k]].p, dd = H(st.p[0] - q[0], st.p[1] - q[1], st.p[2] - q[2]);
+          if (dd < bd) { bd = dd; bi = k; }
+        }
+        st.bulb = bi;
+        for (let i = 0; i < 3; i++) sum[bi][i] += st.p[i];
+        sum[bi][3]++;
+      }
+      const hub = sum.map((q, k) => q[3] ? [q[0] / q[3], q[1] / q[3], q[2] / q[3]] : seats[pick[k]].p.slice());
+      const rad = hub.map(() => 0), cnt = hub.map(() => 0);
+      for (const st of seats) {
+        const h = hub[st.bulb];
+        rad[st.bulb] += H(st.p[0] - h[0], st.p[1] - h[1], st.p[2] - h[2]); cnt[st.bulb]++;
+      }
+      for (let k = 0; k < hub.length; k++) rad[k] = cnt[k] ? rad[k] / cnt[k] : o.len;
+
+      const grow2 = (p, size, gen, seat) => {
+        const away = unit([p[0] - mid[0], p[1] - mid[1] + 0.05, p[2] - mid[2]]);
+        coreAt.push({ p: p.slice(), t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
+          tone: 1, far: seat.far || 0, t0: 0 });
+        if (gen >= o.gens) return;
+        const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
+        for (let c = 0; c < n; c++) {
+          // thrown outward, with a wide jitter: a child that only goes straight out makes a starburst
+          const a = r() * Math.PI * 2, z = 0.15 + 0.85 * r();
+          const sp = Math.sqrt(1 - z * z), side = unit(cross3(away, Math.abs(away[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+          const up2 = cross3(away, side);
+          const dir = unit([0, 1, 2].map((i) => away[i] * z + (side[i] * Math.cos(a) + up2[i] * Math.sin(a)) * sp));
+          const step = size * o.reach * (0.7 + 0.6 * r());
+          grow2([p[0] + dir[0] * step, p[1] + dir[1] * step, p[2] + dir[2] * step], size * o.taper, gen + 1, seat);
+        }
+      };
+      for (let k = 0; k < hub.length; k++) {
+        const seat = seats[pick[k]];
+        grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat);
       }
     }
-    // A SPOON, not a sheet.
-    //
-    // The sub-plume in the references is a deep curved shell -- a spoon, or a flute -- and several of them
-    // nest into one plume. A flat card cannot be that at any size, and three faults that would not go away
-    // are all the same fault: a flat card has no silhouette edge-on, flat cards stack parallel so the ones
-    // behind pay for nothing, and a flat card has one normal so its shading has to be painted on. A shell
-    // has a silhouette from every angle, shells nest instead of stacking, and a shell's normal turns across
-    // its own surface, which is shading that is there rather than drawn.
-    //
-    //   `bow`    how deep the shell is, as a fraction of its size. 0 is the old flat card.
-    //   `dish`   0 a flute, curved across and straight along; 1 a spoon, curved both ways.
-    //   `facets` how many vertices across. The whole cost of this: 4 vertices become `facets` squared-ish.
-    const NU = Math.max(2, o.facets), NV = Math.max(2, Math.round(o.facets * 0.8));
-    const CV = NU * NV, CI = (NU - 1) * (NV - 1) * 6;
+
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //
     // The crowding term read the SEATS, and seats sit on the wood: they say how much branch is nearby, not
@@ -404,7 +435,7 @@
       // forces big cards and a small card forces a short reach -- which is exactly why the canopy had only
       // two settings, paltry and cloud, with nothing in between. It also meant no single atlas could match
       // every card, since a card on a third-order twig was a third the size of one on the first.
-      const sz = o.core * (0.78 + 0.5 * r());
+      const sz = (C.size !== undefined ? C.size : o.core) * (0.84 + 0.32 * r());
       const roll = r() * Math.PI * 2;
       const u0 = unit(cross3(C.t, C.away)), v0 = cross3(C.t, u0);
       const free = [0, 1, 2].map((i) => u0[i] * Math.cos(roll) + v0[i] * Math.sin(roll));
@@ -433,7 +464,12 @@
       // shifts the rng for every card behind it, so the render changes everywhere and the measurement says
       // nothing about what the cull itself cost. Culling 16% and culling 44% both moved the picture by about
       // the same amount, which is the signature of a shifted stream rather than of missing cards.
-      if (C.deep > o.hide) continue;
+      // ...but never a bulb. The cull asks how buried a card is, and a bulb sits at the middle of its own
+      // cascade with every one of its descendants around it, so it is by construction the most buried card
+      // in the tree. Left to the cull it would take out exactly the shapes that carry the canopy and leave
+      // the specks that were only meant to break their edge. The cull is for the generations that have a
+      // card in front of them; generation zero has nothing in front of it that is not its own.
+      if (C.cell > 0 && C.deep > o.hide) continue;
       const base = cv;
       // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
       // canopy and the back of the spoon faces out, which is the side anything outside the tree can see.

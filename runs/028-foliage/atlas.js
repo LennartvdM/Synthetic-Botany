@@ -35,7 +35,7 @@
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
   const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
-    broad: 0.34, sites: 13, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+    broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   // A LOBED leaf. The smooth blade was fine while a leaf was a few pixels of a cluster; at the size they are
@@ -152,7 +152,11 @@
   // leaves come out squashed; drawn tall by the same factor the card's own stretch undoes it exactly, and the
   // leaf is round again on a cluster that is wide. The clump centres are placed in an ellipse of that aspect
   // so they fill the cell after the squash rather than before it.
-  function plumeCell(x, ox, oy, d, rnd, wide) {
+  // `gen` is which generation of the cascade this cell is for. A shape of generation g is `taper`^g the
+  // size of a bulb, so for its leaves to be the same size in the WORLD they must be drawn 1/taper^g larger
+  // in the cell -- the smallest shapes carry the biggest leaves on the sheet. `taper` here must match the
+  // generator's.
+  function plumeCell(x, ox, oy, d, rnd, wide, gen) {
     const deep = TEX.deep, LEAF = TEX.leaf, CX = ox + 256, CY = oy + 256;
     const A = Math.max(0.15, wide || 1);
     x.save(); x.beginPath(); x.rect(ox, oy, 512, 512); x.clip();
@@ -177,8 +181,12 @@
     // a card made larger got a finer lattice -- the voids shrank with the leaf and the cluster came out solid
     // with a ragged rim, which is a plate again. Tied to the cell, the voids stay a fraction of the cluster
     // however big the cluster is, and each site simply holds more leaves.
-    const LEN = LEAF * 0.62;                       // one leaf
-    const SPREAD = Math.max(60, 250 - LEN * 1.9);
+    // one leaf, at this generation's scale -- but capped, because the cell is pre-squashed by `wide` and a
+    // leaf big enough to need more than the squashed height simply does not fit. The last generation's
+    // leaves come out a little smaller than the rest of the tree's as a result; they are specks and it does
+    // not show. Without the cap they were cut off square at the cell's top and bottom.
+    const LEN = Math.min(90 * A / 0.6, LEAF * 0.62 / Math.pow(TEX.taper, gen || 0));
+    const SPREAD = Math.max(50, 250 - LEN * 1.9 / A);
     const G = 2 * SPREAD / TEX.sites;
     const FILL = G * 0.72;
     const PER = Math.max(2, Math.min(26, Math.round(2 + 5 * Math.pow(FILL / LEN, 2))));
@@ -220,7 +228,7 @@
   function plumeAtlas() {
     const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
     const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide);
+    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide, i);
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 

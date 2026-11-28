@@ -128,6 +128,7 @@ function addShape(i) {
       // come out stretched by the difference, so a sweep that moves one moves the other
       const tex = Object.assign({}, (over && over.tex) || {});
       if (over && over.long !== undefined && tex.wide === undefined) tex.wide = over.long;
+      if (over && over.taper !== undefined && tex.taper === undefined) tex.taper = over.taper;
       Atlas.redraw(tex);
       // a rebuilt canopy that is never drawn is the old canopy: the screenshot would be the frame before it
       if (window.__ready) place();

@@ -6606,3 +6606,58 @@ What makes it work at 28 and not before is that the cluster is now a
 SHAPE -- ramified, holed, with an edge of its own -- rather than a
 patch of texture on a quad whose outline does the talking. At that
 point a canopy of two dozen of them is a composition and not a fog.
+
+---
+
+## The canopy as a cascade: bulbs, then specks (prediction, not yet seen on a tree)
+
+Reconstructing the crown from large crude shapes that ARE its body, with
+smaller shapes thrown outward from each to break the edge. The ramification
+moves out of the 512-pixel cell, where it only ever had room to be a fringe,
+and into space, where there is room for it.
+
+Placement no longer follows the branchlets one-for-one. Furthest-point
+sampling picks `bulbs` seats so they spread over the crown rather than
+clumping where the wood is thickest; every other seat joins its nearest
+bulb; the bulb sits at that group's middle and spans its mean spread, so it
+covers the foliage of the limb it belongs to instead of being a sphere of
+fixed size. From each, `grow2` throws `spawn` children into the outward
+hemisphere at `reach` parent-radii, each `taper` smaller, for `gens`
+generations.
+
+A shape's generation chooses its plume cell: 0 dense and fine for the bulbs,
+3 sparse and coarse for the specks. The leaf is drawn larger in the later
+cells by exactly the factor the card is smaller, so a leaf is the same size
+in the world on a bulb and on a speck. That is the point of the whole
+arrangement -- the shapes vary in size by a factor of six and the foliage
+does not.
+
+Predictions, written before the first tree:
+
+- The silhouette will come from the bulbs and the break-up from the specks,
+  which is the first time those two jobs have been done by different objects
+  rather than by one population tuned to a compromise.
+- The card count rises (6 bulbs, spawn 3, gens 3 is 240) but the *mid-sized*
+  population, the one that read as a fog, is gone: the distribution is a few
+  big, some middling, many tiny.
+- `gens` 3 may be one too many. 27 specks per bulb at 0.195 of its size is
+  likely a sprinkle too fine to see and a bill to pay.
+
+Two faults found and fixed before the tree was rendered:
+
+- The plume cell is pre-squashed by `wide`, and the later generations' leaves
+  are drawn up to five times larger. Nothing accounted for the squash in the
+  fit, so the last cell's leaves were cut off square at its top and bottom.
+  The leaf scale is now capped at what the squashed height can hold; the
+  smallest specks' leaves come out a little under size as a result, and they
+  are specks, so it does not show.
+- The burial cull would have eaten the bulbs. A bulb sits at the middle of
+  its own cascade with every descendant around it, so it is by construction
+  the most buried card in the tree -- the cull would have removed exactly the
+  shapes meant to carry the canopy and kept the ones meant only to break
+  their edge. Generation zero is now exempt.
+
+The second of those is the recurring shape of this whole run: a measure that
+was right for one population is wrong the moment the population stops being
+uniform. Burial as a proxy for redundancy assumed every card was
+interchangeable with its neighbours. It is not any more.

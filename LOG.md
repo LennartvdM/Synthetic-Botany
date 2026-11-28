@@ -7313,3 +7313,41 @@ something else now. The pictures carried this sweep.
 
 Settled: bulbs 12, bulb 3.2, fan 1. 91 cards, a wide dome with the limbs
 reading through it.
+
+---
+
+## Grain: an experiment that argued against its own hypothesis
+
+Prediction: with a shape's radius set by the distance to its nearest
+neighbour, adding shapes should shrink each by the same factor, so coverage
+and silhouette hold and only the grain changes. If instead the crown grows
+or shrinks with the count, size and density are still coupled.
+
+Wrong, and in the direction that matters. The crown SHRINKS as shapes
+multiply -- across +118% at 6 shapes, +85% at 12, +72% at 18 -- so they are
+still coupled, now inversely. A finer grain is also a smaller canopy, and
+`bulb` has been quietly doing double duty as dilation radius and as the
+compensation for that.
+
+Two corrections of my own making along the way, both from reading a number
+without checking what it counted:
+
+- 24, 36 and 48 bulbs gave identical figures and I called it a bug, on the
+  reasoning that a plateau wobbles. It is the documented clamp: NB is
+  min(bulbs, seats.length) and there are only 22 seats. I had read `twigs`
+  -- 139 grown branchlet PATHS, several per seat -- as the seat count.
+- The ceiling is therefore the seat count, and `every` lifts it: 0.03 gives
+  24, 0.02 gives 27, 0.014 gives 43.
+
+And the finding worth keeping: a finer grain looks WORSE. At 27 and 43
+shapes the dome breaks into scattered wisps. The shapes are flat shells,
+not spheres, so as they shrink their projected coverage falls faster than
+the spacing between them closes; the union stops being a surface and
+becomes confetti. The rule wants to be coarse. Twelve shapes at 91 cards
+stands, now because an alternative was built and looked at rather than
+because it was where I stopped.
+
+(One reading needs discounting: `every` 0.03 reports +139% across, which is
+a single shape on a far limb dragging the maximum. A max over shapes is not
+a description of a canopy's width, which is the third time in this run a
+measure has answered a question nobody asked.)

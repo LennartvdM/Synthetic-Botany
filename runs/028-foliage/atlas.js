@@ -34,7 +34,7 @@
   // only thing it can do.
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
-  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
+  const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, sheet: 2, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 40,
     broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.4, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
@@ -241,9 +241,14 @@
   }
 
   function plumeAtlas() {
-    const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d');
+    // Four cells, drawn in their own 512 coordinates through a scale, so the sheet's resolution is one
+    // number and nothing inside the cell has to know about it. The cards are large now -- a bulb spans a
+    // good fraction of the crown -- and at one texel per cell-pixel the leaf edges came out as visible
+    // staircases up close. The composition is unchanged; there is simply more of it per leaf.
+    const Z = TEX.sheet;
+    const c = document.createElement('canvas'); c.width = c.height = 1024 * Z; const x = c.getContext('2d');
     const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-    for (let i = 0; i < 4; i++) plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide, i);
+    for (let i = 0; i < 4; i++) { x.save(); x.scale(Z, Z); plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide, i); x.restore(); }
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 

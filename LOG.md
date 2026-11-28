@@ -6801,3 +6801,28 @@ four rounds. One kind of foliage, as asked.
 What is still wrong: the shapes come out strongly horizontal and nearly
 parallel, which is the waste of faces already complained about. `cant` is
 the lever and is being swept now.
+
+---
+
+## Resolution per card, now that cards are large
+
+Held across seeds 1, 2, 4 and 7: 31, 33, 37 and 37 cards, every crown full
+and each with its own shape. The 37-card canopy is not a property of seed 4.
+
+Close up, though, the leaf edges are visible staircases. This is the bill
+for few-and-large: a cell is 512 pixels and a bulb now spans a good fraction
+of the crown, so a texel is large on screen in a way it never was when the
+same sheet was feeding seven hundred small cards. The composition was never
+the problem.
+
+The sheet now takes a `sheet` multiplier and each cell draws in its own 512
+coordinates through a scale, so the resolution is one number and nothing
+inside the cell knows about it. At 2 the atlas is 2048 and the drawing is
+untouched -- same cluster, same voids, same silhouette, twice the pixels per
+leaf.
+
+Worth noting for later: the inner cards read as a grey mass in the middle of
+every crown. With 37 big shapes instead of 700 small ones, a buried card is
+large and plainly visible, so the burial tint that was invisible before is
+now the most conspicuous thing in the canopy. Another measure that was right
+for a population that no longer exists.

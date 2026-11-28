@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.75, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 4, bulbs: 6, bulb: 3.2, gens: 1, spawn: 6, taper: 0.8, reach: 0.6, flare: 1.15, round: 0.95, seek0: 0.2, bow0: 0.25, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 5, facets0: 14, ribs: 5, lobe: 0.35, wob: 0.18, scallop: 0.12, bulbs: 6, bulb: 3.2, gens: 1, spawn: 6, taper: 0.8, reach: 0.6, flare: 1.15, round: 0.95, seek0: 0.2, bow0: 0.25, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -358,7 +358,7 @@
         const f = gen / Math.max(1, o.gens);
         coreAt.push({ p: p.slice(), t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
           asp: o.round + (o.long - o.round) * f, sk: o.seek0 + (o.seek - o.seek0) * f,
-          bw: o.bow0 + (o.bow - o.bow0) * f,
+          bw: o.bow0 + (o.bow - o.bow0) * f, f,
           tone: 1, far: seat.far || 0, t0: 0 });
         if (gen >= o.gens) return;
         const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
@@ -390,8 +390,13 @@
     //   `bow`    how deep the shell is, as a fraction of its size. 0 is the old flat card.
     //   `dish`   0 a flute, curved across and straight along; 1 a spoon, curved both ways.
     //   `facets` how many vertices across. The whole cost of this: 4 vertices become `facets` squared-ish.
-    const NU = Math.max(2, o.facets), NV = Math.max(2, Math.round(o.facets * 0.8));
-    const CV = NU * NV, CI = (NU - 1) * (NV - 1) * 6;
+    // Allocation is sized for the BIGGEST shell any card can ask for, because a bulb and a speck no longer
+    // carry the same mesh. A bulb is the thing being looked at and can afford vertices; a speck is a few
+    // leaves at the edge of the crown and cannot justify them. `facets0` is the bulb's, `facets` the
+    // speck's, and the generations run between.
+    const MU = Math.max(2, Math.round(Math.max(o.facets0, o.facets)));
+    const MV = Math.max(2, Math.round(Math.max(o.facets0, o.facets) * 0.8));
+    const CV = MU * MV, CI = (MU - 1) * (MV - 1) * 6;
 
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //
@@ -524,15 +529,36 @@
       // volume and wants a shallow shell, so the depth eases from `bow0` to `bow` outward like the rest.
       const bw = C.bw !== undefined ? C.bw : o.bow;
       const deep = bw * tall * (0.72 + 0.56 * r());
+      // A LUMPY SHELL, not a bent wedge. The patch was four by three vertices bowed once, which is a wedge
+      // however it is turned, and at the size the cascade now uses a bulb is big enough on screen that
+      // being a wedge is all anyone sees. Three rules, all of them functions of where you are on the patch
+      // so nothing is placed:
+      //
+      //   `ribs`     how many ridges run out from the middle, as a cosine in the angle. Zero at the centre
+      //              and zero at the rim, strongest halfway out, so the shell gains a set of radiating
+      //              swells and the hollows between them without its edge or its middle moving.
+      //   `lobe`     how deep those ridges are, against the shell's own depth.
+      //   `wob`      a slow sway across the whole patch, at a phase drawn per card, so no two shells agree.
+      //   `scallop`  the rim pushed in and out on the same angular count, which makes the OUTLINE lobed in
+      //              geometry rather than only in the alpha. A shell with a scalloped rim keeps a broken
+      //              silhouette when it turns edge-on, where an alpha cutout has none to keep.
+      const NU = Math.max(2, Math.round(o.facets0 + (o.facets - o.facets0) * C.f));
+      const NV = Math.max(2, Math.round(NU * 0.8));
+      const ph1 = r() * Math.PI * 2, ph2 = r() * Math.PI * 2, ph3 = r() * Math.PI * 2;
       const grid = [];
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;
+        const rr = Math.min(1, H(su, sv, 0)), th = Math.atan2(sv, su);
         // zero at the rim, deepest in the middle. Across always; along only as far as `dish` asks, so at 0
         // it is a trough that can lie down a twig and at 1 a bowl.
-        const d = deep * (1 - sv * sv) * (1 - o.dish * su * su);
-        grid.push([C.p[0] + lift[0] + across[0] * wide * su + upc[0] * tall * sv + out[0] * (sz * 0.1 + d),
-                   C.p[1] + lift[1] + across[1] * wide * su + upc[1] * tall * sv + out[1] * (sz * 0.1 + d),
-                   C.p[2] + lift[2] + across[2] * wide * su + upc[2] * tall * sv + out[2] * (sz * 0.1 + d)]);
+        const dome = (1 - sv * sv) * (1 - o.dish * su * su);
+        const rib = Math.cos(o.ribs * th + ph1) * rr * (1 - rr) * 4;
+        const wob = Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3);
+        const d = deep * (dome + o.lobe * rib + o.wob * wob);
+        const g = 1 + o.scallop * Math.cos(o.ribs * th + ph1);
+        grid.push([C.p[0] + lift[0] + across[0] * wide * su * g + upc[0] * tall * sv * g + out[0] * (sz * 0.1 + d),
+                   C.p[1] + lift[1] + across[1] * wide * su * g + upc[1] * tall * sv * g + out[1] * (sz * 0.1 + d),
+                   C.p[2] + lift[2] + across[2] * wide * su * g + upc[2] * tall * sv * g + out[2] * (sz * 0.1 + d)]);
       }
       const at2 = (iu, iv) => grid[Math.max(0, Math.min(NU - 1, iu)) * NV + Math.max(0, Math.min(NV - 1, iv))];
       // THE TEXTURE IS LAID BY ARC LENGTH, not by the patch's parameter. A curved patch covers more surface

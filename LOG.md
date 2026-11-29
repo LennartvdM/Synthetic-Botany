@@ -7351,3 +7351,35 @@ because it was where I stopped.
 a single shape on a far limb dragging the maximum. A max over shapes is not
 a description of a canopy's width, which is the third time in this run a
 measure has answered a question nobody asked.)
+
+---
+
+## Bigger shapes without a bigger tree
+
+"Bulbs too small." Raising `bulb` alone works and costs the envelope: 3.2
+reads +85% across and +37% up, 5.2 reads +159% and +65%, well past the half
+again that was asked for two rounds earlier. Two instructions that look
+opposed, and they are not -- one is about the SIZE of a shape, the other
+about how far the canopy REACHES, and those had been one quantity because
+`bulb` was the only dial that moved either.
+
+They separate cleanly:
+
+    bulb 5.2, free                 across +159%  up +65%
+    bulb 5.2, fan .8               across +124%  up +65%
+    bulb 5.2, fan .7, flare .7     across  +62%  up +40%
+    bulb 6.5, fan .7, flare .65    across  +80%  up +49%
+    bulb 5.2, fan .6, flare .6     across  +28%  up +28%
+
+`bulb` says how big each shape is; `flare` and `fan` say how far out it
+sits. Raise one, lower the others, and the same crown is filled by larger
+masses -- bigger lobes, not a bigger tree. Adopted bulb 5.2 with flare and
+fan at 0.7: shapes 63% larger than before, envelope back inside what the
+branch rule asks for, 88 cards.
+
+The pattern is the same one that has run through this whole stretch, and it
+is worth naming once more: nearly every complaint turned out to be two
+quantities welded into one dial. Vertical and horizontal fit, welded by
+card size. Grain and canopy extent, welded by the sizing rule. Now shape
+size and canopy reach. Each time the fix was to find the second dial rather
+than to find a better value for the first.

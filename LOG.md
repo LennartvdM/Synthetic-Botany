@@ -7383,3 +7383,43 @@ quantities welded into one dial. Vertical and horizontal fit, welded by
 card size. Grain and canopy extent, welded by the sizing rule. Now shape
 size and canopy reach. Each time the fix was to find the second dial rather
 than to find a better value for the first.
+
+---
+
+## A big shape has to be a cluster, not a bigger shell
+
+"Bulbs too small" has a floor that is not a dial. Raising `bulb` from 3.2 to
+5.2 makes the shapes bigger and makes them read as PLATES: at that size a
+card is large enough on screen to be seen as the sheet it is, on three of
+four seeds. This is the parallel-layers complaint from much earlier in the
+run, returning at a larger scale.
+
+Deepening the shell does not rescue it. `bow0` 0.25 to 0.5 helps a little
+and past 0.5 the depth exceeds the card's half-extent and the patch folds
+into spikes -- the same tube failure recorded when a card was made short
+across its bowed axis, arriving now from the other direction. 0.5 is the
+ceiling.
+
+What works is making a bulb a CLUSTER of sub-shells rather than one large
+shell. Two generations at the same overall size reads as a solid mass where
+the single shell reads as a plate, because several small curved surfaces at
+different angles present a silhouette and an internal shading gradient
+wherever you stand, and one large one presents a flat face or an edge.
+
+The price, measured:
+
+    one shell per bulb              93 cards   plates
+    two generations, spawn 5        262 cards  solid, soft
+    two generations, spawn 3        117 cards  solid
+    two generations, spawn 2         62 cards  thin again
+
+Adopted: gens 2, spawn 3, taper 0.6, bow0 0.5. 117 cards, +62% across,
++66% up.
+
+The result worth keeping is not the setting. It is that the deep nested
+flutes in the references are not a stylistic choice: they are what a large
+leaf mass must be if it is built from shells. A single shell cannot be both
+large and solid, and curving it harder to compensate folds it into spikes
+rather than filling it. That also retires a hypothesis that has been open
+since the research round -- whether the flutes could be cheated. They
+cannot, and the reason is geometric rather than aesthetic.

@@ -7423,3 +7423,28 @@ large and solid, and curving it harder to compensate folds it into spikes
 rather than filling it. That also retires a hypothesis that has been open
 since the research round -- whether the flutes could be cheated. They
 cannot, and the reason is geometric rather than aesthetic.
+
+CORRECTION to the entry above: spawn 3 at 117 cards does NOT read as solid.
+
+I adopted it on the strength of reading one panel as solid, and that panel
+was the 262-card version, not the 117. At 117 the same structure is
+confetti: the sub-shells at taper 0.6 are too small to merge, so they
+scatter into shards instead of filling. Six corrections -- shallower shells,
+less tilt, a squarer aspect, more sky-seek, a harder cull -- changed nothing,
+because the fault is the size of the pieces and not the angle of them.
+
+Put side by side on the worst seed at full resolution:
+
+    A  one shell, bulb 3.2    94 cards   flat sheets
+    B  one shell, bulb 4.2    95 cards   flat sheets, bigger
+    C  cluster, spawn 5      262 cards   reads as foliage
+
+The trade is blunt and worth stating as a fact about this approach rather
+than a tuning problem: a canopy of big masses built from shells costs about
+260 cards. Below that the shells are either large enough to read as the
+sheets they are, or small enough to scatter. There is no cheap middle, and
+three attempts to find one -- bigger shells, deeper shells, fewer sub-shells
+-- each failed in a different way.
+
+Adopted C. The count is nearly three times what the brief has preferred
+throughout, and it is the only one of the three that looks like a plant.

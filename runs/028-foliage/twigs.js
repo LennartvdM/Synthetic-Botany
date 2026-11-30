@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, root: 1, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -342,15 +342,7 @@
       for (const st of seats) for (let i = 0; i < 3; i++) ctr[i] += st.p[i] / seats.length;
       let crownR = 1e-6;
       for (const st of seats) crownR = Math.max(crownR, H(st.p[0] - ctr[0], st.p[1] - ctr[1], st.p[2] - ctr[2]));
-      // `grand`: the whole canopy scaled against the wood, about a point on the crown's own axis. `root` says
-      // where on it: 0 the middle of the crown, 1 its base, where the limbs leave the trunk. Only the hubs
-      // are moved. A flute's size is read off the distance between neighbouring hubs and its place off its
-      // hub, so sizes, spacings and overlaps all follow by the same factor and the canopy that comes out is
-      // the same canopy, larger -- the structure is not re-tuned, it is kept.
-      let ylo = Infinity; for (const st of seats) ylo = Math.min(ylo, st.p[1]);
-      const anc = [ctr[0], ctr[1] + (ylo - ctr[1]) * o.root, ctr[2]];
-      const hub = pick.map((i) => [0, 1, 2].map((j) => ctr[j] + (seats[i].p[j] - ctr[j]) * o.flare))
-        .map((h) => [0, 1, 2].map((j) => anc[j] + (h[j] - anc[j]) * o.grand));
+      const hub = pick.map((i) => [0, 1, 2].map((j) => ctr[j] + (seats[i].p[j] - ctr[j]) * o.flare));
       // SIZED FROM ITS OWN NEIGHBOURHOOD, so the canopy dilates the BRANCHES rather than filling a sphere.
       //
       // crownR / sqrt(N) is a global number: it asks how big a shape must be to tile a crown of that radius
@@ -424,6 +416,27 @@
     const MU = Math.max(2, Math.round(Math.max(o.facets0, o.facets)));
     const MV = Math.max(2, Math.round(Math.max(o.facets0, o.facets) * 0.8));
     const CV = MU * MV, CI = (MU - 1) * (MV - 1) * 6;
+
+    // `grand`: the finished canopy made larger or smaller WITHOUT MOVING IT. Every drawn shell's place is
+    // scaled from the canopy's own centre of gravity and its size by the same factor, and its facing is left
+    // alone, so what comes out is the same canopy at another size, hanging where it hung.
+    //
+    // The first version scaled the hubs from a point low in the crown, and the canopy went up as it grew: a
+    // cloud over a tree. Anchoring at the crown's middle would not have held it either, because a shell rides
+    // above its seat by `perk` of its OWN size, so larger shells sit higher whatever the hubs do. The centre
+    // has to be taken from where the shells actually are, lift included, and the scaling done after the
+    // cascade rather than before it.
+    //
+    // It is a LINEAR factor. Twice the canopy to the eye is twice its area, which is the square root of two.
+    const cog = [0, 0, 0];
+    { let n = 0;
+      for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+        cog[0] += C.p[0]; cog[1] += C.p[1] + o.perk * C.size; cog[2] += C.p[2]; n++; }
+      if (n) for (let i = 0; i < 3; i++) cog[i] /= n;
+      if (n && o.grand !== 1) for (const C of coreAt) {
+        for (let i = 0; i < 3; i++) C.p[i] = cog[i] + (C.p[i] - cog[i]) * o.grand;
+        C.size *= o.grand; C.L *= o.grand;
+      } }
 
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //
@@ -761,6 +774,10 @@
       north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },
       twigs: paths.length, sprigs: made, cores: cm, raw: coreAt.length, nb: nbUsed,
+      cog: (() => { let y = 0, n = 0, lo = Infinity;
+        for (const st of seats) lo = Math.min(lo, st.p[1]);
+        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue; y += C.p[1] + o.perk * C.size; n++; }
+        return n ? y / n - lo : 0; })(),
       // HOW FAR THE BRANCHLETS REACH PAST THE WOOD THEY GROW ON, as a fraction. The seats sit on the main
       // branches, so the furthest seat is the main branches' own reach; the furthest point of any branchlet
       // is the whole wooden silhouette. Measured across the trunk's axis, because the complaint is about

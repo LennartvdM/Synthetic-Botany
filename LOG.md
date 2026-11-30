@@ -7557,3 +7557,31 @@ undersides of the flutes do not go dark the way the reference's do. And the
 overshoot is back up, +61% to +95% across and +46% to +121% up, because
 `bulb` now sizes a thing that is not drawn and the envelope was tuned when
 it was.
+
+---
+
+## "Twice as large", done wrongly and then properly
+
+Asked for foliage twice as large against the trunk and branches, with the
+structure, distribution and tone kept. Two errors in the first attempt, both
+mine and both pointed out from one picture.
+
+It came out four times, not two. I doubled the canopy's LINEAR size. What is
+seen is area, and twice as large to the eye is the square root of two.
+
+It also moved. `grand` scaled the hub positions from a point on the crown's
+axis -- its base, or its middle, or between -- and the canopy rose as it
+grew, until it was a cloud hanging over a tree. No choice of that point
+would have held it: a shell rides above its seat by `perk` of its own size,
+so larger shells sit higher whatever is done to the hubs. The comparison I
+sent was also framed per panel by a camera that fits itself to the subject,
+so the trunk shrank in each one and the size could only be read against it.
+
+Rewritten as an exact similarity of the FINISHED canopy: after the cascade,
+every drawn shell's place is scaled from the canopy's own centre of gravity
+-- lift included -- and its size by the same factor, facing untouched. The
+centre of gravity is unchanged by construction, and the generator reports
+its height so that can be read off rather than believed. `root` is gone.
+
+Comparisons from here are composed at a common scale, each frame normalised
+on the trunk's own root spread and aligned at its foot.

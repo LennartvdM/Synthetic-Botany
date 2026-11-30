@@ -7770,3 +7770,43 @@ each centred on 1, and a shell that is high, exposed, lit along its top and
 on a crest takes all five at their bright end together. `cap` puts a
 ceiling on the product with a knee at four fifths of it, so nothing below
 that moves. Off by default until it has been swept.
+
+---
+
+## Seen from the ground: spokes, and a ceiling that was the wrong tool
+
+Every judgement of this tree so far has been made from one raised
+three-quarter view. Added the views it will actually be seen from -- eye
+level, low and looking up, and two turned -- and two things changed.
+
+The limbs. From above they read as a scaffold. From eye level and below they
+are a dozen long straight spokes fanning from one place, umbrella ribs:
+every cluster had been given a limb of its own all the way back to the
+trunk, so they run side by side, cross, and none is stout because none
+carries more than one cluster. A tree forks. Rewritten so that clusters
+rooting near one another and setting off the same way are gathered, and a
+gathering gets one bough out to a fork and a branch from the fork to each,
+with thickness by the pipe rule -- a parent's cross-section the sum of its
+children's. Which is also where stoutness comes from.
+
+What the low view showed that the raised one had been hiding, to the good:
+the flutes' undersides go properly dark against lit tops. The crown has
+depth from the ground. It only ever looked flat from above.
+
+The ceiling. `cap` was put on the baked tint to stop one flute a tree
+blowing out to white. Swept on the worst seed:
+
+                    clipped   mean    sd
+    no ceiling       1.69%   160.1   34.0
+    cap 1.35         1.36%   150.0   28.1
+    cap 1.2          1.28%   145.8   27.0
+    cap 1.05         1.18%   140.5   25.9
+
+At its hardest it takes a third of a point off the clipping and twenty
+levels off the mean and a quarter off the spread. It taxes the whole canopy
+and does not touch the fault, so the fault is not the tint. A flute does not
+go pure white with no leaf in it from a tint of 1.6; it does from a
+highlight. The shells were given gloss on purpose, and since `dome` every
+point of a flute shares the crown's normal, so a whole flute meets the
+highlight at once where a streak used to rake across it. `cap` is removed,
+and roughness is being swept instead.

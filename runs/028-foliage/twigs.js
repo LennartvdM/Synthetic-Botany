@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, cap: 0, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, share: 4, forkAt: 0.55, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -531,12 +531,6 @@
     const nC = coreAt.length, cp = new Float32Array(nC * CV * 3), cn = new Float32Array(nC * CV * 3), cuv = new Float32Array(nC * CV * 2), cc = new Float32Array(nC * CV * 3), ct = new Float32Array(nC * CV * 3), cidx = new Uint32Array(nC * CI);
     const cb = new Float32Array(nC * CV), cvp = new Float32Array(nC * CV * 3), cax = new Float32Array(nC * CV * 3);
     let cv = 0, ci = 0, cm = 0;
-    // `cap`: a ceiling on the baked tint. Five terms multiply into it and each is centred on 1, so a shell that
-    // is high, exposed, lit along its top and on a crest takes all five at their bright end at once -- and if
-    // it also faces the sun it renders as a white patch with no leaf in it. Everything below four fifths of
-    // the cap is left exactly as it was; above that it eases toward the cap and never passes it. A blown
-    // patch is a defect and not a tone, so this takes nothing from the contrast below it.
-    const knee = (t) => { if (!(o.cap > 0)) return t; const k0 = 0.8 * o.cap; return t <= k0 ? t : k0 + (o.cap - k0) * (1 - Math.exp(-(t - k0) / (o.cap - k0))); };
     // THE CANOPY'S OWN NORMAL. `dome` pulls each shell's shading normal off its own surface and onto the
     // direction out of the crown, taken from a point under the middle of the foliage so that it opens upward
     // and outward the way a dome's does.
@@ -720,8 +714,8 @@
           // into the cluster, and painted it can only ever point where the CARD points -- which is wherever
           // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
           // points down for every shell in the tree, which is the only direction down ever is.
-          ct[k * 3 + i] = knee((C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
-            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk);
+          ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
+            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk;
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
@@ -811,41 +805,85 @@
           out.push([a[0] * w0 + c[0] * w1 + b[0] * w2, a[1] * w0 + c[1] * w1 + b[1] * w2, a[2] * w0 + c[2] * w1 + b[2] * w2]); }
         return out; };
       const mid2 = (C) => [C.p[0], C.p[1] + o.perk * C.size, C.p[2]];   // where a flute actually rides
+      // LIMBS THAT SHARE. Given a limb each, a dozen clusters make a dozen long straight spokes fanning from
+      // one place: umbrella ribs, which is what the eye-level view showed and the raised one had hidden. A
+      // tree does not do that. A few boughs leave the trunk and FORK on the way out, and the wood below a
+      // fork is the wood of everything beyond it -- which is also where stoutness comes from: a limb that
+      // feeds three clusters is as thick as three.
+      //
+      // So each cluster first finds where it would root and where it is going, as before; then clusters that
+      // root near one another and set off the same way are gathered, and a gathering gets ONE bough out to a
+      // fork partway, and a branch from the fork to each. Thickness by the pipe rule: a parent's
+      // cross-section is the sum of its children's.
+      const ends = [];
       for (const G of coreAt) {
         if (G.cell !== 0 || !G.seat) continue;
         const kids = coreAt.filter((C) => C.hub === G.hub && C.cell > 0 && C.drawn);
         if (!kids.length) continue;
-        // the underside of the middle of the flutes it carries
         const e = [0, 0, 0]; let ms = 0;
         for (const C of kids) { const q = mid2(C); for (let i = 0; i < 3; i++) e[i] += q[i] / kids.length; ms += C.size / kids.length; }
         e[1] -= 0.22 * ms;
-        const st = G.seat.s, sp0 = G.seat.p;
-        const want = Math.max(0.02, Math.min(0.075, 0.022 + 0.034 * H(e[0] - sp0[0], e[1] - sp0[1], e[2] - sp0[2]))) * o.bough;
-        let k0 = G.seat.k; while (k0 > st.root + 1 && st.rho[k0] < want) k0--;
-        const a = [st.X[k0 * 3], st.X[k0 * 3 + 1], st.X[k0 * 3 + 2]];
-        const d0 = unit([st.X[k0 * 3] - st.X[k0 * 3 - 3], st.X[k0 * 3 + 1] - st.X[k0 * 3 - 2], st.X[k0 * 3 + 2] - st.X[k0 * 3 - 1]]);
+        const st = G.seat.s, sp0 = G.seat.p, reach0 = H(e[0] - sp0[0], e[1] - sp0[1], e[2] - sp0[2]);
+        const rt = Math.max(0.016, Math.min(0.05, 0.016 + 0.024 * reach0)) * o.bough;   // its own thickness, alone
+        ends.push({ e, kids, st, k: G.seat.k, rt });
+      }
+      const rootOf = (E, want) => { let k0 = E.k; while (k0 > E.st.root + 1 && E.st.rho[k0] < want) k0--;
+        const X = E.st.X; return { a: [X[k0 * 3], X[k0 * 3 + 1], X[k0 * 3 + 2]], rho: E.st.rho[k0],
+          d: unit([X[k0 * 3] - X[k0 * 3 - 3], X[k0 * 3 + 1] - X[k0 * 3 - 2], X[k0 * 3 + 2] - X[k0 * 3 - 1]]) }; };
+      for (const E of ends) { E.r = rootOf(E, E.rt); E.dir = unit([E.e[0] - E.r.a[0], E.e[1] - E.r.a[1], E.e[2] - E.r.a[2]]); }
+      // gather: taken in order round the tree, an end joins the gathering before it if it roots close by and
+      // heads within about forty degrees of the way that gathering is going
+      ends.sort((x, y) => Math.atan2(x.e[2] - cog[2], x.e[0] - cog[0]) - Math.atan2(y.e[2] - cog[2], y.e[0] - cog[0]));
+      const groups = [];
+      for (const E of ends) {
+        const g = groups[groups.length - 1];
+        if (g && g.m.length < o.share) {
+          const md = unit(g.m.reduce((v, x) => [v[0] + x.dir[0], v[1] + x.dir[1], v[2] + x.dir[2]], [0, 0, 0]));
+          const near = H(E.r.a[0] - g.m[0].r.a[0], E.r.a[1] - g.m[0].r.a[1], E.r.a[2] - g.m[0].r.a[2]) < 0.3;
+          if (near && md[0] * E.dir[0] + md[1] * E.dir[1] + md[2] * E.dir[2] > 0.76) { g.m.push(E); continue; }
+        }
+        groups.push({ m: [E] });
+      }
+      const limb = (a, d0, e, r0, r1, sway, sides, c0, c1) => {
         const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]);
-        if (L < 0.05) continue;
-        const r0 = Math.min(want, st.rho[k0] * 0.9);
+        if (L < 0.04) return [a, a, e];
         const c = [a[0] + d0[0] * L * 0.42, a[1] + d0[1] * L * 0.42 + L * 0.1, a[2] + d0[2] * L * 0.42];
         const pts = bez(a, c, e, 10);
         // not quite straight: two slow sways across it, nothing at either end
         const ax = unit([e[0] - a[0], e[1] - a[1], e[2] - a[2]]), s1 = unit(cross3(ax, Math.abs(ax[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), s2 = cross3(ax, s1);
-        const f1 = rb() * 6.283, f2 = rb() * 6.283, amp = 0.045 * L;
+        const f1 = rb() * 6.283, f2 = rb() * 6.283, amp = sway * L;
         for (let i = 1; i < pts.length - 1; i++) { const t = i / (pts.length - 1), env = Math.sin(Math.PI * t);
           const w1 = Math.sin(t * 7.1 + f1) * amp * env, w2 = Math.sin(t * 4.3 + f2) * amp * env;
           for (let j = 0; j < 3; j++) pts[i][j] += s1[j] * w1 + s2[j] * w2; }
-        tube(pts, (u) => r0 * (1 - 0.55 * u), 7, 1.0, 0.9);
-        // a short fork to the nearest few flutes, from a little before the end
-        const i0 = pts.length - 3, S = pts[i0], rs = r0 * (1 - 0.55 * i0 / (pts.length - 1));
-        const near = kids.map((C) => ({ q: mid2(C), s: C.size })).sort((x, y) => H(x.q[0] - S[0], x.q[1] - S[1], x.q[2] - S[2]) - H(y.q[0] - S[0], y.q[1] - S[1], y.q[2] - S[2])).slice(0, 3);
+        tube(pts, (u) => r0 + (r1 - r0) * u, sides, c0, c1);
+        return pts;
+      };
+      const tip = (E, pts, r) => {   // a short fork to the nearest few flutes, so the limb does not end in a stump
+        const S = pts[pts.length - 3], ax = unit([pts[pts.length - 1][0] - S[0], pts[pts.length - 1][1] - S[1], pts[pts.length - 1][2] - S[2]]);
+        const near = E.kids.map((C) => ({ q: mid2(C), s: C.size })).sort((x, y) => H(x.q[0] - S[0], x.q[1] - S[1], x.q[2] - S[2]) - H(y.q[0] - S[0], y.q[1] - S[1], y.q[2] - S[2])).slice(0, 3);
         for (const N2 of near) {
-          const E = [N2.q[0], N2.q[1] - 0.15 * N2.s, N2.q[2]], l2 = H(E[0] - S[0], E[1] - S[1], E[2] - S[2]);
+          const T3 = [N2.q[0], N2.q[1] - 0.15 * N2.s, N2.q[2]], l2 = H(T3[0] - S[0], T3[1] - S[1], T3[2] - S[2]);
           if (l2 < 0.04) continue;
           const c2 = [S[0] + ax[0] * l2 * 0.3, S[1] + ax[1] * l2 * 0.3 + l2 * 0.08, S[2] + ax[2] * l2 * 0.3];
-          tube(bez(S, c2, E, 5), (u) => rs * 0.62 * (1 - 0.6 * u), 5, 0.92, 0.85);
+          tube(bez(S, c2, T3, 5), (u) => r * 0.7 * (1 - 0.55 * u), 5, 0.92, 0.85);
         }
+      };
+      for (const g of groups) {
+        if (g.m.length === 1) { const E = g.m[0], r0 = Math.min(E.rt, E.r.rho * 0.9);
+          tip(E, limb(E.r.a, E.r.d, E.e, r0, r0 * 0.5, 0.05, 7, 1.0, 0.9), r0 * 0.5); continue; }
+        // the bough: as thick as all it feeds, rooted where the tree can bear that
+        const rm = Math.min(0.11, Math.sqrt(g.m.reduce((v, x) => v + x.rt * x.rt, 0)));
+        const lead = g.m.reduce((b, x) => (x.r.rho > b.r.rho ? x : b), g.m[0]), R = rootOf(lead, rm);
+        const mean = [0, 0, 0]; for (const x of g.m) for (let i = 0; i < 3; i++) mean[i] += x.e[i] / g.m.length;
+        // the fork: a little over halfway, and lifted, since a bough rises before it spreads
+        const F = [R.a[0] + (mean[0] - R.a[0]) * o.forkAt, R.a[1] + (mean[1] - R.a[1]) * o.forkAt + 0.04, R.a[2] + (mean[2] - R.a[2]) * o.forkAt];
+        const r0 = Math.min(rm, R.rho * 0.92), rf = Math.max(r0 * 0.62, Math.max(...g.m.map((x) => x.rt)));
+        const main = limb(R.a, R.d, F, r0, rf, 0.07, 8, 1.0, 0.95);
+        const mt = unit([main[main.length - 1][0] - main[main.length - 3][0], main[main.length - 1][1] - main[main.length - 3][1], main[main.length - 1][2] - main[main.length - 3][2]]);
+        for (const E of g.m) { const r1 = Math.min(E.rt, rf * 0.8);
+          tip(E, limb(F, mt, E.e, r1, r1 * 0.5, 0.06, 6, 0.95, 0.88), r1 * 0.5); }
       }
+      stat.limbs = groups.length; stat.ends = ends.length;
     }
     const bn = bg.pos.length / 3;
     const bough = bn ? { pos: new Float32Array(bg.pos), nrm: new Float32Array(bg.nrm), uv: new Float32Array(bn * 2),

@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, fill: 0, clear: 0, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -443,10 +443,27 @@
         for (const st of tree.strands) for (let k = 0; k < st.K; k++) { const y = st.X[k * 3 + 1]; y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
         for (const st of seats) { ax += st.p[0] / seats.length; az += st.p[2] / seats.length; lo = Math.min(lo, st.p[1]); hi = Math.max(hi, st.p[1]); }
         for (const st of seats) sr = Math.max(sr, H(st.p[0] - ax, st.p[2] - az, 0));
-        stat.woodH = y1 - y0; stat.limbR = sr; stat.crownH = hi - lo; stat.trunkH = lo - y0; }
-      if (n && o.grand !== 1) for (const C of coreAt) {
-        for (let i = 0; i < 3; i++) C.p[i] = cog[i] + (C.p[i] - cog[i]) * o.grand;
-        C.size *= o.grand; C.L *= o.grand;
+        stat.woodH = y1 - y0; stat.limbR = sr; stat.crownH = hi - lo; stat.trunkH = lo - y0;
+        // HOW LARGE, DECIDED AGAINST THE WOOD rather than by a factor. One factor does not suit two trees: a
+        // canopy that was already big against its wood is drowned by the factor that suits a small one.
+        //   `fill`   the canopy's radius as a fraction of the wood's height. The tree is enlarged to it.
+        //   `clear`  how far above the foot the canopy's underside must stay, as a fraction of the same
+        //            height. A short-trunked tree's canopy starts low, and scaled from its middle it reaches
+        //            the ground; this stops it there. The smaller of the two wins.
+        // `grand` still multiplies whatever these decide, so it remains a plain "larger" on top.
+        let k = o.grand, bottom = Infinity;
+        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue; bottom = Math.min(bottom, C.p[1] + (o.perk - 0.62) * C.size); }
+        if (o.fill > 0 && stat.canopyR > 1e-6) k *= o.fill * stat.woodH / stat.canopyR;
+        stat.kFill = k;
+        if (o.clear > 0 && cog[1] - bottom > 1e-6) {
+          const floor = y0 + o.clear * stat.woodH;
+          stat.kClear = Math.max(0.2, (cog[1] - floor) / (cog[1] - bottom));
+          k = Math.min(k, stat.kClear);
+        }
+        stat.k = k; stat.under = (bottom - y0) / stat.woodH; }
+      if (n && stat.k !== 1) for (const C of coreAt) {
+        for (let i = 0; i < 3; i++) C.p[i] = cog[i] + (C.p[i] - cog[i]) * stat.k;
+        C.size *= stat.k; C.L *= stat.k;
       } }
 
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.

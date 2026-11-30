@@ -7585,3 +7585,42 @@ its height so that can be read off rather than believed. `root` is gone.
 
 Comparisons from here are composed at a common scale, each frame normalised
 on the trunk's own root spread and aligned at its foot.
+
+---
+
+## One factor does not suit two trees
+
+With the canopy enlarged about its own centre of gravity -- which holds:
+that height reads the same to three decimals at every factor -- the size
+itself became the question, and composed at a common scale the answer is
+that it is not one number.
+
+At x1.41, twice the area, seed 4 has a generous crown and a clear trunk.
+Seed 1 at the same factor is swallowed to its roots, and x1.2 is the one
+that looks right there. Its canopy was the larger against its wood before
+anything was scaled.
+
+Reported the canopy and the wood as plain lengths on four seeds and looked
+for the ratio my two judgements agree on. Wanted canopy radius: 1.21 on
+seed 4, 1.20 on seed 1. Against the wood's height, 0.57 and 0.62; against
+the limbs' reach, 1.58 and 1.74; against the crown's height, 1.06 and 1.28.
+So: canopy radius over wood height, about 0.59.
+
+Predicted from that, before looking, for the two seeds not yet judged:
+x1.32 on seed 2 and x1.42 on seed 7.
+
+Seed 2 fits. Seed 7 does not: at x1.41 its canopy pours down one side to
+the ground, and x1.2 is right. The ratio is not what the eye was judging,
+or not all of it. Seed 7's trunk is short, 0.69 against about 1.0, so its
+canopy starts low and anything scaled about the middle reaches the ground.
+That is a second condition and an independent one -- how near the canopy's
+underside comes to the foot -- and it is a reasonable rule in its own
+right for a thing that is walked under.
+
+`fill` and `clear`, then: enlarge to a target ratio, but stop where the
+underside would come below a set clearance. The smaller wins. `grand`
+multiplies whatever they decide.
+
+Worth recording that the ratio was tested on trees it had not been fitted
+to, and that this is the only reason its failure was seen. Fitted to all
+four it would have come out as some compromise value and looked fine.

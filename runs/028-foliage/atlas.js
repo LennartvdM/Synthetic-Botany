@@ -260,7 +260,12 @@
   // reason it reads as sprung rather than keyframed.
   //
   // It is a vertex transform, so nothing is rebuilt per frame and the whole canopy is one clock.
-  const U = { uT: { value: 9 }, uWin: { value: 0.26 }, uSwing: { value: 2.3 }, uOver: { value: 1.35 } };
+  // `uFlip`: whether a back face shades with its normal reversed. three.js does this for every double-sided
+  // material, and for a wall it is right: the far side of a wall faces the other way. For foliage it is the
+  // opposite of what is wanted. A leaf mass is lit as a VOLUME -- light gets round and through it -- so the
+  // back of a card should take the light its place in the crown takes, not go dark because of which way one
+  // sheet of it happens to be turned. At 1 it is three's behaviour; at 0 both faces shade alike.
+  const U = { uT: { value: 9 }, uWin: { value: 0.26 }, uSwing: { value: 2.3 }, uOver: { value: 1.35 }, uFlip: { value: 1 } };
   const PRE = `
     attribute float birth;
     attribute vec3 pivot;
@@ -288,6 +293,11 @@
         // `unfInit` again here, not only above: the DEPTH material's vertex shader has beginnormal_vertex
         // inside an #ifdef it does not meet, so the shadow pass would transform by uninitialised values.
         .replace('#include <begin_vertex>', 'unfInit();\n  vec3 transformed = pivot + unfRot(position - pivot) * unfE;');
+      sh.uniforms.uFlip = U.uFlip;
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform float uFlip;')
+        .replace('#include <normal_fragment_begin>', T.ShaderChunk.normal_fragment_begin
+          .replace('normal = normal * faceDirection', 'normal = normal * mix( 1.0, faceDirection, uFlip )'));
     };
     m.customProgramCacheKey = () => 'unfold';
     return m;

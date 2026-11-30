@@ -99,6 +99,7 @@ function addShape(i) {
       const q = {}; for (const k of ['from', 'every', 'len', 'droop', 'sprigs', 'size', 'core', 'cores', 'cant', 'light', 'rim', 'pitch', 'splay'])
         if (qs.get('f_' + k)) q[k] = +qs.get('f_' + k);
       const Z = Twigs.build(gr, Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, q, over || {}));
+      Atlas.U.uFlip.value = over && over.flip !== undefined ? +over.flip : 1;
       const put = (buf, material, cast) => {
         if (!buf || !buf.idx.length) return;
         const g2 = new T.BufferGeometry();
@@ -111,7 +112,7 @@ function addShape(i) {
         g2.setAttribute('pivot', new T.BufferAttribute(buf.piv, 3));
         g2.setAttribute('axis', new T.BufferAttribute(buf.axs, 3));
         g2.setIndex(new T.BufferAttribute(buf.idx, 1));
-        const mm = new T.Mesh(g2, material); mm.castShadow = cast; mm.receiveShadow = true; mm.customDepthMaterial = Atlas.depthFor(material); fol.add(mm);
+        const mm = new T.Mesh(g2, material); mm.castShadow = cast; mm.receiveShadow = !(over && over.noshadow); mm.customDepthMaterial = Atlas.depthFor(material); fol.add(mm);
       };
       put(Z.stem, stemMat, true); put(Z.core, coreMat, true); put(Z.leaf, frondMat, true);
       // the clusters' own axes, drawn only when asked: warm along each card's north, cool along its face

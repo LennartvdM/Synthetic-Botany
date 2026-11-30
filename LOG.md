@@ -7740,3 +7740,33 @@ to the underside of where its flutes actually ride, going into the cluster
 and stopping, with only a short fork to the nearest three. Pale like the
 wood. Not yet looked at; committed so that the wires are not what the
 repository grows.
+
+---
+
+## Limbs: the canopy is carried
+
+The rewrite of the boughs holds. One stout limb to a cluster, leaving the
+tree where the tree is thick enough to bear it and running out to the
+underside of where its flutes ride: on four seeds the foliage now sits on a
+scaffold instead of hanging beside a stump. On three of them the scaffold is
+plainly visible running out under the canopy, which is the horizontal habit
+that could not be got out of the sprout rule, arrived at from the leaves'
+side.
+
+First they were a darker, yellower brown than the trunk -- the stem
+material's base, chosen long ago for hairline twigs against the sky -- and
+read as parts attached. Measured rather than tinted by eye: the clay is
+0xe7e0d4 and the limbs were coming out near (156,141,124). The tint is now
+what takes the stem base to nine tenths of the clay, per channel in linear
+light, and they are the tree's own wood.
+
+Not right yet: the short forks at a limb's end are spindly where a gap in
+the foliage shows them, and on one seed a cluster grown from a seat low on
+the trunk sits in front of it.
+
+Also noticed with the limbs in: one flute on each of two seeds is blown to
+white with no leaf in it. Five baked terms multiply into a shell's tint,
+each centred on 1, and a shell that is high, exposed, lit along its top and
+on a crest takes all five at their bright end together. `cap` puts a
+ceiling on the product with a knee at four fifths of it, so nothing below
+that moves. Off by default until it has been swept.

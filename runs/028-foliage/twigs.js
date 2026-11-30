@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, cap: 0, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -531,6 +531,12 @@
     const nC = coreAt.length, cp = new Float32Array(nC * CV * 3), cn = new Float32Array(nC * CV * 3), cuv = new Float32Array(nC * CV * 2), cc = new Float32Array(nC * CV * 3), ct = new Float32Array(nC * CV * 3), cidx = new Uint32Array(nC * CI);
     const cb = new Float32Array(nC * CV), cvp = new Float32Array(nC * CV * 3), cax = new Float32Array(nC * CV * 3);
     let cv = 0, ci = 0, cm = 0;
+    // `cap`: a ceiling on the baked tint. Five terms multiply into it and each is centred on 1, so a shell that
+    // is high, exposed, lit along its top and on a crest takes all five at their bright end at once -- and if
+    // it also faces the sun it renders as a white patch with no leaf in it. Everything below four fifths of
+    // the cap is left exactly as it was; above that it eases toward the cap and never passes it. A blown
+    // patch is a defect and not a tone, so this takes nothing from the contrast below it.
+    const knee = (t) => { if (!(o.cap > 0)) return t; const k0 = 0.8 * o.cap; return t <= k0 ? t : k0 + (o.cap - k0) * (1 - Math.exp(-(t - k0) / (o.cap - k0))); };
     // THE CANOPY'S OWN NORMAL. `dome` pulls each shell's shading normal off its own surface and onto the
     // direction out of the crown, taken from a point under the middle of the foliage so that it opens upward
     // and outward the way a dome's does.
@@ -714,8 +720,8 @@
           // into the cluster, and painted it can only ever point where the CARD points -- which is wherever
           // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
           // points down for every shell in the tree, which is the only direction down ever is.
-          ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
-            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk;
+          ct[k * 3 + i] = knee((C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
+            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk);
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas

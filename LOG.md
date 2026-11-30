@@ -7709,3 +7709,34 @@ limbs reach 0.6 to 0.76, so there is room they do not use.) That is a limit
 of the wood generator and a separate job.
 
 So the canopy is reshaped and the wood is not touched: fan 1, lay 1.3.
+
+---
+
+## Boughs, the first try: the whiskers grown back
+
+Left to work on taste, the first thing that bothered me at full size was
+that the flutes FLOAT. Enlarging the canopy and laying it flat about its own
+centre each moved the clusters off the seats they grew from, and the
+branchlets that once spanned that gap had been cut to stubs. At the edges of
+the crown there were awnings of foliage in mid-air with no wood under them.
+
+Drew the gap in: a bough from each cluster's seat to the cluster's middle,
+as thick as the wood at that seat, with a twig from it to every flute.
+
+It is wrong, and it is the thing that was cut two rounds ago: a spray of
+hair-thin wires fanning out under the crown and ending in the air.
+
+- Seats sit near the TIPS of limbs, by the rule that places them, where the
+  wood is a few thousandths across. "No thicker than the wood it leaves"
+  made every bough a wire.
+- The twigs were aimed at a flute's seat point. A flute rides above that by
+  `perk` of its size, more than half, so they stopped under the foliage.
+- A twig to every flute is a hundred of them.
+
+Rewritten as limbs, and few: one to a cluster, with a thickness of its own
+set by how far it reaches, leaving the tree where the tree is at least that
+thick (walking back down its own branch from the seat until it is), running
+to the underside of where its flutes actually ride, going into the cluster
+and stopping, with only a short fork to the nearest three. Pale like the
+wood. Not yet looked at; committed so that the wires are not what the
+repository grows.

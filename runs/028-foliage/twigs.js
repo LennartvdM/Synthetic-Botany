@@ -77,7 +77,7 @@
         const tipness = (k - s.root) / Math.max(1, s.K - 1 - s.root);
         if (r() > Math.pow(tipness, o.distal) * vig) continue;
         const q = [s.X[k * 3 - 3], s.X[k * 3 - 2], s.X[k * 3 - 1]];
-        seats.push({ p, rho, d: unit([p[0] - q[0], p[1] - q[1], p[2] - q[2]]), o: s.O[k] || [0, 1, 0],
+        seats.push({ p, rho, s, k, d: unit([p[0] - q[0], p[1] - q[1], p[2] - q[2]]), o: s.O[k] || [0, 1, 0],
           grow: Math.min(1, (1 - rho / (o.from * o.R0)) * 1.3 + 0.25) });
       }
     }
@@ -376,7 +376,7 @@
         const f = gen / Math.max(1, o.gens);
         coreAt.push({ p: pf, t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
           asp: o.round + (o.long - o.round) * f, sk: o.seek0 + (o.seek - o.seek0) * f,
-          bw: o.bow0 + (o.bow - o.bow0) * f, f, hub: hubI, root: seat.p, rootD: seat.d, rootR: seat.rho,
+          bw: o.bow0 + (o.bow - o.bow0) * f, f, hub: hubI, seat,
           tone: 1, far: seat.far || 0, t0: 0 });
         if (gen >= o.gens) return;
         const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
@@ -754,11 +754,20 @@
     // clusters off the seats they grew from; the branchlets, which used to span that gap, were cut to stubs
     // when they stopped carrying anything. What was left was foliage hanging in the air beside its tree.
     //
-    // One rule: the seat a cluster grew from reaches for the middle of that cluster. The bough leaves along
-    // the direction its branch was already going -- so it reads as that branch continuing, not a rod stuck
-    // into it -- and bends to where its leaves are; no thicker at its root than the wood it leaves, and
-    // tapering. From it a twig runs to the underside of each flute that was drawn. A tube, not the crossed
-    // ribbons a branchlet is: a limb is looked at from every side and from underneath.
+    // The first version of this drew the gap in: a bough from each cluster's seat, as thick as the wood at
+    // that seat, and a twig to every flute. Seats sit near the TIPS of limbs, where the wood is a few
+    // thousandths across, so every bough was a wire; the twigs were aimed at a flute's seat point, which is
+    // well under where the flute rides, so they stopped in the air; and there were a hundred of them. It was
+    // the whiskers again, the thing cut to stubs two rounds earlier, grown back by another route.
+    //
+    // A limb, then, and few of them. One to a cluster:
+    //   - it has a thickness of its own, set by how far it has to reach, and it leaves the tree where the
+    //     tree is at least that thick -- walking back down its own branch from the seat until it is;
+    //   - it sets off the way that branch is going, rises a little, and runs out to the underside of where
+    //     its flutes actually are, lift included;
+    //   - it goes INTO the cluster and stops there. Leaves hide their own junctions; the only wood drawn
+    //     past that is a short fork to the nearest few flutes so the limb does not end in a stump.
+    // Pale like the rest of the wood, a tube and not crossed ribbons, and not quite straight.
     //
     // It is also the horizontal the wood would not give. The sprout rule climbs, and pushed to spread it
     // reorganises instead; but a canopy laid wide on climbing limbs now has limbs running out under it, and
@@ -766,14 +775,14 @@
     const bg = { pos: [], nrm: [], tin: [], piv: [], idx: [] };
     if (o.bough > 0) {
       const rb = rng(o.seed * 40503 + 7);
-      const tube = (pts, r0, r1, sides, c0, c1) => {
+      const tube = (pts, rad, sides, c0, c1) => {
         const base = bg.pos.length / 3, n = pts.length; let N = null;
         for (let i = 0; i < n; i++) {
           const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
           const T2 = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
           if (N) { const dn = N[0] * T2[0] + N[1] * T2[1] + N[2] * T2[2]; N = unit([N[0] - T2[0] * dn, N[1] - T2[1] * dn, N[2] - T2[2] * dn]); }
           else N = unit(cross3(T2, Math.abs(T2[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
-          const B = cross3(T2, N), u = i / (n - 1), rr = r0 + (r1 - r0) * u, cc = c0 + (c1 - c0) * u;
+          const B = cross3(T2, N), u = i / (n - 1), rr = rad(u), cc = c0 + (c1 - c0) * u;
           for (let k = 0; k < sides; k++) {
             const an = k / sides * Math.PI * 2, cs = Math.cos(an), sn2 = Math.sin(an);
             const nx = [N[0] * cs + B[0] * sn2, N[1] * cs + B[1] * sn2, N[2] * cs + B[2] * sn2];
@@ -790,26 +799,40 @@
         for (let i = 0; i <= n; i++) { const t = i / n, w0 = (1 - t) * (1 - t), w1 = 2 * t * (1 - t), w2 = t * t;
           out.push([a[0] * w0 + c[0] * w1 + b[0] * w2, a[1] * w0 + c[1] * w1 + b[1] * w2, a[2] * w0 + c[2] * w1 + b[2] * w2]); }
         return out; };
+      const mid2 = (C) => [C.p[0], C.p[1] + o.perk * C.size, C.p[2]];   // where a flute actually rides
       for (const G of coreAt) {
-        if (G.cell !== 0 || !G.root) continue;
+        if (G.cell !== 0 || !G.seat) continue;
         const kids = coreAt.filter((C) => C.hub === G.hub && C.cell > 0 && C.drawn);
         if (!kids.length) continue;
-        const a = G.root, b = G.p, L = H(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
-        // out along the branch it leaves, lifted a little, then over to the cluster: a bough rises before it
-        // reaches, and one drawn straight from seat to leaf is a strut
-        const c = [a[0] + G.rootD[0] * L * 0.45, a[1] + G.rootD[1] * L * 0.45 + L * 0.12, a[2] + G.rootD[2] * L * 0.45];
-        const pts = bez(a, c, b, 9);
-        const r0 = Math.max(0.006, Math.min((G.rootR || 0.03) * 0.85, 0.012 + L * 0.04)) * o.bough, r1 = r0 * 0.38;
-        if (L > 0.03) tube(pts, r0, r1, 6, 1.5, 1.15);
-        for (const C of kids) {
-          // each twig leaves somewhere along the outer half, not all from the tip, which is a star
-          const t = 0.45 + 0.55 * rb(), i0 = Math.min(pts.length - 1, Math.round(t * (pts.length - 1)));
-          const S = pts[i0], E = C.p, l2 = H(E[0] - S[0], E[1] - S[1], E[2] - S[2]);
-          const tg = pts[Math.min(pts.length - 1, i0 + 1)], tb = pts[Math.max(0, i0 - 1)];
-          const td = unit([tg[0] - tb[0], tg[1] - tb[1], tg[2] - tb[2]]);
-          const c2 = [S[0] + td[0] * l2 * 0.35, S[1] + td[1] * l2 * 0.35 + l2 * 0.1, S[2] + td[2] * l2 * 0.35];
-          const rs = (r0 + (r1 - r0) * t) * 0.6;
-          tube(bez(S, c2, E, 5), rs, Math.max(0.003, rs * 0.3), 4, 1.2, 1.0);
+        // the underside of the middle of the flutes it carries
+        const e = [0, 0, 0]; let ms = 0;
+        for (const C of kids) { const q = mid2(C); for (let i = 0; i < 3; i++) e[i] += q[i] / kids.length; ms += C.size / kids.length; }
+        e[1] -= 0.22 * ms;
+        const st = G.seat.s, sp0 = G.seat.p;
+        const want = Math.max(0.02, Math.min(0.075, 0.022 + 0.034 * H(e[0] - sp0[0], e[1] - sp0[1], e[2] - sp0[2]))) * o.bough;
+        let k0 = G.seat.k; while (k0 > st.root + 1 && st.rho[k0] < want) k0--;
+        const a = [st.X[k0 * 3], st.X[k0 * 3 + 1], st.X[k0 * 3 + 2]];
+        const d0 = unit([st.X[k0 * 3] - st.X[k0 * 3 - 3], st.X[k0 * 3 + 1] - st.X[k0 * 3 - 2], st.X[k0 * 3 + 2] - st.X[k0 * 3 - 1]]);
+        const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]);
+        if (L < 0.05) continue;
+        const r0 = Math.min(want, st.rho[k0] * 0.9);
+        const c = [a[0] + d0[0] * L * 0.42, a[1] + d0[1] * L * 0.42 + L * 0.1, a[2] + d0[2] * L * 0.42];
+        const pts = bez(a, c, e, 10);
+        // not quite straight: two slow sways across it, nothing at either end
+        const ax = unit([e[0] - a[0], e[1] - a[1], e[2] - a[2]]), s1 = unit(cross3(ax, Math.abs(ax[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), s2 = cross3(ax, s1);
+        const f1 = rb() * 6.283, f2 = rb() * 6.283, amp = 0.045 * L;
+        for (let i = 1; i < pts.length - 1; i++) { const t = i / (pts.length - 1), env = Math.sin(Math.PI * t);
+          const w1 = Math.sin(t * 7.1 + f1) * amp * env, w2 = Math.sin(t * 4.3 + f2) * amp * env;
+          for (let j = 0; j < 3; j++) pts[i][j] += s1[j] * w1 + s2[j] * w2; }
+        tube(pts, (u) => r0 * (1 - 0.55 * u), 7, 1.75, 1.5);
+        // a short fork to the nearest few flutes, from a little before the end
+        const i0 = pts.length - 3, S = pts[i0], rs = r0 * (1 - 0.55 * i0 / (pts.length - 1));
+        const near = kids.map((C) => ({ q: mid2(C), s: C.size })).sort((x, y) => H(x.q[0] - S[0], x.q[1] - S[1], x.q[2] - S[2]) - H(y.q[0] - S[0], y.q[1] - S[1], y.q[2] - S[2])).slice(0, 3);
+        for (const N2 of near) {
+          const E = [N2.q[0], N2.q[1] - 0.15 * N2.s, N2.q[2]], l2 = H(E[0] - S[0], E[1] - S[1], E[2] - S[2]);
+          if (l2 < 0.04) continue;
+          const c2 = [S[0] + ax[0] * l2 * 0.3, S[1] + ax[1] * l2 * 0.3 + l2 * 0.08, S[2] + ax[2] * l2 * 0.3];
+          tube(bez(S, c2, E, 5), (u) => rs * 0.62 * (1 - 0.6 * u), 5, 1.55, 1.4);
         }
       }
     }

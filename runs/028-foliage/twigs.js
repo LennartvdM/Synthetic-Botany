@@ -775,6 +775,11 @@
     const bg = { pos: [], nrm: [], tin: [], piv: [], idx: [] };
     if (o.bough > 0) {
       const rb = rng(o.seed * 40503 + 7);
+      // THE TRUNK'S OWN COLOUR. The stem material is a dark, yellowish brown, right for a hairline twig seen
+      // against the sky and wrong for a limb that continues the trunk: it read as a part attached. This is
+      // the tint that takes that material's base (0x796d5f) to nine tenths of the clay's (0xe7e0d4), worked
+      // in linear light per channel, so the limb is the trunk's wood, a little darker for being younger.
+      const WOOD = [3.76, 4.38, 5.20];
       const tube = (pts, rad, sides, c0, c1) => {
         const base = bg.pos.length / 3, n = pts.length; let N = null;
         for (let i = 0; i < n; i++) {
@@ -787,7 +792,7 @@
             const an = k / sides * Math.PI * 2, cs = Math.cos(an), sn2 = Math.sin(an);
             const nx = [N[0] * cs + B[0] * sn2, N[1] * cs + B[1] * sn2, N[2] * cs + B[2] * sn2];
             bg.pos.push(pts[i][0] + nx[0] * rr, pts[i][1] + nx[1] * rr, pts[i][2] + nx[2] * rr);
-            bg.nrm.push(nx[0], nx[1], nx[2]); bg.tin.push(cc, cc, cc); bg.piv.push(pts[0][0], pts[0][1], pts[0][2]);
+            bg.nrm.push(nx[0], nx[1], nx[2]); bg.tin.push(cc * WOOD[0], cc * WOOD[1], cc * WOOD[2]); bg.piv.push(pts[0][0], pts[0][1], pts[0][2]);
           }
         }
         for (let i = 0; i < n - 1; i++) for (let k = 0; k < sides; k++) {
@@ -824,7 +829,7 @@
         for (let i = 1; i < pts.length - 1; i++) { const t = i / (pts.length - 1), env = Math.sin(Math.PI * t);
           const w1 = Math.sin(t * 7.1 + f1) * amp * env, w2 = Math.sin(t * 4.3 + f2) * amp * env;
           for (let j = 0; j < 3; j++) pts[i][j] += s1[j] * w1 + s2[j] * w2; }
-        tube(pts, (u) => r0 * (1 - 0.55 * u), 7, 1.75, 1.5);
+        tube(pts, (u) => r0 * (1 - 0.55 * u), 7, 1.0, 0.9);
         // a short fork to the nearest few flutes, from a little before the end
         const i0 = pts.length - 3, S = pts[i0], rs = r0 * (1 - 0.55 * i0 / (pts.length - 1));
         const near = kids.map((C) => ({ q: mid2(C), s: C.size })).sort((x, y) => H(x.q[0] - S[0], x.q[1] - S[1], x.q[2] - S[2]) - H(y.q[0] - S[0], y.q[1] - S[1], y.q[2] - S[2])).slice(0, 3);
@@ -832,7 +837,7 @@
           const E = [N2.q[0], N2.q[1] - 0.15 * N2.s, N2.q[2]], l2 = H(E[0] - S[0], E[1] - S[1], E[2] - S[2]);
           if (l2 < 0.04) continue;
           const c2 = [S[0] + ax[0] * l2 * 0.3, S[1] + ax[1] * l2 * 0.3 + l2 * 0.08, S[2] + ax[2] * l2 * 0.3];
-          tube(bez(S, c2, E, 5), (u) => rs * 0.62 * (1 - 0.6 * u), 5, 1.55, 1.4);
+          tube(bez(S, c2, E, 5), (u) => rs * 0.62 * (1 - 0.6 * u), 5, 0.92, 0.85);
         }
       }
     }

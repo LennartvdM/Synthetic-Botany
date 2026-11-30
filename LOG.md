@@ -7448,3 +7448,52 @@ three attempts to find one -- bigger shells, deeper shells, fewer sub-shells
 
 Adopted C. The count is nearly three times what the brief has preferred
 throughout, and it is the only one of the three that looks like a plant.
+
+---
+
+## What the shards are made of (a prediction mostly wrong, and a close look)
+
+Came to this fresh and went at the shading instead of the placement, since
+twenty sweeps had moved the shapes about and the shards had survived all of
+them. The code made a case for it: `norm`, the proxy-normal transfer, was
+only ever applied to the garnish tier and went away when the garnish did;
+the shells write raw surface normals, the materials flip them on every back
+face, and `cant` had been raised to scatter the faces.
+
+Predicted: the shards are tonal. Give every shell the canopy's own normal
+(`dome`), stop the back-face flip (`uFlip`), and the same 262 shells read as
+one lit volume; the 95-card plates stop reading as plates as well.
+
+Mostly wrong, measured on identical geometry in one page load -- mean tone,
+its spread, the mean difference between neighbouring 12-pixel patches of
+foliage, and the share of patches well below the mean:
+
+                          mean    sd   neighbour   dark
+    control              156.9  32.1     20.94     1.8%
+    no flip              155.5  31.8     21.01     1.7%
+    dome 1               164.9  36.7     19.47     2.1%
+    dome 1, no flip      162.6  36.5     19.49     2.0%
+    + no self-shadow     170.2  35.1     18.76     5.1%
+
+The flip does nothing here: with and without it the rows are the same.
+`dome` takes seven percent off the patch-to-patch difference and visibly
+lifts the darkest slivers, so it is worth having, and it is not the cause.
+
+The cause was sitting in the crop at native resolution, which is the first
+time in several days anyone has looked at the canopy at the size it is
+drawn. The crown is not leaf clusters at awkward angles. It is long smooth
+pointed BLADES with no leaf on them: the rib relief on the generation-zero
+shells. `ribs` 7 and `lobe` 0.6 were chosen when a bulb was 3.2 and judged
+on a tree; the bulb has since gone to 5.2 and its shell to bow 0.4, and each
+rib is now a fold the length of a limb. Seven to a shell, twelve shells.
+The shards are the ribs that were added so the bulbs would stop being bent
+wedges, grown past the scale they were tuned at -- the same fault as the
+cull, the leaf count and the burial radius, a fourth time.
+
+They also carry no visible leaf: seen obliquely the dense cell minifies to
+its own average, the alpha with it, and a blade comes out solid and grey.
+
+So the six corrections tried against the shards two entries ago could not
+have worked. They changed depth, tilt, aspect, seek and cull; none of them
+touched the relief, because the shards were assumed to be whole shells seen
+edge-on and nobody had looked.

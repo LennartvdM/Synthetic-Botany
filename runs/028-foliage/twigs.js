@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 5, facets0: 28, ribs: 7, lobe: 0.6, pocket: 0.6, fine: 0.55, wob: 0.18, scallop: 0.1, bulbs: 12, bulb: 5.2, gens: 2, spawn: 5, taper: 0.6, reach: 0.6, flare: 0.7, fan: 0.7, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 0, sink: 0.25, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 0, sink: 0.25, ghost: 0, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -541,6 +541,11 @@
       // the specks that were only meant to break their edge. The cull is for the generations that have a
       // card in front of them; generation zero has nothing in front of it that is not its own.
       if (C.cell > 0 && C.deep > o.hide) continue;
+      // `ghost`: the bulb itself is not drawn. It still stands where it stood and still throws its children,
+      // so the cluster keeps its place and its extent, but the one shell big enough to read as a sheet -- and
+      // big enough that each of its ribs is a blade the length of a limb -- is not there to be seen. Skipped
+      // after the draws, like the cull, so nothing behind it shifts.
+      if (o.ghost && C.cell === 0) continue;
       const base = cv;
       // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
       // canopy and the back of the spoon faces out, which is the side anything outside the tree can see.

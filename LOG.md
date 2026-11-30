@@ -7624,3 +7624,41 @@ multiplies whatever they decide.
 Worth recording that the ratio was tested on trees it had not been fitted
 to, and that this is the only reason its failure was seen. Fitted to all
 four it would have come out as some compromise value and looked fine.
+
+---
+
+## The clearance term was a minimum over shapes, and is gone
+
+Swept `clear` on four seeds with the factor each tree solved to printed
+beside it. It is wrong, and the table says so at a glance: seed 4 has the
+LOWEST underside of the four, 0.178 of the wood's height, and is capped
+below x1 -- and seed 4 is the tree that looked right at x1.41. Its reading
+is one stray flute beside the trunk. Seed 7, whose canopy visibly pours to
+the ground down one side, reads higher, 0.256.
+
+I had taken the lowest shell. A minimum over shapes describes one shape,
+which is the same fault as `across` being dragged seventy points by one
+limb, made again two days later.
+
+Tried the simpler thought instead of a sturdier clearance: a canopy of
+radius R centred at height h reaches the ground as R approaches h, so
+radius over the height of the canopy's own centre, with no extremes in it.
+Against the four judgements it gives 0.608, 0.596, 0.597 -- and 0.523 for
+seed 7. Against the wood's height, 0.617, 0.589, 0.570 and 0.498. Three
+agree on either; seed 7 stands apart on both.
+
+Stopped fitting there. Seed 7's canopy hangs heavily down one side, which
+is about where its flutes are and not about how large the canopy is, and
+the distribution is something that has been said to be liked. A rule for
+size should not be bent to correct a trait of placement on one tree.
+
+Adopted: `fill` 0.59 against the wood's height, `clear` removed rather than
+left as a dial that says the wrong thing, and the atlas leaf from 40 to 30
+so that leaves stay near the size they were while the flutes grow by a
+third or so. Seed 7 will come out heavier than I would choose, and that is
+stated rather than tuned away.
+
+The leaf size is a taste call and the one most worth overruling: holding it
+keeps the leaves in proportion to the tree and makes each flute a denser
+cluster than the one that was approved; letting it grow keeps the flute
+exactly as approved and makes the leaves bigger against the trunk.

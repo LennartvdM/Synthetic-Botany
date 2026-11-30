@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -77,7 +77,7 @@
         const tipness = (k - s.root) / Math.max(1, s.K - 1 - s.root);
         if (r() > Math.pow(tipness, o.distal) * vig) continue;
         const q = [s.X[k * 3 - 3], s.X[k * 3 - 2], s.X[k * 3 - 1]];
-        seats.push({ p, d: unit([p[0] - q[0], p[1] - q[1], p[2] - q[2]]), o: s.O[k] || [0, 1, 0],
+        seats.push({ p, rho, d: unit([p[0] - q[0], p[1] - q[1], p[2] - q[2]]), o: s.O[k] || [0, 1, 0],
           grow: Math.min(1, (1 - rho / (o.from * o.R0)) * 1.3 + 0.25) });
       }
     }
@@ -361,7 +361,7 @@
         return isFinite(dn) && dn > 1e-6 ? dn * 0.5 : crownR / Math.sqrt(NB);
       });
 
-      const grow2 = (p, size, gen, seat) => {
+      const grow2 = (p, size, gen, seat, hubI) => {
         const away = unit([p[0] - mid[0], p[1] - mid[1] + 0.05, p[2] - mid[2]]);
         // A bulb is ROUND and does not chase the sky. `long` 0.6 makes a card two-thirds as tall as it is
         // wide, and `seek` turns its face up; six of those are six horizontal plates stacked through each
@@ -376,7 +376,7 @@
         const f = gen / Math.max(1, o.gens);
         coreAt.push({ p: pf, t: seat.d, away, u: 0.5, L: size, size, cell: Math.min(3, gen),
           asp: o.round + (o.long - o.round) * f, sk: o.seek0 + (o.seek - o.seek0) * f,
-          bw: o.bow0 + (o.bow - o.bow0) * f, f,
+          bw: o.bow0 + (o.bow - o.bow0) * f, f, hub: hubI, root: seat.p, rootD: seat.d, rootR: seat.rho,
           tone: 1, far: seat.far || 0, t0: 0 });
         if (gen >= o.gens) return;
         const n = Math.max(1, Math.round(o.spawn * (1 + 0.6 * (r() - 0.5))));
@@ -387,13 +387,13 @@
           const up2 = cross3(away, side);
           const dir = unit([0, 1, 2].map((i) => away[i] * z + (side[i] * Math.cos(a) + up2[i] * Math.sin(a)) * sp));
           const step = size * o.reach * (0.7 + 0.6 * r());
-          grow2([p[0] + dir[0] * step, p[1] + dir[1] * step, p[2] + dir[2] * step], size * o.taper, gen + 1, seat);
+          grow2([p[0] + dir[0] * step, p[1] + dir[1] * step, p[2] + dir[2] * step], size * o.taper, gen + 1, seat, hubI);
         }
       };
       nbUsed = hub.length;
       for (let k = 0; k < hub.length; k++) {
         const seat = seats[pick[k]];
-        grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat);  // rad is crownR/sqrt(NB)
+        grow2(hub[k], Math.max(0.12, rad[k] * o.bulb), 0, seat, k);  // rad is crownR/sqrt(NB)
       }
     }
 
@@ -605,6 +605,7 @@
       // big enough that each of its ribs is a blade the length of a limb -- is not there to be seen. Skipped
       // after the draws, like the cull, so nothing behind it shifts.
       if (o.ghost && C.cell === 0) continue;
+      C.drawn = true;
       const base = cv;
       // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
       // canopy and the back of the spoon faces out, which is the side anything outside the tree can see.
@@ -747,6 +748,76 @@
       cm++;
     }
 
+    // THE BOUGHS. Wood that reaches for the foliage it carries.
+    //
+    // The canopy has been made larger and laid flatter about its own centre, and each of those moved the
+    // clusters off the seats they grew from; the branchlets, which used to span that gap, were cut to stubs
+    // when they stopped carrying anything. What was left was foliage hanging in the air beside its tree.
+    //
+    // One rule: the seat a cluster grew from reaches for the middle of that cluster. The bough leaves along
+    // the direction its branch was already going -- so it reads as that branch continuing, not a rod stuck
+    // into it -- and bends to where its leaves are; no thicker at its root than the wood it leaves, and
+    // tapering. From it a twig runs to the underside of each flute that was drawn. A tube, not the crossed
+    // ribbons a branchlet is: a limb is looked at from every side and from underneath.
+    //
+    // It is also the horizontal the wood would not give. The sprout rule climbs, and pushed to spread it
+    // reorganises instead; but a canopy laid wide on climbing limbs now has limbs running out under it, and
+    // they run out because that is where the leaves are.
+    const bg = { pos: [], nrm: [], tin: [], piv: [], idx: [] };
+    if (o.bough > 0) {
+      const rb = rng(o.seed * 40503 + 7);
+      const tube = (pts, r0, r1, sides, c0, c1) => {
+        const base = bg.pos.length / 3, n = pts.length; let N = null;
+        for (let i = 0; i < n; i++) {
+          const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+          const T2 = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+          if (N) { const dn = N[0] * T2[0] + N[1] * T2[1] + N[2] * T2[2]; N = unit([N[0] - T2[0] * dn, N[1] - T2[1] * dn, N[2] - T2[2] * dn]); }
+          else N = unit(cross3(T2, Math.abs(T2[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+          const B = cross3(T2, N), u = i / (n - 1), rr = r0 + (r1 - r0) * u, cc = c0 + (c1 - c0) * u;
+          for (let k = 0; k < sides; k++) {
+            const an = k / sides * Math.PI * 2, cs = Math.cos(an), sn2 = Math.sin(an);
+            const nx = [N[0] * cs + B[0] * sn2, N[1] * cs + B[1] * sn2, N[2] * cs + B[2] * sn2];
+            bg.pos.push(pts[i][0] + nx[0] * rr, pts[i][1] + nx[1] * rr, pts[i][2] + nx[2] * rr);
+            bg.nrm.push(nx[0], nx[1], nx[2]); bg.tin.push(cc, cc, cc); bg.piv.push(pts[0][0], pts[0][1], pts[0][2]);
+          }
+        }
+        for (let i = 0; i < n - 1; i++) for (let k = 0; k < sides; k++) {
+          const a = base + i * sides + k, b = base + i * sides + (k + 1) % sides, c = a + sides, d = b + sides;
+          bg.idx.push(a, c, b, b, c, d);
+        }
+      };
+      const bez = (a, c, b, n) => { const out = [];
+        for (let i = 0; i <= n; i++) { const t = i / n, w0 = (1 - t) * (1 - t), w1 = 2 * t * (1 - t), w2 = t * t;
+          out.push([a[0] * w0 + c[0] * w1 + b[0] * w2, a[1] * w0 + c[1] * w1 + b[1] * w2, a[2] * w0 + c[2] * w1 + b[2] * w2]); }
+        return out; };
+      for (const G of coreAt) {
+        if (G.cell !== 0 || !G.root) continue;
+        const kids = coreAt.filter((C) => C.hub === G.hub && C.cell > 0 && C.drawn);
+        if (!kids.length) continue;
+        const a = G.root, b = G.p, L = H(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+        // out along the branch it leaves, lifted a little, then over to the cluster: a bough rises before it
+        // reaches, and one drawn straight from seat to leaf is a strut
+        const c = [a[0] + G.rootD[0] * L * 0.45, a[1] + G.rootD[1] * L * 0.45 + L * 0.12, a[2] + G.rootD[2] * L * 0.45];
+        const pts = bez(a, c, b, 9);
+        const r0 = Math.max(0.006, Math.min((G.rootR || 0.03) * 0.85, 0.012 + L * 0.04)) * o.bough, r1 = r0 * 0.38;
+        if (L > 0.03) tube(pts, r0, r1, 6, 1.5, 1.15);
+        for (const C of kids) {
+          // each twig leaves somewhere along the outer half, not all from the tip, which is a star
+          const t = 0.45 + 0.55 * rb(), i0 = Math.min(pts.length - 1, Math.round(t * (pts.length - 1)));
+          const S = pts[i0], E = C.p, l2 = H(E[0] - S[0], E[1] - S[1], E[2] - S[2]);
+          const tg = pts[Math.min(pts.length - 1, i0 + 1)], tb = pts[Math.max(0, i0 - 1)];
+          const td = unit([tg[0] - tb[0], tg[1] - tb[1], tg[2] - tb[2]]);
+          const c2 = [S[0] + td[0] * l2 * 0.35, S[1] + td[1] * l2 * 0.35 + l2 * 0.1, S[2] + td[2] * l2 * 0.35];
+          const rs = (r0 + (r1 - r0) * t) * 0.6;
+          tube(bez(S, c2, E, 5), rs, Math.max(0.003, rs * 0.3), 4, 1.2, 1.0);
+        }
+      }
+    }
+    const bn = bg.pos.length / 3;
+    const bough = bn ? { pos: new Float32Array(bg.pos), nrm: new Float32Array(bg.nrm), uv: new Float32Array(bn * 2),
+      col: new Float32Array(bn * 3), tin: new Float32Array(bg.tin), bir: new Float32Array(bn), piv: new Float32Array(bg.piv),
+      axs: new Float32Array(bn * 3).fill(0).map((v, i) => (i % 3 === 1 ? 1 : 0)), idx: new Uint32Array(bg.idx) } : null;
+
     // TIER TWO: the garnish. Small sprigs on the branchlets, breaking the core's edge and giving it detail.
     // `tuft`: one card per sprig, or two crossed at right angles. One card is the cheap way and it disappears
     // edge-on, which is where a canopy shows its worst: the garnish thins out exactly on the branchlets whose
@@ -808,6 +879,7 @@
     }
     return {
       stem: { pos: sp, nrm: sn, uv: su, col: sc, tin: st, bir: sb, piv: svp, axs: sax, idx: sidx.subarray(0, b) },
+      bough,
       core: { pos: cp, nrm: cn, uv: cuv, col: cc, tin: ct, bir: cb, piv: cvp, axs: cax, idx: cidx.subarray(0, ci) },
       north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },

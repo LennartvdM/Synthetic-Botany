@@ -114,7 +114,7 @@ function addShape(i) {
         g2.setIndex(new T.BufferAttribute(buf.idx, 1));
         const mm = new T.Mesh(g2, material); mm.castShadow = cast; mm.receiveShadow = !(over && over.noshadow); mm.customDepthMaterial = Atlas.depthFor(material); fol.add(mm);
       };
-      put(Z.stem, stemMat, true); put(Z.core, coreMat, true); put(Z.leaf, frondMat, true);
+      put(Z.stem, stemMat, true); put(Z.bough, stemMat, true); put(Z.core, coreMat, true); put(Z.leaf, frondMat, true);
       // the clusters' own axes, drawn only when asked: warm along each card's north, cool along its face
       if (over && over.axes && Z.north && Z.north.pos.length) {
         const ga = new T.BufferGeometry();

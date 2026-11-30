@@ -773,6 +773,7 @@
         let wh = 0, wv = 0, fh = 0, fv = 0;
         for (const st of seats) { wh = Math.max(wh, across(st.p)); wv = Math.max(wv, up(st.p)); }
         for (const C of coreAt) {
+          if (o.ghost && C.cell === 0) continue;   // not drawn, so not part of how far the canopy reaches
           const pad = (C.size || o.core) * 0.62;
           fh = Math.max(fh, across(C.p) + pad); fv = Math.max(fv, up(C.p) + pad);
         }

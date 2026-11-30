@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, share: 4, forkAt: 0.55, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1, share: 3, forkAt: 0.55, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -831,18 +831,22 @@
         const X = E.st.X; return { a: [X[k0 * 3], X[k0 * 3 + 1], X[k0 * 3 + 2]], rho: E.st.rho[k0],
           d: unit([X[k0 * 3] - X[k0 * 3 - 3], X[k0 * 3 + 1] - X[k0 * 3 - 2], X[k0 * 3 + 2] - X[k0 * 3 - 1]]) }; };
       for (const E of ends) { E.r = rootOf(E, E.rt); E.dir = unit([E.e[0] - E.r.a[0], E.e[1] - E.r.a[1], E.e[2] - E.r.a[2]]); }
-      // gather: taken in order round the tree, an end joins the gathering before it if it roots close by and
-      // heads within about forty degrees of the way that gathering is going
-      ends.sort((x, y) => Math.atan2(x.e[2] - cog[2], x.e[0] - cog[0]) - Math.atan2(y.e[2] - cog[2], y.e[0] - cog[0]));
-      const groups = [];
-      for (const E of ends) {
-        const g = groups[groups.length - 1];
-        if (g && g.m.length < o.share) {
-          const md = unit(g.m.reduce((v, x) => [v[0] + x.dir[0], v[1] + x.dir[1], v[2] + x.dir[2]], [0, 0, 0]));
-          const near = H(E.r.a[0] - g.m[0].r.a[0], E.r.a[1] - g.m[0].r.a[1], E.r.a[2] - g.m[0].r.a[2]) < 0.3;
-          if (near && md[0] * E.dir[0] + md[1] * E.dir[1] + md[2] * E.dir[2] > 0.76) { g.m.push(E); continue; }
-        }
-        groups.push({ m: [E] });
+      // GATHERED BY WHICH WAY THEY LIE, not by where they root. The first rule asked that gathered clusters
+      // root near one another, and each roots far out on a thin shoot of its own, so almost none did: twelve
+      // clusters came out on twelve limbs, or ten. What makes clusters share a bough is lying the same side
+      // of the tree. They are taken in order round the trunk and the ring is cut at its widest gaps, into as
+      // many boughs as gives each about `share` clusters.
+      const azi = (E) => Math.atan2(E.e[2] - cog[2], E.e[0] - cog[0]);
+      ends.sort((x, y) => azi(x) - azi(y));
+      const groups = [], nG = Math.max(1, Math.min(ends.length, Math.round(ends.length / Math.max(1, o.share))));
+      if (ends.length) {
+        const gaps = ends.map((E, i) => { const nx = ends[(i + 1) % ends.length]; let gp = azi(nx) - azi(E); if (i === ends.length - 1) gp += Math.PI * 2; return { i, gp }; });
+        const cut = new Set(gaps.slice().sort((x, y) => y.gp - x.gp).slice(0, nG).map((x) => x.i));
+        // start just after a cut, so that a gathering is never split across the end of the list
+        const first = (Math.max(...cut) + 1) % ends.length; let cur = null;
+        for (let n2 = 0; n2 < ends.length; n2++) { const i = (first + n2) % ends.length;
+          if (!cur) { cur = { m: [] }; groups.push(cur); }
+          cur.m.push(ends[i]); if (cut.has(i)) cur = null; }
       }
       const limb = (a, d0, e, r0, r1, sway, sides, c0, c1) => {
         const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]);
@@ -873,8 +877,12 @@
           tip(E, limb(E.r.a, E.r.d, E.e, r0, r0 * 0.5, 0.05, 7, 1.0, 0.9), r0 * 0.5); continue; }
         // the bough: as thick as all it feeds, rooted where the tree can bear that
         const rm = Math.min(0.11, Math.sqrt(g.m.reduce((v, x) => v + x.rt * x.rt, 0)));
-        const lead = g.m.reduce((b, x) => (x.r.rho > b.r.rho ? x : b), g.m[0]), R = rootOf(lead, rm);
         const mean = [0, 0, 0]; for (const x of g.m) for (let i = 0; i < 3; i++) mean[i] += x.e[i] / g.m.length;
+        // rooted on whichever member's branch gets to wood thick enough NEAREST where the bough is going; a
+        // branch that never gets that thick only stands in if none does
+        const cand = g.m.map((x) => rootOf(x, rm)), dm = (R2) => H(R2.a[0] - mean[0], R2.a[1] - mean[1], R2.a[2] - mean[2]);
+        const ok = cand.filter((R2) => R2.rho >= rm * 0.8);
+        const R = (ok.length ? ok : cand.slice().sort((x, y) => y.rho - x.rho).slice(0, 1)).reduce((b, x) => (dm(x) < dm(b) ? x : b));
         // the fork: a little over halfway, and lifted, since a bough rises before it spreads
         const F = [R.a[0] + (mean[0] - R.a[0]) * o.forkAt, R.a[1] + (mean[1] - R.a[1]) * o.forkAt + 0.04, R.a[2] + (mean[2] - R.a[2]) * o.forkAt];
         const r0 = Math.min(rm, R.rho * 0.92), rf = Math.max(r0 * 0.62, Math.max(...g.m.map((x) => x.rt)));

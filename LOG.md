@@ -7810,3 +7810,35 @@ highlight. The shells were given gloss on purpose, and since `dome` every
 point of a flute shares the crown's normal, so a whole flute meets the
 highlight at once where a streak used to rake across it. `cap` is removed,
 and roughness is being swept instead.
+
+---
+
+## Roughness was the tool; and limbs gathered by which way they lie
+
+Roughness swept in place of the ceiling, on two seeds from two views, as
+clipped share of foliage pixels, mean and spread:
+
+    roughness   seed 1 raised    seed 1 eye       seed 4 raised    seed 4 eye
+    0.4         1.69 160.3 33.9  6.66 164.0 40.0  2.30 163.0 34.6  4.83 161.1 39.2
+    0.6         0.37 160.1 32.4  0.82 159.5 33.8  0.11 160.9 30.9  0.21 158.5 33.3
+    0.8         0.28 158.8 31.7  0.21 156.0 31.5  0.01 159.1 30.5  0.05 155.5 30.8
+
+At 0.6 the clipping all but goes and the mean does not move. That is the
+opposite profile from `cap`, which moved the mean twenty levels and the
+clipping a third of a point: one removes the fault and leaves the canopy
+alone, the other taxed the canopy and left the fault. Adopted 0.6; at 0.8
+the last of the silver goes with the last of the clipping.
+
+And another thing the raised view was hiding: from eye level the clipping
+was 5 to 7 percent, three times what it was from above.
+
+The sharing rule as first written gathered almost nothing: twelve clusters
+on twelve limbs on one seed, on ten on the other. It asked that gathered
+clusters ROOT near one another, and each roots far out on a thin shoot of
+its own. But the one bough that did gather is the best thing in the picture
+-- stout, rising, forking into its clusters -- so the idea is right and the
+criterion was wrong. Clusters share a bough because they lie the same side
+of the tree. They are now taken in order round the trunk and the ring cut at
+its widest gaps, about `share` clusters to a bough, the bough rooted on
+whichever member's branch reaches wood thick enough nearest to where it is
+going.

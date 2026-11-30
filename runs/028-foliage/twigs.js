@@ -428,11 +428,22 @@
     // cascade rather than before it.
     //
     // It is a LINEAR factor. Twice the canopy to the eye is twice its area, which is the square root of two.
-    const cog = [0, 0, 0];
+    const cog = [0, 0, 0], stat = {};
     { let n = 0;
       for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
         cog[0] += C.p[0]; cog[1] += C.p[1] + o.perk * C.size; cog[2] += C.p[2]; n++; }
       if (n) for (let i = 0; i < 3; i++) cog[i] /= n;
+      // the canopy and the wood, each as a few plain lengths, taken BEFORE any scaling: what there is to
+      // choose from when deciding what "large against the wood" should mean
+      { let r2 = 0, hs = 0, m = 0;
+        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+          r2 += (C.p[0] - cog[0]) ** 2 + (C.p[1] + o.perk * C.size - cog[1]) ** 2 + (C.p[2] - cog[2]) ** 2; hs += 0.62 * C.size; m++; }
+        stat.canopyR = m ? Math.sqrt(r2 / m) + hs / m : 0;
+        let y0 = Infinity, y1 = -Infinity, ax = 0, az = 0, sr = 0, lo = Infinity, hi = -Infinity;
+        for (const st of tree.strands) for (let k = 0; k < st.K; k++) { const y = st.X[k * 3 + 1]; y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        for (const st of seats) { ax += st.p[0] / seats.length; az += st.p[2] / seats.length; lo = Math.min(lo, st.p[1]); hi = Math.max(hi, st.p[1]); }
+        for (const st of seats) sr = Math.max(sr, H(st.p[0] - ax, st.p[2] - az, 0));
+        stat.woodH = y1 - y0; stat.limbR = sr; stat.crownH = hi - lo; stat.trunkH = lo - y0; }
       if (n && o.grand !== 1) for (const C of coreAt) {
         for (let i = 0; i < 3; i++) C.p[i] = cog[i] + (C.p[i] - cog[i]) * o.grand;
         C.size *= o.grand; C.L *= o.grand;
@@ -774,6 +785,7 @@
       north: { pos: axp.subarray(0, ax * 3), col: axc.subarray(0, ax * 3) },
       leaf: { pos: lp, nrm: ln, uv: lu, col: lc, tin: lt, bir: lb, piv: lvp, axs: lax, idx: lidx.subarray(0, ii) },
       twigs: paths.length, sprigs: made, cores: cm, raw: coreAt.length, nb: nbUsed,
+      stat,
       cog: (() => { let y = 0, n = 0, lo = Infinity;
         for (const st of seats) lo = Math.min(lo, st.p[1]);
         for (const C of coreAt) { if (o.ghost && C.cell === 0) continue; y += C.p[1] + o.perk * C.size; n++; }

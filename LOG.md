@@ -7662,3 +7662,50 @@ The leaf size is a taste call and the one most worth overruling: holding it
 keeps the leaves in proportion to the tree and makes each flute a denser
 cluster than the one that was approved; letting it grow keeps the flute
 exactly as approved and makes the leaves bigger against the trunk.
+
+---
+
+## Wider than tall: the canopy reshaped, and the wood left alone
+
+"Much taller than I'd like and not nearly as wide. Trees rather go
+horizontal than vertical."
+
+Part of the height was self-inflicted: `fan` had been left at 0.7 from a
+round when the fault was sprawl, and had been squeezing the crown narrow
+ever since. The canopy's width against its height, as the spread of its
+shells about their middle, read 0.77.
+
+Two places a tall shape can come from, so both were tried on one seed, four
+trees grown in parallel.
+
+Predicted, before looking: laying the canopy flat on the present wood would
+get the proportions and leave flutes hanging out past upright limbs with
+nothing under them -- the cloud turned on its side -- and the version that
+read as a tree would be the one whose wood reached sideways.
+
+Wrong on both halves.
+
+On the present wood, `lay` (shells' places stretched across and drawn in by
+the same factor in height, about the centre of gravity, shells themselves
+unsquashed):
+
+    as it was             0.77
+    squeeze released      1.10
+    laid x1.2             1.59
+    laid x1.4             2.16
+    laid x1.6             2.82
+
+Up to x1.4 it reads as a broad crown and it reads as ATTACHED; the outer
+flutes hang past the limbs and look like boughs drooping, not like a cloud.
+By x1.6 it thins and begins to scatter.
+
+Growing the wood outward made every tree worse. Wider forks with no
+preference for climbing gave a stump; a shorter leader with longer limbs
+tangled; a slight downward lean flung the foliage off to one side. The
+sprout rule's forks and corners do not lean out when asked, they
+reorganise, and what comes back is a different tree and not a broader one.
+(The wood is also boxed: shoots stop 0.9 from the axis and 1.9 up, and the
+limbs reach 0.6 to 0.76, so there is room they do not use.) That is a limit
+of the wood generator and a separate job.
+
+So the canopy is reshaped and the wood is not touched: fan 1, lay 1.3.

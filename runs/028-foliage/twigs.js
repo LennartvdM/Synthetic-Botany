@@ -37,7 +37,7 @@
     const o = Object.assign({ from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
-      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, fill: 0.59, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
+      core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 0.7, grand: 1, fill: 0.59, lay: 1, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
       node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
@@ -456,10 +456,25 @@
         let k = o.grand;
         if (o.fill > 0 && stat.canopyR > 1e-6) k *= o.fill * stat.woodH / stat.canopyR;
         stat.k = k; }
-      if (n && stat.k !== 1) for (const C of coreAt) {
-        for (let i = 0; i < 3; i++) C.p[i] = cog[i] + (C.p[i] - cog[i]) * stat.k;
+      // `lay`: how far the canopy lies down. The shells' places are stretched across by it and drawn in by it
+      // in height, about the same centre of gravity, so the canopy changes its proportions without changing
+      // where it hangs or, roughly, how much of it there is -- wider by the factor, lower by the same. The
+      // shells themselves are not squashed: each keeps its own size and shape, only their arrangement lies
+      // flatter, the way a crown spreads by its boughs reaching out and not by its leaves stretching.
+      const kh = stat.k * o.lay, kv = stat.k / o.lay;
+      if (n && (stat.k !== 1 || o.lay !== 1)) for (const C of coreAt) {
+        C.p[0] = cog[0] + (C.p[0] - cog[0]) * kh; C.p[2] = cog[2] + (C.p[2] - cog[2]) * kh;
+        // in height it is the shell's lifted centre that is placed, since that is what the centre of gravity
+        // was taken from; with `lay` at 1 this is the plain similarity it was
+        C.p[1] = cog[1] + (C.p[1] + o.perk * C.size - cog[1]) * kv - o.perk * C.size * stat.k;
         C.size *= stat.k; C.L *= stat.k;
-      } }
+      }
+      // how wide the canopy is against how tall, as the spread of its shells about their middle
+      { let h2 = 0, v2 = 0, m = 0;
+        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+          h2 += ((C.p[0] - cog[0]) ** 2 + (C.p[2] - cog[2]) ** 2) / 2; v2 += (C.p[1] + o.perk * C.size - cog[1]) ** 2; m++; }
+        stat.across = m ? Math.sqrt(h2 / m) : 0; stat.up = m ? Math.sqrt(v2 / m) : 0;
+        stat.shape = stat.up > 1e-6 ? stat.across / stat.up : 0; } }
 
     // HOW DEEP IN THE FOLIAGE each card sits, measured against the foliage itself.
     //

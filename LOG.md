@@ -7497,3 +7497,63 @@ So the six corrections tried against the shards two entries ago could not
 have worked. They changed depth, tilt, aspect, seek and cull; none of them
 touched the relief, because the shards were assumed to be whole shells seen
 edge-on and nobody had looked.
+
+---
+
+## A canopy of flutes: the bulb is a place, not a shell
+
+Two tests followed from seeing that the shards were rib folds. Both in one
+page load, same tree, same seed -- the worst one.
+
+- Relief off, everything else as it was: the blades are gone, all of them.
+  What is left in their place is the generation-zero shell as it really is,
+  a large flat mottled sheet. So that one shell was the source of BOTH
+  standing faults: a plate when it is smooth and a spray of blades when it
+  is ribbed. Every round since "bulbs too small" has been an attempt to make
+  it stop being one or the other.
+- `ghost`: the bulb keeps its place and throws its children but is not
+  drawn. With the relief gentle or off the canopy is leaf-textured shells
+  and nothing else -- no blades, no plates.
+
+What a "child" is turns out to matter. The cascade interpolates aspect,
+sky-seek and depth from the bulb's values to the speck's, so with one
+generation the children take the speck's: aspect 0.6, bowed 0.9, turned to
+the sky. They are FLUTES. The bulb was round, shallow and densely meshed.
+The canopy reads when it is built from mid-sized deep flutes and stops
+reading when a large round shell is put in the middle of them -- which is
+what was said about the reference trees a week ago, deep spoons or flutes as
+the sub-plume and the plume made of those, and I had been drawing the plume
+as an object.
+
+On the flutes the rib relief was never relief. They are a 5x4 mesh and the
+rule asks for seven ribs; a mesh that coarse cannot carry them, so what it
+drew was aliasing -- arbitrary folds -- which is where the smaller blades in
+the ghost-with-full-relief panel came from. Relief off looks the same as
+relief gentle. It is off.
+
+Swept at the cheap end and then across seeds 1, 2, 4 and 7 at full
+resolution. All four hold. Ten flutes to a cluster is fuller than eight and
+clips less (under 2% of foliage pixels on every seed; eight blows out a
+patch on seed 2 at 6%). `dome` at 0.7 against 1.0 changes almost nothing.
+
+Adopted: ghost 1, gens 1, spawn 10, taper 0.7, bulb 6.2, facets 9, lobe 0,
+fine 0, scallop 0, dome 1. 98 to 108 cards a tree.
+
+RETRACTED, from two entries back: "a canopy of big masses built from shells
+costs about 260 cards ... there is no cheap middle." It cost 260 because the
+second generation was there to HIDE a shell that should not have been drawn.
+"A single shell cannot be both large and solid" stands; the consequence
+drawn from it was wrong. The cluster was right and its centrepiece was the
+mistake.
+
+What surprised me: how much of the last several days was one object. The
+bent wedge, the ribs added to cure it, the plate, the shards, the second
+generation, the 260 cards -- one shell, and a succession of repairs to it,
+each of which was sound on its own terms.
+
+What is not right yet: with every shell taking the crown's normal the canopy
+is pale and even. It has one gradient across it and little inside it; the
+undersides of the flutes do not go dark the way the reference's do. And the
+overshoot is back up, +61% to +95% across and +46% to +121% up, because
+`bulb` now sizes a thing that is not drawn and the envelope was tuned when
+it was.

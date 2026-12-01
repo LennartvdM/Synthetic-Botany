@@ -8642,3 +8642,57 @@ which the cell's own layout (a lattice of knots, squashed for the card's
 aspect) does not allow past about a fifth of the cell; or shapes that small
 not being cut from a cell at all but being single leaves, which is what they
 nearly are.
+
+---
+
+## Nothing far out of its own tree's range
+
+Said of seed 4, with the mass at its lower right circled: a massive flute in
+this tree, and it indicates poor balance.
+
+It is the mass I noted in the last entry as hiding the trunk, described as
+"what the rule says", and left. It was not what any one rule says. It is what
+four of them say multiplied: a mass drawn large, times standing near the
+trunk, times a bulb that leads its mass, times a cup drawn large among its
+bulb's. Each is a modest spread. Measured, cup radius over every cup in the
+tree, four seeds:
+
+              median   90th    largest   largest / median
+    seed 1    0.075    0.179   0.445     5.9
+    seed 2    0.063    0.153   0.412     6.5
+    seed 4    0.069    0.195   0.544     7.9
+    seed 7    0.088    0.189   0.517     5.9
+
+The largest cup on seed 4 was 1.1 across on a tree about two tall. That is
+not one of the tree's cups drawn large; it is a thing of another order, and
+there was one such on every seed.
+
+Unevenness is wanted between things of a kind. So two limits, both read off
+the tree itself and neither a size:
+
+- a mass is no more than `overMass` (1.45) times the MIDDLE mass of its own
+  tree;
+- a bulb together with its cup is no more than `overPart` (1.4) times what
+  its mass would ordinarily give. Loose tongues likewise.
+
+After, same measure:
+
+    seed 1    0.074    0.170   0.272     3.7
+    seed 2    0.058    0.127   0.233     4.0
+    seed 4    0.064    0.161   0.280     4.3
+    seed 7    0.073    0.164   0.300     4.1
+
+The middle and the ninetieth hardly move; only the top comes off. Seen, four
+seeds from two sides: seed 4's lower right mass is of a size with its
+neighbours and the trunk stands clear behind it; the trees are still plainly
+uneven.
+
+A figure was added for how far the foliage's middle stands off the trunk's
+axis, against the crown's own spread (`lean`): 0.39, 0.18, 0.37, 0.53 before
+and 0.31, 0.14, 0.36, 0.32 after (seeds 1, 2, 4, 7). It fell on every seed
+without being aimed at, most where one mass had been heaviest. It is printed
+and not steered by: a tree is allowed to lean, and a number that forbade it
+would be found a way round.
+
+Not done: the same measure on the bitten and bladed kinds, whose bulbs are
+drawn through the narrower spread and may not need the limit at all.

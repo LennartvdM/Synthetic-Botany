@@ -9440,3 +9440,47 @@ That hanging is so strong. One number changed sign.
 
 Nothing here is adopted as a default. The three rules are in, switched off
 (depth 1, 0 and 1 as before; no tint).
+
+---
+
+## Two of the ten kept; and what the marks say
+
+The sheet of five came back marked: **b** (chains of tongues, hanging) and
+**j** (chains of tongues, standing) ticked; **c** (blades bearing blades)
+and **e** (cups bearing cups) crossed; **h** (deep narrow cups) in between.
+
+**c** was the one I had put forward. So my eye and the eye these are for
+part company there, which is worth more than the two ticks.
+
+What the ticks share against the crosses, as geometry: in **b** and **j**
+everything is a leaf-covered trough, the smallest of them several leaves
+across, run on in lines out of the mass. In **c** and **e** the rule makes
+parts FINER THAN A LEAF: barbs narrower than one, cups smaller than one.
+At that size a part carries no leaves, only a tint, and reads as another
+material stuck on. I had been pleased by the structure and had not looked at
+what it was made of.
+
+Kept from that: nothing finer than a leaf.
+
+Done:
+
+- **b** and **j** are cuts, `hanging` and `standing`. A cut is now a recipe,
+  and what breaks the bulbs is a setting of its own (`body`), since these
+  two are cups and bites again with their tongues run on. Four seeds each:
+  both hold. Hanging turns every tree's outline over, wider below than
+  above, and on the open-armed trees the strings hang clear of the trunk.
+  Standing makes a low lumped body with ragged spires over it, tallest
+  where the tree is tallest.
+- Cups bearing cups, and the tint by age, are taken out: only the crossed
+  recipes used them. Blades bearing blades stays as a depth, because the
+  `blades` cut uses it one deep.
+- **h**: a cup deeper than it is wide is now a strip wrapped round its axis,
+  as a blade is. The streaks are gone. What is left is plainer to see and
+  worse: dark upright tubes with their tops cut off level. Wrapped, the
+  wall no longer narrows to a ragged lip, the rim is one straight edge with
+  its leaves thinned, and what faces out is the back of the cup, which is
+  dark like every hollow piece seen from behind. Left as a recipe. It is
+  not a kind.
+
+`play.json` is as it was drawn; recipes c and e in it name settings that no
+longer exist and will now be refused, which is the guard doing its job.

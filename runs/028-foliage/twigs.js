@@ -53,7 +53,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -648,6 +648,11 @@
       // The smallest masses, at the tips, stay flutes: a shoot's end is loose, and the stepping from closed
       // to open is the percolation.
       const GOLD = 2.399963;
+      // UNEVEN ON PURPOSE. Every tier had been one recipe: a mass, two branch masses at one fixed share of it,
+      // two twig masses at another, and the bulbs of a mass within a fifth of each other. A thing repeated at
+      // one size reads as made. `vr(lo, hi)` is a size drawn between two bounds, evenly in RATIO (as often
+      // halved as doubled), and `uneven` opens the bounds (1) or shuts them (0, everything as it was).
+      const vr = (lo, hi) => Math.pow(lo * Math.pow(hi / lo, rb()), o.uneven);
       const massAt = (run, sAt, n, size, cell, E, solid) => {
         if (o.leafless) return;
         const at = along(run, Math.max(0, Math.min(runLen(run), sAt)));
@@ -671,12 +676,14 @@
         //
         // The tongue is the flute, come back as the thing it was first asked to be.
         if (solid && o.ont) {
-          const bulbs = [], nb = Math.max(1, Math.min(4, Math.round(n * o.bulbN))), ph0 = rb() * 6.283, cl = Math.cos(o.spread);
+          const bulbs = [], nb = Math.max(1, Math.min(5, Math.round(n * o.bulbN * vr(0.55, 1.7)))), ph0 = rb() * 6.283, cl = Math.cos(o.spread);
+          let lead = vr(1.0, 1.45);
           const massCups = [];
           for (let n2 = 0; n2 < nb; n2++) {
             const cs = nb === 1 ? 0.92 : 1 - (1 - cl) * (n2 + 0.3 + 0.4 * rb()) / nb, sn = Math.sqrt(Math.max(0, 1 - cs * cs)), az = ph0 + n2 * GOLD + (rb() - 0.5) * 0.5;
             const d = [sn * Math.cos(az), cs, sn * Math.sin(az)], e = [d[0] * A, d[1] * V, d[2] * B], el = H(e[0], e[1], e[2]);
-            const lr = o.bulbR * M * (0.82 + 0.36 * rb()), qs = nb === 1 ? 0.15 : Math.max(0.1, (el - lr * o.proud) / el);
+            const fB = lead, lr = o.bulbR * M * fB * (0.9 + 0.2 * rb()), qs = nb === 1 ? 0.15 : Math.max(0.1, (el - lr * o.proud) / el); lead *= vr(0.5, 0.92);
+            const bcell = Math.max(0, Math.min(3, cell - 1 + Math.round(Math.log(1 / Math.max(0.2, fB)) / Math.log(1 / o.taper2))));
             const nw = toW(unit([d[0] / A, d[1] / V, d[2] / B])), ew = toW(e);
             const lv = unit(cross3(nw, Math.abs(nw[1]) < 0.95 ? [0, 1, 0] : lg)), cv2 = cross3(lv, nw), tw = (rb() - 0.5) * 1.2;
             const pl = [0, 1, 2].map((k) => lv[k] * Math.cos(tw) + cv2[k] * Math.sin(tw)), pc = cross3(pl, nw);
@@ -684,23 +691,23 @@
             const bites = [], lips = [];
             const bph = rb() * 6.283;
             for (let bt = 0; bt < o.bites; bt++) { const th = o.biteSpiral ? Math.acos(1 - (1 - Math.cos(2.4)) * (bt + 0.5) / o.bites) : 0.15 + 1.5 * rb(), fi = o.biteSpiral ? bph + bt * GOLD : rb() * 6.283, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
-              const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ln = H(el2[0], el2[1], el2[2]), rbt = o.biteR * lr * (0.7 + 0.6 * rb()), far3 = (ln + rbt * (1 - o.biteDeep)) / ln;
+              const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ln = H(el2[0], el2[1], el2[2]), rbt = o.biteR * lr * (0.7 + 0.6 * rb()) * vr(0.65, 1.4), far3 = (ln + rbt * (1 - o.biteDeep)) / ln;
               bites.push({ q: [el2[0] * far3, el2[1] * far3, el2[2] * far3], r: rbt }); lips.push({ dl, el2, rbt }); }
             bulbs.push({ c: q, fr: [pl, nw, pc], rad, lips, lr });
             // A BALL OF CUPS. No body at all: cups set round the bulb's middle, each opening straight out, their
             // lips crossing. What is seen from anywhere is a few hollows and the pleated rims between them.
-            if (o.cups > 0) { const cph = rb() * 6.283, w3 = (v) => [pl[0] * v[0] + nw[0] * v[1] + pc[0] * v[2], pl[1] * v[0] + nw[1] * v[1] + pc[1] * v[2], pl[2] * v[0] + nw[2] * v[1] + pc[2] * v[2]];
-              for (let cu = 0; cu < o.cups; cu++) { const th = Math.acos(1 - (1 - Math.cos(o.cupSpan)) * (cu + 0.5) / o.cups), fi = cph + cu * GOLD;
+            if (o.cups > 0) { const nCup = Math.max(4, Math.round(o.cups * vr(0.6, 1.4))), cph = rb() * 6.283, w3 = (v) => [pl[0] * v[0] + nw[0] * v[1] + pc[0] * v[2], pl[1] * v[0] + nw[1] * v[1] + pc[1] * v[2], pl[2] * v[0] + nw[2] * v[1] + pc[2] * v[2]];
+              for (let cu = 0; cu < nCup; cu++) { const th = Math.acos(1 - (1 - Math.cos(o.cupSpan)) * (cu + 0.5) / nCup), fi = cph + cu * GOLD;
                 const dl = unit([Math.sin(th) * Math.cos(fi) + (rb() - 0.5) * 0.25, Math.cos(th) + (rb() - 0.5) * 0.25, Math.sin(th) * Math.sin(fi) + (rb() - 0.5) * 0.25]);
-                const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc = 0.8 + 0.4 * rb();
+                const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc = (0.8 + 0.4 * rb()) * vr(0.6, 1.5);
                 const a0 = unit(cross3(ax1, Math.abs(ax1[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), a2 = cross3(a0, ax1);
                 const bc = [q[0] + eW[0] * o.cupIn, q[1] + eW[1] * o.cupIn, q[2] + eW[2] * o.cupIn];
                 const dp = o.cupD * lr * sc, cupE = { body: true, cup: true, pleats: 6 + Math.floor(rb() * 4), flute: o.cupFlute, ph: rb() * 6.283, p: bc, c: bc, fr: [a0, ax1, a2], rad: [o.cupR * lr * sc, dp, o.cupR * lr * sc], lumps: [],
                   seed: [bc[0] + ax1[0] * dp * 0.6, bc[1] + ax1[1] * dp * 0.6, bc[2] + ax1[2] * dp * 0.6], sibs: massCups,
-                  t: a0, away: ax1, u: 0.5, L: lr, size: lr, cell, f: o.cupF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 };
+                  t: a0, away: ax1, u: 0.5, L: lr, size: lr, cell: Math.max(0, Math.min(3, cell + Math.round(Math.log(1 / Math.max(0.2, fB * sc)) / Math.log(1 / o.taper2)))), f: o.cupF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 };
                 massCups.push(cupE); flutes.push(cupE); }
               continue; }
-            flutes.push({ body: true, p: q, c: q, fr: [pl, nw, pc], rad, lumps: [], bites, t: pl, away: nw, u: 0.5, L: lr, size: lr, cell: Math.max(0, cell - 1),
+            flutes.push({ body: true, p: q, c: q, fr: [pl, nw, pc], rad, lumps: [], bites, t: pl, away: nw, u: 0.5, L: lr, size: lr, cell: bcell,
               f: o.bulbF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
           }
           const inBulb = (q, skip) => bulbs.some((b) => { if (b === skip) return false; const v = [q[0] - b.c[0], q[1] - b.c[1], q[2] - b.c[2]];
@@ -731,7 +738,7 @@
               if (!q) continue;
               const lr0 = b.rad[1] / o.puffH, ow = unit([q[0] - cm0[0], 0, q[2] - cm0[2]]), jt = [rb() - 0.5, rb() - 0.5, rb() - 0.5];
               const g = unit([nrm[0] + ow[0] * o.tOut + jt[0] * 0.5, nrm[1] + o.tUp + jt[1] * 0.3, nrm[2] + ow[2] * o.tOut + jt[2] * 0.5]);
-              const B1 = blade(q, g, cross3(g, nrm[1] > 0.8 ? ow : [0, 1, 0]), o.spkR * lr0 * (0.8 + 0.4 * rb()), o.spkL * lr0 * (0.75 + 0.6 * rb()), Math.min(3, cell + 1), o.spkF);
+              const B1 = blade(q, g, cross3(g, nrm[1] > 0.8 ? ow : [0, 1, 0]), o.spkR * lr0 * (0.8 + 0.4 * rb()) * vr(0.7, 1.35), o.spkL * lr0 * (0.75 + 0.6 * rb()) * vr(0.5, 1.7), Math.min(3, cell + 1), o.spkF);
               for (let m2 = 0; m2 < o.spk2; m2++) { const hf = 0.25 + 0.4 * rb(), sd = (m2 % 2 ? -1 : 1) * (rb() < 0.5 ? 1 : -1), wAt = Math.pow(1 - hf, 2) * B1.Rb * 0.6;
                 const bq = [B1.q[0] + B1.g[0] * hf * B1.L + B1.F0[0] * sd * wAt + B1.F2[0] * B1.bend * hf * hf * B1.L, B1.q[1] + B1.g[1] * hf * B1.L + B1.F0[1] * sd * wAt + B1.F2[1] * B1.bend * hf * hf * B1.L, B1.q[2] + B1.g[2] * hf * B1.L + B1.F0[2] * sd * wAt + B1.F2[2] * B1.bend * hf * hf * B1.L];
                 const g2 = unit([B1.g[0] * 0.8 + B1.F0[0] * sd * (0.6 + 0.4 * rb()) + B1.F2[0] * (rb() - 0.4) * 0.5, B1.g[1] * 0.8 + B1.F0[1] * sd * (0.6 + 0.4 * rb()) + B1.F2[1] * (rb() - 0.4) * 0.5 + 0.1, B1.g[2] * 0.8 + B1.F0[2] * sd * (0.6 + 0.4 * rb()) + B1.F2[2] * (rb() - 0.4) * 0.5]);
@@ -752,7 +759,7 @@
               let ta = [want[0] - nW[0] * dn, want[1] - nW[1] * dn, want[2] - nW[2] * dn]; if (H(ta[0], ta[1], ta[2]) < 0.05) ta = cross3(nW, [1, 0, 0]); ta = unit(ta);
               const rq = [sp[0] + ta[0] * lp.rbt * 0.85 - nW[0] * lp.rbt * 0.15, sp[1] + ta[1] * lp.rbt * 0.85 - nW[1] * lp.rbt * 0.15, sp[2] + ta[2] * lp.rbt * 0.85 - nW[2] * lp.rbt * 0.15];
               if (inBulb(rq, b)) continue;
-              const g = unit([nW[0] * 0.8 + ta[0] * 0.7, nW[1] * 0.8 + ta[1] * 0.7 + 0.15, nW[2] * 0.8 + ta[2] * 0.7]), sz = o.lipS * lp.rbt / 0.62 * (0.85 + 0.3 * rb());
+              const g = unit([nW[0] * 0.8 + ta[0] * 0.7, nW[1] * 0.8 + ta[1] * 0.7 + 0.15, nW[2] * 0.8 + ta[2] * 0.7]), sz = o.lipS * lp.rbt / 0.62 * (0.85 + 0.3 * rb()) * vr(0.7, 1.4);
               const T1g = tongue(rq, g, [nW[0] - ta[0] * 0.9, nW[1] - ta[1] * 0.9, nW[2] - ta[2] * 0.9], sz, Math.min(3, cell + 1)); second(T1g, sz); } }
           for (let n2 = 0; n2 < t1; n2++) { const b = bulbs[n2 % nb]; let q = null, nrm = null;
             for (let tr = 0; tr < 4 && !q; tr++) { const th = 0.2 + 1.5 * rb(), fi = rb() * 6.283, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
@@ -763,7 +770,7 @@
             if (!q) continue;
             const ow = unit([q[0] - cm[0], 0, q[2] - cm[2]]), jt = [rb() - 0.5, rb() - 0.5, rb() - 0.5];
             const g = unit([nrm[0] + ow[0] * o.tOut + jt[0] * 0.5, nrm[1] + o.tUp + jt[1] * 0.3, nrm[2] + ow[2] * o.tOut + jt[2] * 0.5]);
-            const sz = o.tongS * size * (0.78 + 0.44 * rb()), T1g = tongue(q, g, [nrm[0] + ow[0] * 0.5, nrm[1] + 0.4, nrm[2] + ow[2] * 0.5], sz, Math.min(3, cell + 1));
+            const sz = o.tongS * size * (0.78 + 0.44 * rb()) * vr(0.6, 1.5), T1g = tongue(q, g, [nrm[0] + ow[0] * 0.5, nrm[1] + 0.4, nrm[2] + ow[2] * 0.5], sz, Math.min(3, cell + 1));
             second(T1g, sz);
           }
           return;
@@ -919,6 +926,7 @@
           // sized again by the room each has now that all are placed
           for (const c of placed) { let dn = Infinity; for (const m of placed) if (m !== c) dn = Math.min(dn, dist3(m.p, c.p));
             c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax))); }
+          for (const c of placed) c.s0 = Math.max(o.massMin, Math.min(o.massMax * 1.35, c.s0 * vr(0.6, 1.5)));
           dbg.sizes = placed.map((c) => +c.s0.toFixed(2)); dbg.reach = placed.map((c) => [c.kind, +c.a[1].toFixed(2), +c.t.toFixed(2)]);
           const inOther = (q, me) => placed.some((b) => b !== me && dist3(q, b.p) < 0.75 * b.s0);
           for (const c of placed) { const s0 = c.s0, E0 = c.E0;
@@ -929,18 +937,20 @@
             const r0 = c.t > 0.05 ? c.r0 * 0.7 : c.r0, Lx = o.ext * Math.max(c.Ll, 0.3), base = unit([dEnd[0] * 0.5 + c.dO[0] * 0.6, dEnd[1] * 0.3 + 0.1, dEnd[2] * 0.5 + c.dO[2] * 0.6]);
             const c0 = [c.p[0] + base[0] * 0.2 * Lx, c.p[1] + base[1] * 0.2 * Lx, c.p[2] + base[2] * 0.2 * Lx];
             massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
-            for (let f = 0; f < o.forks; f++) {
-              const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fanA) + (rb() - 0.5) * 0.3;
-              const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb());
+            // how many a fan has, how long each is, and how much each carries, all drawn afresh
+            const nF = Math.max(1, o.forks + (o.uneven > 0 ? (rb() < 0.3 ? 1 : 0) - (rb() < 0.3 ? 1 : 0) : 0));
+            for (let f = 0; f < nF; f++) {
+              const ang = (nF === 1 ? (rb() - 0.5) * o.fanA : (f / (nF - 1) - 0.5) * 2 * o.fanA) + (rb() - 0.5) * 0.3;
+              const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb()) * vr(0.65, 1.3), secR = Math.min(1.1, o.sec * vr(0.55, 1.4)), terR = Math.min(0.9, o.ter * vr(0.5, 1.6));
               const T = [c.p[0] + d2[0] * Ls, c.p[1] + d2[1] * Ls, c.p[2] + d2[2] * Ls];
               if (inOther(T, c)) { stat.gave = (stat.gave || 0) + 1; continue; }
               const r1 = r0 * 0.75, br = limb(c.p, dEnd, T, r1, Math.max(0.004, r1 * 0.45), 0.06, 6, 1.0, 0.9), Lb = runLen(br);
-              massAt(br, 0.94 * Lb, o.nMed, s0 * o.sec, cellOf(o.sec), E0, true);
+              massAt(br, 0.94 * Lb, o.nMed, s0 * secR, cellOf(secR), E0, true);
               const at6 = along(br, 0.55 * Lb), d3 = turnY(at6.d, (rb() < 0.5 ? -1 : 1) * (0.55 + 0.35 * rb()), 0.12), L3 = Ls * 0.5;
               const T3 = [at6.p[0] + d3[0] * L3, at6.p[1] + d3[1] * L3, at6.p[2] + d3[2] * L3];
-              if (inOther(T3, c)) continue;
+              if (inOther(T3, c) || (o.uneven > 0 && rb() < 0.25)) continue;
               const tw = limb(at6.p, at6.d, T3, r1 * 0.5, 0.004, 0.05, 5, 0.95, 0.85);
-              massAt(tw, runLen(tw), o.nSmall, s0 * o.ter, cellOf(o.ter), E0, o.tipSolid > 0);
+              massAt(tw, runLen(tw), o.nSmall, s0 * terR, cellOf(terR), E0, o.tipSolid > 0);
             }
           }
           stat.masses = placed.length;

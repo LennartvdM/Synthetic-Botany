@@ -8506,3 +8506,53 @@ Nothing between 64 and 98. The threshold is 80.
   on the far side from the view.
 - They are still drawn tubes on a grown trunk. The trunk does not swell below
   them, and they do not bend round anything. A collar is a patch on that.
+
+---
+
+## Uneven on purpose
+
+Direction: more variation in the size of the bulbs. Repetition is the death
+of nature.
+
+Every tier had been one recipe: a mass, two branch masses at one fixed share
+of it, two twig masses at another, and the bulbs within a mass inside a fifth
+of each other. Sizes are now drawn between bounds, evenly in ratio (as often
+halved as doubled), at every level, with one dial (`uneven`) that opens the
+bounds or shuts them:
+
+- a mass against its room, 0.6 to 1.5;
+- how many bulbs a mass has (one to five), and their sizes: one leads and
+  each after it is 0.5 to 0.9 of the one before, so a mass is a large bulb
+  with lesser ones about it and not three alike;
+- a fan: one to four branches, each 0.65 to 1.3 of the usual length, each
+  carrying its own share (a branch mass anywhere from under half the limb's
+  to slightly over it); a quarter of twigs not grown at all;
+- cups, bites, tongues and blades each within their own bounds.
+
+Seen, four seeds, cups: large pads and small on the same tree, a small one
+at the top of one and a heavy one low on another, stretches with little on
+them. Main masses on seed 4 went from 0.2 to 0.7 with most at 0.4 to 0.7, to
+0.2 to 0.94 with no size favoured.
+
+At `uneven` 1.6 it breaks: the bounds compound (mass by bulb by cup), and a
+single cup comes out several times the usual size, a flat sheet with its
+texture stretched over it. At 1 one cup on seed 2 did the same in a small
+way; cups and bulbs now take the atlas cell drawn for their own size and not
+for their mass's, which is the same rule the masses already followed.
+
+On the other two kinds the same dial is harsher than on the cups, seed 2:
+with blades, one bulb leads so far that it is most of the tree's left side;
+with bites, the largest loose tongues are panes. The bounds were chosen
+looking at cups. They want narrowing for the kinds whose bulbs are smooth,
+and that has not been done.
+
+### What broke
+
+The new dial was first named `vary`. There was already a `vary`. The one
+already there won, and its value is small, so the spread was raised to a
+small power and sizes moved by a twentieth; I noticed only because the list
+of sizes printed beside the render had hardly changed. This is the mistake
+recorded two entries ago, made again, a day after writing it down and
+writing the check for it. The check is now run before a render, not after
+one fails, and it also lists any dial used but never given a default (one:
+`biteSpiral`, now given).

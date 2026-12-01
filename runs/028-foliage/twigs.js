@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.2, massMin: 0.2, massMax: 0.8, allLimbs: 1, join: 0.1, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.2, massMin: 0.2, massMax: 0.8, allLimbs: 1, join: 0.1, forks: 2, fan: 0.55, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -570,7 +570,7 @@
       // limb sprang from, and the second tree was still there.)
       const rootOf = (E, want) => { let k0 = E.st.K - 1; const rh = E.st.rho;
         while (k0 > E.st.root + 1 && rh[k0] < want && rh[k0 - 1] > rh[k0] * 1.03 && E.st.X[(k0 - 1) * 3 + 1] > yLow) k0--;
-        const X = E.st.X; return { a: [X[k0 * 3], X[k0 * 3 + 1], X[k0 * 3 + 2]], rho: E.st.rho[k0],
+        const X = E.st.X; return { a: [X[k0 * 3], X[k0 * 3 + 1], X[k0 * 3 + 2]], rho: E.st.rho[k0], st: E.st, k: k0,
           d: unit([X[k0 * 3] - X[k0 * 3 - 3], X[k0 * 3 + 1] - X[k0 * 3 - 2], X[k0 * 3 + 2] - X[k0 * 3 - 1]]) }; };
       for (const E of ends) E.r = rootOf(E, E.rt);
       // GATHERED BY THE LIMB THEY GROW FROM. (They were gathered by which way they lay round the trunk, which
@@ -750,15 +750,43 @@
           // a shoot too slight for the mass it would carry carries nothing
           (dbg.slender = dbg.slender || []).push(+(s0 / r0).toFixed(0));
           if (s0 / r0 > o.frail) { stat.frail = (stat.frail || 0) + 1; continue; }
-          // the continuation leaves the end that stands furthest out
+          // THE SECONDARY BRANCHES. They were first a second tree: stalks rising from the middle to a cloud.
+          // Then, put right too hard, a stub half a short limb long that ended inside its own limb's mass
+          // and might as well not have been there. What they are FOR is to carry the tree outward from where
+          // the core stops, and to carry the stepping-down of the foliage: so
+          //
+          //   - a limb forks at its end into a fan of `forks` branches. They leave along the limb's own line
+          //     and turn OUTWARD, away from the trunk, a little above level -- not up. A branch is `ext` of
+          //     its limb long, the limb measured along its own wood from where it thins to a limb at all;
+          //   - each branch bears a middling mass at its end, standing clear of the limb's own;
+          //   - each forks once more, partway, into a twig half its length with a small mass on it;
+          //   - a branch that would end inside another limb's mass is not grown. It gives way.
+          //
+          // The limb's own mass sits a little out along the fan, so the limb enters its inner flank and the
+          // branches leave through its outer one.
           const far2 = a.tips.reduce((b, x) => (H(x.a[0] - ax0[0], 0, x.a[2] - ax0[1]) > H(b.a[0] - ax0[0], 0, b.a[2] - ax0[1]) ? x : b), a.tips[0]);
-          const Ll = H(far2.a[0] - ax0[0], far2.a[1] - yLow, far2.a[2] - ax0[1]), ov = unit([R.a[0] - ax0[0], 0, R.a[2] - ax0[1]]);
-          const dir = unit([far2.d[0] * 0.5 + ov[0] * 0.6, far2.d[1] * 0.3 + 0.12, far2.d[2] * 0.5 + ov[2] * 0.6]), Lx = o.ext * Ll;
-          const T = [far2.a[0] + dir[0] * Lx, far2.a[1] + dir[1] * Lx, far2.a[2] + dir[2] * Lx];
-          const br = limb(far2.a, far2.d, T, r0, Math.max(0.004, r0 * 0.35), 0.05, 7, 1.0, 0.88), Lb = runLen(br);
-          massAt([[R.a[0] - R.d[0] * 0.05, R.a[1] - R.d[1] * 0.05, R.a[2] - R.d[2] * 0.05], [R.a[0] + R.d[0] * 0.05, R.a[1] + R.d[1] * 0.05, R.a[2] + R.d[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
-          massAt(br, 0.7 * Lb, o.nMed, s0 * T1, 2, E0, true);
-          massAt(br, Lb, o.nSmall, s0 * T1 * T1, 3, E0, o.tipSolid > 0);
+          let Ll = 0; { const st = far2.st, X = st.X; let k1 = far2.k; while (k1 > st.root + 1 && st.rho[k1 - 1] <= o.from * o.R0) k1--;
+            for (let k2 = k1 + 1; k2 <= far2.k; k2++) Ll += H(X[k2 * 3] - X[k2 * 3 - 3], X[k2 * 3 + 1] - X[k2 * 3 - 2], X[k2 * 3 + 2] - X[k2 * 3 - 1]); }
+          (dbg.limbLen = dbg.limbLen || []).push(+Ll.toFixed(2));
+          const ov = unit([R.a[0] - ax0[0], 0, R.a[2] - ax0[1]]);
+          const base = unit([far2.d[0] * 0.5 + ov[0] * 0.6, far2.d[1] * 0.3 + 0.1, far2.d[2] * 0.5 + ov[2] * 0.6]), Lx = o.ext * Ll;
+          const c0 = [R.a[0] + base[0] * 0.2 * Lx, R.a[1] + base[1] * 0.2 * Lx, R.a[2] + base[2] * 0.2 * Lx];
+          massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
+          const inOther = (q) => L2.some((b) => b !== a && dist3(q, b.R.a) < 0.75 * b.s0);
+          const turnY = (v, ang, lift2) => { const ca = Math.cos(ang), sa = Math.sin(ang); return unit([v[0] * ca - v[2] * sa, v[1] + lift2, v[0] * sa + v[2] * ca]); };
+          for (let f = 0; f < o.forks; f++) {
+            const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fan) + (rb() - 0.5) * 0.3;
+            const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb());
+            const T = [far2.a[0] + d2[0] * Ls, far2.a[1] + d2[1] * Ls, far2.a[2] + d2[2] * Ls];
+            if (inOther(T)) { stat.gave = (stat.gave || 0) + 1; continue; }
+            const r1 = r0 * 0.75, br = limb(far2.a, far2.d, T, r1, Math.max(0.004, r1 * 0.45), 0.06, 6, 1.0, 0.9), Lb = runLen(br);
+            massAt(br, 0.94 * Lb, o.nMed, s0 * T1, 2, E0, true);
+            const at6 = along(br, 0.55 * Lb), d3 = turnY(at6.d, (rb() < 0.5 ? -1 : 1) * (0.55 + 0.35 * rb()), 0.12), L3 = Ls * 0.5;
+            const T3 = [at6.p[0] + d3[0] * L3, at6.p[1] + d3[1] * L3, at6.p[2] + d3[2] * L3];
+            if (inOther(T3)) continue;
+            const tw = limb(at6.p, at6.d, T3, r1 * 0.5, 0.004, 0.05, 5, 0.95, 0.85);
+            massAt(tw, runLen(tw), o.nSmall, s0 * T1 * T1, 3, E0, o.tipSolid > 0);
+          }
         }
         stat.masses = L2.length;
       } else

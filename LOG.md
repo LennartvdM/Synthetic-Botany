@@ -8146,3 +8146,54 @@ is those.
   `pitch`, `nIn`, `inner` now reach nothing in the default tree. They are the
   cloud's dials. Left in with the old path (`onCore: 0`) so the two can be
   set side by side; to be cleared out once this is settled.
+
+---
+
+## The secondary branches, put back as branches
+
+Direction on the last sheet: the secondary branches had been removed
+entirely, and that was not what was meant. They have a use. What they should
+not be is a second, thinner tree sprouting from the core's centre.
+
+True on both counts. The last entry kept a "continuation" of half a limb, and
+measured the limb as the straight distance from the trunk's axis to its end,
+which is a third to a half of what the limb is. A stub of that length ended
+inside its own limb's mass on every limb of every seed. And the entry even
+said so, under what was wrong, and offered no way out because the limit on
+length had been asked for. The limit was never the problem. The measure was.
+
+Limbs measured along their own wood, from where they thin to a limb at all,
+four seeds: 0.63 to 1.56, most near 1.0. Half of that is a branch.
+
+What a secondary branch is for: to carry the tree outward from where the core
+stops, and to carry the stepping-down of the foliage. So:
+
+- a limb forks at its end into a fan of two branches, leaving along the
+  limb's own line and turning OUTWARD, away from the trunk and a little above
+  level. Not up: up from every limb at once is what made a second tree;
+- each is half its limb long and bears a middling mass at its end;
+- each forks once more, partway, into a twig half its length bearing a small
+  mass;
+- a branch that would end inside another limb's mass is not grown;
+- the limb's own mass sits a little out along the fan, so the limb enters its
+  inner flank and the branches leave through its outer one.
+
+Predicted: the core unchanged and still most of the tree; the crown wider by
+about the length of the branches; three sizes of mass readable along every
+limb, with wood showing between them.
+
+Seen, four seeds from eye level and low: that, on all four. Trunk, limb, main
+mass, branch, middling mass, twig, small mass, in that order outward along
+each limb, and each joint is a fork of the thing before it. The foliage
+stands 62 to 66 percent beyond the core's wood across (38 to 43 before the
+branches). Seed 4, the thinnest, went from three masses and a scrap to a
+crown.
+
+Not yet looked at: branches longer than half (0.8 and 1.1 were rendered and
+not judged, since half is what was asked for and it works); three to a fan;
+shoots leaving a limb's SIDE partway along rather than only its end, which is
+the other place a branch comes from and would put foliage lower on the long
+limbs.
+
+Still open from before: the outline of a mass has no leaf in it; the texture
+on a large cap reads as print; nothing has been done to the shading.

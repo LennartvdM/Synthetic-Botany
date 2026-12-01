@@ -9357,3 +9357,86 @@ seven hundred pieces a tree.
   wood is; it is the wood's to change.
 - `company` still re-rolls the tree and the box still bounds the dome. Both
   are in the bench's wood, which this entry did not touch.
+
+---
+
+## Play: three rules, ten recipes
+
+Asked, after the rebuild: it was not only forgetting, you were plainly not
+enjoying the trees; they should be something you can be creative with; so,
+can you have fun with them now?
+
+The honest account of the last many entries is repair. An idea in the old
+generator cost an afternoon of finding out what else it disturbed, so I had
+stopped having them. The test of the rebuild is what an idea costs now.
+
+Three, which came to eighteen lines between them:
+
+- **What is concave bears smaller copies of itself.** A cup has a brood of
+  cups on its lip, and they theirs (`cups.again`, `brood`, `step`); a blade
+  has blades off its flanks, and they theirs (`blades.again`, `side`); a
+  tongue has a tongue off its end, and that one another (`tongues.chain`).
+  The second two were there one level deep. They are now a depth.
+- **Which way things lean** (`lean.up`, `lean.out`, `cups.up`): to the sky,
+  straight out of the bulb, or, negative, hanging.
+- **Colour by age** (`tone.young`): a tint reached by whatever is borne
+  deepest.
+
+Ten recipes (`play.json`, lettered, since naming a thing turns exploring
+into imitating), on two trees, from eye level and close. No prediction was
+written down for most of them; that was rather the point. What came out, by
+geometry:
+
+- **b** tongues in chains of seven, each nine tenths of the last, leaning
+  down. Curtains: strings of small troughs hanging from every mass, on one
+  tree to within a hand of the ground. The outline of the tree turns over,
+  wider below than above, with no rule about outlines anywhere.
+- **c** long flat blades with eight blades to a flank and those with eight
+  again. Each blade comes out as a spray with a rib and ranks of fine
+  barbs, standing well clear of small bulbs. Nothing in the rule says rib
+  or rank. The tint puts the finest barbs a shade yellower.
+- **d** low wide masses of shallow wide cups. Flat ragged tufts in layers;
+  less like plates than I expected, because a shallow cup with its rim
+  eaten is mostly rim.
+- **e** three cups to a bulb, three on each lip, three deep. They stop
+  reading as cups at all. The crown is a fine even grain with pale flecks
+  where the last brood catches the tint: the recursion made a texture and
+  not a form.
+- **f** one seat, one bulb 1.7 across, twenty-two deep bites. A single
+  scooped body larger than the tree's trunk, standing off to one side on
+  the one seat it was given.
+- **g** one bulb to a mass, many narrow round blades straight out, no lean.
+  Spined balls, as written.
+- **h** narrow cups two bulbs deep, mouths to the sky. Each mass is a sheaf
+  of upright slats spreading from a point.
+- **i** long bent blades hanging. Bulbs with whiskers trailing under and
+  out from them.
+- **j** bitten bulbs with chains of six tongues leaning up. Tall ragged
+  spires over a low body.
+
+### What surprised
+
+That **c** and **e** are the same rule (bear smaller copies of yourself)
+and are the two furthest apart of the ten: one makes the most articulate
+thing here and the other dissolves into grain. What decides it is how much
+smaller each copy is and whether the copies keep a direction.
+
+That hanging is so strong. One number changed sign.
+
+### What broke
+
+- **f**: the leaves smear into swirls over the whole body. The smear inside
+  a bite, noted last entry as a small flaw, is the same flaw; at this size
+  it is the picture. And one seat is simply the highest thin place, so the
+  body sits where that happens to be.
+- **h**: the slats are streaked lengthwise. A deep narrow cup is a cone
+  squeezed out of a disc, which is what the blades were before they were
+  made a wrapped strip. The cup wants the same treatment once it is deep.
+- **e** is 1.1 to 1.4 million vertices. A brood of three, three deep, on
+  every cup of every bulb.
+- The `spread` figure means nothing under recursion: 52 on **c**, where it
+  compares a third-order barb with a bulb. It was built to catch one piece
+  out of scale among its peers and should be taken per kind of piece.
+
+Nothing here is adopted as a default. The three rules are in, switched off
+(depth 1, 0 and 1 as before; no tint).

@@ -1,0 +1,10 @@
+[{"n":"a","o":{"cut":"cups"}},
+ {"n":"b","o":{"cut":"cups","cups":{"n":5},"tongues":{"n":2.2,"chain":7,"step":0.9,"second":1,"size":0.28,"swing":0.35},"lean":{"up":-1.1,"out":0.15}}},
+ {"n":"c","o":{"cut":"blades","bulb":{"size":0.45},"blades":{"n":0.9,"long":3.4,"wide":0.22,"flat":0.3,"side":8,"again":2,"step":0.42,"splay":1.3,"bend":0.9},"tone":{"young":[1.25,1.1,0.8]}}},
+ {"n":"d","o":{"cut":"cups","mass":{"tall":0.14,"wide":0.85},"bulb":{"tall":0.3,"long":1.7},"cups":{"span":1.1,"deep":0.22,"wide":0.95,"n":6,"pleat":0.3},"tongues":{"n":0}}},
+ {"n":"e","o":{"cut":"cups","cups":{"n":3,"again":3,"brood":3,"step":0.62,"deep":1.1,"wide":0.42,"up":0.5},"tongues":{"n":0},"tone":{"young":[1.3,1.0,0.85]}}},
+ {"n":"f","o":{"cut":"bites","seat":{"gap":0.7},"size":{"room":3,"most":1.7,"over":3,"least":1.2},"fan":{"n":0},"bulb":{"share":0.15,"facets":44},"bites":{"n":22,"wide":0.34,"deep":0.75,"lip":0},"tongues":{"n":0}}},
+ {"n":"g","o":{"cut":"blades","bulb":{"share":0.15,"size":0.7},"blades":{"n":7,"long":1.1,"wide":0.16,"side":0,"again":0,"flat":1,"bend":0},"lean":{"up":0,"out":0}}},
+ {"n":"h","o":{"cut":"cups","cups":{"n":9,"deep":2.2,"wide":0.3,"up":2.5,"pleat":0.05,"span":1.4},"tongues":{"n":0}}},
+ {"n":"i","o":{"cut":"blades","blades":{"n":1.6,"long":2.6,"wide":0.3,"bend":1.4,"side":1,"again":1},"lean":{"up":-1.4,"out":0.1},"tone":{"young":[0.8,1.05,1.2]}}},
+ {"n":"j","o":{"cut":"bites","bites":{"n":3,"lip":1},"tongues":{"n":1.5,"chain":6,"step":0.85,"second":1,"swing":0.3,"size":0.45},"lean":{"up":1.6,"out":0.1}}}]

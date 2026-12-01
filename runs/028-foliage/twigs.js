@@ -53,7 +53,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -608,6 +608,15 @@
         tube(pts, (u) => r0 + (r1 - r0) * u, sides, c0, c1);
         return pts;
       };
+      // A BRANCH THAT PARTS FROM THE TRUNK. It leaves running nearly WITH the wood it leaves, turns out through
+      // an elbow, and arrives going the way it will carry on: two directions, one at each end, and the curve
+      // between them. Thick where it joins, in a collar, and its own girth beyond.
+      const elbowLimb = (a, d0, e, d1, r0, r1, sides, c0, c1) => { const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]), k0 = Math.min(L * o.elbowK, o.elbow * stat.woodH * 1.5), k1 = L * 0.38, pts = [];
+        const p1 = [a[0] + d0[0] * k0, a[1] + d0[1] * k0, a[2] + d0[2] * k0], p2 = [e[0] - d1[0] * k1, e[1] - d1[1] * k1, e[2] - d1[2] * k1];
+        for (let i = 0; i <= 14; i++) { const t = i / 14, m = 1 - t, b0 = m * m * m, b1 = 3 * m * m * t, b2 = 3 * m * t * t, b3 = t * t * t;
+          pts.push([a[0] * b0 + p1[0] * b1 + p2[0] * b2 + e[0] * b3, a[1] * b0 + p1[1] * b1 + p2[1] * b2 + e[1] * b3, a[2] * b0 + p1[2] * b1 + p2[2] * b2 + e[2] * b3]); }
+        tube(pts, (u) => (r0 + (r1 - r0) * u) * (1 + o.collar * Math.pow(1 - u, 5)), sides, c0, c1);
+        return pts; };
       const endDir = (pts) => unit([pts[pts.length - 1][0] - pts[pts.length - 3][0], pts[pts.length - 1][1] - pts[pts.length - 3][1], pts[pts.length - 1][2] - pts[pts.length - 3][2]]);
       // a point a given distance along a run of points, and the way the run is going there
       const along = (pts, sAt) => { let acc = 0;
@@ -640,6 +649,7 @@
       // to open is the percolation.
       const GOLD = 2.399963;
       const massAt = (run, sAt, n, size, cell, E, solid) => {
+        if (o.leafless) return;
         const at = along(run, Math.max(0, Math.min(runLen(run), sAt)));
         const fl0 = H(at.d[0], 0, at.d[2]), a0 = rb() * 6.283;
         const lg = fl0 > 0.2 ? [at.d[0] / fl0, 0, at.d[2] / fl0] : [Math.cos(a0), 0, Math.sin(a0)], up = [0, 1, 0], cr = cross3(lg, up);
@@ -869,11 +879,24 @@
             for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05 || st.rho[k] < 0.35 * o.R0) continue;
               const m = st.rho[k] * st.rho[k]; w += m; cx += st.X[k * 3] * m; cz += st.X[k * 3 + 2] * m; r = Math.max(r, st.rho[k]); } }
             return w ? { c: [cx / w, h, cz / w], r } : null; };
+          // where the trunk's SURFACE is, at a height, on one side: the furthest that any of its strands reaches
+          // that way. (A strand's own girth is not the trunk's; the trunk is several of them side by side. A
+          // branch footed by one strand's girth began deep inside the trunk, made its bend in there, and came
+          // out through the bark already level -- a peg.)
+          const surfAt = (tk2, h, out) => { let m = tk2.r * 0.6;
+            for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05) continue;
+              const pr = (st.X[k * 3] - tk2.c[0]) * out[0] + (st.X[k * 3 + 2] - tk2.c[2]) * out[2]; if (pr + st.rho[k] > m && pr > -st.rho[k]) m = pr + st.rho[k]; } }
+            return m; };
           const az0 = rb() * 6.283;
           for (let i2 = 0; i2 < o.sprouts; i2++) { const h = yG + (yF - yG) * (o.low + (0.97 - o.low) * (i2 + 0.5 + 0.4 * (rb() - 0.5)) / o.sprouts), tk = trunkAt(h);
             if (!tk) continue; const az = az0 + i2 * GOLD, out = [Math.cos(az), 0, Math.sin(az)];
+            // it parts from the trunk `elbow` below where it turns out, at a narrow angle to the trunk's own line
+            const h0 = Math.max(yG + 0.06, h - o.elbow * stat.woodH), t0 = trunkAt(h0) || tk, tU = trunkAt(h0 + 0.1) || tk, tD = trunkAt(Math.max(yG + 0.02, h0 - 0.06)) || t0;
+            let tg = [tU.c[0] - tD.c[0], tU.c[1] - tD.c[1], tU.c[2] - tD.c[2]]; tg = H(tg[0], tg[1], tg[2]) > 1e-4 ? unit(tg) : [0, 1, 0];
+            const sf0 = surfAt(t0, h0, out) * 0.8, sfH = surfAt(tk, h, out);
+            const ca = Math.cos(o.part), sa = Math.sin(o.part), foot = { p: [t0.c[0] + out[0] * sf0, h0, t0.c[2] + out[2] * sf0], d: unit([tg[0] * ca + out[0] * sa, tg[1] * ca, tg[2] * ca + out[2] * sa]) };
             cand.push({ kind: 1, a: [tk.c[0] + out[0] * tk.r * 0.3, h, tk.c[2] + out[2] * tk.r * 0.3], d: unit([out[0], 0.3, out[2]]), out, r0: Math.max(0.02, Math.min(0.06, tk.r * 0.3)) * o.bough / 1.4,
-              E0: { hub: 2000 + i2, seat: null, far: 0 }, len: 0, tmin: tk.r + o.stand }); }
+              E0: { hub: 2000 + i2, seat: null, far: 0 }, len: 0, tmin: sfH + o.stand, foot }); }
           dbg.tiers = [cand.filter((c) => !c.kind).length, cand.filter((c) => c.kind).length, +(yF - yG).toFixed(2)];
           cand.sort((x, y) => y.a[1] - x.a[1]);
           const placed = [], covered = (q) => placed.some((m) => m.p[1] - q[1] > 0.3 * m.rc && H(q[0] - m.p[0], 0, q[2] - m.p[2]) < o.shadeK * m.rc);
@@ -884,6 +907,10 @@
             for (; t <= tMax; t += 0.04) if (!covered(at2(t))) { ok = true; break; }
             if (!ok) { stat.shaded = (stat.shaded || 0) + 1; continue; }
             t = Math.min(tMax, t * (1 + o.ragged * (rb() - 0.35)) + (c.kind ? 0.1 * rb() : 0));
+            // a reach too long for the wood that would make it is not made (a limb's end a hair thick, shaded,
+            // was sending that hair a unit out to find the sky)
+            (dbg.slender = dbg.slender || []).push(+(t / c.r0).toFixed(0));
+            if (t / c.r0 > o.slender) { stat.frail = (stat.frail || 0) + 1; continue; }
             c.t = t; c.p = at2(t); c.dO = dO; c.Ll = Math.min(o.fanMax * stat.woodH, c.kind ? t : c.len);
             let dn = Infinity; for (const m of placed) dn = Math.min(dn, dist3(m.p, c.p));
             c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax)));
@@ -897,7 +924,8 @@
           for (const c of placed) { const s0 = c.s0, E0 = c.E0;
             // its own wood out to where it bears, if it had to reach
             let dEnd = c.d;
-            if (c.t > 0.05) { const stem = limb(c.a, c.d, c.p, c.r0, Math.max(0.006, c.r0 * 0.7), 0.07, 7, 1.0, 0.92); dEnd = endDir(stem); }
+            if (c.t > 0.05) { const stem = c.foot ? elbowLimb(c.foot.p, c.foot.d, c.p, c.dO, c.r0 * 1.15, Math.max(0.006, c.r0 * 0.7), 8, 1.0, 0.92)
+              : limb(c.a, c.d, c.p, c.r0, Math.max(0.006, c.r0 * 0.7), 0.07, 7, 1.0, 0.92); dEnd = endDir(stem); }
             const r0 = c.t > 0.05 ? c.r0 * 0.7 : c.r0, Lx = o.ext * Math.max(c.Ll, 0.3), base = unit([dEnd[0] * 0.5 + c.dO[0] * 0.6, dEnd[1] * 0.3 + 0.1, dEnd[2] * 0.5 + c.dO[2] * 0.6]);
             const c0 = [c.p[0] + base[0] * 0.2 * Lx, c.p[1] + base[1] * 0.2 * Lx, c.p[2] + base[2] * 0.2 * Lx];
             massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);

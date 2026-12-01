@@ -8457,3 +8457,52 @@ seam. Some seams show as small flat panes.
 
 What it does not do: cups of DIFFERENT masses still cross where masses meet.
 Only the cups of one mass know of each other.
+
+---
+
+## Branches that part from the trunk, not pegs in it
+
+Said of the trunk's branches: they should not sprout perpendicular from the
+trunk, at least not at the joint. Running roughly level further out is fine,
+so long as it is clear where the branch BENT OUT of the trunk rather than
+sprouted from it.
+
+They were pegs: each began at a point in the trunk at the height it was to
+bear at, and left sideways. A branch parts from a trunk running nearly with
+it and turns away afterwards. So each now has two directions, one at each
+end, and a curve between: it starts `elbow` of the tree's height below where
+it turns out, at about thirty degrees to the trunk's own line there, and
+arrives going the way it carries on. Thicker where it joins.
+
+A leafless view was added (`leafless`), because the joint cannot be judged
+through foliage and I had been trying to.
+
+**First render: right on one branch and wrong on the next**, and the wood
+alone showed why. The branch was footed by the girth of ONE strand of the
+trunk, and the trunk is several strands side by side; so it began deep inside
+the trunk, made its whole bend in there, and came out through the bark
+already level. The surface of the trunk at a height, on a side, is now taken
+as the furthest any strand reaches that way.
+
+**Second:** the elbow is in the open on all four seeds. But the thickening
+at the joint, as first set, was wide enough to read as a fin on the side of
+the trunk. Brought down by more than half.
+
+And in the leafless view of seed 7, a hair: a limb's end, shaded, a few
+thousandths thick, sent a unit out to find the sky. The old slenderness rule
+had stopped applying when the layout changed, so it is asked again, of reach
+over thickness, every bearing branch on four seeds:
+
+    0 0 0 3 4 9 9 11 23 33 49 | 98
+    0 0 0 0 20 25 28 36 39 43 46
+    0 0 4 14 14 17 41 41 50 54 64 | 113
+    0 0 0 4 11 19 20 26 34 35 35 | 106
+
+Nothing between 64 and 98. The threshold is 80.
+
+### Still wrong
+
+- One branch on seed 1 still appears to leave the trunk level; its elbow is
+  on the far side from the view.
+- They are still drawn tubes on a grown trunk. The trunk does not swell below
+  them, and they do not bend round anything. A collar is a patch on that.

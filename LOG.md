@@ -9654,3 +9654,51 @@ Reverted before anything was sent.
 
 The pictures in the two entries before this one show the old laying.
 `kind-nested.png` is redrawn.
+
+---
+
+## Six kinds, eighteen fresh trees, on ground that is not level
+
+Asked: show the six kinds on fresh trunks (new seeds of the same wood, not a
+trunk kept for each kind), each in three environments chosen arbitrarily.
+I first took "environment" to mean `company` and had twelve trees grown
+before being told it meant TERRAIN. Those were thrown away.
+
+The bench had only ever stood its tree on level ground. Sketchbook page 11
+grew trees on seven uneven grounds; those are now in the bench
+(`ground=slope`, `cliff`, `boulder`, `cleft`, `bank`, `stone`, `cracked`),
+copied, since page 11 keeps them to itself. A ground is the place and not
+an organism: tilted planes and faceted stones. The tree's shoots keep off
+it and its roots are walked over it.
+
+Three grounds for each kind, drawn by a seeded shuffle; seeds 41 to 58,
+none used before. The draw was lopsided, as draws are: cliff five times,
+cracked four, and cleft, bank and boulder once each.
+
+Nothing was predicted beyond "it should run"; the canopy has never met this
+wood. All eighteen grew and drew, no errors.
+
+Seen:
+
+- The kinds hold as kinds on trees they were not tuned on. Each row is
+  plainly one thing across its three.
+- The terrain shows in the roots and hardly anywhere else: over the lip of
+  the cliff and down its face, astride the boulder, into the scooped bank,
+  along the cracks. Above the root collar a tree on a cliff and a tree on
+  cracked rock are the same sort of tree.
+- These trees are poles. A tall wound trunk, a few short limbs near the
+  top, the crown on it like a cap. Much more so than the four seeds I have
+  been looking at for weeks, of which two (1 and 4) are broad and
+  many-limbed and were the two I mostly showed. Eighteen at once is the
+  fairer sample, and it says the wood's usual tree is narrower and plainer
+  than I had been treating it as. The ground is raised under them, which
+  takes height from the box the wood grows in, and may be part of it.
+- So "foliage only above the trunk", raised twice before and answered with
+  drawn wood both times, is back on fifteen of eighteen, and is the wood's.
+
+Measured on every one: leaf stretch at its worst tenth 1.17 to 1.39 on the
+cup kinds, 1.6 to 1.7 on blades and standing, 2.2 to 2.3 on bites, as on
+the test seeds. Masses 0.20 to 0.57. Pieces from 312 (cups) to 3,973
+(hanging).
+
+Each panel is fitted to its own frame; they are not at one scale.

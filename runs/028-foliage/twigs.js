@@ -53,7 +53,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, central: 2.2, overMass: 1.45, overPart: 1.4, cupMin: 0.08, tongMin: 0.2, padT: 0.3, coverT: 0.18, kink: 0.035, stout: 0.09, worth: 3.5, cellN: 4, cellE0: 2.7, cellQ: 0.797, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.3, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, central: 2.2, overMass: 1.45, overPart: 1.4, cupMin: 0.08, tongMin: 0.2, padT: 0.3, coverT: 0.18, kink: 0.035, stout: 0.09, worth: 3.5, cellN: 4, cellE0: 2.7, cellQ: 0.797, biteSpiral: 0, company: 0.35, tiers: 1, sprouts: 5, low: 0.3, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.09, part: 0.5, elbowK: 0.45, collar: 0.3, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -908,10 +908,13 @@
           // (the ground is where the LOWEST strand leaves it. A strand that forked off another starts at its
           // fork, not at the ground, so the mean of where strands start is a height halfway up the tree: taken
           // as the ground, it put every trunk branch at one height just under the fork.)
-          let yG = Infinity; for (const st of tree.strands) { if (st.loop) continue; yG = Math.min(yG, st.X[st.root * 3 + 1]); } if (!isFinite(yG)) yG = 0;
+          // (...and not the very lowest either: on one seed a single strand left the ground a third of a unit
+          // below the rest and everything measured from it sat low. The sixth-lowest part of them.)
+          const g0 = []; for (const st of tree.strands) { if (st.loop) continue; g0.push(st.X[st.root * 3 + 1]); } g0.sort((x, y) => x - y);
+          const yG = g0.length ? g0[Math.floor(g0.length * 0.15)] : 0; dbg.ground = g0.map((v) => +v.toFixed(2));
           const fk = cand.map((c) => c.yFork).sort((x, y) => x - y), yF = fk.length ? fk[fk.length >> 1] : yG + 1;
           const trunkAt = (h) => { let w = 0, cx = 0, cz = 0, r = 0;
-            for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05 || st.rho[k] < 0.35 * o.R0) continue;
+            for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05 || st.rho[k] < (h < yF ? 0.35 : 0.12) * o.R0) continue;
               const m = st.rho[k] * st.rho[k]; w += m; cx += st.X[k * 3] * m; cz += st.X[k * 3 + 2] * m; r = Math.max(r, st.rho[k]); } }
             return w ? { c: [cx / w, h, cz / w], r } : null; };
           // where the trunk's SURFACE is, at a height, on one side: the furthest that any of its strands reaches
@@ -922,11 +925,28 @@
             for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05) continue;
               const pr = (st.X[k * 3] - tk2.c[0]) * out[0] + (st.X[k * 3 + 2] - tk2.c[2]) * out[2]; if (pr + st.rho[k] > m && pr > -st.rho[k]) m = pr + st.rho[k]; } }
             return m; };
+          // HOW MUCH COMPANY THE TREE HAS. A tree standing alone has light from every side down to the ground,
+          // and keeps branches low. In a stand its neighbours take the light from the sides: what is low goes
+          // without and is not kept, the trunk runs bare to where the light begins, and the crown is on top
+          // and has less room to spread, because the room is the neighbours'. `company` is that, 0 alone to
+          // 1 in a close stand, and it moves three things together:
+          //   - how high the lowest branch may leave (and no branch FOOTS lower than a little under that; they
+          //     had been footing at the root flare, a quarter of a tree's height below where they turned out);
+          //   - which of the core's own low limbs still bear;
+          //   - how far anything may reach.
+          // The branches now leave the tree anywhere from that height up to near the top of its limbs, off the
+          // outer face of whatever wood stands there, and not only off the trunk below the fork, where the
+          // whole band was a hand tall.
+          const ends0 = cand.map((c) => c.a[1]).sort((x, y) => x - y), hTop = ends0.length ? ends0[ends0.length >> 1] : yF + 0.5;
+          const lowF = o.low + (0.78 - o.low) * o.company, hLo = yG + (hTop - yG) * lowF, hHi = Math.max(hLo + 0.02, yG + (hTop - yG) * 0.88), footLo = yG + (hLo - yG) * 0.8;
+          for (let i = cand.length - 1; i >= 0; i--) if (cand[i].a[1] < hLo - 0.25 * (hTop - yG)) { cand.splice(i, 1); stat.shadedOut = (stat.shadedOut || 0) + 1; }
+          const nSp = Math.max(1, Math.round(o.sprouts * Math.min(1, (hHi - hLo) / (0.5 * (hTop - yG)))));
+          dbg.light = [+yG.toFixed(2), +yF.toFixed(2), +hTop.toFixed(2), +hLo.toFixed(2), +hHi.toFixed(2), nSp];
           const az0 = rb() * 6.283;
-          for (let i2 = 0; i2 < o.sprouts; i2++) { const h = yG + (yF - yG) * (o.low + (0.97 - o.low) * (i2 + 0.5 + 0.4 * (rb() - 0.5)) / o.sprouts), tk = trunkAt(h);
+          for (let i2 = 0; i2 < nSp; i2++) { const h = hLo + (hHi - hLo) * (i2 + 0.5 + 0.4 * (rb() - 0.5)) / nSp, tk = trunkAt(h);
             if (!tk) continue; const az = az0 + i2 * GOLD, out = [Math.cos(az), 0, Math.sin(az)];
             // it parts from the trunk `elbow` below where it turns out, at a narrow angle to the trunk's own line
-            const h0 = Math.max(yG + 0.06, h - o.elbow * stat.woodH), t0 = trunkAt(h0) || tk, tU = trunkAt(h0 + 0.1) || tk, tD = trunkAt(Math.max(yG + 0.02, h0 - 0.06)) || t0;
+            const h0 = Math.max(footLo, h - o.elbow * stat.woodH), t0 = trunkAt(h0) || tk, tU = trunkAt(h0 + 0.1) || tk, tD = trunkAt(Math.max(yG + 0.02, h0 - 0.06)) || t0;
             let tg = [tU.c[0] - tD.c[0], tU.c[1] - tD.c[1], tU.c[2] - tD.c[2]]; tg = H(tg[0], tg[1], tg[2]) > 1e-4 ? unit(tg) : [0, 1, 0];
             const sf0 = surfAt(t0, h0, out) * 0.8, sfH = surfAt(tk, h, out);
             const ca = Math.cos(o.part), sa = Math.sin(o.part), foot = { p: [t0.c[0] + out[0] * sf0, h0, t0.c[2] + out[2] * sf0], d: unit([tg[0] * ca + out[0] * sa, tg[1] * ca, tg[2] * ca + out[2] * sa]) };
@@ -938,7 +958,7 @@
           for (const c of cand) {
             const ov = c.kind ? c.out : unit([c.a[0] - ax0[0], 0, c.a[2] - ax0[1]]);
             const dO = unit([c.d[0] * 0.3 + ov[0] * 0.8, o.riseB, c.d[2] * 0.3 + ov[2] * 0.8]), at2 = (t) => [c.a[0] + dO[0] * t, c.a[1] + dO[1] * t, c.a[2] + dO[2] * t];
-            let t = c.kind ? c.tmin : 0, ok = false; const tMax = o.reachMax * stat.woodH;
+            let t = c.kind ? c.tmin : 0, ok = false; const tMax = o.reachMax * stat.woodH * (1 - 0.5 * o.company);
             for (; t <= tMax; t += 0.04) if (!covered(at2(t))) { ok = true; break; }
             if (!ok) { stat.shaded = (stat.shaded || 0) + 1; continue; }
             t = Math.min(tMax, t * (1 + o.ragged * (rb() - 0.35)) + (c.kind ? 0.1 * rb() : 0));
@@ -1459,7 +1479,7 @@
           // belongs to: light along the crown of the pad, dark under its skirts. The shell's own gradient
           // (`blush`) cannot do this; it lights the top of every cup alike, the ones under the pad included.
           ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
-            * (C.mc ? 1 + o.padT * Math.max(-1, Math.min(1, (P[1] - C.mc[1]) / (1.4 * C.mV))) : 1)
+            * (C.mc ? Math.min(C.body ? 2 : 1, 1 + o.padT * Math.max(-1, Math.min(1, (P[1] - C.mc[1]) / (1.4 * C.mV)))) : 1)   // (a loose tongue is darkened under a pad but never lit above one: they burnt out)
             * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk * (P.seam ? 1 - o.seamT * Math.min(1, P.seam / (0.5 * C.rad[0])) : 1);
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }

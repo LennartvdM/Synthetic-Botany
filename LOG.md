@@ -8761,3 +8761,74 @@ seed turned. All twelve hold. The three kinds are plainly three trees.
   surface, as the cups' now does.
 - The drawn branches are smooth where the grown trunk is rough. Warmer and
   better proportioned, they are still a different material at arm's length.
+
+---
+
+## Company: how close the neighbours stand
+
+Direction: the secondary branches start too low. Hard to put a number on,
+but think of someone walking through a forest: the trunks are taller there
+because the trees compete for light; in a young or sparse wood each tree has
+all the light to itself. And: it is encouraging that the problem is now one
+about trees, plural.
+
+Two things were wrong, one plain and one of kind.
+
+Plain: the branches' feet. A branch was made to part from the trunk a fixed
+drop below where it turned out, the drop was an eighth of the tree's height,
+and the lowest branch turned out a quarter of the way up. So it footed at
+the root flare.
+
+Of kind: every tree has been grown as if it stood alone in a field. The rule
+that places foliage asks only what of THIS tree stands over a branch. Light
+also comes from the side, and whether it does depends on what stands beside.
+
+`company`, 0 alone to 1 in a close stand. It is one number read by the wood
+and the foliage both:
+
+- foliage: the height below which nothing leaves the tree (0.3 of the way
+  from the ground to the tops of the limbs when alone, 0.78 in a close
+  stand); no branch foots lower than a little under that; the core's own
+  limbs that end below it bear nothing; and reach is halved at 1, because
+  the room is the neighbours'. Branches may now leave anywhere from that
+  height to near the tops of the limbs, off the outer face of whatever wood
+  stands there. They had been confined to the trunk below its fork, a band a
+  hand tall.
+- wood: the trunk forks higher, and its limbs go up more than out and spread
+  less.
+
+Organisms are still single. Nothing here puts two trees together; it is one
+tree told how much light its sides get.
+
+Predicted: alone, low and wide; in a stand, bare trunk and a crown on top.
+
+Seen, two seeds at 0, 0.35 and 0.8, wood and leaf: that, plainly, and the
+wood does more of it than I expected: the tree at 0.8 is a different
+silhouette before a leaf is on it. Height the lowest branch leaves at, on
+trees about 1.9 tall: 0.59 and 0.58 alone; 0.96 and 0.86 at 0.35; 1.19 and
+1.32 at 0.8. The default is 0.35, seen on four seeds in all three kinds:
+clear trunk to about half the tree's height, something to walk under.
+
+(The range pictures are each fitted to their own frame and are NOT at one
+scale. The wood differs between them, so the roots cannot be used to bring
+them to one, as before.)
+
+### Limits and breakage
+
+- A crowded tree is not TALLER here. The wood is grown inside a box of fixed
+  height, so it is the same height with more of it trunk. Real height would
+  be the scene's to give, or the box's, and the box is the wood's and was
+  not touched.
+- The default wood of this bench has changed with it (first fork at 0.37 of
+  the trunk for 0.25, limbs steeper, narrower), so seeds 1, 2, 4 and 7 are
+  not the trees of earlier sheets. `company=0` in the query gives the old
+  wood back exactly.
+- "The ground" was the lowest point any strand leaves it. On seed 1 one
+  strand leaves a third of a unit below the other eighteen (0.03 against
+  0.35 to 0.39), and everything measured from the ground sat low. It is now
+  the sixth-lowest part of them. That is the second time this one quantity
+  has been wrong; the first it was a mean.
+- Alone, on seed 4, one branch leaving a limb's face is a short fat stub:
+  thick for the mass it carries and too short to taper.
+- Loose tongues are no longer lit above a pad, only darkened under one. They
+  had been burning out to white.

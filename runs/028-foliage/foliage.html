@@ -46,7 +46,7 @@ const renderer = new T.WebGLRenderer({ canvas: $('view'), antialias: true });
 renderer.outputEncoding = T.sRGBEncoding; renderer.localClippingEnabled = true; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
 const scene = new T.Scene(); scene.background = new T.Color(0x14242b);
 const cam = new T.PerspectiveCamera(24, 1, 0.05, 200);
-scene.add(new T.HemisphereLight(0xeaf2f5, 0x3a4d55, 0.62));
+const hemi = new T.HemisphereLight(0xeaf2f5, 0x3a4d55, 0.62); scene.add(hemi);
 const sun = new T.DirectionalLight(0xfff3e2, 0.62); sun.position.set(4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012;
 Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40 }); scene.add(sun);
 const fill = new T.DirectionalLight(0xcfe3ee, 0.2); fill.position.set(-5, 3, -4); scene.add(fill);
@@ -100,6 +100,9 @@ function addShape(i) {
         if (qs.get('f_' + k)) q[k] = +qs.get('f_' + k);
       const Z = Twigs.build(gr, Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, q, over || {}));
       Atlas.U.uFlip.value = over && over.flip !== undefined ? +over.flip : 1;
+      // `sun`: [x, y, z, its strength, the sky's strength]. A high sun and a bright sky light every side of a
+      // thing alike; whether a mass has a volume can only be seen with the light brought round to one side.
+      { const sv = (over && over.sun) || [4, 9, 6, 0.62, 0.62]; sun.position.set(sv[0], sv[1], sv[2]); sun.intensity = sv[3] === undefined ? 0.62 : sv[3]; hemi.intensity = sv[4] === undefined ? 0.62 : sv[4]; }
       const put = (buf, material, cast) => {
         if (!buf || !buf.idx.length) return;
         const g2 = new T.BufferGeometry();

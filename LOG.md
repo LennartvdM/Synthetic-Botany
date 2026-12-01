@@ -7923,3 +7923,121 @@ The overshoot figures (`across`, `up`) are now meaningless as printed: they
 describe the drawn shells against the tree's own wood, and the shells now
 include tips half a size and more past the clusters. They are not being used
 to judge this.
+
+---
+
+## A mass is built, not shaded; and one tree, not two
+
+Three directions arrived while the last entry's work was running, and they
+turned it over.
+
+1. Pictures of how masses are blocked in elsewhere, given for the sense of
+   volume and expressly not as targets, with the warning that foliage so
+   dense it covers everything would be a cheap way out. Read for what they
+   share, as geometry: few masses and large; each closed, wider than tall,
+   flat underneath; each with a lit side and a dark side of its own; wood
+   entering from below; sky between them; small ones out on the ends of the
+   limbs.
+2. Fix the volume in the model before fixing it in the shading: shade first
+   and there is nothing to shade.
+3. The canopy's branches read as a second tree placed on top of the first.
+   Consider the whole topology of what a tree is. (And: the flute is not
+   required. It is not rejected either.)
+
+### What was tried, in order
+
+**A dome of flutes.** Each mass's flutes laid over a low dome and turned out
+of it, with the shading normal taken from the mass rather than the crown
+(`lump`) and the belly toned down (`belly`). A fan of open hoods: an outside
+drawn round nothing. And it was the wrong order of work, as direction 2 says.
+`lump` and `belly` are left in at 0. They are the next step, not this one.
+
+**One built surface per mass**: the envelope of a loaf and a handful of balls
+set over it (whatever lies furthest out along each line from the middle, by
+an eighth-power mean so lumps meet in a crease). Predicted: a closed swelling
+body that plain light would model. It was, and plain light did, which nothing
+before it had managed. But it came out a low rumpled pad; its one texture
+cell was stretched over three times the surface the cell was drawn for; and
+with flutes laid back over it the flutes were all that could be seen, so the
+picture was the shards again with something hidden behind them. Kept as
+`body`, off.
+
+**The puff.** The atom changed instead. A flute is an open trough; a puff is
+a closed cap, the same patch drawn down over most of an egg, its crown turned
+out of the mass and its open rim buried in it. A mass is a cluster of puffs
+over a loaf standing on the wood. A puff is about the surface a flute was, so
+it sits on the same atlas cell with the leaves the size they were (the cell
+is drawn squashed for a card, and a cap is rounder than a card, so it takes
+three quarters of the cell's width: `cropU`).
+
+First render: volume, unmistakably, under the ordinary light. And exactly
+the thing warned against: one solid cloud, no wood, no sky. Ten puffs to a
+mass on a loaf as big as the cluster it replaced, plus the inner masses.
+
+Smaller loaves, fewer puffs, uneven sizes: the masses stood apart, with wood
+and sky between, stepping down in size along each limb. But the puffs were
+balloons: too round, too smooth, and where a small mass had only three, their
+open rims showed like broken shells.
+
+**Knobs.** The same rule one step down: a puff carries a few knobs and its
+surface is whatever lies furthest out, the egg or a knob. Caps drawn deeper
+(to about 146 degrees) so the rim is a small opening at the back. Masses
+given a flat underside by keeping their puffs above the loaf's widest. This
+is the state committed. Seen from eye level and from low on four seeds, in
+plain light and with the light brought round to one side as a check: each
+mass is a lumped body with flanks, a crown and an underside, and takes a lit
+side and a dark side from the light alone. Nothing in the shading was changed
+to get that.
+
+### One tree
+
+The fault was in where a branch began. It was walked back from its cluster's
+seat until the wood was thick enough to bear it, and for a stout branch that
+is the trunk: so the canopy stood on pale pipes springing from the top of the
+trunk while the tree's own limbs stood bare beside them, ending in points.
+Gathering clusters by which way they lay round the trunk made it worse; that
+is how a second tree would be laid out.
+
+A branch is the continuation of a limb or leaves its side. So:
+
+- a branch starts on its own limb, walking back from the limb's TIP;
+- first version stopped where the limb was as thick as the branch wanted.
+  That failed for a reason worth keeping: a limb in this tree holds its girth
+  between forks and fines to a point only over its last stretch, so "thick
+  enough" was usually not found on the limb at all and the walk ran back to
+  the fork. The second tree was still there;
+- now it stops where the fining stops, and the branch is as thick as the
+  limb is THERE, however much thicker it would like to be;
+- clusters seated on one limb share its continuation; others share nothing.
+
+`slender`: a shoot more than fifty times as long as it is thick carries
+nothing. One cluster had been seated on a sprout low on the trunk and laid
+out a unit away, on a hair.
+
+### What surprised
+
+- How little the volume needed from shading once it existed. Three rounds of
+  normals and tints were spent last week trying to make sheets look like
+  bodies.
+- That the dense version and the sparse version are the same rule with two
+  numbers changed. The puff is not what covered everything; the count was.
+- The limbs' taper. I had assumed wood fines steadily toward its end and
+  wrote the first root rule on that assumption without looking.
+
+### What is wrong or unknown
+
+- `slender` at 50 dropped 1, 2, 4 and 1 clusters of about ten on the four
+  seeds. Four is too many: seed 4's crown is lopsided for it. The ratio was
+  picked from one bad case, not from the distribution, which has not been
+  looked at. Next.
+- Branches are now thin where the limbs they continue are thin. That is
+  honest, but some masses sit on wood that looks too slight for them.
+- The leaf texture on a large smooth cap reads as a printed pattern more
+  than as leaves. Not touched; structure first.
+- The silhouette of a mass is now geometry, with no leaf in it except where
+  a cap's rim shows. Whether flutes come back as an edge to the masses is
+  open. The smallest masses were going to stay flutes and were made puffs
+  when the flutes at the tips read as litter.
+- `shed`, `fill`, `lay` were tuned for clusters of flutes and have not been
+  looked at again.
+- The `across` and `up` figures are still printed and still mean nothing.

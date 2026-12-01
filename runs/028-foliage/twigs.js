@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.1, inner: 0.85, clearT: 1.6, shed: 0.5, sit: -0.2, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 50, tipSolid: 1, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -430,13 +430,13 @@
     // It is a LINEAR factor. Twice the canopy to the eye is twice its area, which is the square root of two.
     const cog = [0, 0, 0], stat = {};
     { let n = 0;
-      for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+      for (const C of coreAt) { if (o.ghost && C.cell === 0 && !C.body) continue;
         cog[0] += C.p[0]; cog[1] += C.p[1] + o.perk * C.size; cog[2] += C.p[2]; n++; }
       if (n) for (let i = 0; i < 3; i++) cog[i] /= n;
       // the canopy and the wood, each as a few plain lengths, taken BEFORE any scaling: what there is to
       // choose from when deciding what "large against the wood" should mean
       { let r2 = 0, hs = 0, m = 0;
-        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+        for (const C of coreAt) { if (o.ghost && C.cell === 0 && !C.body) continue;
           r2 += (C.p[0] - cog[0]) ** 2 + (C.p[1] + o.perk * C.size - cog[1]) ** 2 + (C.p[2] - cog[2]) ** 2; hs += 0.62 * C.size; m++; }
         stat.canopyR = m ? Math.sqrt(r2 / m) + hs / m : 0;
         let y0 = Infinity, y1 = -Infinity, ax = 0, az = 0, sr = 0, lo = Infinity, hi = -Infinity;
@@ -471,7 +471,7 @@
       }
       // how wide the canopy is against how tall, as the spread of its shells about their middle
       { let h2 = 0, v2 = 0, m = 0;
-        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue;
+        for (const C of coreAt) { if (o.ghost && C.cell === 0 && !C.body) continue;
           h2 += ((C.p[0] - cog[0]) ** 2 + (C.p[2] - cog[2]) ** 2) / 2; v2 += (C.p[1] + o.perk * C.size - cog[1]) ** 2; m++; }
         stat.across = m ? Math.sqrt(h2 / m) : 0; stat.up = m ? Math.sqrt(v2 / m) : 0;
         stat.shape = stat.up > 1e-6 ? stat.across / stat.up : 0; } }
@@ -556,23 +556,30 @@
           if (dy > 0.4 * (F.R + E.R)) E.cover += Math.max(0, 1 - dh / (F.R + E.R)); } }
       dbg.ends = ends.map((E) => ({ e: E.e.map((v) => +v.toFixed(2)), ms: +E.ms.toFixed(2), R: +E.R.toFixed(2), cover: +E.cover.toFixed(2) }));
       if (o.shed > 0) for (let i = ends.length - 1; i >= 0; i--) if (ends[i].cover > o.shed && ends.length > 3) ends.splice(i, 1);
-      const rootOf = (E, want) => { let k0 = E.k; while (k0 > E.st.root + 1 && E.st.rho[k0] < want) k0--;
+      // ONE TREE, NOT TWO. Walked back from its seat until the wood was thick enough to bear it, a bough
+      // rooted on the trunk, and the canopy was carried by a second set of limbs springing from the trunk's
+      // top while the tree's own stood bare beside them, ending in points. A tree is one hierarchy: a branch
+      // is the continuation of a limb, or leaves its side, and has no other place to come from. So a branch
+      // now starts from its own limb, at the place nearest that limb's TIP where the limb is still as thick
+      // as the branch -- the limb is the lower part of the branch -- and leaves along the limb's own line.
+      const ys = seats.map((st) => st.p[1]).sort((a, b) => a - b), yLow = ys.length ? ys[Math.floor(ys.length * o.rootQ)] : 0;
+      // A limb keeps its girth between forks and fines to a point only over its last stretch. So the walk
+      // back from the tip stops where that fining stops -- where the wood is no thicker one step further
+      // down -- and the branch is as thick as the limb is THERE, however much thicker it would like to be.
+      // (Asked instead to go on until the wood was thick enough, it went back past the limb to the fork the
+      // limb sprang from, and the second tree was still there.)
+      const rootOf = (E, want) => { let k0 = E.st.K - 1; const rh = E.st.rho;
+        while (k0 > E.st.root + 1 && rh[k0] < want && rh[k0 - 1] > rh[k0] * 1.03 && E.st.X[(k0 - 1) * 3 + 1] > yLow) k0--;
         const X = E.st.X; return { a: [X[k0 * 3], X[k0 * 3 + 1], X[k0 * 3 + 2]], rho: E.st.rho[k0],
           d: unit([X[k0 * 3] - X[k0 * 3 - 3], X[k0 * 3 + 1] - X[k0 * 3 - 2], X[k0 * 3 + 2] - X[k0 * 3 - 1]]) }; };
       for (const E of ends) E.r = rootOf(E, E.rt);
-      // GATHERED BY WHICH WAY THEY LIE: taken in order round the trunk, the ring cut at its widest gaps, into
-      // as many boughs as gives each about `share` clusters
+      // GATHERED BY THE LIMB THEY GROW FROM. (They were gathered by which way they lay round the trunk, which
+      // is how a second tree would be laid out.) Clusters seated on one limb share its continuation, which
+      // forks to them; clusters on different limbs share nothing.
       const azi = (E) => Math.atan2(E.e[2] - cog[2], E.e[0] - cog[0]);
       ends.sort((x, y) => azi(x) - azi(y));
-      const groups = [], nG = Math.max(1, Math.min(ends.length, Math.round(ends.length / Math.max(1, o.share))));
-      if (ends.length) {
-        const gaps = ends.map((E, i) => { const nx = ends[(i + 1) % ends.length]; let gp = azi(nx) - azi(E); if (i === ends.length - 1) gp += Math.PI * 2; return { i, gp }; });
-        const cut = new Set(gaps.slice().sort((x, y) => y.gp - x.gp).slice(0, nG).map((x) => x.i));
-        const first = (Math.max(...cut) + 1) % ends.length; let cur = null;   // start after a cut, so no gathering straddles the list's end
-        for (let n2 = 0; n2 < ends.length; n2++) { const i = (first + n2) % ends.length;
-          if (!cur) { cur = { m: [] }; groups.push(cur); }
-          cur.m.push(ends[i]); if (cut.has(i)) cur = null; }
-      }
+      const groups = [], byLimb = new Map();
+      for (const E of ends) { let g = byLimb.get(E.st); if (!g) { g = { m: [] }; byLimb.set(E.st, g); groups.push(g); } g.m.push(E); }
       const limb = (a, d0, e, r0, r1, sway, sides, c0, c1) => {
         const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]);
         if (L < 0.04) return [a, a, e];
@@ -597,23 +604,66 @@
         return { p: pts[0].slice(), d: [0, 1, 0] }; };
       const runLen = (pts) => { let acc = 0; for (let i = 1; i < pts.length; i++) acc += H(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]); return acc; };
       const flutes = [];
-      // ONE FLUTE, SKEWERED. Its middle is put on the wood, off to one side by a part of its own size, and
-      // dropped by what the shell will afterwards be lifted, less `sit`: how far its crest rides above the
-      // wood (or, negative, hangs below it), in its own sizes.
-      const hang = (at, size, cell, E) => {
-        const sd = unit(cross3(at.d, Math.abs(at.d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), su2 = cross3(at.d, sd);
-        const an = rb() * 6.283, off = (0.12 + 0.36 * rb()) * size;
-        const p = [at.p[0] + (sd[0] * Math.cos(an) + su2[0] * Math.sin(an)) * off,
-                   at.p[1] + (sd[1] * Math.cos(an) + su2[1] * Math.sin(an)) * off - (o.perk - o.sit) * size,
-                   at.p[2] + (sd[2] * Math.cos(an) + su2[2] * Math.sin(an)) * off];
-        flutes.push({ p, t: at.d, away: unit([p[0] - mid[0], p[1] - mid[1] + 0.05, p[2] - mid[2]]), u: 0.5, L: size, size, cell,
-          asp: o.long, sk: o.seek, bw: o.bow, f: 1, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
+      // A MASS IS A VOLUME, AND A VOLUME IS BUILT, NOT SHADED.
+      //
+      // Hung at random round a point on the wood and all turned to the sky, seven flutes were seven plates
+      // stacked like washing. Laid over a dome and each turned out of it they were a fan of open hoods: an
+      // outside drawn round nothing. Light cannot model what is not there.
+      //
+      // First try at a body: ONE surface, the envelope of a loaf and a handful of balls set over it. It was
+      // a volume, and plain light did model it, which nothing before it had managed. But it came out a low
+      // rumpled pad, its one texture cell stretched over three times the surface the cell was drawn for, and
+      // with the flutes laid back over it the flutes were all that could be seen. (`body`, kept, off.)
+      //
+      // So the atom changes. A flute is an open trough; a PUFF is a closed cap: the same patch drawn down
+      // over two thirds of an egg, its crown turned OUT of the mass and its open rim buried IN it. A mass is
+      // a cluster of puffs set over a low loaf standing on the wood -- long the way the limb runs, narrower
+      // across, lower than either. Where two puffs meet they cut each other in a crease; where one stands
+      // clear it shows a round flank. A puff is about the surface a flute was, so it takes the same cell and
+      // its leaves are the size they were.
+      //
+      // The smallest masses, at the tips, stay flutes: a shoot's end is loose, and the stepping from closed
+      // to open is the percolation.
+      const GOLD = 2.399963;
+      const massAt = (run, sAt, n, size, cell, E, solid) => {
+        const at = along(run, Math.max(0, Math.min(runLen(run), sAt)));
+        const fl0 = H(at.d[0], 0, at.d[2]), a0 = rb() * 6.283;
+        const lg = fl0 > 0.2 ? [at.d[0] / fl0, 0, at.d[2] / fl0] : [Math.cos(a0), 0, Math.sin(a0)], up = [0, 1, 0], cr = cross3(lg, up);
+        const A = o.massW * size, B = A * o.massB, V = o.massH * size, M = Math.cbrt(A * B * V);
+        const c = [at.p[0], at.p[1] + o.sit * size, at.p[2]];
+        const toW = (e) => [lg[0] * e[0] + up[0] * e[1] + cr[0] * e[2], lg[1] * e[0] + up[1] * e[1] + cr[1] * e[2], lg[2] * e[0] + up[2] * e[1] + cr[2] * e[2]];
+        const ph = rb() * 6.283, cosLo = Math.cos(o.spread), lumps = [], nn2 = solid ? Math.round(n * o.puffs) : n;
+        for (let n2 = 0; n2 < nn2; n2++) {
+          const cs = 1 - (1 - cosLo) * (n2 + 0.3 + 0.4 * rb()) / nn2, sn = Math.sqrt(Math.max(0, 1 - cs * cs)), az = ph + n2 * GOLD + (rb() - 0.5) * 0.5;
+          const d = [sn * Math.cos(az), cs, sn * Math.sin(az)], e = [d[0] * A, d[1] * V, d[2] * B], el = H(e[0], e[1], e[2]);
+          const lr = o.lumpR * M * (0.62 + 0.76 * rb()), qs = Math.max(0.15, (el - lr * o.proud) / el);
+          const nw = toW(unit([d[0] / A, d[1] / V, d[2] / B])), ew = toW(e);
+          lumps.push({ q: [e[0] * qs, e[1] * qs, e[2] * qs], r: lr });
+          if (solid && o.puff > 0) {
+            // its crown out of the mass; its long side level, across the way out, and turned a little
+            const lv = unit(cross3(nw, Math.abs(nw[1]) < 0.95 ? [0, 1, 0] : lg)), cv2 = cross3(lv, nw), tw = (rb() - 0.5) * 1.2;
+            const pl = [0, 1, 2].map((k) => lv[k] * Math.cos(tw) + cv2[k] * Math.sin(tw)), pc = cross3(pl, nw);
+            const q = [c[0] + ew[0] * qs, c[1] + ew[1] * qs, c[2] + ew[2] * qs];
+            // ...and a puff is not a ball either: a few knobs stand on it, and its surface is whatever lies
+            // furthest out, the egg or a knob. The same rule the mass is made by, one step down.
+            const prad = [lr * o.puffL, lr * o.puffH, lr * o.puffL * o.long * 1.25], knobs = [];
+            for (let kn = 0; kn < o.knobs; kn++) { const kt = 0.3 + 1.3 * rb(), ka = rb() * 6.283, kd = [Math.sin(kt) * Math.cos(ka), Math.cos(kt), Math.sin(kt) * Math.sin(ka)];
+              const ke = [kd[0] * prad[0], kd[1] * prad[1], kd[2] * prad[2]], kl = H(ke[0], ke[1], ke[2]), kr = o.knobR * lr * (0.7 + 0.6 * rb()), ks = (1.1 * kl - kr) / kl;
+              knobs.push({ q: [ke[0] * ks, ke[1] * ks, ke[2] * ks], r: kr }); }
+            flutes.push({ body: true, p: q, c: q, fr: [pl, nw, pc], rad: prad, lumps: knobs, t: pl, away: nw, u: 0.5, L: lr, size: lr, cell,
+              f: o.puffF, hub: E.hub, seat: E.seat, tone: Math.min(1.12, 1 + o.belly * (cs - 0.45)), far: E.far, t0: 0 });
+            continue;
+          }
+          if (rb() >= o.fluteOn) continue;
+          const sz = size * (0.88 + 0.24 * rb()), sink = solid ? o.embed * sz : 0;
+          const p = [c[0] + ew[0] * 1.08 - nw[0] * sink, c[1] + ew[1] * 1.08 - nw[1] * sink - o.perk * sz, c[2] + ew[2] * 1.08 - nw[2] * sink];
+          flutes.push({ p, t: at.d, away: nw, u: 0.5, L: sz, size: sz, cell,
+            asp: o.long, sk: o.seekM, ct: o.cantM, bw: o.bow, f: 1, hub: E.hub, seat: E.seat, org: [c[0], c[1] - o.sinkM * V, c[2]],
+            tone: Math.min(1.12, 1 + o.belly * (cs - 0.45)), far: E.far, t0: 0 });
+        }
+        if (solid && o.body > 0) flutes.push({ body: true, p: c, c, fr: [lg, up, cr], rad: [A, V, B], lumps, t: lg, away: up, u: 0.5, L: size, size, cell: Math.max(0, cell - 1),
+          f: o.bodyF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
       };
-      // A MASS: a few flutes of one size gathered round one place on the wood. Strung out singly along a limb
-      // the flutes were separate plates, each seen edge-on from the ground as a flake in the air; it is only
-      // where several cross each other that they make a body.
-      const massAt = (run, sAt, n, size, cell, E) => { const Lr = runLen(run);
-        for (let n2 = 0; n2 < n; n2++) hang(along(run, Math.max(0, Math.min(Lr, sAt + (rb() - 0.5) * 0.7 * size))), size * (0.88 + 0.24 * rb()), cell, E); };
       // A BRANCH DRESSED: `run` is its points from where it starts, through the middle of its cluster, to its
       // tip; `sE` is how far along the middle is; `bare` is how much of its start carries nothing.
       //   - the cluster's own mass, where the cluster was laid out;
@@ -622,21 +672,24 @@
       //   - outward, a middling mass between the middle and the tip and a small one at the tip.
       const dress = (run, sE, E, bare) => {
         const s0 = E.ms, Lr = runLen(run), T1 = o.taper2;
-        massAt(run, sE, o.nBig, s0, 1, E);
-        for (let sA = sE - o.pitch * s0, n2 = 0; sA > bare + 0.2 * s0 && n2 < 4; sA -= o.pitch * s0, n2++) massAt(run, sA, o.nIn, s0 * o.inner, 1, E);
-        massAt(run, sE + 0.58 * (Lr - sE), o.nMed, s0 * T1, 2, E);
-        massAt(run, Lr - 0.06 * s0, o.nSmall, s0 * T1 * T1, 3, E);
+        massAt(run, sE, o.nBig, s0, 1, E, true);
+        for (let sA = sE - o.pitch * s0, n2 = 0; sA > bare + 0.2 * s0 && n2 < 4; sA -= o.pitch * s0, n2++) massAt(run, sA, o.nIn, s0 * o.inner, 1, E, true);
+        massAt(run, sE + 0.58 * (Lr - sE), o.nMed, s0 * T1, 2, E, true);
+        massAt(run, Lr - 0.06 * s0, o.nSmall, s0 * T1 * T1, 3, E, o.tipSolid > 0);
       };
       // and on past the cluster to a tip: levelled out and drooping a little, as the end of a bough does
       const tipOf = (pts, E, r) => { const d = endDir(pts), fl = unit([d[0], d[1] * 0.35 - 0.12, d[2]]), l = o.tipLen * E.ms;
         const T = [E.e[0] + fl[0] * l, E.e[1] + fl[1] * l, E.e[2] + fl[2] * l];
         return limb(E.e, d, T, r, Math.max(0.004, r * 0.3), 0.05, 5, 0.9, 0.84); };
       for (const g of groups) {
+        // A shoot too thin for its reach carries nothing. (One cluster was seated on a sprout low on the trunk
+        // and laid out a whole unit away: a hair, a unit long, with a mass on the end of it.)
         if (g.m.length === 1) { const E = g.m[0], r0 = Math.min(E.rt, E.r.rho * 0.9);
+          if (H(E.e[0] - E.r.a[0], E.e[1] - E.r.a[1], E.e[2] - E.r.a[2]) > o.slender * r0) { stat.frail = (stat.frail || 0) + 1; continue; }
           const br = limb(E.r.a, E.r.d, E.e, r0, r0 * 0.55, 0.05, 7, 1.0, 0.9), tp = tipOf(br, E, r0 * 0.55);
           dress(br.concat(tp.slice(1)), runLen(br), E, Math.max(0.3 * runLen(br), o.clearT * E.ms)); continue; }
         // the bough: as thick as all it feeds
-        const rm = Math.min(0.11, Math.sqrt(g.m.reduce((v, x) => v + x.rt * x.rt, 0)));
+        const rm = Math.min(0.08 * o.bough, Math.sqrt(g.m.reduce((v, x) => v + x.rt * x.rt, 0)));
         const mean = [0, 0, 0]; for (const x of g.m) for (let i = 0; i < 3; i++) mean[i] += x.e[i] / g.m.length;
         // rooted on whichever member's branch gets to wood thick enough nearest where the bough is going
         const cand = g.m.map((x) => rootOf(x, rm)), dm = (R2) => H(R2.a[0] - mean[0], R2.a[1] - mean[1], R2.a[2] - mean[2]);
@@ -649,7 +702,7 @@
         // the bough carries some too, back from the fork, and none within `clearT` sizes of where it leaves
         // the trunk: hung on its whole outer half they slid down and sat round the trunk's top like a collar
         const big = g.m.reduce((b, x) => (x.ms > b.ms ? x : b), g.m[0]), sm = big.ms * o.inner;
-        for (let sA = Lm - 0.6 * o.pitch * sm, n2 = 0; sA > o.clearT * sm && n2 < 3; sA -= o.pitch * sm, n2++) massAt(main, sA, o.nIn, sm, 1, big);
+        for (let sA = Lm - 0.6 * o.pitch * sm, n2 = 0; sA > o.clearT * sm && n2 < 3; sA -= o.pitch * sm, n2++) massAt(main, sA, o.nIn, sm, 1, big, true);
         for (const E of g.m) { const r1 = Math.min(E.rt, rf * 0.8);
           const br = limb(F, mt, E.e, r1, r1 * 0.55, 0.06, 6, 0.95, 0.88), tp = tipOf(br, E, r1 * 0.55);
           dress(br.concat(tp.slice(1)), runLen(br), E, 0); }
@@ -770,7 +823,7 @@
       const sky0 = [0, 1, 0];
       const sk = C.sk !== undefined ? C.sk : o.seek;
       const aw = unit([0, 1, 2].map((i) => C.away[i] + (sky0[i] - C.away[i]) * sk));
-      const per = unit(cross3(aw, face)), ang = o.cant * (r() - 0.5) * 2;
+      const per = unit(cross3(aw, face)), ang = (C.ct !== undefined ? C.ct : o.cant) * (r() - 0.5) * 2;
       const out = unit([0, 1, 2].map((i) => aw[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
       // the card stands across the view out of the canopy, turned a little so the two on a branchlet do not align
       const across = unit(cross3(out, face)), upc = unit(cross3(across, out));
@@ -784,12 +837,12 @@
       // in the tree. Left to the cull it would take out exactly the shapes that carry the canopy and leave
       // the specks that were only meant to break their edge. The cull is for the generations that have a
       // card in front of them; generation zero has nothing in front of it that is not its own.
-      if (C.cell > 0 && C.deep > o.hide) continue;
+      if (C.cell > 0 && !C.body && C.deep > o.hide) continue;
       // `ghost`: the bulb itself is not drawn. It still stands where it stood and still throws its children,
       // so the cluster keeps its place and its extent, but the one shell big enough to read as a sheet -- and
       // big enough that each of its ribs is a blade the length of a limb -- is not there to be seen. Skipped
       // after the draws, like the cull, so nothing behind it shifts.
-      if (o.ghost && C.cell === 0) continue;
+      if (o.ghost && C.cell === 0 && !C.body) continue;
       C.drawn = true;
       const base = cv;
       // the shell's depth, drawn once so the whole patch agrees, and signed: the hollow faces INTO the
@@ -813,7 +866,7 @@
       // A deep spoon is right for a SPECK, which is a sub-plume and is meant to be a flute; a bulb is a
       // volume and wants a shallow shell, so the depth eases from `bow0` to `bow` outward like the rest.
       const bw = C.bw !== undefined ? C.bw : o.bow;
-      const deep = bw * tall * (0.72 + 0.56 * r());
+      const dr0 = 0.72 + 0.56 * r(), deep = C.body ? 0.3 * C.rad[1] : bw * tall * dr0;
       // A LUMPY SHELL, not a bent wedge. The patch was four by three vertices bowed once, which is a wedge
       // however it is turned, and at the size the cascade now uses a bulb is big enough on screen that
       // being a wedge is all anyone sees. Three rules, all of them functions of where you are on the patch
@@ -831,8 +884,27 @@
       const NV = Math.max(2, Math.round(NU * 0.8));
       const ph1 = r() * Math.PI * 2, ph2 = r() * Math.PI * 2, ph3 = r() * Math.PI * 2;
       const grid = [], dep = [];
+      // A BODY'S SURFACE. The patch's square is laid onto a disc without tearing (so the cell's ragged rim
+      // lands on the body's skirt all the way round), the disc onto a cap of the loaf from its crown to a
+      // little under its widest, and each point of the cap is pushed out along its own line from the middle
+      // to the furthest thing on that line: the loaf's core, or a lump. An eighth-power mean in place of a
+      // bare maximum, so two lumps meet in a crease and not in a cut.
+      const bodyAt = !C.body ? null : (su, sv) => {
+        let rr = 0, ph = 0;
+        if (su !== 0 || sv !== 0) { if (Math.abs(su) > Math.abs(sv)) { rr = su; ph = (Math.PI / 4) * (sv / su); } else { rr = sv; ph = Math.PI / 2 - (Math.PI / 4) * (su / sv); } }
+        const rho = Math.min(1, Math.abs(rr)), hx = rho > 1e-6 ? Math.cos(ph) * Math.sign(rr) : 0, hz = rho > 1e-6 ? Math.sin(ph) * Math.sign(rr) : 0;
+        const th2 = rho * o.skirt, sn = Math.sin(th2), cs = Math.cos(th2);
+        const e = [hx * sn * C.rad[0], cs * C.rad[1], hz * sn * C.rad[2]], el = H(e[0], e[1], e[2]), w = [e[0] / el, e[1] / el, e[2] / el];
+        const core = (C.lumps.length ? o.coreM : 1) * el; let acc = Math.pow(core, 8);
+        for (const L of C.lumps) { const b = w[0] * L.q[0] + w[1] * L.q[1] + w[2] * L.q[2], disc = L.r * L.r - (L.q[0] * L.q[0] + L.q[1] * L.q[1] + L.q[2] * L.q[2]) + b * b;
+          if (disc > 0) { const tt = b + Math.sqrt(disc); if (tt > 0) acc += Math.pow(tt, 8); } }
+        const F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
+        const R = Math.pow(acc, 1 / 8) * (1 + o.wobP * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3));
+        return { d: R - core, P: [C.c[0] + (F0[0] * w[0] + F1[0] * w[1] + F2[0] * w[2]) * R, C.c[1] + (F0[1] * w[0] + F1[1] * w[1] + F2[1] * w[2]) * R, C.c[2] + (F0[2] * w[0] + F1[2] * w[1] + F2[2] * w[2]) * R] };
+      };
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
         const su = (iu / (NU - 1)) * 2 - 1, sv = (iv / (NV - 1)) * 2 - 1;
+        if (bodyAt) { const bp = bodyAt(su, sv); dep.push(bp.d); grid.push(bp.P); continue; }
         const rr = Math.min(1, H(su, sv, 0)), th = Math.atan2(sv, su);
         // zero at the rim, deepest in the middle. Across always; along only as far as `dish` asks, so at 0
         // it is a trough that can lie down a twig and at 1 a bowl.
@@ -888,9 +960,16 @@
         const a1 = at2(iu + 1, iv), a2 = at2(iu - 1, iv), b1 = at2(iu, iv + 1), b2 = at2(iu, iv - 1);
         let nn = unit(cross3([a1[0] - a2[0], a1[1] - a2[1], a1[2] - a2[2]],
                              [b1[0] - b2[0], b1[1] - b2[1], b1[2] - b2[2]]));
-        if (nn[0] * out[0] + nn[1] * out[1] + nn[2] * out[2] < 0) nn = nn.map((q) => -q);
-        const px = unit([P[0] - pOrg[0], P[1] - pOrg[1], P[2] - pOrg[2]]);
-        const nd = unit([0, 1, 2].map((j) => nn[j] + (px[j] - nn[j]) * o.dome));
+        const oref = C.body ? [P[0] - C.c[0], P[1] - C.c[1], P[2] - C.c[2]] : out;
+        if (nn[0] * oref[0] + nn[1] * oref[1] + nn[2] * oref[2] < 0) nn = nn.map((q) => -q);
+        let px = unit([P[0] - pOrg[0], P[1] - pOrg[1], P[2] - pOrg[2]]);
+        // `lump`: and out of its own MASS more than out of the crown, where it belongs to one. One gradient
+        // across the whole crown made the crown a single lit thing with no parts; a crown is a few bodies,
+        // and each wants a lit side and a dark side of its own.
+        if (C.org && o.lump > 0) { const pm = unit([P[0] - C.org[0], P[1] - C.org[1], P[2] - C.org[2]]); px = unit([0, 1, 2].map((j) => px[j] + (pm[j] - px[j]) * o.lump)); }
+// a body is lit by its own surface: it HAS one, which is the point of building it
+        const dmix = C.body ? o.domeB : o.dome;
+        const nd = unit([0, 1, 2].map((j) => nn[j] + (px[j] - nn[j]) * dmix));
         for (let i = 0; i < 3; i++) {
           cp[k * 3 + i] = P[i];
           cn[k * 3 + i] = nd[i];
@@ -906,7 +985,7 @@
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
         // is the upper half in v. Held a little inside the cell: a uv on the boundary samples the
         // neighbouring plume once the texture is filtered, and that plume is a different density.
-        const e = 0.004, fu = du[iv][iu], fv = dv[iu][iv];
+        const e = 0.004, fu = C.body ? 0.5 + (du[iv][iu] - 0.5) * o.cropU : du[iv][iu], fv = dv[iu][iv];
         cuv[k * 2] = (C.cell & 1) * 0.5 + e + fu * (0.5 - 2 * e);
         cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + e + fv * (0.5 - 2 * e);
         cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);
@@ -915,8 +994,15 @@
       // wound so the face looks OUT of the canopy. Wound the other way the shell still draws -- it is
       // double-sided -- but every pixel shades with its normal flipped, against the ground instead of the
       // sky, and the whole tier comes out grey.
+      // (a body's patch is laid on by a different map and may come out wound the other way; it is tested, on
+      // its middle facet against the line out from its centre, and turned if so)
+      let turn = false;
+      if (C.body) { const m0 = at2(NU >> 1, NV >> 1), m1 = at2((NU >> 1) + 1, (NV >> 1) + 1), m2 = at2((NU >> 1) + 1, NV >> 1);
+        const fn = cross3([m1[0] - m0[0], m1[1] - m0[1], m1[2] - m0[2]], [m2[0] - m0[0], m2[1] - m0[1], m2[2] - m0[2]]);
+        turn = fn[0] * (m0[0] - C.c[0]) + fn[1] * (m0[1] - C.c[1]) + fn[2] * (m0[2] - C.c[2]) < 0; }
       for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) {
         const q = base + iu * NV + iv;
+        if (turn) { cidx[ci++] = q; cidx[ci++] = q + NV; cidx[ci++] = q + NV + 1; cidx[ci++] = q; cidx[ci++] = q + NV + 1; cidx[ci++] = q + 1; continue; }
         cidx[ci++] = q; cidx[ci++] = q + NV + 1; cidx[ci++] = q + NV;
         cidx[ci++] = q; cidx[ci++] = q + 1; cidx[ci++] = q + NV + 1;
       }
@@ -1007,7 +1093,7 @@
       stat, dbg,
       cog: (() => { let y = 0, n = 0, lo = Infinity;
         for (const st of seats) lo = Math.min(lo, st.p[1]);
-        for (const C of coreAt) { if (o.ghost && C.cell === 0) continue; y += C.p[1] + o.perk * C.size; n++; }
+        for (const C of coreAt) { if (o.ghost && C.cell === 0 && !C.body) continue; y += C.p[1] + o.perk * C.size; n++; }
         return n ? y / n - lo : 0; })(),
       // HOW FAR THE BRANCHLETS REACH PAST THE WOOD THEY GROW ON, as a fraction. The seats sit on the main
       // branches, so the furthest seat is the main branches' own reach; the furthest point of any branchlet
@@ -1029,7 +1115,7 @@
         let wh = 0, wv = 0, fh = 0, fv = 0;
         for (const st of seats) { wh = Math.max(wh, across(st.p)); wv = Math.max(wv, up(st.p)); }
         for (const C of coreAt) {
-          if (o.ghost && C.cell === 0) continue;   // not drawn, so not part of how far the canopy reaches
+          if (o.ghost && C.cell === 0 && !C.body) continue;   // not drawn, so not part of how far the canopy reaches
           const pad = (C.size || o.core) * 0.62;
           fh = Math.max(fh, across(C.p) + pad); fv = Math.max(fv, up(C.p) + pad);
         }

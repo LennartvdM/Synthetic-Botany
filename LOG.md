@@ -9589,3 +9589,68 @@ the same cut with `sheet.fine: 0` has no stars and is the fallback.
 
 A general setting came of it, used here only: `sheet.fine`, the width under
 which a piece wears no leaves.
+
+---
+
+## The sheet lies true: round pieces turned, and unrolled
+
+Said of the nested sheets: the textures are skewed and distorted.
+
+They were, on every kind, and I had been listing it as a minor flaw ("the
+leaves smear inside a bite", "streaks on deep cups") for four entries. The
+rebuild made a leaf's SIZE depend on nothing. Its SHAPE still depended on
+how each piece happened to be drawn.
+
+A measure first, since this has twice been found by the person looking
+before by me. For every facet, a small square of the sheet becomes some
+parallelogram on the surface; its long side over its short is how far a
+leaf there is pulled out of shape (1 is not at all). By kind of piece,
+weighed by area, the middle and the ninetieth part, seed 4, before:
+
+    nested   cup    3.88   8.94
+    cups     cup    1.36   1.93      tongue  1.07  1.20
+    bites    bulb   2.25  11.16      tongue  1.06  1.19
+    blades   bulb   1.36   8.12      blade   1.69  2.94
+
+A typical leaf on a nested cup was pulled to nearly four times its length,
+and a tenth of a bitten bulb's by eleven. Tongues, which are plain troughs,
+were fine all along.
+
+Cause: bulbs and cups were a square squeezed onto a disc, and the sheet was
+laid by distance along the square's two directions. On a disc those are not
+round and along; near the rim they are nearly the same direction.
+
+Now every round piece is TURNED: a line swept about an axis, one direction
+truly round it and closing on itself, the other truly from pole to rim. And
+the sheet is laid on it the way a cone unrolls flat: each point so far from
+the pole along the surface, and round by its angle times the share of a full
+turn the piece takes up when flattened. For a cone that is exact. For a bowl
+it is out by how far each ring is from the piece's average. After:
+
+    nested   cup    1.22   1.39
+    cups     cup    1.07   1.14      tongue  1.07  1.21
+    bites    bulb   1.25   2.31      tongue  1.06  1.19
+    blades   bulb   1.16   1.27      blade   1.30  1.72
+    standing bulb   1.18   1.59
+
+The same on seed 1 to within 0.1. Size stays within eight percent of true.
+Seen close, before and after: leaves on cup walls are leaves.
+
+What is still out: a bitten bulb at its ninetieth part (2.3), where the
+surface drops into a bite and no flat laying follows it; and a blade (1.7),
+whose hollow flank is furthest from a cone.
+
+`stat.sheet` carries these figures on every build from now on.
+
+Came with it: a cup's lip, with its leaves laid truly, showed as one level
+line, so the lip is cut, some places a share lower than others
+(`cups.notch`). The bulb's cap stops a little higher (it had wrapped far
+under itself, where a pole pinches).
+
+Tried and taken back in the same sitting: lighting a leaf alike from behind.
+It was not asked for, and it took the dark out of every hollow seen from
+outside, which is most of the crown's contrast; the whole tree went pale.
+Reverted before anything was sent.
+
+The pictures in the two entries before this one show the old laying.
+`kind-nested.png` is redrawn.

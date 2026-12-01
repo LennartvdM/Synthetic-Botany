@@ -8,7 +8,7 @@
 //              cups     no bulb is drawn; each is an assembly of pleated cups opening outward
 //              bites    hollows scooped out of the bulbs, a hollow tongue on the rim of each, loose tongues
 //              blades   whole bulbs, with pointed hollow-flanked blades standing out of them
-//   emit     every piece is one patch of surface, made by one routine
+//   emit     every piece is one patch of surface, made by one routine, which also lays the sheet on it
 //
 // Two things hold everywhere, by construction and not by tuning:
 //   - A LEAF IS ONE SIZE. A patch's texture coordinates are distances along its own surface. Nothing about
@@ -53,8 +53,8 @@
     fan: { n: 1, spread: 0.6, second: 0.7, third: 0.45 },   // lesser masses off each, and their share of it
     mass: { count: [7, 5, 3],          // how much a mass of each step is made of
       wide: 0.6, deep: 0.75, tall: 0.55, sit: 0.1 },        // the low loaf its bulbs are set over, in its own sizes
-    bulb: { share: 0.42, size: 0.8, long: 1.25, tall: 0.85, deep: 0.94, skirt: 2.1, proud: 0.55, wobble: 0.12, facets: 20 },
-    cups: { n: 11, span: 2.2, sunk: 0.3, wide: 0.62, deep: 0.6, pleat: 0.13, facets: 14,
+    bulb: { share: 0.42, size: 0.8, long: 1.25, tall: 0.85, deep: 0.94, skirt: 1.75, proud: 0.55, wobble: 0.12, facets: 20 },
+    cups: { n: 11, span: 2.2, sunk: 0.3, wide: 0.62, deep: 0.6, pleat: 0.13, notch: 0.4, facets: 16,
       up: 0,                // how far a cup's mouth is turned to the sky (or, negative, to the ground)
       again: 0, brood: 3, step: 0.6, lobed: 0.45 },   // a cup bears about `brood` smaller cups on its lip, and they theirs, up to `again` deep
     bites: { n: 6, wide: 0.62, deep: 0.5, floor: 0.45, lip: 0.65 },
@@ -166,11 +166,11 @@
     return all;
   }
 
-  // the square [-1,1]^2 laid onto a disc without tearing: how far out, and which way
-  const disc = (su, sv) => { if (su === 0 && sv === 0) return [0, 0, 0];
-    const big = Math.abs(su) > Math.abs(sv), rr = big ? su : sv, ph = big ? (Math.PI / 4) * (sv / su) : Math.PI / 2 - (Math.PI / 4) * (su / sv);
-    return [Math.min(1, Math.abs(rr)), Math.cos(ph) * Math.sign(rr), Math.sin(ph) * Math.sign(rr)]; };
-
+  // ROUND PIECES ARE TURNED, NOT SQUEEZED. A bulb, a cup and a blade are each a line swept round an axis: su
+  // goes round (and closes on itself), sv runs from the pole to the open end or back. They were once a square
+  // squeezed onto a disc, on which nothing runs truly round or truly along, and the sheet of leaves laid by
+  // those directions was dragged out of shape by up to nine times. A turned piece says which end its pole is
+  // at (`pole`: 0 where sv is least, 1 where it is most) and `emit` unrolls it flat, as a cone unrolls.
   // WHAT A MASS IS MADE OF. Each piece is { at(su, sv), ref(P), nu, soft, half, anchor, lit }.
   function pieces(M, W, o, r, draw) {
     const out = [], count = o.mass.count[M.step], f0 = H(M.dir[0], M.dir[2]), a0 = r() * TAU;
@@ -196,30 +196,31 @@
       return { q: add(b.c, w, far), n: local(b.F, unit([dl[0] / b.rad[0], dl[1] / b.rad[1], dl[2] / b.rad[2]])), dl, e }; } return null; };
 
     const bulbPiece = (b) => { const ph2 = r() * TAU, ph3 = r() * TAU;
-      return { nu: o.bulb.facets, soft: 0.15, half: b.rad[0], anchor: b.c, lit: true, ref: (P) => sub(P, b.c),
-        at: (su, sv) => { const [rho, hx, hz] = disc(su, sv), th = rho * o.bulb.skirt, e = [hx * Math.sin(th) * b.rad[0], Math.cos(th) * b.rad[1], hz * Math.sin(th) * b.rad[2]], el = H(e[0], e[1], e[2]), w = [e[0] / el, e[1] / el, e[2] / el];
-          let R = el * (1 + o.bulb.wobble * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3));
+      return { kind: 'bulb', nu: o.bulb.facets, soft: 0.15, half: b.rad[0], anchor: b.c, lit: true, turned: true, pole: 0, rims: [0, 0, 0, 1], ref: (P) => sub(P, b.c),
+        at: (su, sv) => { const t = (sv + 1) / 2, th = t * o.bulb.skirt, hx = Math.cos(su * Math.PI), hz = Math.sin(su * Math.PI), e = [hx * Math.sin(th) * b.rad[0], Math.cos(th) * b.rad[1], hz * Math.sin(th) * b.rad[2]], el = H(e[0], e[1], e[2]), w = [e[0] / el, e[1] / el, e[2] / el];
+          let R = el * (1 + o.bulb.wobble * Math.sin(2.3 * hx * t + ph2) * Math.sin(1.9 * hz * t + ph3));
           // BITES: a ball set just outside the surface takes out of the bulb whatever of it lies inside the ball
-          for (const t of b.bites) { const bb = dot(w, t.q), dd = t.r * t.r - dot(t.q, t.q) + bb * bb; if (dd > 0) { const t1 = bb - Math.sqrt(dd); if (t1 < R) R = Math.max(t1, o.bites.floor * el); } }
+          for (const bt of b.bites) { const bb = dot(w, bt.q), dd = bt.r * bt.r - dot(bt.q, bt.q) + bb * bb; if (dd > 0) { const t1 = bb - Math.sqrt(dd); if (t1 < R) R = Math.max(t1, o.bites.floor * el); } }
           return add(b.c, local(b.F, w), R); } }; };
     // a CUP: its floor at `at`, opening along `ax`, its lip pleated
     const cupPiece = (at0, ax, wide, deep) => { const tiny = wide < o.sheet.fine * o.sheet.leaf, pleat = tiny ? o.cups.lobed : o.cups.pleat;   // (too fine for leaves: its lip is lobed instead)
-      const s1 = across(ax), Fc = [s1, ax, cross(s1, ax)], pleats = tiny ? 5 + Math.floor(r() * 3) : 6 + Math.floor(r() * 4), ph = r() * TAU, eye = add(at0, ax, 1.6 * deep);
-      return { nu: o.cups.facets, soft: o.tone.soft, half: wide, anchor: at0, lit: true, ref: (P) => sub(eye, P), along: (su, sv) => Math.max(Math.abs(su), Math.abs(sv)),
-        at: (su, sv) => { const [rho, hx, hz] = disc(su, sv), wd = Math.pow(rho, 0.85) * (1 + pleat * Math.cos(pleats * Math.atan2(hz, hx) + ph) * rho);
-          return add(at0, local(Fc, [hx * wd * wide, Math.pow(rho, 1.7) * deep, hz * wd * wide])); } }; };
+      const s1 = across(ax), s2 = cross(s1, ax), pleats = tiny ? 5 + Math.floor(r() * 3) : 6 + Math.floor(r() * 4), ph = r() * TAU, ph2 = r() * TAU, eye = add(at0, ax, 1.6 * deep);
+      // its wall rises as the square of how far out it has got; its lip is pleated in and out, and CUT, some
+      // places standing the wall's full height and the places between them `notch` of it lower, so that the
+      // lip is not one level line (which is what a cup with its leaves laid truly turned out to have)
+      return { kind: 'cup', nu: o.cups.facets, soft: o.tone.soft, half: wide, anchor: at0, lit: true, turned: true, pole: 0, rims: [0, 0, 0, 1], ref: (P) => sub(eye, P), along: (su, sv) => (sv + 1) / 2,
+        at: (su, sv) => { const t = (sv + 1) / 2, an = su * Math.PI, wd = Math.sqrt(t) * (1 + pleat * Math.cos(pleats * an + ph) * t) * wide, hh = t * deep * (1 - o.cups.notch * (0.5 + 0.5 * Math.cos(Math.round(pleats * 0.6) * an + ph2)) * t * t);
+          return add(add(add(at0, s1, Math.cos(an) * wd), s2, Math.sin(an) * wd), ax, hh); } }; };
     // a TONGUE: an open trough rooted at `q`, growing along `g`, its hollow turned toward `face`
     const tonguePiece = (q, g, face, sz) => { let ou = sub(face, [g[0] * dot(face, g), g[1] * dot(face, g), g[2] * dot(face, g)]); if (H(ou[0], ou[1], ou[2]) < 0.05) ou = across(g);
       ou = unit(ou); const uc = cross(g, ou), half = 0.62 * sz, tall = half * o.tongues.long, deep = -o.tongues.bow * tall * (0.72 + 0.56 * r()), p = add(q, g, half * (1 - 2 * o.tongues.root)), ph2 = r() * TAU, ph3 = r() * TAU;
-      return { nu: o.tongues.facets, soft: o.tone.soft, half, anchor: q, lit: false, ref: () => ou, along: (su) => (su + 1) / 2, p, g, ou, uc, sz,
+      return { kind: 'tongue', nu: o.tongues.facets, soft: o.tone.soft, half, anchor: q, lit: false, ref: () => ou, along: (su) => (su + 1) / 2, p, g, ou, uc, sz,
         at: (su, sv) => add(add(add(p, g, half * su), uc, tall * sv), ou, 0.1 * sz + deep * ((1 - sv * sv) * (1 - 0.35 * su * su) + 0.18 * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3))) }; };
-    // a BLADE: a strip wrapped round an axis, wide where it leaves the bulb and drawn in as the square of
-    // what is left of its length, so its flanks are hollow; flattened, and bent a little. Wrapped, not
-    // squeezed out of a disc: across it is then really round it and along it really along it, which is what
-    // lays the leaves on it at their own size. Only its foot is a rim; its sides are where the strip closes.
+    // a BLADE: wide where it leaves the bulb and drawn in as the square of what is left of its length, so its
+    // flanks are hollow; flattened, and bent a little. Its pole is its point; only its foot is a rim.
     const bladePiece = (q, g, hint, wide, long) => { let s1 = sub(hint, [g[0] * dot(hint, g), g[1] * dot(hint, g), g[2] * dot(hint, g)]); if (H(s1[0], s1[1], s1[2]) < 0.05) s1 = across(g);
       s1 = unit(s1); const s2 = cross(s1, g), bend = (r() - 0.35) * o.blades.bend;
-      return { nu: o.blades.facets, soft: 0.15, half: wide, anchor: q, lit: true, rims: [0, 0, 1, 0], along: (su, sv) => (sv + 1) / 2, q, g, s1, s2, wide, long, bend,
+      return { kind: 'blade', nu: o.blades.facets, soft: 0.15, half: wide, anchor: q, lit: true, turned: true, pole: 1, rims: [0, 0, 1, 0], along: (su, sv) => (sv + 1) / 2, q, g, s1, s2, wide, long, bend,
         ref: (P) => { const v = sub(P, q); return add(v, g, -dot(v, g)); },
         at: (su, sv) => { const t = (sv + 1) / 2, w = (1 - t) * (1 - t) * wide, an = su * Math.PI;
           return add(add(add(q, s1, Math.cos(an) * w), s2, Math.sin(an) * w * o.blades.flat + bend * t * t * long), g, t * long); } }; };
@@ -282,7 +283,9 @@
 
   // ONE PATCH OF SURFACE. Whatever the piece, this is the only place geometry is written.
   function emit(G, pc, M, W, o, r) {
-    const NU = pc.nu, NV = Math.max(3, Math.round(NU * 0.8)), P = [], base = G.pos.length / 3, id = (iu, iv) => clamp(iu, 0, NU - 1) * NV + clamp(iv, 0, NV - 1);
+    const NU = pc.nu, NV = Math.max(3, Math.round(NU * 0.8)), P = [], base = G.pos.length / 3;
+    // (a turned piece closes on itself: the column before its first is its last but one)
+    const id = (iu, iv) => (pc.turned ? (iu < 0 ? iu + NU - 1 : iu > NU - 1 ? iu - (NU - 1) : iu) : clamp(iu, 0, NU - 1)) * NV + clamp(iv, 0, NV - 1);
     for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) P.push(pc.at(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1));
     // how far along the surface each point is, across and up, in the world's own units
     const ua = new Float32Array(NU * NV), va = new Float32Array(NU * NV), ul = new Float32Array(NV), vl = new Float32Array(NU);
@@ -290,6 +293,14 @@
     for (let iu = 0; iu < NU; iu++) { let acc = 0; for (let iv = 0; iv < NV; iv++) { if (iv) acc += dist(P[id(iu, iv - 1)], P[id(iu, iv)]); va[id(iu, iv)] = acc; } vl[iu] = acc; }
     // the rim thins out over a leaf or so, but never over more than a third of a small patch
     const eat = Math.min(o.sheet.rim * o.sheet.leaf, 0.3 * Math.min(Math.max(...ul), Math.max(...vl)));
+    // UNROLLED, AS A CONE UNROLLS. On a turned piece a point is so far from the pole along the surface (`s`) and
+    // so far round (`an`). Flat, it goes that far from a centre, and round it by `an` times `fold`: the share
+    // of a full turn the piece takes up when it is laid flat. For a true cone that is exact, every leaf its
+    // own shape. For anything else `fold` is the piece's average of (how far round a ring is) over (how far
+    // round it would be flat), weighed by the ring's area, and a leaf is out by how far its ring is from that.
+    let fold = 1;
+    if (pc.turned) { let num = 0, den = 0; for (let iv = 0; iv < NV; iv++) { let sm = 0; for (let iu = 0; iu < NU; iu++) sm += pc.pole ? vl[iu] - va[id(iu, iv)] : va[id(iu, iv)]; sm /= NU;
+        if (sm < 1e-6) continue; const w = ul[iv] * sm; num += w * Math.min(1, ul[iv] / (2 * Math.PI * sm)); den += w; } fold = den ? clamp(num / den, 0.03, 1) : 1; }
     const R = pc.rims || [1, 1, 1, 1];   // which of the patch's four edges are open rims: where su is least, most, and sv likewise
     const tw = r() * TAU, ct = Math.cos(tw), st = Math.sin(tw), ou = r(), ov = r(), shade = M.dim * (0.94 + 0.12 * r());
     const birth = dist(pc.anchor, W.foot) / W.far * 0.82 + 0.1, ax = unit(sub(P[id(NU - 1, NV >> 1)], P[id(0, NV >> 1)]));
@@ -297,7 +308,7 @@
       let n = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)])));
       if (dot(n, pc.ref(p)) < 0) n = [-n[0], -n[1], -n[2]];
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
-      const u = ua[k] - ul[iv] / 2, v = va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
+      const sP = pc.pole ? vl[iu] - va[k] : va[k], an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
       G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t, t, t);
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
@@ -306,6 +317,18 @@
     const k0 = (base + id(mu, mv)) * 3, flip = g[0] * G.nrm[k0] + g[1] * G.nrm[k0 + 1] + g[2] * G.nrm[k0 + 2] < 0;
     for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) { const q = base + iu * NV + iv;
       if (flip) G.idx.push(q, q + NV, q + NV + 1, q, q + NV + 1, q + 1); else G.idx.push(q, q + NV + 1, q + NV, q, q + 1, q + NV + 1); }
+    // HOW TRULY THE SHEET LIES. For each facet: a small square of the sheet becomes, on the surface, some
+    // parallelogram. Its longer side over its shorter is how far a leaf there is pulled out of shape (1: not
+    // at all), and its area against the square's is how far it is off its size. Kept by kind of piece and
+    // weighed by area, so that `stat.sheet` says, every build, what the pictures would otherwise have to.
+    if (!pc.plain && G.lie) { const T = (G.lie[pc.kind] = G.lie[pc.kind] || []);
+      for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) { const a = base + iu * NV + iv, b = a + NV + 1, c = a + NV;
+        const e1 = [0, 1, 2].map((j) => G.pos[b * 3 + j] - G.pos[a * 3 + j]), e2 = [0, 1, 2].map((j) => G.pos[c * 3 + j] - G.pos[a * 3 + j]);
+        const d1 = [G.uv[b * 2] - G.uv[a * 2], G.uv[b * 2 + 1] - G.uv[a * 2 + 1]], d2 = [G.uv[c * 2] - G.uv[a * 2], G.uv[c * 2 + 1] - G.uv[a * 2 + 1]], det = d1[0] * d2[1] - d1[1] * d2[0];
+        const area = H(...cross(e1, e2)) / 2; if (Math.abs(det) < 1e-12 || area < 1e-10) continue;
+        const pu = [0, 1, 2].map((j) => (e1[j] * d2[1] - e2[j] * d1[1]) / det), pv = [0, 1, 2].map((j) => (e2[j] * d1[0] - e1[j] * d2[0]) / det);
+        const A = dot(pu, pu), B = dot(pu, pv), C = dot(pv, pv), m = (A + C) / 2, dd = Math.sqrt(Math.max(0, (A - C) * (A - C) / 4 + B * B)), hi = Math.sqrt(m + dd), lo = Math.sqrt(Math.max(1e-18, m - dd));
+        T.push([hi / lo, Math.sqrt(hi * lo) / o.sheet.tile, area]); } }
   }
 
   function build(tree, opt) {
@@ -314,16 +337,19 @@
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
-    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = fresh(), Gp = fresh(), halves = []; let masses = [], seats = [];
+    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), halves = []; let masses = [], seats = [];
     if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
       for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); pc.plain = !!pc.along && pc.half < o.sheet.fine * o.sheet.leaf; emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
     const f2 = (v) => +v.toFixed(3), mid = quant(halves, 0.5);
+    // by kind of piece, weighed by area: [a leaf's pull out of shape at the middle, at the ninetieth part; its size at the middle]
+    const lie = {}; for (const kind of Object.keys(G.lie)) { const T = G.lie[kind], all = T.reduce((a, t) => a + t[2], 0), at = (col, f) => { const srt = T.slice().sort((x, y) => x[col] - y[col]); let acc = 0; for (const t of srt) { acc += t[2]; if (acc >= f * all) return t[col]; } return 0; };
+      lie[kind] = [+at(0, 0.5).toFixed(2), +at(0, 0.9).toFixed(2), +at(1, 0.5).toFixed(2)]; }
     const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),
       bir: new Float32Array(g.bir), piv: new Float32Array(g.piv), axs: new Float32Array(g.axs), idx: new Uint32Array(g.idx) });
     return { settings: o, mesh: typed(G), plain: typed(Gp),
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
-      stat: { seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
+      stat: { sheet: lie, seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],
         spread: mid ? f2((halves[halves.length - 1] || 0) / mid) : 0 } };
   }

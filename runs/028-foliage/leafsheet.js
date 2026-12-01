@@ -1,0 +1,104 @@
+// ONE SHEET OF LEAVES, and the material that wears it.
+//
+// The sheet tiles, and it is laid over every surface at ONE SIZE IN THE WORLD: a surface's texture
+// coordinates are distances along it, divided by `tile`. So a leaf is the same size on a large shape and a
+// small one because nothing about the shape enters into it. There are no cells to choose between and nothing
+// that has to agree with anything else.
+//
+// A leaf also carries a RANK, in the sheet's alpha: a number between about a half and one, the same over the
+// whole of that leaf. In the middle of a surface every leaf is drawn. Toward the surface's rim (a number the
+// geometry gives each vertex, 0 at the rim rising to 1 a leaf or so in) the bar is raised, and leaves drop
+// out one at a time, lowest rank first. So the edge of every shape is ragged at the scale of a leaf, whatever
+// the scale of the shape.
+(function () {
+  'use strict';
+  const T = THREE;
+
+  function sheet(S) {
+    const N = S.px, mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+    const col = mk(), rank = mk(), x = col.getContext('2d'), k = rank.getContext('2d');
+    let seed = 4242; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    // a lobed leaf from the origin along +x: `lobes` a side, cut `notch` of the way to the rib
+    const leaf = (c, ll, lw) => { const n = 34, prof = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.45 + 0.85 * (1 - S.blunt));
+      const half = (t) => lw * prof(t) * (1 - S.notch * (1 - Math.abs(((S.lobes * t) % 1) * 2 - 1)));
+      c.beginPath(); c.moveTo(0, 0);
+      for (let i = 1; i <= n; i++) c.lineTo(ll * i / n, -half(i / n));
+      for (let i = n - 1; i >= 0; i--) c.lineTo(ll * i / n, half(i / n));
+      c.closePath(); c.fill(); };
+    x.fillStyle = 'rgb(118,140,146)'; x.fillRect(0, 0, N, N);   // what shows between texels at a leaf's edge
+    const ll0 = S.leaf / S.tile * N, count = Math.round(S.cover * N * N / (1.04 * ll0 * ll0 * S.broad));
+    for (let i = 0; i < count; i++) {
+      const px = rnd() * N, py = rnd() * N, an = rnd() * Math.PI * 2, ll = ll0 * (0.8 + 0.4 * rnd()), lw = ll * S.broad * (0.82 + 0.36 * rnd());
+      const t = Math.round(104 + 50 * i / count + 36 * rnd()), rk = Math.round(255 * (0.46 + 0.54 * rnd()));   // those drawn first lie under, and are darker
+      x.fillStyle = 'rgb(' + (t - 22) + ',' + t + ',' + (t + 6) + ')'; k.fillStyle = 'rgb(' + rk + ',' + rk + ',' + rk + ')';
+      for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) {   // drawn across the sheet's edges, so it tiles
+        if (px + ox < -ll || px + ox > N + ll || py + oy < -ll || py + oy > N + ll) continue;
+        for (const c of [x, k]) { c.save(); c.translate(px + ox, py + oy); c.rotate(an); leaf(c, ll, lw); c.restore(); }
+      }
+    }
+    const a = x.getImageData(0, 0, N, N).data, b = k.getImageData(0, 0, N, N).data, d = new Uint8Array(N * N * 4);
+    for (let i = 0; i < N * N * 4; i += 4) { d[i] = a[i]; d[i + 1] = a[i + 1]; d[i + 2] = a[i + 2]; d[i + 3] = b[i]; }
+    const tex = new T.DataTexture(d, N, N, T.RGBAFormat);
+    tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.encoding = T.sRGBEncoding; tex.anisotropy = 8;
+    tex.generateMipmaps = true; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.needsUpdate = true;
+    return tex;
+  }
+
+  // THE CLOCK. A tree that has grown, arriving: each piece of foliage carries when it is due (`birth`), what
+  // it swings from (`pivot`) and about (`axis`), and one clock sweeps a front through them. The wood is on
+  // the same front, revealed rather than swung.
+  const U = { uT: { value: 9 }, uWin: { value: 0.26 }, uSwing: { value: 2.3 }, uOver: { value: 1.35 } };
+  const PRE = `
+    attribute float birth; attribute vec3 pivot; attribute vec3 axis; attribute float rim; varying float vRim;
+    uniform float uT; uniform float uWin; uniform float uSwing; uniform float uOver;
+    float unfP; vec3 unfA; float unfAng; float unfE;
+    void unfInit() {
+      unfP = clamp((uT - birth) / max(1e-4, uWin), 0.0, 1.0);
+      float q = unfP - 1.0, c1 = 1.70158 * uOver, c3 = c1 + 1.0;
+      unfE = 1.0 + c3 * q * q * q + c1 * q * q;
+      unfA = normalize(axis + vec3(1e-5, 1e-5, 1e-5)); unfAng = (1.0 - unfP) * uSwing;
+    }
+    vec3 unfRot(vec3 v) { float c = cos(unfAng), sn = sin(unfAng); return v * c + cross(unfA, v) * sn + unfA * dot(unfA, v) * (1.0 - c); }`;
+  // a material that swings open on the clock and whose rim is eaten leaf by leaf
+  function wear(m, key) {
+    m.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>' + PRE)
+        .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n  unfInit();\n  objectNormal = unfRot(objectNormal);')
+        .replace('#include <begin_vertex>', 'unfInit();\n  vRim = rim;\n  vec3 transformed = pivot + unfRot(position - pivot) * unfE;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float vRim;')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.a *= mix(0.40, 1.0, smoothstep(0.0, 1.0, vRim));');
+    };
+    m.customProgramCacheKey = () => key;
+    return m;
+  }
+  function reveal(m) {
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uT = U.uT;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\n  attribute float birth;\n  varying float vBirth;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vBirth = birth;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\n  uniform float uT;\n  varying float vBirth;')
+        .replace('#include <clipping_planes_fragment>', 'if (vBirth > uT) discard;\n  #include <clipping_planes_fragment>');
+    };
+    m.customProgramCacheKey = () => 'reveal';
+    return m;
+  }
+
+  // `S` is the canopy's own `sheet` settings, so the size a leaf is drawn at and the size the geometry
+  // assumes are one number, read from one place.
+  function make(S) {
+    const map = sheet(S);
+    const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
+    // the shadow pass has its own material; it wears the same sheet, so a shadow is leaf-shaped
+    const shadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map, alphaTest: 0.42 }), 'leaf-shadow');
+    return { leaf, shadow, map };
+  }
+
+  window.Leafsheet = { make, reveal,
+    // `at` runs from 0 (nothing out) to about 1 + uWin (everything)
+    clock: (at, over, swing, win) => { U.uT.value = at; if (over !== undefined) U.uOver.value = over; if (swing !== undefined) U.uSwing.value = swing; if (win !== undefined) U.uWin.value = win; } };
+})();

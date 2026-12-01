@@ -9254,3 +9254,106 @@ not as a small cup.
 What to keep from this: the three numbers (median, ninetieth, largest over
 median) are the thing to look at after ANY change to layout or wood, not
 only after a change to sizes.
+
+---
+
+## Rebuilt: the canopy in three hundred lines
+
+Said: now the textures do not compensate for scale; and that this is
+concerning, because it says we are sitting in a pile of spaghetti. Refactor,
+and simplify the model itself where it can be, at the cost of modest
+concessions.
+
+Both halves were right. The leaves had gone wrong again within one entry of
+the sizes being put back, and for the reason the sizes had gone: a result
+that depended on several things agreeing. A leaf's size depended on a floor
+under the cups, on sixteen atlas cells, on a width measured off each shape
+to pick a cell, and on a crop factor; and inside a cell the leaves were laid
+in a clump pattern that was a share of the CELL, so even with the leaf right
+the clumps and the ragged edge grew with the shape.
+
+What the generator was: one function, 1,701 lines, 219 settings, most of it
+ways of building a canopy that had been switched off and left wired in
+(branchlets, the cascade of hubs, the cloud and its sizing, three kinds of
+drawn wood, bodies, puffs, knobs, a carved bulb). Four times a new setting
+took the name of an old one.
+
+It is not patched. It is replaced: `canopy.js` (296 lines, 82 settings in
+named groups) and `leafsheet.js` (104). The old files are in
+`runs/028-foliage/retired/`, since this log refers to their settings.
+
+### The two things that are now true by construction
+
+**A leaf is one size.** There is one sheet of leaves, and it tiles. A
+surface's texture coordinates are distances along that surface, in the
+world's units. Nothing about how large a shape is enters into it, so there
+is nothing to keep in step. The floor on cup size, the atlas cells, the
+measured widths and the caps that guarded them are gone, not tuned.
+
+The ragged edge is made at the leaf's own scale as well: every leaf on the
+sheet carries a rank, and toward a surface's rim the bar is raised, so
+leaves drop out one at a time.
+
+**A setting that does not exist is an error.** Settings are in groups
+(`size.room`, `cups.wide`), and passing a name that is not there stops the
+build and says so. The name-clash check that I kept forgetting to run is not
+needed, because a clash cannot be made.
+
+And one thing by habit made unavoidable: every size passes through one draw,
+and every build returns the spread of the masses and of the pieces. It is
+printed with every render whether or not sizes were what changed.
+
+### What it is
+
+Seven steps, each a short function: read what the tree offers; seat masses
+on its thin wood, each as far from the rest as can be found; size them by
+room, nearness to the trunk and what stands over them; fan lesser masses off
+each; make each mass of a few bulbs and whatever the cut breaks them with;
+and emit every piece through one routine that writes all the geometry there
+is.
+
+### What was given up
+
+- Cups pass through each other again. Making them give way was right and
+  showed only close up.
+- The edge of a shape is finer and more even than it was. The old clump
+  pattern gave big ragged lobes on big shapes, which was exactly the
+  scale-dependence complained of, and some of the airiness.
+- There is no smallest piece. A very small one is a leaf or two.
+- One rule for where the lowest foliage sits (a share of the tree's height,
+  raised by `company`). The measured trunk-top, which had become unsteady,
+  is gone.
+- The drawn branches are gone altogether, not merely off.
+- The cull of buried pieces is gone. More is drawn that cannot be seen.
+
+### What broke on the way, and what was found
+
+- Blades came out streaked. They were a cone squeezed out of a disc, on
+  which "distance along the surface" is nearly the same thing in both
+  directions. A blade is now a strip wrapped round its axis.
+- The canopy sat on the trunk. "Thin wood" had always been judged by the
+  girth of the one strand a place was on, and at forty strands every strand
+  is thin, in the middle of the trunk as much as at a limb's end. It had
+  been so in the old code too, masked by a second rule for limb ends. It is
+  now how much wood stands together at a place: the strands passing within
+  a short distance, as one girth.
+- As first set it was one solid body over the fork: an even sheet covers
+  more than the old gappy cells did. Fewer and smaller masses, one lesser
+  mass to each instead of two, a sparser sheet and a wider rim.
+
+### Measured, four seeds, three cuts
+
+Leaf size: one, by construction; seen close on a large bulb beside a small
+one. Pieces, largest over middle: cups 2.9 to 4.0, bites 4.5 to 5.9, blades
+7.9 to 9.1 (a blade's width against a bulb's). Masses 0.21 to 0.74. Three to
+seven hundred pieces a tree.
+
+### Not right
+
+- Inside a bite the leaves smear: the surface turns sharply at a bite's rim
+  and twenty facets across a bulb is too few to follow it.
+- Hollow pieces seen from behind are dark. They always were.
+- The crown again sits mostly above the fork. That is where this wood's thin
+  wood is; it is the wood's to change.
+- `company` still re-rolls the tree and the box still bounds the dome. Both
+  are in the bench's wood, which this entry did not touch.

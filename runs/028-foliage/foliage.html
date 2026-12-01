@@ -30,10 +30,8 @@ select:focus-visible { outline: 2px solid var(--pick); outline-offset: 1px; }
 <script src="sketch/page5.js"></script>
 <script src="trees.js"></script>
 <script src="sketch/page7.js"></script>
-<script src="runs/028-foliage/leaves.js"></script>
-<script src="runs/028-foliage/sprays.js"></script>
-<script src="runs/028-foliage/atlas.js"></script>
-<script src="runs/028-foliage/twigs.js"></script>
+<script src="runs/028-foliage/leafsheet.js"></script>
+<script src="runs/028-foliage/canopy.js"></script>
 <script>
 // which trees to hang foliage on: this bench's one tree by default, or any other script that sets
 // window.Fantastic and window.__grown -- the ream, for instance. Written out so it loads in order, before the
@@ -53,7 +51,7 @@ const fill = new T.DirectionalLight(0xcfe3ee, 0.2); fill.position.set(-5, 3, -4)
 const floor = new T.Group(); floor.rotation.x = -Math.PI / 2;
 floor.add(new T.Mesh(new T.CircleGeometry(40, 64), new T.MeshBasicMaterial({ color: new T.Color(0x41565f).convertSRGBToLinear() })));
 const shade = new T.Mesh(new T.CircleGeometry(40, 64), new T.ShadowMaterial({ opacity: 0.3 })); shade.position.z = 0.002; shade.receiveShadow = true; floor.add(shade); scene.add(floor);
-const mat = Atlas.reveal(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: T.DoubleSide, shadowSide: T.DoubleSide }));
+const mat = Leafsheet.reveal(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: T.DoubleSide, shadowSide: T.DoubleSide }));
 const clay = new T.Color(0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(0x9a7f78).convertSRGBToLinear();
 
 const shapes = [], orbMat = new T.MeshStandardMaterial({ color: new T.Color(0xfff6e0).convertSRGBToLinear(), emissive: new T.Color(0xffe9b8).convertSRGBToLinear(), emissiveIntensity: 0.85, roughness: 0.6 });
@@ -65,7 +63,8 @@ function paint(sh) { const col = sh.mesh.geometry.attributes.color.array, on = $
   for (let q = 0; q < sh.tone.length; q++) { const k = Math.pow(Math.min(1, Math.max(0, sh.tone[q])), 1.3), l = 0.36 + 0.64 * k, c = on ? LAYER[sh.layer[q]] : sh.layer && sh.layer[q] === 5 ? ROCK : clay; col[q * 3] = (deep.r + (c.r - deep.r) * k) * l; col[q * 3 + 1] = (deep.g + (c.g - deep.g) * k) * l; col[q * 3 + 2] = (deep.b + (c.b - deep.b) * k) * l; }
   sh.mesh.geometry.attributes.color.needsUpdate = true; }
 
-const { TEX, drawLeaf, plumeAtlas, frondAtlas, coreMat, stemMat, frondMat } = Atlas;
+// one sheet of leaves for every canopy on the page, drawn at the size the canopy's geometry assumes
+let SHEET = Leafsheet.make(Canopy.DEFAULTS.sheet), sheetAs = JSON.stringify(Canopy.DEFAULTS.sheet);
 function addShape(i) {
   const s = Fantastic.build(i), g = new T.BufferGeometry(), col = new Float32Array(s.tone.length * 3);
   g.setAttribute('position', new T.BufferAttribute(s.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(s.nrm, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(new T.BufferAttribute(s.idx, 1));
@@ -73,7 +72,7 @@ function addShape(i) {
   // start; everything else is due by how far it is from the foot.
   {
     const gr0 = (window.__grown || [])[i], n = s.pos.length / 3, bir = new Float32Array(n);
-    const F = gr0 && window.Twigs ? Twigs.front(gr0) : null;
+    const F = gr0 ? Canopy.front(gr0) : null;
     for (let q = 0; q < n; q++) {
       if (!F || (s.layer && s.layer[q] === 5)) { bir[q] = 0; continue; }
       const dx = s.pos[q * 3] - F.foot[0], dy = s.pos[q * 3 + 1] - F.foot[1], dz = s.pos[q * 3 + 2] - F.foot[2];
@@ -84,63 +83,34 @@ function addShape(i) {
   const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; scene.add(m);
   // the shadow pass has its own material, so wood the front has not reached yet casts a shadow unless this one
   // is cut away too -- the tree's whole shadow lying on the ground before the tree is there
-  m.customDepthMaterial = Atlas.reveal(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }));
-  // branchlets, flat, sprouting off the core branches, with sprigs along them
+  m.customDepthMaterial = Leafsheet.reveal(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }));
+  // the canopy, seated on the tree
   const gr = (window.__grown || [])[i];
-  if (gr && window.Twigs) {
-    const qs = new URLSearchParams(location.search);
-    const fol = new T.Group(); m.add(fol);
+  if (gr) {
+    const qs = new URLSearchParams(location.search), fol = new T.Group(); m.add(fol);
+    // `over` is settings for the canopy (see canopy.js), plus two things that are the page's own:
+    //   sun: [x, y, z, its strength, the sky's strength]   where the light is, for looking at volume
+    //   noshadow: true                                     the foliage takes no shadow
     const build = (over) => {
       while (fol.children.length) fol.remove(fol.children[0]);
-      // only what the page itself knows; everything else is the generator's default, so there is one place to
-      // change a rule and the two benches cannot drift apart
-      // prefixed, because the page's own query is not the generator's. `from` here meant the slice of the ream
-      // to grow AND the wood a branchlet may sit on: a ream asked for from=0 and every tree came out bare.
-      const q = {}; for (const k of ['from', 'every', 'len', 'droop', 'sprigs', 'size', 'core', 'cores', 'cant', 'light', 'rim', 'pitch', 'splay'])
-        if (qs.get('f_' + k)) q[k] = +qs.get('f_' + k);
-      if (qs.get('f_cut')) q.cut = qs.get('f_cut');
-      if (qs.get('company') !== null) q.company = +qs.get('company');
-      const Z = Twigs.build(gr, Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, q, over || {}));
-      Atlas.U.uFlip.value = over && over.flip !== undefined ? +over.flip : 1;
-      // `sun`: [x, y, z, its strength, the sky's strength]. A high sun and a bright sky light every side of a
-      // thing alike; whether a mass has a volume can only be seen with the light brought round to one side.
-      { const sv = (over && over.sun) || [4, 9, 6, 0.62, 0.62]; sun.position.set(sv[0], sv[1], sv[2]); sun.intensity = sv[3] === undefined ? 0.62 : sv[3]; hemi.intensity = sv[4] === undefined ? 0.62 : sv[4]; }
-      const put = (buf, material, cast) => {
-        if (!buf || !buf.idx.length) return;
-        const g2 = new T.BufferGeometry();
-        g2.setAttribute('position', new T.BufferAttribute(buf.pos, 3));
-        g2.setAttribute('normal', new T.BufferAttribute(buf.nrm, 3));
-        g2.setAttribute('uv', new T.BufferAttribute(buf.uv, 2));
-        g2.setAttribute('wind', new T.BufferAttribute(buf.col, 3));
-        g2.setAttribute('color', new T.BufferAttribute(buf.tin, 3));
-        g2.setAttribute('birth', new T.BufferAttribute(buf.bir, 1));
-        g2.setAttribute('pivot', new T.BufferAttribute(buf.piv, 3));
-        g2.setAttribute('axis', new T.BufferAttribute(buf.axs, 3));
-        g2.setIndex(new T.BufferAttribute(buf.idx, 1));
-        const mm = new T.Mesh(g2, material); mm.castShadow = cast; mm.receiveShadow = !(over && over.noshadow); mm.customDepthMaterial = Atlas.depthFor(material); fol.add(mm);
-      };
-      put(Z.stem, stemMat, true); put(Z.bough, stemMat, true); put(Z.core, coreMat, true); put(Z.leaf, frondMat, true);
-      // the clusters' own axes, drawn only when asked: warm along each card's north, cool along its face
-      if (over && over.axes && Z.north && Z.north.pos.length) {
-        const ga = new T.BufferGeometry();
-        ga.setAttribute('position', new T.BufferAttribute(Z.north.pos, 3));
-        ga.setAttribute('color', new T.BufferAttribute(Z.north.col, 3));
-        fol.add(new T.LineSegments(ga, new T.LineBasicMaterial({ vertexColors: true, depthTest: over.axes < 2 })));
-      }
-      window.__counts = { twigs: Z.twigs, sprigs: Z.sprigs, cores: Z.cores, raw: Z.raw, nb: Z.nb, cog: Z.cog, stat: Z.stat, dbg: Z.dbg, ext: Z.ext, over: Z.over && Z.over.h, overV: Z.over && Z.over.v };
-      // the leaf's shape and value live in the atlas, not in the geometry, so a hypothesis about either
-      // has to redraw the two canvases; they cost nothing beside the tree
-      // the cell's squash and the card's aspect are the same number seen twice: if they disagree the leaves
-      // come out stretched by the difference, so a sweep that moves one moves the other
-      const tex = Object.assign({}, (over && over.tex) || {});
-      if (over && over.long !== undefined && tex.wide === undefined) tex.wide = over.long;
-      if (over && over.taper !== undefined && tex.taper === undefined) tex.taper = over.taper;
-      Atlas.redraw(tex);
+      const o = Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, over || {}), sv = o.sun || [4, 9, 6, 0.62, 0.62], noshadow = !!o.noshadow;
+      delete o.sun; delete o.noshadow;
+      if (qs.get('cut') && o.cut === undefined) o.cut = qs.get('cut');
+      if (qs.get('company') !== null && o.company === undefined) o.company = +qs.get('company');
+      sun.position.set(sv[0], sv[1], sv[2]); sun.intensity = sv[3] === undefined ? 0.62 : sv[3]; hemi.intensity = sv[4] === undefined ? 0.62 : sv[4];
+      const Z = Canopy.build(gr, o), b = Z.mesh;
+      // the sheet is drawn from the canopy's own settings; if they have changed, it is drawn again
+      if (JSON.stringify(Z.settings.sheet) !== sheetAs) { SHEET.map.dispose(); SHEET = Leafsheet.make(Z.settings.sheet); sheetAs = JSON.stringify(Z.settings.sheet); }
+      if (b.idx.length) { const g2 = new T.BufferGeometry();
+        for (const [name, arr, n] of [['position', b.pos, 3], ['normal', b.nrm, 3], ['uv', b.uv, 2], ['color', b.tin, 3], ['rim', b.rim, 1], ['birth', b.bir, 1], ['pivot', b.piv, 3], ['axis', b.axs, 3]]) g2.setAttribute(name, new T.BufferAttribute(arr, n));
+        g2.setIndex(new T.BufferAttribute(b.idx, 1));
+        const mm = new T.Mesh(g2, SHEET.leaf); mm.castShadow = true; mm.receiveShadow = !noshadow; mm.customDepthMaterial = SHEET.shadow; fol.add(mm); }
+      window.__stat = Z.stat;
       // a rebuilt canopy that is never drawn is the old canopy: the screenshot would be the frame before it
       if (window.__ready) place();
     };
     build(null);
-    // the tree takes minutes to grow and the foliage takes milliseconds, so a hypothesis should not cost a regrow
+    // the tree takes minutes to grow and the canopy takes milliseconds, so a change to it should not cost a regrow
     window.__foliage = build;
   }
   const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = s.name; $('tags').append(tag);
@@ -188,6 +158,6 @@ window.__fit = (i, margin) => {
   place();
 };
 // the growth clock: 0 is nothing out, about 1.4 is everything
-window.__clock = (at, over, swing, win) => { Atlas.clock(at, over, swing, win); place(); };
+window.__clock = (at, over, swing, win) => { Leafsheet.clock(at, over, swing, win); place(); };
 window.__cheats = { arrange, fit: window.__fit, set: (i, cut, a, p, r, ty, tint) => { if (tint !== undefined && $('tint').checked !== !!tint) { $('tint').checked = !!tint; $('key').hidden = !tint; shapes.forEach(paint); } $('which').value = i; $('cut').value = cut || 'none'; arrange(); if (a != null) az = a; if (p != null) pol = p; if (r) rad = r; if (ty != null) target.y = ty; place(); } };
 </script>

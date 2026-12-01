@@ -8696,3 +8696,68 @@ would be found a way round.
 
 Not done: the same measure on the bitten and bladed kinds, whose bulbs are
 drawn through the narrower spread and may not need the limit at all.
+
+---
+
+## Left to my own taste: pads with a top and an underside, boughs, and no scraps
+
+Direction: use your own taste; you have seen what I consider good trees, and
+I do not want to be in your way.
+
+What I had seen approved: pads on branches at several heights with the trunk
+showing between; large forms broken by hollow ones; pieces loose in the air;
+unevenness without one thing of another order; one leaf on everything. What
+still bothered me, in the order it bothered me, and what was done:
+
+**The trunk's branches were thin pale rods.** They are now as thick as what
+they carry (thickness follows the mass borne, tapering to about half by the
+time it gets there), kinked at two or three places past the elbow instead of
+one sweep, and a shade warmer, since beside the trunk the drawn wood read
+cold. First setting: far too stout, slabs laid against the trunk, a foot
+nearly the trunk's own girth. Brought down by a third, the cap by nearly
+half, and the foot sunk into the trunk by most of its own girth so the joint
+is a swelling of the trunk's side. Judged on the wood alone, four seeds.
+
+**A long reach for a scrap.** A branch placed last and lowest could run a
+unit out and find room for only the least mass there is. One whose reach is
+more than three and a half times the mass it would bear is not grown. It
+takes one branch on one seed of four; it is a rule for the case and not a
+habit.
+
+**Half the pieces wore shrunken leaves** (last entry but one: a true-size
+leaf does not fit a shape under a quarter of a unit). No cup is now drawn
+smaller than that; where a bulb's cups would be, it has fewer of them at
+that size, about the same surface. Shapes by cell, seed 4, before and after
+(a leaf is true size up to the bar):
+
+    0 1 1 6 18 36 46 72 80 94 62 | 76 78 71 50 134
+    0 0 0 0 15 19 28 60 103 183 206 | 3 0 0 0 0
+
+409 shapes of 825 past the bar, then 3 of 617. (The bar is one cell further
+right than I put it in that entry; I had miscounted which cell was the last
+to hold a true leaf.) A small bulb is now a sprig of three or four cups, not
+a ball of nine, which is also a better small thing. Fewer pieces altogether:
+about 620 a tree from about 830.
+
+**A pad had no top and no underside.** Each piece is toned by how high it
+stands in the mass it belongs to, light along the pad's crown and dark under
+its skirts, and a little darker again for how much of the crown stands over
+it. This is the first thing done to shading since the model was put first,
+and it is baked, not a normal trick: it follows the structure that is there.
+It did more for the reading of the tiers than anything since the tiers.
+
+**The cups kind was thin beside the other two**: eleven cups to a bulb for
+nine.
+
+Seen: wood, cups, bitten and blades, four seeds each from eye level and one
+seed turned. All twelve hold. The three kinds are plainly three trees.
+
+### What I would still change
+
+- The brightest loose tongues at the top of a crown burn out to near white.
+  They take the pad's top-light and the sky's on top of their own.
+- On the bitten kind a large bulb low on seed 4 is smooth over most of its
+  face: six bites to a bulb whatever its size. The count wants to follow the
+  surface, as the cups' now does.
+- The drawn branches are smooth where the grown trunk is rough. Warmer and
+  better proportioned, they are still a different material at arm's length.

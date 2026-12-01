@@ -46,14 +46,14 @@
     const CUTS = {
       bites: { convexU: 0.35, spkN: 0, bites: 6, biteSpiral: 0, biteR: 0.62, biteDeep: 0.5, lipP: 0.65, lipS: 1.15, tongN: 0.5, tong2: 0.85 },
       blades: { convexU: 0.35, spkN: 1.2, spk2: 2, bites: 0, lipP: 0, tongN: 0 },
-      cups: { cups: 9, spkN: 0, bites: 0, lipP: 0, tongN: 0.3, tong2: 0.7 },
+      cups: { cups: 11, spkN: 0, bites: 0, lipP: 0, tongN: 0.3, tong2: 0.7 },
       carved: { spkN: 0, bites: 14, biteSpiral: 1, biteR: 1.0, biteDeep: 0.4, biteFloor: 0.4, lipP: 0, tongN: 0.3, tong2: 0.7 } };
     const o = Object.assign({ cut: 'bites', from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, central: 2.2, overMass: 1.45, overPart: 1.4, cellN: 4, cellE0: 2.7, cellQ: 0.797, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, central: 2.2, overMass: 1.45, overPart: 1.4, cupMin: 0.08, tongMin: 0.2, padT: 0.3, coverT: 0.18, kink: 0.035, stout: 0.09, worth: 3.5, cellN: 4, cellE0: 2.7, cellQ: 0.797, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.3, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -522,7 +522,7 @@
       // against the sky and wrong for a limb that continues the trunk: it read as a part attached. This is
       // the tint that takes that material's base (0x796d5f) to nine tenths of the clay's (0xe7e0d4), worked
       // in linear light per channel, so the limb is the trunk's wood, a little darker for being younger.
-      const WOOD = [3.76, 4.38, 5.20];
+      const WOOD = [3.76, 4.22, 4.78];   // (a little warmer than the clay's own value: beside the trunk the drawn wood read cold)
       const tube = (pts, rad, sides, c0, c1) => {
         const base = bg.pos.length / 3, n = pts.length; let N = null;
         for (let i = 0; i < n; i++) {
@@ -613,9 +613,20 @@
       // between them. Thick where it joins, in a collar, and its own girth beyond.
       const elbowLimb = (a, d0, e, d1, r0, r1, sides, c0, c1) => { const L = H(e[0] - a[0], e[1] - a[1], e[2] - a[2]), k0 = Math.min(L * o.elbowK, o.elbow * stat.woodH * 1.5), k1 = L * 0.38, pts = [];
         const p1 = [a[0] + d0[0] * k0, a[1] + d0[1] * k0, a[2] + d0[2] * k0], p2 = [e[0] - d1[0] * k1, e[1] - d1[1] * k1, e[2] - d1[2] * k1];
-        for (let i = 0; i <= 14; i++) { const t = i / 14, m = 1 - t, b0 = m * m * m, b1 = 3 * m * m * t, b2 = 3 * m * t * t, b3 = t * t * t;
+        for (let i = 0; i <= 24; i++) { const t = i / 24, m = 1 - t, b0 = m * m * m, b1 = 3 * m * m * t, b2 = 3 * m * t * t, b3 = t * t * t;
           pts.push([a[0] * b0 + p1[0] * b1 + p2[0] * b2 + e[0] * b3, a[1] * b0 + p1[1] * b1 + p2[1] * b2 + e[1] * b3, a[2] * b0 + p1[2] * b1 + p2[2] * b2 + e[2] * b3]); }
-        tube(pts, (u) => (r0 + (r1 - r0) * u) * (1 + o.collar * Math.pow(1 - u, 5)), sides, c0, c1);
+        // KINKED. A branch is not one sweep: it is stretches between the places it once forked or was cut
+        // back to, and it turns a little at each. Two or three such places past the elbow, the branch set
+        // off to one side at each and the other at the next, straight between; nothing at either end.
+        if (o.kink > 0) { const ax = unit([e[0] - a[0], e[1] - a[1], e[2] - a[2]]), sd = unit(cross3(ax, [0, 1, 0])), up2 = cross3(sd, ax);
+          const nK = 2 + (rb() < 0.5 ? 1 : 0), nodes = [[0.28, 0, 0]]; let sg = rb() < 0.5 ? 1 : -1;
+          for (let q = 0; q < nK; q++) { const tq = 0.4 + 0.5 * (q + 0.25 + 0.5 * rb()) / nK, am = o.kink * L * (0.5 + rb()); nodes.push([tq, sg * am, (rb() - 0.35) * am * 0.9]); sg = -sg; }
+          nodes.push([1, 0, 0]);
+          for (let i = 1; i < pts.length - 1; i++) { const t = i / (pts.length - 1); if (t <= nodes[0][0]) continue;
+            let q = 1; while (q < nodes.length - 1 && nodes[q][0] < t) q++;
+            const n0 = nodes[q - 1], n1 = nodes[q], f = (t - n0[0]) / Math.max(1e-6, n1[0] - n0[0]), ds = n0[1] + (n1[1] - n0[1]) * f, du2 = n0[2] + (n1[2] - n0[2]) * f;
+            for (let j = 0; j < 3; j++) pts[i][j] += sd[j] * ds + up2[j] * du2; } }
+        tube(pts, (u) => (r0 + (r1 - r0) * Math.pow(u, 0.7)) * (1 + o.collar * Math.pow(1 - u, 5)), sides, c0, c1);
         return pts; };
       const endDir = (pts) => unit([pts[pts.length - 1][0] - pts[pts.length - 3][0], pts[pts.length - 1][1] - pts[pts.length - 3][1], pts[pts.length - 1][2] - pts[pts.length - 3][2]]);
       // a point a given distance along a run of points, and the way the run is going there
@@ -648,6 +659,7 @@
       // The smallest masses, at the tips, stay flutes: a shoot's end is loose, and the stepping from closed
       // to open is the percolation.
       const GOLD = 2.399963;
+      let padDim = 1;
       // UNEVEN ON PURPOSE. Every tier had been one recipe: a mass, two branch masses at one fixed share of it,
       // two twig masses at another, and the bulbs of a mass within a fifth of each other. A thing repeated at
       // one size reads as made. `vr(lo, hi)` is a size drawn between two bounds, evenly in RATIO (as often
@@ -682,6 +694,7 @@
         //
         // The tongue is the flute, come back as the thing it was first asked to be.
         if (solid && o.ont) {
+          const f0 = flutes.length;
           const bulbs = [], nb = Math.max(1, Math.min(5, Math.round(n * o.bulbN * vrB(0.55, 1.7)))), ph0 = rb() * 6.283, cl = Math.cos(o.spread);
           let lead = vrB(1.0, 1.45);
           const massCups = [];
@@ -702,10 +715,15 @@
             bulbs.push({ c: q, fr: [pl, nw, pc], rad, lips, lr });
             // A BALL OF CUPS. No body at all: cups set round the bulb's middle, each opening straight out, their
             // lips crossing. What is seen from anywhere is a few hollows and the pleated rims between them.
-            if (o.cups > 0) { const nCup = Math.max(4, Math.round(o.cups * vr(0.6, 1.4))), cph = rb() * 6.283, w3 = (v) => [pl[0] * v[0] + nw[0] * v[1] + pc[0] * v[2], pl[1] * v[0] + nw[1] * v[1] + pc[1] * v[2], pl[2] * v[0] + nw[2] * v[1] + pc[2] * v[2]];
+            // NOTHING SMALLER THAN A FEW LEAVES ACROSS. Half the cups in a tree were under the size at which a
+            // leaf at its true size still fits on one, and wore shrunken leaves. A cup is never drawn smaller
+            // than `cupMin`; where a bulb's cups would be, it has FEWER of them at that size, about as much
+            // surface as before. A small bulb is then a sprig of three or four cups and not a ball of nine.
+            const few = Math.min(1, Math.pow(o.cupR * lr / o.cupMin, 2));
+            if (o.cups > 0) { const nCup = Math.max(3, Math.round(Math.max(4, o.cups * vr(0.6, 1.4)) * few)), cph = rb() * 6.283, w3 = (v) => [pl[0] * v[0] + nw[0] * v[1] + pc[0] * v[2], pl[1] * v[0] + nw[1] * v[1] + pc[1] * v[2], pl[2] * v[0] + nw[2] * v[1] + pc[2] * v[2]];
               for (let cu = 0; cu < nCup; cu++) { const th = Math.acos(1 - (1 - Math.cos(o.cupSpan)) * (cu + 0.5) / nCup), fi = cph + cu * GOLD;
                 const dl = unit([Math.sin(th) * Math.cos(fi) + (rb() - 0.5) * 0.25, Math.cos(th) + (rb() - 0.5) * 0.25, Math.sin(th) * Math.sin(fi) + (rb() - 0.5) * 0.25]);
-                const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc0 = (0.8 + 0.4 * rb()) * vr(0.6, 1.5), sc = o.overPart > 0 ? Math.min(sc0, o.overPart / fB) : sc0;
+                const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc0 = (0.8 + 0.4 * rb()) * vr(0.6, 1.5), sc = Math.max(o.cupMin / (o.cupR * lr), o.overPart > 0 ? Math.min(sc0, o.overPart / fB) : sc0);
                 (dbg.cupR = dbg.cupR || []).push(o.cupR * lr * sc);
                 const a0 = unit(cross3(ax1, Math.abs(ax1[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), a2 = cross3(a0, ax1);
                 const bc = [q[0] + eW[0] * o.cupIn, q[1] + eW[1] * o.cupIn, q[2] + eW[2] * o.cupIn];
@@ -721,7 +739,7 @@
             const x = (v[0] * b.fr[0][0] + v[1] * b.fr[0][1] + v[2] * b.fr[0][2]) / b.rad[0], y = (v[0] * b.fr[1][0] + v[1] * b.fr[1][1] + v[2] * b.fr[1][2]) / b.rad[1], z = (v[0] * b.fr[2][0] + v[1] * b.fr[2][1] + v[2] * b.fr[2][2]) / b.rad[2];
             return x * x + y * y + z * z < 0.72; });
           // one tongue: rooted at `q`, growing along `g`, its hollow turned toward `face`
-          const tongue = (q, g, face, sz, cl2) => { let ou = [face[0] - g[0] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[1] - g[1] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[2] - g[2] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2])];
+          const tongue = (q, g, face, sz0, cl2) => { const sz = Math.max(o.tongMin, sz0); let ou = [face[0] - g[0] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[1] - g[1] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[2] - g[2] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2])];
             if (H(ou[0], ou[1], ou[2]) < 0.05) ou = cross3(g, Math.abs(g[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]);
             ou = unit(ou); const uc = cross3(g, ou), half = 0.62 * sz;
             const p = [q[0] + g[0] * half * (1 - 2 * o.root), q[1] + g[1] * half * (1 - 2 * o.root), q[2] + g[2] * half * (1 - 2 * o.root)];
@@ -752,7 +770,7 @@
                 blade(bq, g2, B1.F2, B1.Rb * 0.5, B1.L * o.taper2 * (0.8 + 0.4 * rb()), Math.min(3, cell + 2), Math.min(1, o.spkF + 0.12)); }
             } }
           const cm = [c[0], c[1] - 0.3 * V, c[2]], t1 = Math.round(n * o.tongN);
-          const second = (T1g, sz) => { const t2n = o.tong2 <= 1 ? (rb() < o.tong2 ? 1 : 0) : Math.round(o.tong2);
+          const second = (T1g, sz) => { const t2n = sz * o.taper2 < 0.8 * o.tongMin ? 0 : o.tong2 <= 1 ? (rb() < o.tong2 ? 1 : 0) : Math.round(o.tong2);
             for (let m2 = 0; m2 < t2n; m2++) { const sd = (m2 % 2 ? -1 : 1) * (rb() < 0.5 ? 1 : -1), bq = [T1g.p[0] + T1g.g[0] * T1g.half * 0.45 + T1g.uc[0] * sd * 0.25 * sz, T1g.p[1] + T1g.g[1] * T1g.half * 0.45 + T1g.uc[1] * sd * 0.25 * sz, T1g.p[2] + T1g.g[2] * T1g.half * 0.45 + T1g.uc[2] * sd * 0.25 * sz];
               const g2 = unit([T1g.g[0] + T1g.uc[0] * sd * (0.4 + 0.5 * rb()) + T1g.ou[0] * (rb() - 0.3) * 0.5, T1g.g[1] + T1g.uc[1] * sd * (0.4 + 0.5 * rb()) + T1g.ou[1] * (rb() - 0.3) * 0.5 + 0.15, T1g.g[2] + T1g.uc[2] * sd * (0.4 + 0.5 * rb()) + T1g.ou[2] * (rb() - 0.3) * 0.5]);
               tongue(bq, g2, T1g.ou, sz * o.taper2 * (0.85 + 0.3 * rb()), Math.min(3, cell + 2)); } };
@@ -780,6 +798,9 @@
             const tq = (0.78 + 0.44 * rb()) * vr(0.6, 1.5), sz = o.tongS * size * (o.overPart > 0 ? Math.min(tq, o.overPart) : tq), T1g = tongue(q, g, [nrm[0] + ow[0] * 0.5, nrm[1] + 0.4, nrm[2] + ow[2] * 0.5], sz, Math.min(3, cell + 1));
             second(T1g, sz);
           }
+          // every piece of this mass knows the mass it is part of: where its middle is and how tall it stands,
+          // and how much of the crown stands over it
+          for (let i = f0; i < flutes.length; i++) { flutes[i].mc = c; flutes[i].mV = V; flutes[i].tone = (flutes[i].tone || 1) * padDim; }
           return;
         }
         const ph = rb() * 6.283, cosLo = Math.cos(o.spread), lumps = [], nn2 = solid ? Math.round(n * o.puffs) : n;
@@ -933,6 +954,15 @@
           // sized again by the room each has now that all are placed
           for (const c of placed) { let dn = Infinity; for (const m of placed) if (m !== c) dn = Math.min(dn, dist3(m.p, c.p));
             c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax))); }
+          // A LONG REACH FOR A SCRAP IS NOT MADE. Placed last and lowest, a branch could run a unit out and
+          // find room there for only the least mass there is: a rod with a tuft on it. One whose reach is more
+          // than `worth` times the mass it would bear is not grown, and the rest are sized again without it.
+          if (o.worth > 0) { const n0 = placed.length;
+            for (let i = placed.length - 1; i >= 0; i--) if (placed[i].t > o.worth * placed[i].s0 && placed.length > 3) placed.splice(i, 1);
+            stat.unworthy = n0 - placed.length;
+            for (const c of placed) { let dn = Infinity; for (const m of placed) if (m !== c) dn = Math.min(dn, dist3(m.p, c.p));
+              c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax))); } }
+          const coverAt = (q, me) => { let cv = 0; for (const m of placed) { if (m === me) continue; const dy = m.p[1] - q[1]; if (dy > 0.25 * m.rc) cv += Math.max(0, 1 - H(q[0] - m.p[0], 0, q[2] - m.p[2]) / (1.2 * m.rc)); } return Math.min(1, cv); };
           // MORE TOWARD THE MIDDLE. What stands near the trunk is nearest what the tree has to give, and is
           // larger for it; out at the ends, smaller. Not a rule each one obeys: the middle of each one's draw
           // is moved, `central` times as large at the trunk as at the furthest reach, and the draw is made
@@ -954,10 +984,18 @@
           for (const c of placed) { const s0 = c.s0, E0 = c.E0;
             // its own wood out to where it bears, if it had to reach
             let dEnd = c.d;
-            if (c.t > 0.05) { const stem = c.foot ? elbowLimb(c.foot.p, c.foot.d, c.p, c.dO, c.r0 * 1.15, Math.max(0.006, c.r0 * 0.7), 8, 1.0, 0.92)
+            // AS THICK AS WHAT IT CARRIES. A branch from the trunk was a rod of one gauge whatever hung on it.
+            // Its thickness now follows the mass it bears (a branch's cross-section is the sum of what it
+            // feeds), tapering to half by the time it gets there.
+            if (c.foot) { c.r0 = Math.max(c.r0, Math.min(0.065, o.stout * s0));
+              // ...and its foot sunk into the trunk by most of its own girth, so that what shows at the joint is
+              // a swelling of the trunk's side and not a pipe laid against it
+              const sink = c.r0 * 1.15 * (1 + o.collar) * 0.75; c.foot.p = [c.foot.p[0] - c.out[0] * sink, c.foot.p[1], c.foot.p[2] - c.out[2] * sink]; }
+            if (c.t > 0.05) { const stem = c.foot ? elbowLimb(c.foot.p, c.foot.d, c.p, c.dO, c.r0 * 1.15, Math.max(0.006, c.r0 * 0.6), 10, 0.97, 0.93)
               : limb(c.a, c.d, c.p, c.r0, Math.max(0.006, c.r0 * 0.7), 0.07, 7, 1.0, 0.92); dEnd = endDir(stem); }
-            const r0 = c.t > 0.05 ? c.r0 * 0.7 : c.r0, Lx = o.ext * Math.max(c.Ll, 0.3), base = unit([dEnd[0] * 0.5 + c.dO[0] * 0.6, dEnd[1] * 0.3 + 0.1, dEnd[2] * 0.5 + c.dO[2] * 0.6]);
+            const r0 = c.t > 0.05 ? c.r0 * (c.foot ? 0.6 : 0.7) : c.r0, Lx = o.ext * Math.max(c.Ll, 0.3), base = unit([dEnd[0] * 0.5 + c.dO[0] * 0.6, dEnd[1] * 0.3 + 0.1, dEnd[2] * 0.5 + c.dO[2] * 0.6]);
             const c0 = [c.p[0] + base[0] * 0.2 * Lx, c.p[1] + base[1] * 0.2 * Lx, c.p[2] + base[2] * 0.2 * Lx];
+            padDim = 1 - o.coverT * coverAt(c0, c);
             massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
             // how many a fan has, how long each is, and how much each carries, all drawn afresh
             const nF = Math.max(1, o.forks + (o.uneven > 0 ? (rb() < 0.3 ? 1 : 0) - (rb() < 0.3 ? 1 : 0) : 0));
@@ -967,11 +1005,13 @@
               const T = [c.p[0] + d2[0] * Ls, c.p[1] + d2[1] * Ls, c.p[2] + d2[2] * Ls];
               if (inOther(T, c)) { stat.gave = (stat.gave || 0) + 1; continue; }
               const r1 = r0 * 0.75, br = limb(c.p, dEnd, T, r1, Math.max(0.004, r1 * 0.45), 0.06, 6, 1.0, 0.9), Lb = runLen(br);
+              padDim = 1 - o.coverT * coverAt(T, c);
               massAt(br, 0.94 * Lb, o.nMed, s0 * secR * cent(T) / cent(c.p), cellOf(secR), E0, true);
               const at6 = along(br, 0.55 * Lb), d3 = turnY(at6.d, (rb() < 0.5 ? -1 : 1) * (0.55 + 0.35 * rb()), 0.12), L3 = Ls * 0.5;
               const T3 = [at6.p[0] + d3[0] * L3, at6.p[1] + d3[1] * L3, at6.p[2] + d3[2] * L3];
               if (inOther(T3, c) || (o.uneven > 0 && rb() < 0.25)) continue;
               const tw = limb(at6.p, at6.d, T3, r1 * 0.5, 0.004, 0.05, 5, 0.95, 0.85);
+              padDim = 1 - o.coverT * coverAt(T3, c);
               massAt(tw, runLen(tw), o.nSmall, s0 * terR * cent(T3) / cent(c.p), cellOf(terR), E0, o.tipSolid > 0);
             }
           }
@@ -1415,7 +1455,11 @@
           // into the cluster, and painted it can only ever point where the CARD points -- which is wherever
           // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
           // points down for every shell in the tree, which is the only direction down ever is.
+          // `padT`: A PAD HAS A TOP AND AN UNDERSIDE. Each piece is toned by how high it stands in the mass it
+          // belongs to: light along the crown of the pad, dark under its skirts. The shell's own gradient
+          // (`blush`) cannot do this; it lights the top of every cup alike, the ones under the pad included.
           ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
+            * (C.mc ? 1 + o.padT * Math.max(-1, Math.min(1, (P[1] - C.mc[1]) / (1.4 * C.mV))) : 1)
             * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk * (P.seam ? 1 - o.seamT * Math.min(1, P.seam / (0.5 * C.rad[0])) : 1);
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }

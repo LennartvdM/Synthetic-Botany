@@ -8,6 +8,27 @@
   const w = {};
   for (const k of ['share', 'fall', 'reach', 'twig', 'tall', 'strands', 'every', 'spread', 'kink', 'up', 'first', 'wander'])
     if (q && q.get(k) !== null) w[k] = +q.get(k);
+  // ...and the dials of the growing itself (how the strands lie once the lines are given), which sprout does
+  // not set: `g_twist=2` and so on. These are the trunk's.
+  const g = {};
+  for (const k of ['twist', 'wind', 'fill', 'taut', 'stiff', 'swell', 'hug', 'kink', 'weave', 'snake', 'collar', 'flare', 'tip', 'sinew'])
+    if (q && q.get('g_' + k) !== null) g[k] = +q.get('g_' + k);
+  if (q && q.get('g_mixed') !== null) g.mixed = !!+q.get('g_mixed');
+  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH', 'wide', 'high']) if (q && q.get(k) !== null) w[k] = +q.get(k);
+  // `habit`: A KIND OF TRUNK. Four ways for the wood to carry itself, each only settings the wood already had,
+  // laid under whatever the query gives. They are described by what they do to the wood, nothing more:
+  //   stout      a broad foot and a short heavy trunk, wound hard, parting low into few thick limbs
+  //   pole       a slender trunk that goes up a long way before it parts, its limbs steep and held in
+  //   spreading  a short trunk parting early into long limbs that run out nearly level, wider than tall
+  //   forked     no leader: the trunk divides into two or three near-equal stems, and they again
+  const HABITS = {
+    stout: { w: { foot: 0.27, tall: 0.75, first: 0.3, share: 0.42, up: 0.3, spread: 1.35, strands: 44, every: 0.09, range: 0.6, domeR: 0.95, domeH: 1.6 }, g: { twist: 3 } },
+    pole: { w: { foot: 0.16, tall: 1.5, first: 0.6, share: 0.25, up: 0.85, spread: 0.8, strands: 30, domeR: 0.6, domeH: 2.0 }, g: { twist: 1 } },
+    spreading: { w: { foot: 0.21, tall: 0.6, first: 0.25, share: 0.38, up: 0.08, spread: 1.5, reach: 1.7, lengths: 1, wide: 1.35, domeR: 1.5, domeH: 1.45 }, g: { twist: 1.5 } },
+    forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
+  const habit = q && q.get('habit');
+  if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
+    for (const k in HABITS[habit].w) if (w[k] === undefined) w[k] = HABITS[habit].w[k]; for (const k in HABITS[habit].g) if (g[k] === undefined) g[k] = HABITS[habit].g[k]; }
   // `company`: how close the tree's neighbours stand, 0 alone to 1 in a close stand. The foliage reads the
   // same number off the query. Here it is the wood's share of it: in a stand the trunk forks higher, its
   // limbs go up more than out, and they spread less. (The wood is grown inside a box of fixed height, so a
@@ -16,13 +37,6 @@
   if (w.first === undefined) w.first = 0.25 + 0.3 * company;
   if (w.up === undefined) w.up = 0.4 + 0.25 * company;
   if (w.spread === undefined) w.spread = 1.3 - 0.3 * company;
-  // ...and the dials of the growing itself (how the strands lie once the lines are given), which sprout does
-  // not set: `g_twist=2` and so on. These are the trunk's.
-  const g = {};
-  for (const k of ['twist', 'wind', 'fill', 'taut', 'stiff', 'swell', 'hug', 'kink', 'weave', 'snake', 'collar', 'flare', 'tip', 'sinew'])
-    if (q && q.get('g_' + k) !== null) g[k] = +q.get('g_' + k);
-  if (q && q.get('g_mixed') !== null) g.mixed = !!+q.get('g_mixed');
-  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH']) if (q && q.get(k) !== null) w[k] = +q.get(k);
   // THIS BENCH'S WOOD: forks drawn over a range of sizes (`range`), on more and finer strands so that there
   // are sizes to draw, closer together, the small ones short and the large ones long, and the trunk's bundle
   // wound two turns about its line. `range=0&strands=18&every=0.1&fall=0.5&twig=0.22&reach=1.15&g_twist=0.5`

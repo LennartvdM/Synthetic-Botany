@@ -613,7 +613,7 @@
   // rule, and `share` is its main number (small: a leader with side shoots; a half: even forks and no leader).
   // Returns { strands, trunk, limbs } for grow(), and what it made (shoots, tips, deepest).
   function sprout(rule) {
-    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
+    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95, wide: 0.9, high: 1.9 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
     // HOW FAST A SHOOT SHORTENS as it carries fewer strands. At `fall` 0.5 this is the square root it has
     // always been, and a child carrying a third of its parent's strands still runs about two thirds as far,
     // so every limb is nearly as long as the one it left and the wood keeps extending. Raising it makes a
@@ -641,7 +641,8 @@
     const inDome = (p, sz) => !(Q.dome > 0) || Math.pow((p[0] - domeC[0]) / Q.domeR, 2) + Math.pow((p[2] - domeC[2]) / Q.domeR, 2) + Math.pow(Math.max(0, p[1] - domeC[1]) / Q.domeH, 2) < sz * sz;
     const runs = () => Q.range > 0 ? (Q.lengths > 0 ? Math.exp((2 * r() - 1) * Math.log(1 + Q.lengths)) : 0.55 + 0.8 * r()) : 1;
     const forkShare = (c, hi) => { if (!(Q.range > 0)) return Q.share * (0.7 + 0.6 * r()); const lo = Math.log(Math.min(1 / c, hi)); return Math.exp(lo + (Math.log(hi) - lo) * Math.pow(r(), Q.range)); };
-    const length = (c) => Q.reach * (Q.twig + Math.pow(c / n, Q.fall)), Gq = Q.ground, inside = (p) => Math.abs(p[0]) < 0.9 && Math.abs(p[2]) < 0.9 && p[1] < 1.9 && (Gq ? Gq(p[0], p[1], p[2]) > 0.12 : p[1] > 0.3), laid = [];   // every point of every shoot so far
+    const length = (c) => Q.reach * (Q.twig + Math.pow(c / n, Q.fall)), Gq = Q.ground, inside = (p) => Math.abs(p[0]) < Q.wide && Math.abs(p[2]) < Q.wide && p[1] < Q.high &&   // (the room the tree's lines are grown in: `wide` either side, `high` up)
+       (Gq ? Gq(p[0], p[1], p[2]) > 0.12 : p[1] > 0.3), laid = [];   // every point of every shoot so far
     const open = (p) => { let d = Gq ? Math.max(0, Gq(p[0], p[1], p[2])) * 1.2 : 9; for (const q of laid) d = Math.min(d, H(p[0] - q[0], p[1] - q[1], p[2] - q[2])); return d; };   // (open: far from every shoot, and from the ground and any rock)
     let shoots = 0, tips = 0, deepest = 0;
     const shoot = (p, d, c, len, depth, lead) => {

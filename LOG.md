@@ -9702,3 +9702,53 @@ the test seeds. Masses 0.20 to 0.57. Pieces from 312 (cups) to 3,973
 (hanging).
 
 Each panel is fitted to its own frame; they are not at one scale.
+
+---
+
+## Four habits of trunk, from settings the wood already had
+
+Asked: can the trees be refactored further, or is that wrangling too far to
+be useful; and a thought, that trunk and branch properties might be matched
+to the kinds of foliage to set them further apart. Not six trunks: three or
+four, distinct, each given to the foliage it plausibly belongs with.
+
+On the first, looked at before answering. `trees.js` is 713 lines; `grow` is
+one function of 580 with 69 settings, lines up to 880 characters. But it is
+not what the foliage generator was. No setting is defined twice, none is
+unread, and there are no switched-off ways of building a tree left wired in.
+It is dense, not rotten. Seven pages load it and each expects the same tree
+from the same seed.
+
+On the second, tried at once, because it needed no refactor: `habit` in the
+bench, four presets of settings the wood already had, described by what
+they do to the wood.
+
+    stout      broad foot, short heavy trunk wound hard, parting low into few thick limbs
+    pole       slender, a long way up before it parts, limbs steep and held in
+    spreading  short trunk parting early into long near-level limbs, wider than tall
+    forked     no leader: the trunk divides into near-equal stems, and they again
+
+One new setting in the wood (`wide`, `high`: the room the lines are grown
+in, which was a fixed 0.9 by 1.9; unchanged by default).
+
+Predicted: four silhouettes that could be told apart bare.
+
+Seen, two fresh seeds each (61 to 68), bare and with a kind of foliage:
+
+- **pole**: as written, both seeds. With standing spires on it, the best
+  match of the eight: an upright thing on an upright thing.
+- **stout**: squat and heavy, as written, and nearly limbless. One seed is a
+  stump with two nubs. A short trunk with a low first fork leaves no length
+  for limbs, and the thick foot spends the strands on roots.
+- **spreading**: not what was written. Low, and many-limbed, but the limbs
+  still go up and out at a middling angle and stop short; roots are most of
+  the picture. `up` near nought and more room did not make level limbs.
+- **forked**: one seed divides into two stems that arch apart and is the
+  most particular tree of the eight; the other is a pole.
+
+So: two habits of four come out as meant, two do not, and of sixteen
+pictures perhaps four are trees one would choose. The settings reach
+"slender and tall" and "squat". They do not reach "long level limbs" or
+"reliably divided", and nothing reaches limbs that taper.
+
+Nothing here is a default.

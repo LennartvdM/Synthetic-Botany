@@ -55,26 +55,28 @@
       wide: 0.6, deep: 0.75, tall: 0.55, sit: 0.1 },        // the low loaf its bulbs are set over, in its own sizes
     bulb: { share: 0.42, size: 0.8, long: 1.25, tall: 0.85, deep: 0.94, skirt: 2.1, proud: 0.55, wobble: 0.12, facets: 20 },
     cups: { n: 11, span: 2.2, sunk: 0.3, wide: 0.62, deep: 0.6, pleat: 0.13, facets: 14,
-      up: 0 },              // how far a cup's mouth is turned to the sky (or, negative, to the ground)
+      up: 0,                // how far a cup's mouth is turned to the sky (or, negative, to the ground)
+      again: 0, brood: 3, step: 0.6, lobed: 0.45 },   // a cup bears about `brood` smaller cups on its lip, and they theirs, up to `again` deep
     bites: { n: 6, wide: 0.62, deep: 0.5, floor: 0.45, lip: 0.65 },
     tongues: { n: 0.5, size: 0.5, long: 0.6, bow: 0.7, root: 0.22, facets: 9,
       chain: 1, second: 0.85, step: 0.58, swing: 1 },   // off a tongue's end another, `chain` long, each a `step` of the last, turned aside by `swing`
     blades: { n: 1.2, wide: 0.5, long: 1.5, flat: 0.55, bend: 0.5, facets: 12,
-      side: 2, again: 1, step: 0.58, splay: 1,          // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
-      ragged: 0,            // how unevenly: how many a blade bears, how deep it goes, and gaps along it, all drawn
-      plain: 0 },           // a blade narrower than this many leaf-lengths wears no leaves: it is one, toned foot to tip
+      side: 2, again: 1, step: 0.58, splay: 1 },        // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
     lean: { up: 0.55, out: 0.45 },   // which way what stands on a bulb leans: to the sky, out of the mass (negative up: it hangs)
-    tone: { pad: 0.3,             // light along the top of a mass, dark under its skirts
+    tone: { fleck: [1, 1, 1],   // the tint of what is too fine to wear leaves
+      pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
-      rim: 2.5 }            // how many leaf-lengths in from a patch's edge the leaves thin out
+      rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
+      fine: 0 }             // a piece narrower than this many leaf-lengths wears no leaves: it is toned as one thing, root to tip
   };
-  // A CUT is a kind of tree: what it changes from the above. Three differ in what breaks the bulbs; two more
-  // are cups and bites again with their tongues run on in chains, hanging in one and standing in the other.
+  // A CUT is a kind of tree: what it changes from the above. Three differ in what breaks the bulbs; one is cups
+  // that bear cups; two more are cups and bites with their tongues run on in chains, hanging and standing.
   const CUTS = {
     cups: { body: 'cups', tongues: { n: 0.3, second: 0.7 } },
     bites: { body: 'bites', size: { convex: 0.35 } },
     blades: { body: 'blades', size: { convex: 0.35 }, tongues: { n: 0 } },
+    nested: { body: 'cups', cups: { n: 3, again: 3, brood: 3, step: 0.62, deep: 1.1, wide: 0.42, up: 0.5 }, tongues: { n: 0 }, sheet: { fine: 0.7 }, tone: { fleck: [1.25, 1.1, 0.95] } },
     hanging: { body: 'cups', cups: { n: 5 }, tongues: { n: 2.2, chain: 7, step: 0.9, second: 1, size: 0.28, swing: 0.35 }, lean: { up: -1.1, out: 0.15 } },
     standing: { body: 'bites', size: { convex: 0.35 }, bites: { n: 3, lip: 1 }, tongues: { n: 1.5, chain: 6, step: 0.85, second: 1, size: 0.45, swing: 0.3 }, lean: { up: 1.6, out: 0.1 } } };
 
@@ -201,19 +203,15 @@
           for (const t of b.bites) { const bb = dot(w, t.q), dd = t.r * t.r - dot(t.q, t.q) + bb * bb; if (dd > 0) { const t1 = bb - Math.sqrt(dd); if (t1 < R) R = Math.max(t1, o.bites.floor * el); } }
           return add(b.c, local(b.F, w), R); } }; };
     // a CUP: its floor at `at`, opening along `ax`, its lip pleated
-    const cupPiece = (at0, ax, wide, deep) => { const s1 = across(ax), Fc = [s1, ax, cross(s1, ax)], pleats = 6 + Math.floor(r() * 4), ph = r() * TAU, eye = add(at0, ax, 1.6 * deep);
-      // (a cup deeper than it is wide is wrapped round its axis, as a blade is, and for the blade's reason:
-      // squeezed out of a disc, its wall is nearly one direction and the leaves on it run to streaks)
-      if (deep > wide) return { nu: o.cups.facets, soft: o.tone.soft, half: wide, anchor: at0, lit: true, rims: [0, 0, 0, 1], ref: (P) => sub(eye, P),
-        at: (su, sv) => { const t = (sv + 1) / 2, an = su * Math.PI, wd = Math.pow(t, 0.5) * (1 + o.cups.pleat * Math.cos(pleats * an + ph) * t) * wide;
-          return add(add(add(at0, Fc[0], Math.cos(an) * wd), Fc[2], Math.sin(an) * wd), ax, t * deep); } };
-      return { nu: o.cups.facets, soft: o.tone.soft, half: wide, anchor: at0, lit: true, ref: (P) => sub(eye, P),
-        at: (su, sv) => { const [rho, hx, hz] = disc(su, sv), wd = Math.pow(rho, 0.85) * (1 + o.cups.pleat * Math.cos(pleats * Math.atan2(hz, hx) + ph) * rho);
+    const cupPiece = (at0, ax, wide, deep) => { const tiny = wide < o.sheet.fine * o.sheet.leaf, pleat = tiny ? o.cups.lobed : o.cups.pleat;   // (too fine for leaves: its lip is lobed instead)
+      const s1 = across(ax), Fc = [s1, ax, cross(s1, ax)], pleats = tiny ? 5 + Math.floor(r() * 3) : 6 + Math.floor(r() * 4), ph = r() * TAU, eye = add(at0, ax, 1.6 * deep);
+      return { nu: o.cups.facets, soft: o.tone.soft, half: wide, anchor: at0, lit: true, ref: (P) => sub(eye, P), along: (su, sv) => Math.max(Math.abs(su), Math.abs(sv)),
+        at: (su, sv) => { const [rho, hx, hz] = disc(su, sv), wd = Math.pow(rho, 0.85) * (1 + pleat * Math.cos(pleats * Math.atan2(hz, hx) + ph) * rho);
           return add(at0, local(Fc, [hx * wd * wide, Math.pow(rho, 1.7) * deep, hz * wd * wide])); } }; };
     // a TONGUE: an open trough rooted at `q`, growing along `g`, its hollow turned toward `face`
     const tonguePiece = (q, g, face, sz) => { let ou = sub(face, [g[0] * dot(face, g), g[1] * dot(face, g), g[2] * dot(face, g)]); if (H(ou[0], ou[1], ou[2]) < 0.05) ou = across(g);
       ou = unit(ou); const uc = cross(g, ou), half = 0.62 * sz, tall = half * o.tongues.long, deep = -o.tongues.bow * tall * (0.72 + 0.56 * r()), p = add(q, g, half * (1 - 2 * o.tongues.root)), ph2 = r() * TAU, ph3 = r() * TAU;
-      return { nu: o.tongues.facets, soft: o.tone.soft, half, anchor: q, lit: false, ref: () => ou, p, g, ou, uc, sz,
+      return { nu: o.tongues.facets, soft: o.tone.soft, half, anchor: q, lit: false, ref: () => ou, along: (su) => (su + 1) / 2, p, g, ou, uc, sz,
         at: (su, sv) => add(add(add(p, g, half * su), uc, tall * sv), ou, 0.1 * sz + deep * ((1 - sv * sv) * (1 - 0.35 * su * su) + 0.18 * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3))) }; };
     // a BLADE: a strip wrapped round an axis, wide where it leaves the bulb and drawn in as the square of
     // what is left of its length, so its flanks are hollow; flattened, and bent a little. Wrapped, not
@@ -221,7 +219,7 @@
     // lays the leaves on it at their own size. Only its foot is a rim; its sides are where the strip closes.
     const bladePiece = (q, g, hint, wide, long) => { let s1 = sub(hint, [g[0] * dot(hint, g), g[1] * dot(hint, g), g[2] * dot(hint, g)]); if (H(s1[0], s1[1], s1[2]) < 0.05) s1 = across(g);
       s1 = unit(s1); const s2 = cross(s1, g), bend = (r() - 0.35) * o.blades.bend;
-      return { nu: o.blades.facets, soft: 0.15, half: wide, anchor: q, lit: true, rims: [0, 0, 1, 0], q, g, s1, s2, wide, long, bend,
+      return { nu: o.blades.facets, soft: 0.15, half: wide, anchor: q, lit: true, rims: [0, 0, 1, 0], along: (su, sv) => (sv + 1) / 2, q, g, s1, s2, wide, long, bend,
         ref: (P) => { const v = sub(P, q); return add(v, g, -dot(v, g)); },
         at: (su, sv) => { const t = (sv + 1) / 2, w = (1 - t) * (1 - t) * wide, an = su * Math.PI;
           return add(add(add(q, s1, Math.cos(an) * w), s2, Math.sin(an) * w * o.blades.flat + bend * t * t * long), g, t * long); } }; };
@@ -232,17 +230,26 @@
       const sd = r() < 0.5 ? 1 : -1, q2 = add(add(t.p, t.g, 0.62 * sz * 0.45), t.uc, sd * 0.25 * sz);
       const g2 = unit(add(add(add(t.g, t.uc, sd * (0.4 + 0.5 * r()) * o.tongues.swing), t.ou, (r() - 0.3) * 0.5 * o.tongues.swing), UP, 0.15 + 0.5 * (o.lean.up - 0.55)));
       tongueAt(q2, g2, t.ou, sz * o.tongues.step * (0.85 + 0.3 * r()), (link || 0) + 1); };
-    // a blade, and off its flanks smaller ones, and off theirs. With `ragged`, no two alike: how deep one goes
-    // is drawn when it is rooted, how many it bears is drawn, and places along it are left bare.
-    const bladeAt = (q, g, hint, wide, long, depth, deepest) => { const B1 = bladePiece(q, g, hint, wide, long); B1.nu = Math.max(6, o.blades.facets - 3 * depth); B1.depth = depth;
-      B1.plain = wide < o.blades.plain * o.sheet.leaf; out.push(B1);
-      if (depth >= deepest) return;
-      const many = o.blades.side > 2, n = o.blades.ragged > 0 ? Math.round(o.blades.side * Math.pow(0.4 * Math.pow(4, r()), o.blades.ragged)) : o.blades.side;
-      for (let m = 0; m < n; m++) { if (r() < 0.25 * o.blades.ragged) continue;
-        const hf = many ? 0.15 + 0.7 * (m + 0.5 * r()) / n : 0.25 + 0.4 * r(), sd = (m % 2 ? -1 : 1) * (many ? 1 : (r() < 0.5 ? 1 : -1)), wAt = Math.pow(1 - hf, 2) * wide * 0.6;
+    // a CUP, and on its lip its brood, and on theirs. Never evenly: how many a cup bears is drawn, some places
+    // on its lip are left bare, each of the brood is its own share of its parent, and how deep the bearing
+    // goes is set for each cup when it is made (`deepest`), no deeper than its mass allows.
+    const cupAt = (at0, ax, wide, deep, depth, deepest) => { const c0 = cupPiece(at0, ax, wide, deep); if (depth) c0.nu = Math.max(7, o.cups.facets - 3 * depth); out.push(c0);
+      if (depth >= deepest) return; const s1 = across(ax), s2 = cross(s1, ax), ph = r() * TAU, n = Math.max(1, Math.round(o.cups.brood * draw.any(0.5, 1.7)));
+      for (let i = 0; i < n; i++) { if (r() < 0.2 * o.size.uneven) continue;
+        const an = ph + i * TAU / n + (r() - 0.5) * 0.6, side = add([s1[0] * Math.cos(an), s1[1] * Math.cos(an), s1[2] * Math.cos(an)], s2, Math.sin(an));
+        const a2 = unit(add(add([ax[0] * 0.6, ax[1] * 0.6, ax[2] * 0.6], side, 0.9), UP, o.cups.up)), k = o.cups.step * draw.any(0.65, 1.4);
+        cupAt(add(add(add(at0, ax, deep * 0.9), side, wide * 0.85), a2, -0.15 * deep * k), a2, wide * k, deep * k, depth + 1, deepest - (r() < 0.3 * o.size.uneven ? 1 : 0)); } };
+    // HOW DEEP THIS MASS GOES: shallow near the trunk, deeper toward the crown's edge, and not reliably either.
+    // So the coarse is inward and the fine outward, in patches: large shapes with smaller ones percolating
+    // out of them, which was asked for at the very start of this run.
+    const outness = clamp(flat(M.c, W.foot) / (0.55 * W.far), 0, 1), massDeep = o.cups.again ? clamp(Math.round(o.cups.again * (0.1 + 0.8 * outness + 0.7 * (r() - 0.5) * o.size.uneven)), 0, o.cups.again) : 0;
+    // a blade, and off its flanks smaller ones, and off theirs
+    const bladeAt = (q, g, hint, wide, long, depth) => { const B1 = bladePiece(q, g, hint, wide, long); B1.nu = Math.max(6, o.blades.facets - 3 * depth); out.push(B1);
+      if (depth >= o.blades.again) return; const many = o.blades.side > 2;
+      for (let m = 0; m < o.blades.side; m++) { const hf = many ? 0.15 + 0.7 * (m + 0.5 * r()) / o.blades.side : 0.25 + 0.4 * r(), sd = (m % 2 ? -1 : 1) * (many ? 1 : (r() < 0.5 ? 1 : -1)), wAt = Math.pow(1 - hf, 2) * wide * 0.6;
         const q2 = add(add(add(q, g, hf * long), B1.s1, sd * wAt), B1.s2, B1.bend * hf * hf * long);
         const g2 = unit(add(add([g[0] * 0.8, g[1] * 0.8 + 0.1, g[2] * 0.8], B1.s1, sd * (0.6 + 0.4 * r()) * o.blades.splay), B1.s2, (r() - 0.4) * 0.5));
-        bladeAt(q2, g2, B1.s2, wide * 0.5, long * o.blades.step * (0.8 + 0.4 * r()) * (many ? 1 - 0.6 * hf : 1) * (o.blades.ragged > 0 ? Math.pow(0.55 * Math.pow(3, r()), o.blades.ragged) : 1), depth + 1, deepest); } };
+        bladeAt(q2, g2, B1.s2, wide * 0.5, long * o.blades.step * (0.8 + 0.4 * r()) * (many ? 1 - 0.6 * hf : 1), depth + 1); } };
 
     for (const b of bulbs) {
       if (o.body === 'cups') {
@@ -251,7 +258,7 @@
         for (let i = 0; i < n; i++) { const th = Math.acos(1 - (1 - Math.cos(o.cups.span)) * (i + 0.5) / n), fi = ph + i * GOLD;
           const dl = unit([Math.sin(th) * Math.cos(fi) + (r() - 0.5) * 0.25, Math.cos(th) + (r() - 0.5) * 0.25, Math.sin(th) * Math.sin(fi) + (r() - 0.5) * 0.25]);
           const e = [dl[0] * b.rad[0], dl[1] * b.rad[1], dl[2] * b.rad[2]], sc = Math.min((0.8 + 0.4 * r()) * draw.any(0.6, 1.5), 1.4 / b.big);
-          out.push(cupPiece(add(b.c, local(b.F, e), o.cups.sunk), unit(add(local(b.F, unit(e)), UP, o.cups.up)), o.cups.wide * b.R * sc, o.cups.deep * b.R * sc)); }
+          cupAt(add(b.c, local(b.F, e), o.cups.sunk), unit(add(local(b.F, unit(e)), UP, o.cups.up)), o.cups.wide * b.R * sc, o.cups.deep * b.R * sc, 0, massDeep - (r() < 0.3 * o.size.uneven ? 1 : 0)); }
         continue; }
       if (o.body === 'bites') for (let i = 0; i < o.bites.n; i++) { const th = 0.15 + 1.5 * r(), fi = r() * TAU, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
         const e = [dl[0] * b.rad[0], dl[1] * b.rad[1], dl[2] * b.rad[2]], ln = H(e[0], e[1], e[2]), rb = o.bites.wide * b.R * (0.7 + 0.6 * r()) * draw.any(0.65, 1.4), k = (ln + rb * (1 - o.bites.deep)) / ln;
@@ -268,8 +275,8 @@
     for (let i = 0, n = Math.round(count * o.tongues.n); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.2, 1.7, 0.95); if (!s) continue;
       tongueAt(s.q, lean(s.n, s.q), add(add(s.n, outward(s.q), 0.5), UP, 0.4), o.tongues.size * M.size * (0.78 + 0.44 * r()) * Math.min(draw.any(0.6, 1.5), 1.4), 0); }
     // BLADES standing out of the bulbs, and smaller ones off their flanks
-    if (o.body === 'blades') for (let i = 0, n = Math.round(count * o.blades.n * (o.blades.ragged > 0 ? Math.pow(0.3 * Math.pow(6, r()), o.blades.ragged) : 1)); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.15, 1.65, 0.8); if (!s) continue;
-      const g = lean(s.n, s.q); bladeAt(s.q, g, cross(g, s.n[1] > 0.8 ? outward(s.q) : UP), o.blades.wide * b.R * (0.8 + 0.4 * r()) * draw.any(0.7, 1.35), o.blades.long * b.R * (0.75 + 0.6 * r()) * draw.any(0.5, 1.7), 0, o.blades.again - (r() < 0.4 * o.blades.ragged ? 1 : 0) - (r() < 0.15 * o.blades.ragged ? 1 : 0)); }
+    if (o.body === 'blades') for (let i = 0, n = Math.round(count * o.blades.n); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.15, 1.65, 0.8); if (!s) continue;
+      const g = lean(s.n, s.q); bladeAt(s.q, g, cross(g, s.n[1] > 0.8 ? outward(s.q) : UP), o.blades.wide * b.R * (0.8 + 0.4 * r()) * draw.any(0.7, 1.35), o.blades.long * b.R * (0.75 + 0.6 * r()) * draw.any(0.5, 1.7), 0); }
     return out;
   }
 
@@ -292,7 +299,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       const u = ua[k] - ul[iv] / 2, v = va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
-      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); { const k = pc.plain ? t * (0.6 + 0.65 * iv / (NV - 1)) * (0.88 + 0.24 * Math.abs(Math.sin((iu / (NU - 1) * 2 - 1) * Math.PI))) * (1 + 0.1 * (pc.depth || 0)) : t; G.tin.push(k, k, k); }
+      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t, t, t);
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
     // wound to agree with the normals, tested on the middle facet
     const mu = NU >> 1, mv = NV >> 1, g = cross(sub(P[id(mu + 1, mv + 1)], P[id(mu, mv)]), sub(P[id(mu + 1, mv)], P[id(mu, mv)]));
@@ -306,10 +313,10 @@
     // EVERY SIZE IS DRAWN HERE: evenly in ratio between two bounds, as often halved as doubled. `uneven`
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
-    // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as a blade instead
+    // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
     const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = fresh(), Gp = fresh(), halves = []; let masses = [], seats = [];
     if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
-      for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
+      for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); pc.plain = !!pc.along && pc.half < o.sheet.fine * o.sheet.leaf; emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
     const f2 = (v) => +v.toFixed(3), mid = quant(halves, 0.5);
     const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),

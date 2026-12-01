@@ -9530,3 +9530,62 @@ the pieces is the result. One number each; neither tried at a second value.
 
 Both settings are off by default, so the `blades` cut is as it was. The
 recipe is `c2` in `play.json`. It is not a cut.
+
+---
+
+## Corrected again: it was the cups bearing cups
+
+The marks had been misread, by both of us in turn. The recipe taken for my
+pick was **e** (cups bearing cups, a fine even grain), not **c**. So the
+last entry answered a remark about **e** by working on **c**.
+
+Said, with that cleared up:
+
+- **c**, bulbs with stalks, does not work at all. Bulbs and stalks might
+  pass as a shrub, but on a trunk they make THREE wildly different
+  elements, where every recipe that works has two (foliage and trunk), or
+  two kinds of foliage that mesh. That is a sharper test than my "nothing
+  finer than a leaf", and it explains the same crosses: a barb is not too
+  fine, it is a third thing.
+- **e** was liked. It is what is too homogeneous, and wants a different
+  texture treatment.
+
+**Retracted: the last entry's two settings, `blades.ragged` and
+`blades.plain`**, and its recipe c2 and pictures. They served only the
+stalks. Removed.
+
+**Restored: cups bearing cups**, deleted two entries ago on the strength of
+the misread cross.
+
+### The sameness
+
+Every cup had gone three deep, everywhere. Now how deep a MASS goes is set
+by where it is: shallow near the trunk, deeper toward the crown's edge, and
+not reliably either. Within that each cup's own depth is drawn; how many it
+bears is drawn; places on its lip are left bare; each of a brood is its own
+share of its parent. Seen: large cups show in the middle of the crown and
+the fine ones lie outward, in patches. About two fifths as many pieces as
+when even. This is, finally, the thing asked for in the first line of this
+run: large shapes with smaller ones percolating outward.
+
+### The texture, three tries
+
+1. Small cups toned as one thing instead of wearing leaves, at a generous
+   threshold. Pale paper cones all over the crown: a third element, by the
+   test just given. And the deep-cup wrapping from two entries ago gave
+   them level-cut tops.
+2. **The wrapping is retracted.** It cured streaks on recipe h and made
+   dark tubes with flat tops, on h and here. Removed; the streaks on deep
+   cups are back and are the lesser fault.
+3. Only the very finest cups (under seven tenths of a leaf across) go
+   plain, in a gentle tone, and their lips are cut into five to seven deep
+   lobes, since a thing too small to carry leaves has to be leaf-shaped
+   itself. Seen, four trees: small pale stars scattered through the outer
+   crown among leafed cups of several sizes.
+
+That third one is the `nested` cut. Whether the stars are a third element is
+the question to put to it, and not one I can answer for the eye it is for;
+the same cut with `sheet.fine: 0` has no stars and is the fallback.
+
+A general setting came of it, used here only: `sheet.fine`, the width under
+which a piece wears no leaves.

@@ -8197,3 +8197,60 @@ limbs.
 
 Still open from before: the outline of a mass has no leaf in it; the texture
 on a large cap reads as print; nothing has been done to the shading.
+
+---
+
+## Much more foliage, carried on the branches
+
+Direction: either way, the ratio of trunk to foliage is far too much in the
+trunk's favour. Much more foliage.
+
+A measure of the foliage that is actually drawn was missing (`canopyR` is the
+cloud's, and the cloud is not drawn), so one was added: `crownR`, the spread
+of the puffs about their own middle against the wood's height, and
+`leafArea`, the sum of their faces. On the last sheet's trees `crownR` was
+0.31 to 0.37. The cloud whose size was last approved was held at 0.59. So the
+complaint has a number: the crown had shrunk to a little over half of what
+was once asked for.
+
+Where more can go. Not at the fork: masses sized much beyond their room there
+fuse and bury the limbs, which is the entry before last. Out on the secondary
+branches there is room, and that is what the branches are for. So the masses
+out there stop being small: a branch's mass is 0.8 of its limb's (was 0.58),
+a twig's 0.58 (was 0.34), each on the atlas cell drawn for the size nearest
+its own. Fans of three (were two), spread wider. And the limb's own mass
+larger against its room.
+
+Range rendered on four seeds, `leafArea` and `crownR`, seeds 2 and 4:
+
+                                        seed 2          seed 4
+    last sheet                          1.1   0.37      1.1   0.32
+    larger masses, fans of two          3.3   0.43      2.2   0.37
+    larger masses, fans of three        --    --        2.8   0.37
+    larger still (default now)          4.1   0.44      3.3   0.38
+    largest (massK 2.0, cap 1.3)        --    --        5.6   0.39
+
+(seed 2's two missing rows: the pictures were not written before the run was
+stopped; the figures for 1 and 7 are of the same order.)
+
+Area goes up five times from first row to last and `crownR` hardly at all
+past the second row. That is worth saying plainly because it is the single
+number being wary of: the spread of the crown is set by how far the wood
+reaches, and past a point more foliage does not make the crown wider, it
+fills it in. At the largest setting the fork and the upper limbs are gone and
+the tree is a cloud on a trunk, which was warned against. The default is set
+one step short of that: three times the area of the last sheet, the limbs
+and branches still showing through from eye level and from low.
+
+Seen on four seeds: crowns about twice the width of their trunks, seated on
+the limbs, lobed, with the smaller masses outermost.
+
+What broke: one of four renders timed out taking its picture, with four
+software renders running at once on the heavier geometry. Run alone it was
+fine. The canopy is now 200 to 300 puffs of some 300 vertices each.
+
+Open: the crown cannot get wider than it is without longer wood. If the
+ratio is still short, the next thing is not more puffs but the reach, which
+means either the half-a-limb limit on the branches or the box the core's
+limbs are grown in (0.9 either side), and both of those are decisions, not
+tunings.

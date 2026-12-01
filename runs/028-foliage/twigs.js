@@ -53,7 +53,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -662,6 +662,7 @@
         // The tongue is the flute, come back as the thing it was first asked to be.
         if (solid && o.ont) {
           const bulbs = [], nb = Math.max(1, Math.min(4, Math.round(n * o.bulbN))), ph0 = rb() * 6.283, cl = Math.cos(o.spread);
+          const massCups = [];
           for (let n2 = 0; n2 < nb; n2++) {
             const cs = nb === 1 ? 0.92 : 1 - (1 - cl) * (n2 + 0.3 + 0.4 * rb()) / nb, sn = Math.sqrt(Math.max(0, 1 - cs * cs)), az = ph0 + n2 * GOLD + (rb() - 0.5) * 0.5;
             const d = [sn * Math.cos(az), cs, sn * Math.sin(az)], e = [d[0] * A, d[1] * V, d[2] * B], el = H(e[0], e[1], e[2]);
@@ -684,8 +685,10 @@
                 const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc = 0.8 + 0.4 * rb();
                 const a0 = unit(cross3(ax1, Math.abs(ax1[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), a2 = cross3(a0, ax1);
                 const bc = [q[0] + eW[0] * o.cupIn, q[1] + eW[1] * o.cupIn, q[2] + eW[2] * o.cupIn];
-                flutes.push({ body: true, cup: true, pleats: 6 + Math.floor(rb() * 4), flute: o.cupFlute, ph: rb() * 6.283, p: bc, c: bc, fr: [a0, ax1, a2], rad: [o.cupR * lr * sc, o.cupD * lr * sc, o.cupR * lr * sc], lumps: [],
-                  t: a0, away: ax1, u: 0.5, L: lr, size: lr, cell, f: o.cupF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 }); }
+                const dp = o.cupD * lr * sc, cupE = { body: true, cup: true, pleats: 6 + Math.floor(rb() * 4), flute: o.cupFlute, ph: rb() * 6.283, p: bc, c: bc, fr: [a0, ax1, a2], rad: [o.cupR * lr * sc, dp, o.cupR * lr * sc], lumps: [],
+                  seed: [bc[0] + ax1[0] * dp * 0.6, bc[1] + ax1[1] * dp * 0.6, bc[2] + ax1[2] * dp * 0.6], sibs: massCups,
+                  t: a0, away: ax1, u: 0.5, L: lr, size: lr, cell, f: o.cupF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 };
+                massCups.push(cupE); flutes.push(cupE); }
               continue; }
             flutes.push({ body: true, p: q, c: q, fr: [pl, nw, pc], rad, lumps: [], bites, t: pl, away: nw, u: 0.5, L: lr, size: lr, cell: Math.max(0, cell - 1),
               f: o.bulbF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
@@ -1236,7 +1239,20 @@
         // INTO. Nothing closes it.
         if (C.cup) { const ang = Math.atan2(hz, hx), wd = Math.pow(rho, 0.85) * (1 + C.flute * Math.cos(C.pleats * ang + C.ph) * rho), hh = Math.pow(rho, 1.7), F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
           const lx = hx * wd * C.rad[0], ly = hh * C.rad[1], lz = hz * wd * C.rad[2];
-          return { d: 0, P: [C.c[0] + F0[0] * lx + F1[0] * ly + F2[0] * lz, C.c[1] + F0[1] * lx + F1[1] * ly + F2[1] * lz, C.c[2] + F0[2] * lx + F1[2] * ly + F2[2] * lz] }; }
+          const P = [C.c[0] + F0[0] * lx + F1[0] * ly + F2[0] * lz, C.c[1] + F0[1] * lx + F1[1] * ly + F2[1] * lz, C.c[2] + F0[2] * lx + F1[2] * ly + F2[2] * lz];
+          // CUPS GIVE WAY TO EACH OTHER. Left alone they pass through one another, and a wall that runs on
+          // through another wall is a thing no paper does. Where two bodies grow into each other, both are
+          // moved: each cup owns what is nearer the middle of its own hollow than of any neighbour's, and a
+          // wall that would cross into a neighbour's share is laid back against the boundary between them,
+          // a hair short of it. Two cups then meet in one crease, pressed together, and neither is cut.
+          let seam = 0;
+          if (o.yield > 0 && C.sibs) { const gap = o.gap * C.rad[1];
+            for (let pass = 0; pass < 2; pass++) for (const S of C.sibs) { if (S === C) continue;
+              const nx = S.seed[0] - C.seed[0], ny = S.seed[1] - C.seed[1], nz = S.seed[2] - C.seed[2], L = H(nx, ny, nz); if (L < 1e-6) continue;
+              const dist = ((P[0] - (S.seed[0] + C.seed[0]) / 2) * nx + (P[1] - (S.seed[1] + C.seed[1]) / 2) * ny + (P[2] - (S.seed[2] + C.seed[2]) / 2) * nz) / L + gap;
+              if (dist > 0) { P[0] -= nx / L * dist; P[1] -= ny / L * dist; P[2] -= nz / L * dist; seam += dist; } } }
+          P.seam = seam;
+          return { d: 0, P }; }
         if (C.spike) { const wd = Math.pow(rho, 1.5), hh = 1 - Math.pow(rho, 0.75), F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
           const lx = hx * wd * C.rad[0], ly = hh * C.rad[1], lz = hz * wd * C.rad[2] + C.bend * hh * hh * C.rad[1];
           return { d: 0, P: [C.c[0] + F0[0] * lx + F1[0] * ly + F2[0] * lz, C.c[1] + F0[1] * lx + F1[1] * ly + F2[1] * lz, C.c[2] + F0[2] * lx + F1[2] * ly + F2[2] * lz] }; }
@@ -1335,7 +1351,7 @@
           // the twig happens to go, so it is right for one card in ten. Measured in world y per vertex it
           // points down for every shell in the tree, which is the only direction down ever is.
           ct[k * 3 + i] = (C.tone === undefined ? 1 : C.tone) * tuck((C.t0 + C.u) / 2.2) * sky(C.p[1]) * C.bury
-            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk;
+            * (1 + o.blush * ((P[1] - gy0) / gspan - 0.5)) * pk * (P.seam ? 1 - o.seamT * Math.min(1, P.seam / (0.5 * C.rad[0])) : 1);
           cvp[k * 3 + i] = C.p[i]; cax[k * 3 + i] = across[i];
         }
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas

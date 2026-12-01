@@ -8422,3 +8422,38 @@ All three are kept and chosen by `cut` (`bites`, `blades`, `cups`; and
 - Nothing has been done to the shading. The cups and bites now give light
   something to do; the tongues still take the crown's borrowed normal and
   come out as flat tone.
+
+---
+
+## Cups give way to each other
+
+Said of the cup kind: the cups intersect each other and that is not yet
+convincing, unless a far more sophisticated generator noticed the
+intersections and drew bespoke textures to explain them.
+
+The second rule this repository opens with already covers it, and I had not
+applied it to foliage at all: where two bodies grow into each other, both are
+moved. So the cups of one mass give way. Each owns whatever is nearer the
+middle of its own hollow than of any neighbour's; a wall that would cross
+into a neighbour's share is laid back against the boundary between them, a
+hair short of it; and the crease is darkened a little by how far the wall was
+moved. Two cups then meet in one crease and neither is cut. No texture has to
+explain anything, because nothing passes through anything.
+
+Predicted: at close range, crossing arcs replaced by shared creases; from
+tree distance, crisper cells.
+
+Seen, two seeds, the two versions side by side: close up, yes. The long
+curved lines where one wall ran on through another are gone and there are
+seams in their place. From tree distance the two are very hard to tell apart.
+The crossings had mostly been hidden by the ragged leaf edge already. So this
+is a rule that is right and makes little difference to the picture; it is on
+by default (`yield`) because it costs nothing and removes the thing that was
+objected to.
+
+What it costs close up: a wall laid back against a boundary is flat, and the
+part of the cup's patch that was laid back has its texture pressed into the
+seam. Some seams show as small flat panes.
+
+What it does not do: cups of DIFFERENT masses still cross where masses meet.
+Only the cups of one mass know of each other.

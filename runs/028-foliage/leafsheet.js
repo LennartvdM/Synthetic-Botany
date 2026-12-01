@@ -95,7 +95,10 @@
     const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
     // the shadow pass has its own material; it wears the same sheet, so a shadow is leaf-shaped
     const shadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map, alphaTest: 0.42 }), 'leaf-shadow');
-    return { leaf, shadow, map };
+    // ...and for what is too fine to wear leaves: no sheet, the middle tone of a leaf, shaded by its vertices
+    const plain = wear(new T.MeshStandardMaterial({ vertexColors: true, color: new T.Color(0x7b9197).convertSRGBToLinear(), side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'plain');
+    const plainShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }), 'plain-shadow');
+    return { leaf, shadow, plain, plainShadow, map };
   }
 
   window.Leafsheet = { make, reveal,

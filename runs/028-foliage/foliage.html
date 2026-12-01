@@ -98,13 +98,13 @@ function addShape(i) {
       if (qs.get('cut') && o.cut === undefined) o.cut = qs.get('cut');
       if (qs.get('company') !== null && o.company === undefined) o.company = +qs.get('company');
       sun.position.set(sv[0], sv[1], sv[2]); sun.intensity = sv[3] === undefined ? 0.62 : sv[3]; hemi.intensity = sv[4] === undefined ? 0.62 : sv[4];
-      const Z = Canopy.build(gr, o), b = Z.mesh;
+      const Z = Canopy.build(gr, o);
       // the sheet is drawn from the canopy's own settings; if they have changed, it is drawn again
       if (JSON.stringify(Z.settings.sheet) !== sheetAs) { SHEET.map.dispose(); SHEET = Leafsheet.make(Z.settings.sheet); sheetAs = JSON.stringify(Z.settings.sheet); }
-      if (b.idx.length) { const g2 = new T.BufferGeometry();
-        for (const [name, arr, n] of [['position', b.pos, 3], ['normal', b.nrm, 3], ['uv', b.uv, 2], ['color', b.tin, 3], ['rim', b.rim, 1], ['birth', b.bir, 1], ['pivot', b.piv, 3], ['axis', b.axs, 3]]) g2.setAttribute(name, new T.BufferAttribute(arr, n));
-        g2.setIndex(new T.BufferAttribute(b.idx, 1));
-        const mm = new T.Mesh(g2, SHEET.leaf); mm.castShadow = true; mm.receiveShadow = !noshadow; mm.customDepthMaterial = SHEET.shadow; fol.add(mm); }
+      for (const [b2, mat2, dep2] of [[Z.mesh, SHEET.leaf, SHEET.shadow], [Z.plain, SHEET.plain, SHEET.plainShadow]]) { if (!b2.idx.length) continue; const g2 = new T.BufferGeometry();
+        for (const [name, arr, n] of [['position', b2.pos, 3], ['normal', b2.nrm, 3], ['uv', b2.uv, 2], ['color', b2.tin, 3], ['rim', b2.rim, 1], ['birth', b2.bir, 1], ['pivot', b2.piv, 3], ['axis', b2.axs, 3]]) g2.setAttribute(name, new T.BufferAttribute(arr, n));
+        g2.setIndex(new T.BufferAttribute(b2.idx, 1));
+        const mm = new T.Mesh(g2, mat2); mm.castShadow = true; mm.receiveShadow = !noshadow; mm.customDepthMaterial = dep2; fol.add(mm); }
       window.__stat = Z.stat;
       // a rebuilt canopy that is never drawn is the old canopy: the screenshot would be the frame before it
       if (window.__ready) place();

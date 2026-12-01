@@ -9484,3 +9484,49 @@ Done:
 
 `play.json` is as it was drawn; recipes c and e in it name settings that no
 longer exist and will now be refused, which is the guard doing its job.
+
+---
+
+## The sprays again: toned as blades, and no two alike
+
+Said of recipe **c**, which had been crossed out: not bad in fact, but too
+homogeneous, and it probably needs a different texture treatment to work.
+
+Two separate faults, then, and the second is the one I had arrived at from
+the other side ("nothing finer than a leaf").
+
+**Texture.** A blade narrower than a leaf was wearing scraps of the leaf
+sheet: a barb a third of a leaf wide shows a third of a leaf, cut off. Such
+a blade now wears no sheet. It is toned as one thing: dark at its foot,
+light at its tip, a little lighter along the middle of each face than at
+its edges, and each order of blade a shade lighter than the one it left
+(`blades.plain`, the width in leaf-lengths below which this applies). It is
+a second mesh and a second, sheetless material. So the earlier rule gets
+its other half: what is finer than a leaf does not wear leaves; it is one.
+
+**Sameness.** Every spray had eight barbs a flank, two deep, on every bulb.
+With `blades.ragged`: how many sprays a mass has is drawn (a third to twice
+as many, so some masses are nearly bare); how deep each goes is drawn when
+it is rooted (some are a plain blade, some go one order, some two); how many
+barbs a blade bears is drawn; a quarter of places along it are left empty;
+and a barb's length is drawn from a little over half to more than half
+again.
+
+Seen, two trees, the three stages side by side and close:
+
+- toned: the scraps are gone. A spray is clean wedges, light at the points.
+  From tree distance the change is small; close, it is the difference
+  between litter and a made thing.
+- uneven: one tall full spray stands over a tree, a few middling ones
+  beside it, and the rest of the bulbs carry single blades or nothing. A
+  fifth as many pieces (about 2,100 for 9,800).
+
+What I am not sure of. Drawn unevenly it is sparse, and the sprays that are
+left read as bare thorned stems as much as foliage: one flat grey-blue,
+close to the wood's own value. The tone may want to be a leaf's lightest
+and not its middle. And the drawing-down is steeper than I meant: each draw
+is centred near one, but they multiply through two orders, and a fifth of
+the pieces is the result. One number each; neither tried at a second value.
+
+Both settings are off by default, so the `blades` cut is as it was. The
+recipe is `c2` in `play.json`. It is not a cut.

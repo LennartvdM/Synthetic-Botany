@@ -60,7 +60,9 @@
     tongues: { n: 0.5, size: 0.5, long: 0.6, bow: 0.7, root: 0.22, facets: 9,
       chain: 1, second: 0.85, step: 0.58, swing: 1 },   // off a tongue's end another, `chain` long, each a `step` of the last, turned aside by `swing`
     blades: { n: 1.2, wide: 0.5, long: 1.5, flat: 0.55, bend: 0.5, facets: 12,
-      side: 2, again: 1, step: 0.58, splay: 1 },        // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
+      side: 2, again: 1, step: 0.58, splay: 1,          // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
+      ragged: 0,            // how unevenly: how many a blade bears, how deep it goes, and gaps along it, all drawn
+      plain: 0 },           // a blade narrower than this many leaf-lengths wears no leaves: it is one, toned foot to tip
     lean: { up: 0.55, out: 0.45 },   // which way what stands on a bulb leans: to the sky, out of the mass (negative up: it hangs)
     tone: { pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
@@ -230,13 +232,17 @@
       const sd = r() < 0.5 ? 1 : -1, q2 = add(add(t.p, t.g, 0.62 * sz * 0.45), t.uc, sd * 0.25 * sz);
       const g2 = unit(add(add(add(t.g, t.uc, sd * (0.4 + 0.5 * r()) * o.tongues.swing), t.ou, (r() - 0.3) * 0.5 * o.tongues.swing), UP, 0.15 + 0.5 * (o.lean.up - 0.55)));
       tongueAt(q2, g2, t.ou, sz * o.tongues.step * (0.85 + 0.3 * r()), (link || 0) + 1); };
-    // a blade, and off its flanks smaller ones, and off theirs
-    const bladeAt = (q, g, hint, wide, long, depth) => { const B1 = bladePiece(q, g, hint, wide, long); B1.nu = Math.max(6, o.blades.facets - 3 * depth); out.push(B1);
-      if (depth >= o.blades.again) return;
-      for (let m = 0; m < o.blades.side; m++) { const hf = o.blades.side > 2 ? 0.15 + 0.7 * (m + 0.5 * r()) / o.blades.side : 0.25 + 0.4 * r(), sd = (m % 2 ? -1 : 1) * (o.blades.side > 2 ? 1 : (r() < 0.5 ? 1 : -1)), wAt = Math.pow(1 - hf, 2) * wide * 0.6;
+    // a blade, and off its flanks smaller ones, and off theirs. With `ragged`, no two alike: how deep one goes
+    // is drawn when it is rooted, how many it bears is drawn, and places along it are left bare.
+    const bladeAt = (q, g, hint, wide, long, depth, deepest) => { const B1 = bladePiece(q, g, hint, wide, long); B1.nu = Math.max(6, o.blades.facets - 3 * depth); B1.depth = depth;
+      B1.plain = wide < o.blades.plain * o.sheet.leaf; out.push(B1);
+      if (depth >= deepest) return;
+      const many = o.blades.side > 2, n = o.blades.ragged > 0 ? Math.round(o.blades.side * Math.pow(0.4 * Math.pow(4, r()), o.blades.ragged)) : o.blades.side;
+      for (let m = 0; m < n; m++) { if (r() < 0.25 * o.blades.ragged) continue;
+        const hf = many ? 0.15 + 0.7 * (m + 0.5 * r()) / n : 0.25 + 0.4 * r(), sd = (m % 2 ? -1 : 1) * (many ? 1 : (r() < 0.5 ? 1 : -1)), wAt = Math.pow(1 - hf, 2) * wide * 0.6;
         const q2 = add(add(add(q, g, hf * long), B1.s1, sd * wAt), B1.s2, B1.bend * hf * hf * long);
         const g2 = unit(add(add([g[0] * 0.8, g[1] * 0.8 + 0.1, g[2] * 0.8], B1.s1, sd * (0.6 + 0.4 * r()) * o.blades.splay), B1.s2, (r() - 0.4) * 0.5));
-        bladeAt(q2, g2, B1.s2, wide * 0.5, long * o.blades.step * (0.8 + 0.4 * r()) * (o.blades.side > 2 ? 1 - 0.6 * hf : 1), depth + 1); } };
+        bladeAt(q2, g2, B1.s2, wide * 0.5, long * o.blades.step * (0.8 + 0.4 * r()) * (many ? 1 - 0.6 * hf : 1) * (o.blades.ragged > 0 ? Math.pow(0.55 * Math.pow(3, r()), o.blades.ragged) : 1), depth + 1, deepest); } };
 
     for (const b of bulbs) {
       if (o.body === 'cups') {
@@ -262,8 +268,8 @@
     for (let i = 0, n = Math.round(count * o.tongues.n); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.2, 1.7, 0.95); if (!s) continue;
       tongueAt(s.q, lean(s.n, s.q), add(add(s.n, outward(s.q), 0.5), UP, 0.4), o.tongues.size * M.size * (0.78 + 0.44 * r()) * Math.min(draw.any(0.6, 1.5), 1.4), 0); }
     // BLADES standing out of the bulbs, and smaller ones off their flanks
-    if (o.body === 'blades') for (let i = 0, n = Math.round(count * o.blades.n); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.15, 1.65, 0.8); if (!s) continue;
-      const g = lean(s.n, s.q); bladeAt(s.q, g, cross(g, s.n[1] > 0.8 ? outward(s.q) : UP), o.blades.wide * b.R * (0.8 + 0.4 * r()) * draw.any(0.7, 1.35), o.blades.long * b.R * (0.75 + 0.6 * r()) * draw.any(0.5, 1.7), 0); }
+    if (o.body === 'blades') for (let i = 0, n = Math.round(count * o.blades.n * (o.blades.ragged > 0 ? Math.pow(0.3 * Math.pow(6, r()), o.blades.ragged) : 1)); i < n; i++) { const b = bulbs[i % nb], s = on(b, 0.15, 1.65, 0.8); if (!s) continue;
+      const g = lean(s.n, s.q); bladeAt(s.q, g, cross(g, s.n[1] > 0.8 ? outward(s.q) : UP), o.blades.wide * b.R * (0.8 + 0.4 * r()) * draw.any(0.7, 1.35), o.blades.long * b.R * (0.75 + 0.6 * r()) * draw.any(0.5, 1.7), 0, o.blades.again - (r() < 0.4 * o.blades.ragged ? 1 : 0) - (r() < 0.15 * o.blades.ragged ? 1 : 0)); }
     return out;
   }
 
@@ -286,7 +292,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       const u = ua[k] - ul[iv] / 2, v = va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
-      G.rim.push(clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); G.tin.push(t, t, t);
+      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); { const k = pc.plain ? t * (0.6 + 0.65 * iv / (NV - 1)) * (0.88 + 0.24 * Math.abs(Math.sin((iu / (NU - 1) * 2 - 1) * Math.PI))) * (1 + 0.1 * (pc.depth || 0)) : t; G.tin.push(k, k, k); }
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
     // wound to agree with the normals, tested on the middle facet
     const mu = NU >> 1, mv = NV >> 1, g = cross(sub(P[id(mu + 1, mv + 1)], P[id(mu, mv)]), sub(P[id(mu + 1, mv)], P[id(mu, mv)]));
@@ -300,16 +306,17 @@
     // EVERY SIZE IS DRAWN HERE: evenly in ratio between two bounds, as often halved as doubled. `uneven`
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
-    const G = { pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }, halves = []; let masses = [], seats = [];
+    // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as a blade instead
+    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = fresh(), Gp = fresh(), halves = []; let masses = [], seats = [];
     if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
-      for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); emit(G, pc, M, W, o, r); } }
+      for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
     const f2 = (v) => +v.toFixed(3), mid = quant(halves, 0.5);
-    return { settings: o,
-      mesh: { pos: new Float32Array(G.pos), nrm: new Float32Array(G.nrm), uv: new Float32Array(G.uv), rim: new Float32Array(G.rim), tin: new Float32Array(G.tin),
-        bir: new Float32Array(G.bir), piv: new Float32Array(G.piv), axs: new Float32Array(G.axs), idx: new Uint32Array(G.idx) },
+    const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),
+      bir: new Float32Array(g.bir), piv: new Float32Array(g.piv), axs: new Float32Array(g.axs), idx: new Uint32Array(g.idx) });
+    return { settings: o, mesh: typed(G), plain: typed(Gp),
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
-      stat: { seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: G.pos.length / 3,
+      stat: { seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],
         spread: mid ? f2((halves[halves.length - 1] || 0) / mid) : 0 } };
   }

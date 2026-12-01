@@ -613,30 +613,44 @@
   // rule, and `share` is its main number (small: a leader with side shoots; a half: even forks and no leader).
   // Returns { strands, trunk, limbs } for grow(), and what it made (shoots, tips, deepest).
   function sprout(rule) {
-    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step;
+    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [];
     // HOW FAST A SHOOT SHORTENS as it carries fewer strands. At `fall` 0.5 this is the square root it has
     // always been, and a child carrying a third of its parent's strands still runs about two thirds as far,
     // so every limb is nearly as long as the one it left and the wood keeps extending. Raising it makes a
     // child a smaller fraction of its parent, which is what "the main branches should be indicative and the
     // secondaries go half again, no further" asks for. Default unchanged, so no other page moves.
+    // `range`: NO RANKS. With one share at every fork (a third, give or take), every limb is about a third
+    // of what it left, and the tree sorts itself into trunk, limbs, branches: three sizes of wood and
+    // nothing between. In an old tree a spur a finger thick leaves the trunk beside a limb half the
+    // trunk's own girth, and every size between occurs somewhere. At `range` 1 what leaves at a fork is drawn
+    // evenly IN RATIO between a single strand and a little over half of what is there: as often a
+    // twentieth as a half (and above 1, small more often than large). Three things then have to go with the size that left, or the small ones break the
+    // tree: the stretch before the next fork (a spur does not use up the stem the way a limb does), how far
+    // the new shoot runs (drawn, and not only read off its weight), and where the first fork comes. At 0,
+    // nothing here does anything, and no other page moves.
+    const forkShare = (c, hi) => { if (!(Q.range > 0)) return Q.share * (0.7 + 0.6 * r()); const lo = Math.log(Math.min(1 / c, hi)); return Math.exp(lo + (Math.log(hi) - lo) * Math.pow(r(), Q.range)); };
     const length = (c) => Q.reach * (Q.twig + Math.pow(c / n, Q.fall)), Gq = Q.ground, inside = (p) => Math.abs(p[0]) < 0.9 && Math.abs(p[2]) < 0.9 && p[1] < 1.9 && (Gq ? Gq(p[0], p[1], p[2]) > 0.12 : p[1] > 0.3), laid = [];   // every point of every shoot so far
     const open = (p) => { let d = Gq ? Math.max(0, Gq(p[0], p[1], p[2])) * 1.2 : 9; for (const q of laid) d = Math.min(d, H(p[0] - q[0], p[1] - q[1], p[2] - q[2])); return d; };   // (open: far from every shoot, and from the ground and any rock)
     let shoots = 0, tips = 0, deepest = 0;
     const shoot = (p, d, c, len, depth, lead) => {
       const pts = [], kids = [], phase = TAU * r(); const gap = () => Q.every * (0.4 + 2.2 * Math.sqrt(c / n)) * (0.7 + 0.6 * r());   // a heavy shoot runs further between forks than a light one
       const bout = () => Q.bout * (0.5 + 1.1 * Math.sqrt(c / n)) * (0.6 + 0.8 * r()), bend = () => Q.kink * (0.6 + 0.8 * r()) * (1 - 0.6 * Math.sqrt(c / n));   // a heavy shoot runs further between corners and turns less at each
-      let gone = 0, next = lead ? Q.first * len : gap(), w = [0, 0, 0], turnN = 0, node = Q.kink ? bout() : 0; shoots++; deepest = Math.max(deepest, depth);
+      let gone = 0, next = lead ? Q.first * len * (Q.range > 0 ? 0.6 + 0.8 * r() : 1) : gap(), w = [0, 0, 0], turnN = 0, node = Q.kink ? bout() : 0; shoots++; deepest = Math.max(deepest, depth);
       while (gone < len) {
         w = w.map((v) => 0.6 * v + 0.4 * (2 * r() - 1)); const al = dot(w, d), lift = Q.up * (lead ? 0.4 : 1);
         d = unit(d.map((v, k) => v + st * (Q.wander * (Q.kink ? 0.25 : 1.6) * (w[k] - d[k] * al) + (Q.kink ? 0 : lift) * (UP[k] - v * d[1]))));
         const q = p.map((v, k) => v + d[k] * st); if (!inside(q) && pts.length >= 2) break; p = q; gone += st; pts.push(p); laid.push(p);
-        if (c >= 2 && gone >= next && gone >= node && len - gone > 0.15) {
-          const k = Math.max(1, Math.min(c - 1, Math.round(Q.share * c * (0.7 + 0.6 * r())))), kl = length(k), th = Q.spread * (0.75 + 0.5 * r()), T = d, N = unit(cross(T, Math.abs(T[1]) < 0.9 ? UP : [1, 0, 0])), B = cross(T, N);
+        // (with `range`: between its corners a shoot may still throw a SPUR, anything up to a fifth of itself;
+        // at a corner, anything. Held to the corners, as every fork used to be, a trunk could fork four times
+        // in its length whatever was asked of it.)
+        const spur = Q.range > 0 && gone < node;
+        if (c >= 2 && gone >= next && (gone >= node || spur) && len - gone > 0.15) {
+          const k = Math.max(1, Math.min(c - 1, Math.round(forkShare(c, spur ? 0.2 : 0.55) * c))), kl = length(k) * (Q.range > 0 ? 0.55 + 0.8 * r() : 1), th = Q.spread * (0.75 + 0.5 * r()), T = d, N = unit(cross(T, Math.abs(T[1]) < 0.9 ? UP : [1, 0, 0])), B = cross(T, N);
           let best = null; for (let e = 0; e < 6; e++) { const ph = phase + turnN * GA + e * TAU / 6 + 0.5 * (r() - 0.5), side = N.map((v, j) => v * Math.cos(ph) + B[j] * Math.sin(ph)), dir = unit(T.map((v, j) => v * Math.cos(th) + side[j] * Math.sin(th))), probe = p.map((v, j) => v + dir[j] * kl * 0.6);
             const score = (inside(probe) ? 0 : -1) + open(probe) + 0.15 * dir[1]; if (!best || score > best.score) best = { score, side, dir }; }
-          turnN++; const part = Math.max(th * k / c, Q.kink ? 0.6 * bend() : 0); d = unit(T.map((v, j) => v * Math.cos(part) - best.side[j] * Math.sin(part)));
-          const kid = shoot(p, best.dir, k, kl, depth + 1, false); if (kid.path.length >= 2) { kid.s = gone; kid.count = k; kid.from = p; kid.dir = best.dir; kids.push(kid); c -= k; }
-          next = gone + gap(); if (Q.kink) node = gone + bout();
+          turnN++; const part = spur ? th * k / c : Math.max(th * k / c, Q.kink ? 0.6 * bend() : 0); d = unit(T.map((v, j) => v * Math.cos(part) - best.side[j] * Math.sin(part)));
+          const kid = shoot(p, best.dir, k, kl, depth + 1, false); if (kid.path.length >= 2) { kid.s = gone; kid.count = k; kid.from = p; kid.dir = best.dir; kids.push(kid); forks.push([k, c, depth]); c -= k; }
+          next = gone + gap() * (Q.range > 0 ? 0.3 + 0.7 * Math.min(1, k / (Q.share * (c + k))) : 1); if (Q.kink && !spur) node = gone + bout();
         } else if (Q.kink && gone >= node && len - gone > 0.1) {   // a corner: the shoot goes on a new way
           const a = bend(), T = d, N = unit(cross(T, Math.abs(T[1]) < 0.9 ? UP : [1, 0, 0])), B = cross(T, N), ph0 = TAU * r(); let best = null;
           for (let e = 0; e < 6; e++) { const ph = ph0 + e * TAU / 6, side = N.map((v, j) => v * Math.cos(ph) + B[j] * Math.sin(ph)), dir = unit(T.map((v, j) => v * Math.cos(a) + side[j] * Math.sin(a))), probe = p.map((v, j) => v + dir[j] * Math.min(0.3, len - gone));
@@ -672,7 +686,7 @@
       (L.par ? L.par.limbs : limbs).push(o); for (let q = L.par; q; q = q.par) q.count += k; extra += k; regrown++; }
     walk(limbs, (l) => { delete l.host; delete l.par; delete l.own; delete l.lost; });
     const Rn = R0 * Math.sqrt((n + extra) / n);   // the foot is as much broader as the tree has more strands, so that no strand is thinner for it
-    return { uneven: Q.uneven, strands: n + extra, trunk: [[p0[0], p0[1], p0[2], Rn]].concat(top.path.map((p, i) => [p[0], p[1], p[2], Rn * (1 - 0.5 * (i + 1) / top.path.length)])), limbs, set: Q.set, feet: Q.feet, lap: Q.lap, ground: Q.ground || level, roots: Q.roots, made: { shoots, tips, deepest, snapped, regrown, strands: n + extra } };
+    return { uneven: Q.uneven, strands: n + extra, trunk: [[p0[0], p0[1], p0[2], Rn]].concat(top.path.map((p, i) => [p[0], p[1], p[2], Rn * (1 - 0.5 * (i + 1) / top.path.length)])), limbs, set: Q.set, feet: Q.feet, lap: Q.lap, ground: Q.ground || level, roots: Q.roots, made: { shoots, tips, deepest, snapped, regrown, strands: n + extra, forks } };
   }
 
   // level ground at height 0, for a grown tree that is given no other. Marked, so that whoever draws the tree need not draw it.

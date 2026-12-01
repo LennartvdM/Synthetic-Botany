@@ -910,7 +910,7 @@
           // as the ground, it put every trunk branch at one height just under the fork.)
           // (...and not the very lowest either: on one seed a single strand left the ground a third of a unit
           // below the rest and everything measured from it sat low. The sixth-lowest part of them.)
-          const g0 = []; for (const st of tree.strands) { if (st.loop) continue; g0.push(st.X[st.root * 3 + 1]); } g0.sort((x, y) => x - y);
+          const g0 = []; for (const st of tree.strands) { if (st.loop) continue; const v = st.X[st.root * 3 + 1]; if (v !== undefined && isFinite(v)) g0.push(v); } g0.sort((x, y) => x - y);   // (a strand that is all root never leaves the ground and has no such place)
           const yG = g0.length ? g0[Math.floor(g0.length * 0.15)] : 0; dbg.ground = g0.map((v) => +v.toFixed(2));
           const fk = cand.map((c) => c.yFork).sort((x, y) => x - y), yF = fk.length ? fk[fk.length >> 1] : yG + 1;
           const trunkAt = (h) => { let w = 0, cx = 0, cz = 0, r = 0;

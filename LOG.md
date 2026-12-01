@@ -9027,3 +9027,84 @@ dial:
 - height. The box.
 
 Nothing has been adopted. The bench's defaults are as they were.
+
+---
+
+## No ranks: what leaves at a fork is drawn over a range
+
+Said of the last entry, pointing back at the photographs: look more closely.
+It is not only that each branch is gnarled. It is the VARIANCE: branch sizes
+are distributed stochastically on a gradient. There are no branch
+categories.
+
+That is a better reading than mine, which had listed girth, winding and
+taper and missed it. And it names something in the wood's own rule. A fork
+gave a third of what the shoot carried, give or take a third of that, to the
+new shoot. Every limb is then about a third of what it left, and the tree
+sorts itself into ranks: trunk, limbs, branches.
+
+Before touching anything, what a tree here actually is, as the girth of what
+left at each fork against the trunk's, four seeds: six to thirteen forks a
+tree; two or three of them on the trunk, all between 0.47 and 0.67; and
+half or more of the rest at 0.24, which is one strand of eighteen. So two
+sizes, mostly, and not many of anything. There cannot be a gradient among
+ten things of which six are the smallest thing there is.
+
+`range` (in the sprouting of the tree's lines; 0, the default, changes
+nothing anywhere):
+
+- what leaves at a fork is drawn evenly in ratio between one strand and a
+  little over half of what is there: as often a twentieth as a half;
+- between its corners a shoot may throw a SPUR, up to a fifth of itself; at
+  a corner, anything. Every fork had been held to the corners, and a trunk
+  could then fork four times in its length whatever was asked;
+- the stretch before the next fork goes with the size of what just left;
+- how far the new shoot runs is drawn as well as read off its weight;
+- where the first fork comes is drawn.
+
+And with it, from dials that were there: 40 strands for 18, so there are
+sizes to draw; forks closer together; small shoots short and large ones
+long; and the trunk's bundle wound two turns.
+
+Three mistakes on the way, each found by printing the forks before
+rendering anything: the helper was given a name already used further down
+the same function; the first draw was skewed toward LARGE shares by an
+exponent written the wrong way up; and a large fork waiting for its corner
+blocked every small one behind it.
+
+After, same four seeds: ten to thirty-four forks a tree. On the trunk
+itself, seed 4: 0.39 0.27 0.32 0.61 0.16 0.39 0.16; seed 1: 0.50 0.27 0.16
+0.22 0.27. No two alike and nothing favoured, except at the bottom: most of
+what leaves the lesser shoots is still a single strand (0.16), because a
+single strand is the least there is. The floor has moved from a quarter of
+the trunk's girth to a sixth; it has not gone.
+
+Seen, four seeds bare and in leaf: a wound trunk throwing points of every
+size from its sides and top; a spur beside a limb; nothing in tiers. The
+first render of it had everything short, a stump crowned with spikes; with
+the large ones given their length it is a tree again, though still more
+trunk than limb. Seeds 2 and 7 drew few forks (ten and eleven) and are
+poles with a few arms; seeds 4 and 1 are thick with them. That spread
+between trees is itself the thing asked for, and it also means one seed in
+two is plain.
+
+Adopted as this bench's wood (the old wood is one query away, and is
+written out in `foliage.js`). `trees.js` behaves as it did for every other
+page.
+
+### Also
+
+- The error that stopped one seed in the last entry and one in this was
+  mine, in the foliage: a strand that is all root never leaves the ground,
+  and the measure of where the ground is read past its end. It took a stack
+  trace to find; the bench now prints one.
+- A render of this wood takes two minutes, not eight. I have not found out
+  why, and have not checked whether the earlier renders were slow for a
+  reason that mattered.
+
+### Open
+
+- Limbs still hold their girth and fine only at the end.
+- The single-strand floor. Strands of unequal weight would break it up.
+- Whether the foliage's settings, all tuned on the old wood, still suit.
+  The leafed sheet is the first look and nothing was changed for it.

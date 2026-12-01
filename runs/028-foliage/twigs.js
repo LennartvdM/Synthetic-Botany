@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 50, tipSolid: 1, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -685,7 +685,8 @@
         // A shoot too thin for its reach carries nothing. (One cluster was seated on a sprout low on the trunk
         // and laid out a whole unit away: a hair, a unit long, with a mass on the end of it.)
         if (g.m.length === 1) { const E = g.m[0], r0 = Math.min(E.rt, E.r.rho * 0.9);
-          if (H(E.e[0] - E.r.a[0], E.e[1] - E.r.a[1], E.e[2] - E.r.a[2]) > o.slender * r0) { stat.frail = (stat.frail || 0) + 1; continue; }
+          const sl = H(E.e[0] - E.r.a[0], E.e[1] - E.r.a[1], E.e[2] - E.r.a[2]) / r0; (dbg.slender = dbg.slender || []).push(+sl.toFixed(0));
+          if (sl > o.slender) { stat.frail = (stat.frail || 0) + 1; continue; }
           const br = limb(E.r.a, E.r.d, E.e, r0, r0 * 0.55, 0.05, 7, 1.0, 0.9), tp = tipOf(br, E, r0 * 0.55);
           dress(br.concat(tp.slice(1)), runLen(br), E, Math.max(0.3 * runLen(br), o.clearT * E.ms)); continue; }
         // the bough: as thick as all it feeds

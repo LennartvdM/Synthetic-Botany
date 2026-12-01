@@ -8041,3 +8041,17 @@ out a unit away, on a hair.
 - `shed`, `fill`, `lay` were tuned for clusters of flutes and have not been
   looked at again.
 - The `across` and `up` figures are still printed and still mean nothing.
+
+**`slender`, from the distribution this time.** Length over thickness for
+every branch that stands alone, four seeds:
+
+    seed 1   14  26  36  31  26  24
+    seed 2   28  47  20  23  10  48  23  169
+    seed 4   31  198  31  378  55  68
+    seed 7   27  49  31  208  54  24
+
+Ordinary branches run from 10 to about 70. Then nothing until 169, 198, 208
+and 378. At 50 the rule was cutting into the ordinary ones (54, 55 and 68
+went), which is what left seed 4 lopsided. The threshold belongs in the empty
+stretch: 100. It now takes 0, 1, 2 and 1, and seed 4's crown has both its
+sides. `puffs-four-seeds.png` is at this setting.

@@ -8832,3 +8832,69 @@ them to one, as before.)
   thick for the mass it carries and too short to taper.
 - Loose tongues are no longer lit above a pad, only darkened under one. They
   had been burning out to white.
+
+---
+
+## The trunk runs up into the crown
+
+Said of the last sheets: now the foliage is placed above the trunk again, at
+any length.
+
+True at every setting, and for a plain reason. The lowest height a branch
+might leave at was measured from the ground to the TOPS OF THE LIMBS, and at
+every value of `company` that came out above where the trunk opens: nothing
+left the trunk itself. And every branch rose as it went out. So the crown sat
+on the trunk like a cap, whatever the trunk's length: the fault of six
+entries ago, arrived at from the other side.
+
+What was done, and it took three tries.
+
+**The band measured on the trunk, and branches that arch down.** The band's
+foot is a share of the way up the trunk. A branch no longer rises as it goes:
+the lower it leaves, the more it arches over and down (`droopB`), so its pad
+hangs beside the trunk and below where it parted. Nothing sinks further than
+a third of the way from the band's foot to the ground.
+
+First render: two branches sank to the roots. "The trunk" had been taken to
+end at the middle height at which the limbs thin, which is a hand above the
+root collar (0.41 to 0.61, on trees whose trunks plainly stand to about 1.0).
+That quantity was named `yF`, for fork, in the entry that introduced the
+tiers, and has been wrong since. Nothing before now leaned on it hard enough
+to show.
+
+**Where the trunk ends, measured.** Going up from the ground, how widely the
+tree's wood stands about its own middle; the narrowest place is the trunk's
+waist, with the roots flaring below and the limbs parting above; the trunk
+ends where the wood first stands 1.7 times as wide as at the waist. Four
+seeds: waist at 0.68, 0.77, 0.84, 0.45; trunk ends at 0.92, 1.09, 1.08,
+0.65. Those agree with the pictures.
+
+Second render: right heights, and one, three, one and three branches off the
+trunk where five or six had been proposed. The rest were dropped as shaded.
+
+**Side light.** The shade a pad cast fell straight down however far below
+it a place was, so the crown shaded the whole of the trunk's upper part, and
+a branch off it had to reach clean past the crown or was not grown. Light
+also comes in under a pad from the side, more the further below it. The
+shade now narrows with the drop (`sideLight`). Four, five, five and four
+branches off the trunk, leaving between 0.57 and 1.3.
+
+Seen, four seeds, wood and leaf, and one seed across the range: the trunk
+goes up into the crown and is flanked by it; the lower pads hang below where
+their branches part; roots and lower trunk clear on all four. Alone, low and
+wide; in a close stand, more trunk and a narrower crown.
+
+### What broke, and what is not right
+
+- A dial named `open` already existed. The check said so; it was run in the
+  same command as the render and did not stop it. Third time. It is now a
+  script the render is chained behind, and it refuses.
+- With side light let in, seed 2 at the default is dense: the upper trunk is
+  hidden entirely and the crown is close to one body. Seed 4 keeps its gaps.
+  This is the warning from the cotton-candy entry, approached again, and one
+  number (`sideLight`, tried at one value) governs it.
+- The wood's own response to `company` was softened in the same change
+  (fork, steepness and spread each move by about two thirds of what they
+  did), so the range is gentler than the last entry's pictures.
+- In the leafless view some drawn branches near the trunk's top are broad
+  and flat where they leave a limb's face.

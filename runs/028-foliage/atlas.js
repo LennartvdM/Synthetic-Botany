@@ -35,7 +35,7 @@
   // `melt` is how far into the cell the veil reaches. Spread evenly it softens the silhouette, which is the
   // one part that should stay sharp; held to the middle, the core runs together and the rim stays crisp.
   const TEX = { blunt: 0.88, aspect: 3, core: 96, edge: 1.5, isles: 3, lift: 45, range: 1, green: 0, rake: 1.0, mass: 0.3, jit: 46, sheet: 1, deep: 55, grain: 2.2, body: 1, spray: 1, leaf: 30,
-    broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, gloss: 0.6, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
+    broad: 0.34, sites: 13, taper: 0.58, wide: 0.6, lobes: 3.5, notch: 0.62, melt: 0.58, cells: 4, cellE0: 2.7, cellQ: 0.797, leafW: 0.045, perMax: 70, gloss: 0.6, sheen: 0.12, heart: 0, under: 12, root: 26, wash: 0, stalk: 0.45 };
   const DEF = Object.assign({}, TEX);
 
   // A LOBED leaf. The smooth blade was fine while a leaf was a few pixels of a cluster; at the size they are
@@ -156,7 +156,7 @@
   // size of a bulb, so for its leaves to be the same size in the WORLD they must be drawn 1/taper^g larger
   // in the cell -- the smallest shapes carry the biggest leaves on the sheet. `taper` here must match the
   // generator's.
-  function plumeCell(x, ox, oy, d, rnd, wide, gen) {
+  function plumeCell(x, ox, oy, d, rnd, wide, gen, lenPx) {
     const deep = TEX.deep, LEAF = TEX.leaf, CX = ox + 256, CY = oy + 256;
     const A = Math.max(0.15, wide || 1);
     x.save(); x.beginPath(); x.rect(ox, oy, 512, 512); x.clip();
@@ -185,7 +185,7 @@
     // leaf big enough to need more than the squashed height simply does not fit. The last generation's
     // leaves come out a little smaller than the rest of the tree's as a result; they are specks and it does
     // not show. Without the cap they were cut off square at the cell's top and bottom.
-    const LEN = Math.min(90 * A / 0.6, LEAF * 0.62 / Math.pow(TEX.taper, gen || 0));
+    const LEN = Math.min(90 * A / 0.6, lenPx !== undefined ? lenPx : LEAF * 0.62 / Math.pow(TEX.taper, gen || 0));
     const SPREAD = Math.max(50, 250 - LEN * 1.9 / A);
     const G = 2 * SPREAD / TEX.sites;
     const FILL = G * 0.72;
@@ -198,7 +198,7 @@
     // with daylight through it, repeated, which is a haze. The same guess gave a speck's big leaves two to a
     // site, and there a knot spans twelve steps, so two was plenty and the cell came out solid. The two ends
     // of the same dial wanted opposite corrections, which is the sign that the quantity was never a constant.
-    const PER = Math.max(2, Math.min(26, Math.round(3 * G * G / (LEN * LEN * TEX.broad))));
+    const PER = Math.max(2, Math.min(lenPx !== undefined ? TEX.perMax : 26, Math.round(3 * G * G / (LEN * LEN * TEX.broad))));
     const NX = Math.max(3, Math.round(2 * SPREAD / G) | 1);
     const NY = Math.max(3, Math.round(2 * SPREAD * A / G) | 1);
     const hx = (NX - 1) / 2, hy = (NY - 1) / 2;
@@ -241,14 +241,24 @@
   }
 
   function plumeAtlas() {
-    // Four cells, drawn in their own 512 coordinates through a scale, so the sheet's resolution is one
-    // number and nothing inside the cell has to know about it. The cards are large now -- a bulb spans a
-    // good fraction of the crown -- and at one texel per cell-pixel the leaf edges came out as visible
-    // staircases up close. The composition is unchanged; there is simply more of it per leaf.
-    const Z = TEX.sheet;
-    const c = document.createElement('canvas'); c.width = c.height = 1024 * Z; const x = c.getContext('2d');
+    // THE SAME LEAF ON EVERYTHING. There were four cells, and a shape took the one drawn for its size
+    // RELATIVE TO ITS OWN MASS. So a leaf was one size within a mass and another on the next: a mass twice
+    // as large wore leaves twice as large, and once sizes were made uneven on purpose the leaves went
+    // uneven with them. They are the same leaves. So a cell is now drawn for a size IN THE WORLD: `cells`
+    // squared of them, the first for a shape `cellE0` across and each after it `cellQ` of the one before,
+    // and in every one a leaf is `leafW` long in the world -- which is to say, drawn larger on the sheet the
+    // smaller the shape the cell is for. The generator takes the cell nearest each shape's own measured
+    // width. (`cellE0`, `cellQ` and `cells` here must match the generator's.)
+    //
+    // Two limits, both at the ends. In the cells for the smallest shapes a leaf at its true size would not
+    // fit, and is drawn as large as fits; on a shape under about a quarter of a unit across the leaves are
+    // therefore smaller than elsewhere. And between one cell and the next a leaf differs by up to a tenth.
+    const Z = TEX.sheet, N = TEX.cells, NN = N * N;
+    const c = document.createElement('canvas'); c.width = c.height = 512 * N * Z; const x = c.getContext('2d');
     const rnd = (() => { let s = 4242; return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; }; })();
-    for (let i = 0; i < 4; i++) { x.save(); x.scale(Z, Z); plumeCell(x, (i & 1) * 512, (i >> 1) * 512, PLUME[i], rnd, TEX.wide, i); x.restore(); }
+    for (let i = 0; i < NN; i++) { const gen = 3 * i / Math.max(1, NN - 1), gi = Math.min(2, Math.floor(gen)), d = PLUME[gi] + (PLUME[gi + 1] - PLUME[gi]) * (gen - gi);
+      const lenPx = TEX.leafW * 512 / (TEX.cellE0 * Math.pow(TEX.cellQ, i)) * (TEX.leaf / 30);
+      x.save(); x.scale(Z, Z); plumeCell(x, (i % N) * 512, Math.floor(i / N) * 512, d, rnd, TEX.wide, gen, lenPx); x.restore(); }
     const t = new T.CanvasTexture(c); t.anisotropy = 8; t.encoding = T.sRGBEncoding; return t;
   }
 

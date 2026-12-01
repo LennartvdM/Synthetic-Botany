@@ -8585,3 +8585,60 @@ each other; with bites the same, and the tongues are as various as they were.
 
 Not looked at: whether 0.35 is the right narrowness or only a working one.
 One value was tried.
+
+---
+
+## Larger toward the trunk; and one leaf size on everything
+
+Two directions.
+
+**The variance should follow how far toward the centre a bulb is: more
+central, more resources, larger; but stochastically.** Done as asked, as a
+shift in the middle of each draw and not as a rule each one obeys: the middle
+is `central` (2.2) times as large at the trunk's axis as at the crown's
+furthest reach, by distance from the axis measured level, and the draw is
+then made as before. The same weighting carries out along a fan, so a branch
+mass and a twig mass are smaller again for being further out.
+
+Seen, two seeds, with and without: the masses by the trunk are the large
+ones and the outer pads the small ones, unevenly. On seed 4 one large mass
+now stands in front of the trunk's lower right and hides it from the usual
+view. That is what the rule says; whether it is wanted there is another
+matter.
+
+Not looked at: "centre" was taken as the trunk's axis. Distance along the
+wood from the trunk is the other reading, and for the low branches that
+reach far out the two disagree.
+
+**The texture scales with the assets, and it should not: they are the same
+leaves.** True, and older than the unevenness that exposed it. There were
+four cells in the atlas, and a shape took the one drawn for its size
+RELATIVE TO ITS OWN MASS. A leaf was one size within a mass and another on
+the next. With masses near one size it passed; with sizes made uneven on
+purpose it could not.
+
+A cell is now drawn for a size in the world: sixteen of them, the first for
+a shape 2.7 across and each after it 0.8 of the one before, and in every one
+a leaf is the same length in the world. The generator measures each shape's
+own width along its surface and takes the nearest cell. Close up, before and
+after: a large cup had carried leaves several times the size of a small
+cup's, and now carries many of the same.
+
+How far it is true, from the count of shapes in each cell on seed 4 (largest
+shapes first):
+
+    0 1 1 6 18 36 46 72 80 94 | 62 76 78 71 50 134
+
+In the cells to the right of the bar a leaf at its true size does not fit
+the cell and is drawn as large as fits. That is 471 shapes of 825: over half.
+So the leaf is one size on everything from the largest bulb down to a shape
+about a quarter of a unit across, and below that it still shrinks with the
+shape, though no longer in step with its mass. The last cell alone holds 134
+shapes, some of them smaller than the smallest size a cell is drawn for.
+
+That is a real limit and not a tuning: a shape three leaves across cannot
+show ten. What would move it is fewer, larger leaves in the small cells,
+which the cell's own layout (a lattice of knots, squashed for the card's
+aspect) does not allow past about a fifth of the cell; or shapes that small
+not being cut from a cell at all but being single leaves, which is what they
+nearly are.

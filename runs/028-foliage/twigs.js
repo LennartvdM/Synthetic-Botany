@@ -53,7 +53,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 80, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, yield: 1, gap: 0.03, seamT: 0.3, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, uneven: 1, convexU: 1, central: 2.2, cellN: 4, cellE0: 2.7, cellQ: 0.797, biteSpiral: 0, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, leafless: 0, elbow: 0.13, part: 0.5, elbowK: 0.45, collar: 0.4, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -515,7 +515,7 @@
     // (History, briefly, because each of these was drawn and looked at: a limb per cluster as thick as its
     // seat was a spray of wires; a stout limb per cluster was a dozen spokes from one place, seen from the
     // ground; gathered by where they ROOT, almost none gathered, since each roots far out on its own shoot.)
-    const bg = { pos: [], nrm: [], tin: [], piv: [], idx: [] }, dbg = {};
+    const bg = { pos: [], nrm: [], tin: [], piv: [], idx: [] }, dbg = { tc: [] };
     if (o.bough > 0) {
       const rb = rng(o.seed * 40503 + 7);
       // THE TRUNK'S OWN COLOUR. The stem material is a dark, yellowish brown, right for a hairline twig seen
@@ -932,7 +932,13 @@
           // sized again by the room each has now that all are placed
           for (const c of placed) { let dn = Infinity; for (const m of placed) if (m !== c) dn = Math.min(dn, dist3(m.p, c.p));
             c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax))); }
-          for (const c of placed) c.s0 = Math.max(o.massMin, Math.min(o.massMax * 1.35, c.s0 * vrB(0.6, 1.5)));
+          // MORE TOWARD THE MIDDLE. What stands near the trunk is nearest what the tree has to give, and is
+          // larger for it; out at the ends, smaller. Not a rule each one obeys: the middle of each one's draw
+          // is moved, `central` times as large at the trunk as at the furthest reach, and the draw is made
+          // as before.
+          let dMax = 1e-6; for (const c of placed) dMax = Math.max(dMax, H(c.p[0] - ax0[0], 0, c.p[2] - ax0[1]) + o.ext * c.Ll);
+          const cent = (q) => Math.pow(o.central, 0.5 - Math.min(1, H(q[0] - ax0[0], 0, q[2] - ax0[1]) / dMax));
+          for (const c of placed) c.s0 = Math.max(o.massMin, Math.min(o.massMax * 1.35, c.s0 * cent(c.p) * vrB(0.6, 1.5)));
           dbg.sizes = placed.map((c) => +c.s0.toFixed(2)); dbg.reach = placed.map((c) => [c.kind, +c.a[1].toFixed(2), +c.t.toFixed(2)]);
           const inOther = (q, me) => placed.some((b) => b !== me && dist3(q, b.p) < 0.75 * b.s0);
           for (const c of placed) { const s0 = c.s0, E0 = c.E0;
@@ -951,12 +957,12 @@
               const T = [c.p[0] + d2[0] * Ls, c.p[1] + d2[1] * Ls, c.p[2] + d2[2] * Ls];
               if (inOther(T, c)) { stat.gave = (stat.gave || 0) + 1; continue; }
               const r1 = r0 * 0.75, br = limb(c.p, dEnd, T, r1, Math.max(0.004, r1 * 0.45), 0.06, 6, 1.0, 0.9), Lb = runLen(br);
-              massAt(br, 0.94 * Lb, o.nMed, s0 * secR, cellOf(secR), E0, true);
+              massAt(br, 0.94 * Lb, o.nMed, s0 * secR * cent(T) / cent(c.p), cellOf(secR), E0, true);
               const at6 = along(br, 0.55 * Lb), d3 = turnY(at6.d, (rb() < 0.5 ? -1 : 1) * (0.55 + 0.35 * rb()), 0.12), L3 = Ls * 0.5;
               const T3 = [at6.p[0] + d3[0] * L3, at6.p[1] + d3[1] * L3, at6.p[2] + d3[2] * L3];
               if (inOther(T3, c) || (o.uneven > 0 && rb() < 0.25)) continue;
               const tw = limb(at6.p, at6.d, T3, r1 * 0.5, 0.004, 0.05, 5, 0.95, 0.85);
-              massAt(tw, runLen(tw), o.nSmall, s0 * terR, cellOf(terR), E0, o.tipSolid > 0);
+              massAt(tw, runLen(tw), o.nSmall, s0 * terR * cent(T3) / cent(c.p), cellOf(terR), E0, o.tipSolid > 0);
             }
           }
           stat.masses = placed.length;
@@ -1343,14 +1349,17 @@
       // is pulled out of shape and the whole shell reads as distorted. Measured along the surface instead,
       // a leaf keeps its proportions wherever on the shell it falls.
       const du = [], dv = [];
+      let uExt = 0;
       for (let iv = 0; iv < NV; iv++) { let acc = 0; const row = [0];
         for (let iu = 1; iu < NU; iu++) { const a = at2(iu - 1, iv), b = at2(iu, iv);
           acc += H(b[0] - a[0], b[1] - a[1], b[2] - a[2]); row.push(acc); }
-        du.push(row.map((q) => q / (acc || 1))); }
+        uExt = Math.max(uExt, acc); du.push(row.map((q) => q / (acc || 1))); }
       for (let iu = 0; iu < NU; iu++) { let acc = 0; const col = [0];
         for (let iv = 1; iv < NV; iv++) { const a = at2(iu, iv - 1), b = at2(iu, iv);
           acc += H(b[0] - a[0], b[1] - a[1], b[2] - a[2]); col.push(acc); }
         dv.push(col.map((q) => q / (acc || 1))); }
+      const tc = Math.max(0, Math.min(o.cellN * o.cellN - 1, Math.round(Math.log(o.cellE0 / Math.max(1e-4, uExt / (C.body ? o.cropU : 1))) / Math.log(1 / o.cellQ))));
+      if (dbg.tc) dbg.tc[tc] = (dbg.tc[tc] || 0) + 1;
       // the shell's own y range, for the gradient down it
       let gy0 = Infinity, gy1 = -Infinity;
       for (const P of grid) { gy0 = Math.min(gy0, P[1]); gy1 = Math.max(gy1, P[1]); }
@@ -1401,9 +1410,11 @@
         // the sheet is four cells of 512 on 1024, and the texture is flipped, so the top row of the canvas
         // is the upper half in v. Held a little inside the cell: a uv on the boundary samples the
         // neighbouring plume once the texture is filtered, and that plume is a different density.
-        const e = 0.004, fu = C.body ? 0.5 + (du[iv][iu] - 0.5) * o.cropU : du[iv][iu], fv = dv[iu][iv];
-        cuv[k * 2] = (C.cell & 1) * 0.5 + e + fu * (0.5 - 2 * e);
-        cuv[k * 2 + 1] = (0.5 - (C.cell >> 1) * 0.5) + e + fv * (0.5 - 2 * e);
+        const e = 0.002, fu = C.body ? 0.5 + (du[iv][iu] - 0.5) * o.cropU : du[iv][iu], fv = dv[iu][iv];
+        // the cell drawn for a shape THIS WIDE IN THE WORLD, whatever it is part of, so that a leaf is one
+        // size on everything (the sheet is `cellN` cells a side; these three must match the atlas's)
+        cuv[k * 2] = (tc % o.cellN) / o.cellN + e + fu * (1 / o.cellN - 2 * e);
+        cuv[k * 2 + 1] = (1 - (Math.floor(tc / o.cellN) + 1) / o.cellN) + e + fv * (1 / o.cellN - 2 * e);
         cb[k] = due(C.far, (C.t0 + C.u) / 2.2, 0.55);
         cv++;
       }

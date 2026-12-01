@@ -8898,3 +8898,72 @@ wide; in a close stand, more trunk and a narrower crown.
   did), so the range is gentler than the last entry's pictures.
 - In the leafless view some drawn branches near the trunk's top are broad
   and flat where they leave a limb's face.
+
+---
+
+## No wood is added
+
+Said, with three photographs of old bare trees: a compelling canopy ought to
+be fakeable around whichever bare tree is wanted, and it is clearly not
+happening; the secondary wood and the primary wood conflict too much; and
+set beside trees like these, what is being made is a cheap attempt at an
+interesting one.
+
+The photographs, for what they share as geometry and not as things to copy:
+a trunk as wide as a third of its height, its surface in ropes that wind
+round it; every limb a continuation of some of those ropes, leaving thick,
+bending and twisting as it goes, forking, and fining over its whole length
+to a point; nothing of one gauge anywhere; nothing smooth; no place where a
+thin thing meets a thick one without having grown out of it. Almost no
+foliage, and what there is sits close on the wood in a dense dark body with
+bare points standing out of it.
+
+Against that, what the last eight entries built is plain. The tree in this
+repository is grown: strands in a bundle, parting into limbs that end in
+points. Onto it I DREW wood: boughs, forks, twigs, then branches off the
+trunk with elbows, collars, kinks, a warmer tint, a foot sunk into the
+bark. Each entry made the drawn wood better proportioned and none made it
+the same material. Where the two met the tree read as mended. Every one of
+those entries has a line under "what is wrong" saying so, and each time I
+went on to improve the patch.
+
+So no wood is added. The canopy is seated on the wood that is there:
+
+- at the ends of its limbs, as before;
+- at places ALONG its limbs, taken furthest-from-the-rest first until none
+  is further than a tenth of the tree's height from one taken;
+- a place does not reach for light, having nothing to reach with;
+- the lesser masses of a fan stand off the main one by about its own size,
+  touching it, with nothing drawn to them.
+
+Predicted: one material; the limbs' points standing through the foliage;
+less foliage, and where it is decided by the tree.
+
+**First render**: all of that, and too little. With no reach, a shaded
+place bore nothing, and half the places on a tree are shaded: five to eight
+masses, all on top. **Second**: shade is not all or nothing. A place in part
+shade bears a lesser mass by how much of it is shaded, and only one shaded
+nearly altogether bears none. Ten to sixteen masses a tree.
+
+Seen, four seeds, three kinds: the tree reads as one thing for the first
+time since the boughs. Horns stand out of the crown and below it. The
+crown's outline is the wood's: where a tree leans or throws one limb wide,
+the foliage is there and not in a dome about the middle. Which is the
+answer to "around whichever bare tree": the canopy now has no shape of its
+own to impose.
+
+What this gives up, said plainly: the cone. Lower branches that reach
+further than upper ones, asked for with the photograph of the small tree and
+built over four entries, needed something to reach WITH, and the only thing
+on offer was drawn wood. On these trees the lower limbs are short horns and
+stay short. A crown that widens downward has to come from wood that grows
+that way, which is the wood's rule to change, not the foliage's. `company`
+still works on both: it moves the height below which nothing bears.
+
+The drawn branches are kept behind `secondary: 1`, as a record.
+
+### Broke
+
+The along-limb places were given no outward direction and the placement loop
+asked each for one: three seeds of four failed to draw. Caught by the page's
+own error, in the log, before any picture was looked at.

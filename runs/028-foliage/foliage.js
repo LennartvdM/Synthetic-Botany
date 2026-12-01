@@ -29,6 +29,9 @@
   // (with `lengths=0&dome=0` besides) gives back the wood every sheet before this was drawn on. Nothing outside this bench is changed.
   for (const [k, v] of [['range', 1], ['strands', 40], ['every', 0.06], ['fall', 0.6], ['twig', 0.1], ['reach', 1.3], ['lengths', 1.5], ['dome', 1]]) if (w[k] === undefined) w[k] = v;
   if (g.twist === undefined) g.twist = 2;
+  // ...and company presses on the dome: the room a tree's neighbours leave it is narrower the closer they
+  // stand. Unchanged at this bench's own default (0.35), wider alone, a little over half as wide at 1.
+  if (w.domeR === undefined) w.domeR = 1.05 * Math.max(0.5, 1 - 0.7 * (company - 0.35));
   const S = [['foliage s' + seed, tree(Object.assign({ seed }, Trees.sprout(Object.assign({ share: 0.35, seed, ground: level }, w)), g))]];
   window.Fantastic = { fields: S.map((s) => s[1]), names: S.map((s) => s[0]), orbs: S.map((s) => s[1].orb), counts: S.map((s) => s[1].count),
     build: (i) => { const g = mesh(S[i][1], S[i][0], 0.011, 2.05), n = g.pos.length / 3; g.layer = new Uint8Array(n);

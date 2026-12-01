@@ -9156,3 +9156,44 @@ few dozen shoots it does not show. It is there.
 Not looked at: the dome's own proportions (one setting, 1.05 by 1.95); and
 whether `company` should press on the dome's width, which it plainly
 should and does not.
+
+---
+
+## Company presses on the dome; and the range is not one tree
+
+The last entry ended on something plainly missing: a crowded tree should
+have a narrower dome. `company` now sets the dome's width as well: unchanged
+at the bench's default (0.35), wider alone, a little over half as wide at 1.
+
+Predicted: alone, low and wide; in a close stand, a narrow column.
+
+Seen, seeds 4 and 1 at 0, 0.35 and 0.8, bare and in leaf. The close stand is
+as predicted on both: a narrow upright tree, its limbs held in. Alone is
+not. Seed 1 alone is wide, its crown thrown to one side. Seed 4 alone is a
+tall spike with eleven forks where the default has twenty-three: the
+opposite of what was meant.
+
+Two reasons, neither of them the dome's.
+
+- The wood is still grown inside a square box 0.9 either side of the foot.
+  A dome wider than that changes nothing; the box stops the shoot first. So
+  "wider alone" is not something this setting can deliver.
+- The three values are not one tree under three conditions. `company` also
+  moves where the trunk first forks and how its limbs rise, and those are
+  read early in the same stream of draws that decides every fork after. So
+  each value is a different tree altogether: forks 11, 23, 8 on seed 4 and
+  28, 34, 13 on seed 1, in no order. The pictures in the earlier company
+  entry had the same property and I read them as a progression.
+
+The trunk-top measure from four entries ago is also unsteady on this wood:
+0.74 at the default and 1.56 alone on seed 4. With spurs leaving the trunk
+all the way up, "where the wood first spreads from its waist" is no longer a
+clean place.
+
+Kept, because the close-stand end works and the default is untouched. But
+`company` as it stands is a way of getting a narrower tree, not a dial that
+takes one tree from open ground into a stand.
+
+To make it that: the draws that decide a tree's forks would have to be kept
+apart from the settings that crowd it, so the same tree is pressed and not
+re-rolled; and the box would have to give way to the dome.

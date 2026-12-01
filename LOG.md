@@ -7842,3 +7842,84 @@ of the tree. They are now taken in order round the trunk and the ring cut at
 its widest gaps, about `share` clusters to a bough, the bough rooted on
 whichever member's branch reaches wood thick enough nearest to where it is
 going.
+
+---
+
+## Wood through the foliage, not up to it
+
+The direction given: do not be afraid to impale the foliage on the branches;
+it need not sit at the tips alone; the tips want smaller flutes, and that is
+the percolation that was asked for at the start.
+
+It corrects something that was backwards. A limb had been a road TO a
+cluster: foliage at its end, bare wood behind. So the order is inverted. The
+clusters still say where the canopy's masses go and how large they are, but
+they are no longer drawn. The limbs are built first, to each cluster's middle
+and on past it to a tip, and the flutes are hung on the limbs.
+
+Predicted: masses that read as carried rather than floating, wood visible
+between them, and the canopy's outline unchanged since the clusters are where
+they were.
+
+Three rounds, four seeds each (1, 2, 4, 7), judged from eye level and below.
+
+**First: flutes strung along the limb by size** (large round the middle,
+middling further out, small past the tip, and three large ones on each
+bough's outer half). What broke:
+
+- the ones on the boughs slid down and sat round the top of the trunk on
+  every seed, like a collar; the fork, the best wood in the tree, was hidden;
+- strung out singly the flutes are separate plates, and a plate seen edge-on
+  from the ground is a flake in the air. It is only where several cross that
+  they make a body;
+- the big ones were still centred on the cluster, which is at the END of its
+  limb. Everything was still at the tips; it was only looser.
+
+The outline did not hold either. The crown lost its top and thinned.
+
+**Second: masses.** A mass is a few flutes of one size gathered at one place
+on the wood. Each branch carries its cluster's own mass, further masses back
+along the wood every `pitch` sizes for as long as the reach lasts, a middling
+one between the middle and the tip, and a small one at the tip, each size on
+the atlas cell drawn for it so that a leaf does not change size, only the
+flute. Nothing hangs within `clearT` sizes of where a bough leaves the trunk.
+The collar went and the percolation shows at every tip. But at five large
+flutes to a cluster it was a sapling; the count per limb came out at 13 or
+14 on every limb of every seed, because the inner masses almost never fired
+(their condition wanted more bare reach than any limb had).
+
+**Third: fuller** (7 / 5 / 5 to a branch, inner masses on a looser
+condition; 220 to 230 flutes hung, 160 to 190 drawn after the cull), and two
+things tried beside it.
+
+`shed`. One cluster on seed 2 and two on seed 4 sit low and inside, in front
+of the trunk; this was noted two entries ago and left. A rule for it that
+does not say where a cluster may be: each is asked how much of it lies under
+clusters clear above it, and one more than half covered is let go, limb and
+all. A tree does not keep what it shades. Cover as measured:
+
+    seed 4   0  0.58  0  0  0  0  0.87  0  0  0  0  0
+    seed 2   0  0  0  0  3.2  0  0.43  0.93  0  0  0  0.81
+
+Mostly nought, with a few clear exceptions, which is what a threshold wants.
+At 0.5 it takes two on seed 4 and three on seed 2. The trunk and fork stand
+clear on both and the crown reads as a wide flat-topped thing on boughs
+rather than as a bush with a tree inside.
+
+Limbs 1.4 times as thick. At 1.0 they were of one gauge end to end and read
+as wire; at 1.4 the taper shows and they read as wood.
+
+Both adopted. What surprised: shedding five clusters of twenty-four made the
+two crowns look FULLER, not thinner. What they had been adding was not
+canopy but clutter at the one place the eye goes to read the tree's
+structure.
+
+What is still wrong: the flutes hang from the limbs like washing, crest a
+fifth of a size BELOW the wood, so from eye level the upper limbs run bare
+along the top of their own foliage. `sit` is how far the crest rides above
+the wood and is being swept next.
+
+The overshoot figures (`across`, `up`) are now meaningless as printed: they
+describe the drawn shells against the tree's own wood, and the shells now
+include tips half a size and more past the clusters. They are not being used
+to judge this.

@@ -9752,3 +9752,70 @@ pictures perhaps four are trees one would choose. The settings reach
 "reliably divided", and nothing reaches limbs that taper.
 
 Nothing here is a default.
+
+---
+
+## A stub for dry ground, a spire for cold
+
+Said of the four habits: liked. Then: what about stubs, for desert-like
+vegetation; and something for cold, not a generic conifer but a tree built
+for cold from first principles, with the logic already here, tuned if need
+be.
+
+Reasoned from the place and not from a picture.
+
+**Dry.** What stores water is thick; what loses it is surface. So: a
+swollen foot, a trunk hardly taller than it is wide and no thinner at its
+top, a few limbs that stop almost as they start, and foliage in a few small
+tight masses close on the wood.
+
+**Cold.** Snow has to slide off, and the sun is low. So: one stem, straight,
+the whole height; many slight side shoots from near the ground to the top;
+they hang; and the lower they are the longer, both so that snow shed from
+above falls clear and so that none stands in the low light of the one over
+it. Foliage in small flat pads along the shoots, turned down and out.
+
+**First try, with existing settings only.** Dry: a mound of stilt roots with
+one tuft on top; the tree was perched high on a foot that wide and the roots
+were most of it. Cold: side shoots all the way down, which no tree here has
+had, but they curved UP, and the leader wandered. Nothing in the wood bears
+a shoot down or holds a leader up: a shoot turns only at its corners, toward
+whatever is most open, which is up and out.
+
+**Three settings added to the sprouting of the lines** (all nought, or as it
+was, by default):
+
+- `sag`: a side shoot is borne down, steadily, as it runs;
+- `plumb`: the leader rights itself;
+- `taper`: how much thinner the trunk's line is at its top than its foot
+  (it was always half).
+
+**Second try**, same four seeds (71 to 74):
+
+`stub` (taper 0.1, low perch, short roots, few strands): a barrel of a
+trunk with ragged plates, two to four nubs at its top, short thick roots.
+Three canopies tried on it, each a few small masses with no lesser ones:
+small cups; small bulbs with blades; bitten bulbs with short standing
+chains. All three sit on it as a small crown on a large body. The bladed
+one is the most of a piece.
+
+`spire` (48 strands, forks every little way, nearly always a single strand,
+sag 1.4, plumb 2, a narrow tall dome that stops each shoot): on one seed a
+straight stem with hanging shoots its whole length, long low and short
+high; in leaf, a ragged cone with foliage to the ground. On the other the
+stem is less straight and the top shoots arch over, and the cone is a
+column. The outline is the dome's doing: each shoot would run long and is
+stopped by it. That is a stand-in for the light rule and should be said so.
+
+What surprised: that the cold tree is the first here with foliage down its
+trunk, the thing asked for four times and answered each time with drawn
+wood. It took a tree whose WOOD goes there.
+
+Not right: the spire's foliage is the ordinary leaf sheet in pads, and at
+tree distance a cone of pads is not very different from a bush; what would
+set it apart is foliage that lies ALONG a shoot in a strip, which no piece
+here does. The stub's roots still leave the trunk as arched legs on one
+seed. Two seeds each is a look, not a range.
+
+The canopy settings used are in `habitats.json`. Neither habit is a
+default.

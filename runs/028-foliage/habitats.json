@@ -1,0 +1,145 @@
+{
+ "about": "canopy settings drawn on the spire and stub habits (foliage.html?habit=spire, ?habit=stub); pass one as window.__foliage(o)",
+ "spire": [
+  {
+   "n": "shingled",
+   "o": {
+    "cut": "hanging",
+    "company": 0,
+    "seat": {
+     "low": 0.1,
+     "gap": 0.09,
+     "proud": 0.03
+    },
+    "size": {
+     "room": 1.3,
+     "most": 0.4,
+     "least": 0.12,
+     "central": 1
+    },
+    "shade": {
+     "lesser": 0.2,
+     "drop": 2
+    },
+    "fan": {
+     "n": 1
+    },
+    "mass": {
+     "wide": 0.8,
+     "tall": 0.3
+    },
+    "cups": {
+     "n": 5
+    },
+    "tongues": {
+     "n": 1.5,
+     "chain": 2,
+     "size": 0.4
+    },
+    "lean": {
+     "up": -0.7,
+     "out": 0.6
+    }
+   }
+  },
+  {
+   "n": "cups",
+   "o": {
+    "cut": "cups",
+    "company": 0,
+    "seat": {
+     "low": 0.1,
+     "gap": 0.09,
+     "proud": 0.03
+    },
+    "size": {
+     "room": 1.3,
+     "most": 0.4,
+     "least": 0.12,
+     "central": 1
+    },
+    "shade": {
+     "lesser": 0.2,
+     "drop": 2
+    },
+    "fan": {
+     "n": 0
+    },
+    "mass": {
+     "wide": 0.8,
+     "tall": 0.3
+    }
+   }
+  }
+ ],
+ "stub": [
+  {
+   "n": "tufts",
+   "o": {
+    "cut": "cups",
+    "seat": {
+     "gap": 0.2,
+     "low": 0.45,
+     "proud": 0.02
+    },
+    "size": {
+     "room": 1.0,
+     "most": 0.38,
+     "least": 0.15
+    },
+    "fan": {
+     "n": 0
+    },
+    "tongues": {
+     "n": 0
+    }
+   }
+  },
+  {
+   "n": "spined",
+   "o": {
+    "cut": "blades",
+    "seat": {
+     "gap": 0.2,
+     "low": 0.45,
+     "proud": 0.02
+    },
+    "size": {
+     "room": 1.0,
+     "most": 0.38,
+     "least": 0.15
+    },
+    "fan": {
+     "n": 0
+    },
+    "blades": {
+     "n": 1.6,
+     "long": 1.1,
+     "wide": 0.3
+    }
+   }
+  },
+  {
+   "n": "spires",
+   "o": {
+    "cut": "standing",
+    "seat": {
+     "gap": 0.2,
+     "low": 0.45,
+     "proud": 0.02
+    },
+    "size": {
+     "room": 1.0,
+     "most": 0.38,
+     "least": 0.15
+    },
+    "fan": {
+     "n": 0
+    },
+    "tongues": {
+     "chain": 3
+    }
+   }
+  }
+ ]
+}

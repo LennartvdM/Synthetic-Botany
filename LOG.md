@@ -9197,3 +9197,60 @@ takes one tree from open ground into a stand.
 To make it that: the draws that decide a tree's forks would have to be kept
 apart from the settings that crowd it, so the same tree is pressed and not
 re-rolled; and the box would have to give way to the dome.
+
+---
+
+## Where the size variance went
+
+Asked: what happened to the variance in the flutes' sizes; has it become too
+much to juggle?
+
+It had gone, and I had not noticed. Measured on the trees as they stood,
+cup radius over every cup, seeds 4 and 1:
+
+                  median   90th    largest   largest / median
+    seed 4        0.080    0.112   0.171     2.1
+    seed 1        0.080    0.123   0.190     2.4
+    seed 4, `uneven` off   0.080   0.112   0.140   1.8
+
+The median is 0.080 on both, to three places. That is `cupMin`, the floor
+put in so that no cup wears shrunken leaves. More than half the cups in a
+tree were sitting on it. And with unevenness switched off altogether the
+figures hardly move: the dial was still there and no longer did anything.
+When the cap was put on, four entries ago, the same ratio was about 4.
+
+Nobody took it out. Three things, each reasonable where it was made, met:
+
+- the floor on a cup's size (for the leaves);
+- two caps on how large a mass or a cup may be (for the one massive piece);
+- and then the masses themselves got small. Seated on the wood a tenth of a
+  tree's height apart, and sized by the room to the nearest other, they ran
+  0.20 to 0.48 where they had run 0.20 to 0.94. Then the new wood gave more
+  places to seat. A small mass makes small cups, and small cups are floored.
+
+Between a floor and a ceiling that close there is nothing left to vary. So
+yes, to the second question: it was a juggling failure. Each change was
+checked for what it was meant to fix and not for what it did to the others.
+The size figures were printed beside every one of those renders.
+
+Put back by letting the masses be large again: fewer seats (a sixth of the
+tree's height apart) and a mass sized at about twice the room to its
+nearest neighbour, so that neighbours overlap, as masses on a tree do.
+
+                  masses          median   90th    largest   largest / median
+    seed 4        0.31 to 0.83    0.084    0.183   0.329     3.9
+    seed 1        0.31 to 0.67    0.081    0.146   0.242     3.0
+
+Seen, both seeds beside what they were: large cups and small on the same
+tree again, the wood still showing below and through. One step further
+(masses to 1.28) and the canopy covers the tree, which has been warned
+against; not taken.
+
+The floor still holds the median. What came back is the upper half of the
+range. A cup cannot be smaller than a few leaves, so smallness has to come
+from fewer cups to a bulb, which it does, and which reads as a sprig and
+not as a small cup.
+
+What to keep from this: the three numbers (median, ninetieth, largest over
+median) are the thing to look at after ANY change to layout or wood, not
+only after a change to sizes.

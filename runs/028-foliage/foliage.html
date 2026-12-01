@@ -98,6 +98,7 @@ function addShape(i) {
       // to grow AND the wood a branchlet may sit on: a ream asked for from=0 and every tree came out bare.
       const q = {}; for (const k of ['from', 'every', 'len', 'droop', 'sprigs', 'size', 'core', 'cores', 'cant', 'light', 'rim', 'pitch', 'splay'])
         if (qs.get('f_' + k)) q[k] = +qs.get('f_' + k);
+      if (qs.get('f_cut')) q.cut = qs.get('f_cut');
       const Z = Twigs.build(gr, Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, q, over || {}));
       Atlas.U.uFlip.value = over && over.flip !== undefined ? +over.flip : 1;
       // `sun`: [x, y, z, its strength, the sky's strength]. A high sun and a bright sky light every side of a

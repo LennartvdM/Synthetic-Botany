@@ -8342,3 +8342,83 @@ that changed the balance against the trunk. It is where it is.
   bear nothing.
 - Still untouched: mass outlines have no leaf in them; the texture on large
   caps; the shading.
+
+---
+
+## Large convex, small concave: three ways of breaking a bulb
+
+Direction: the problem is now what the foliage is made of. Small convex
+shapes read as bolls of cotton. The convex shapes should be LARGE bulbs, and
+concave shapes should percolate out of them to make the tree jagged.
+
+That names what went wrong three entries back and has been compounding since.
+When a mass became puffs, and the puffs were too round, I put knobs on them:
+small convex on small convex. Two jobs, the volume and the edge, had been
+given to one kind of shape. They are two kinds. A mass is now one to three
+large smooth bulbs (`ont`); what follows is what was tried for the concave
+part, in order, and what was said about each.
+
+**Hollow tongues.** The flute, come back as the thing it was first asked to
+be: an open trough rooted in a bulb's surface, leaning up and away, hollow
+side out, with smaller ones off the ends of those. I judged the first render
+harshly: flat dark shards between intact balloons, the small ones detached
+like confetti. The person looking called it a good start and said the ones
+floating free are liked, since they make it painterly; what was missing was
+that the bulbs themselves were not broken.
+
+**Blades.** Meanwhile I had read "concave" as a form whose SIDES curve
+inward to a point, and built that: pointed blades with hollow flanks standing
+out of whole bulbs, smaller ones off their sides. I looked at it, wrote it
+off as thistles, switched it off, and said so. Wrong call: it was liked, as a
+different kind of tree from the tongues. Kept.
+
+**Bites.** To break the bulb itself: a ball set just outside its surface
+takes out whatever of the bulb lies inside the ball, leaving a hollow with a
+sharp rim, and where two hollows meet, a point. A hollow tongue stands on
+each bite's rim, turned back toward it. With every bite lipped and every lip
+sprouting it was over a thousand shells and the big forms went under; at
+about two thirds of that they hold.
+
+**A ball of concave surfaces.** Suggested next: a bulb "that is being vacuum
+sucked". I took that as bites over the WHOLE of a bulb and set it rendering.
+Before it finished: no, an ASSEMBLY of concaves, like a ball made out of
+cupcake papers. That is a different construction and the difference matters:
+mine was one solid with hollows cut in, and cut that hard there is little
+solid left (it came out as shrunken crumpled forms, mostly wood showing). The
+asked-for thing has no solid at all. Built as asked: each bulb is nine or so
+pleated cups set round its middle and opening straight out, lips crossing.
+
+That one, bare, is the best tree this run has made. Flat tiered pads with
+pleated, ragged rims; no balloon anywhere in it; the hollows read as depth
+and the rims as leaf.
+
+All three are kept and chosen by `cut` (`bites`, `blades`, `cups`; and
+`carved` for my misreading), since each makes a tree of its own.
+`kinds-seed4.png` and `kinds-seed2.png` show them side by side.
+
+### What broke
+
+- **Four dials of mine silently replaced four that already existed.** The
+  defaults are one long object, and `pitch`, `inner`, `fan` and `rise` were
+  each in it twice: once from long ago, once added by me this session with a
+  different meaning. The later one wins. So since "Wood through the foliage"
+  the branchlets' own `pitch` has been mine; since the secondary branches
+  came back, the cloud's horizontal `fan` has been 0.55 or 0.6 instead of 1;
+  and since the tiers, the branchlets' `rise` has been 0.16 instead of 0.5.
+  With branchlets a twenty-fifth of a unit long and the cloud no longer
+  drawn, nothing judged in those entries can have depended on it. But I did
+  not know that when I wrote them. Mine are renamed (`pitchM`, `innerM`,
+  `fanA`, `riseB`), the old ones have their values back, and the file was
+  checked for any other name used twice: none.
+- Twice in this entry I judged a render worse than the person it was for
+  did, and once acted on it by switching the thing off.
+
+### Open
+
+- Balance within each kind. Asked for and not done: how many tongues to how
+  much bulb, how many blades, how deep the cups.
+- The trunk branches are still drawn tubes, not grown wood.
+- The carved bulbs smear their texture inside the hollows.
+- Nothing has been done to the shading. The cups and bites now give light
+  something to do; the tongues still take the crown's borrowed normal and
+  come out as flat tone.

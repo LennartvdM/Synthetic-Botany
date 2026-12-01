@@ -34,12 +34,26 @@
   }
 
   function build(tree, opt) {
-    const o = Object.assign({ from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
+    // THREE WAYS OF BREAKING A BULB, kept side by side because each makes a tree of its own. All three have
+    // the same body: a few large smooth bulbs to a mass. They differ in what is concave.
+    //   bites    hollows scooped out of the bulbs, a hollow tongue standing on the rim of each, and smaller
+    //            tongues off the ends of those, some of them clear of everything
+    //   blades   the bulbs left whole, and pointed blades with hollow flanks standing out of them, with
+    //            smaller ones off their sides
+    //   cups     no body: each bulb is an assembly of pleated cups set round its middle and opening outward,
+    //            lips crossing, so the whole of it is hollows
+    //   carved   (the first reading of that, kept: one solid bulb with hollows cut over the whole of it)
+    const CUTS = {
+      bites: { spkN: 0, bites: 6, biteSpiral: 0, biteR: 0.62, biteDeep: 0.5, lipP: 0.65, lipS: 1.15, tongN: 0.5, tong2: 0.85 },
+      blades: { spkN: 1.2, spk2: 2, bites: 0, lipP: 0, tongN: 0 },
+      cups: { cups: 9, spkN: 0, bites: 0, lipP: 0, tongN: 0.3, tong2: 0.7 },
+      carved: { spkN: 0, bites: 14, biteSpiral: 1, biteR: 1.0, biteDeep: 0.4, biteFloor: 0.4, lipP: 0, tongN: 0.3, tong2: 0.7 } };
+    const o = Object.assign({ cut: 'bites', from: 0.45, every: 0.045, len: 0.04, fork: 2, droop: 0.9, sag: 0.8, rise: 0.5, seg: 6,
       lean: 1.25, out: 0.4, hold: 0.55, wander: 0.1,
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fan: 0.6, sec: 0.7, ter: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, rise: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 3, nIn: 4, pitchM: 1.6, innerM: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fanA: 0.6, sec: 0.7, ter: 0.45, ont: 1, bulbN: 0.42, bulbR: 0.8, bulbF: 0.1, spkN: 0, spk2: 2, spkR: 0.5, spkL: 1.5, spkFlat: 0.55, spkBend: 0.5, spkF: 0.72, cups: 0, cupSpan: 2.2, cupIn: 0.3, cupR: 0.62, cupD: 0.6, cupFlute: 0.13, cupF: 0.55, tongN: 0.4, tong2: 0.7, bites: 6, biteR: 0.62, biteDeep: 0.5, biteFloor: 0.45, lipP: 0.55, lipS: 1.3, tongS: 0.5, bowT: 0.7, root: 0.22, tUp: 0.55, tOut: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, riseB: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, CUTS[(opt && opt.cut) || 'bites'] || {}, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -632,6 +646,115 @@
         const A = o.massW * size, B = A * o.massB, V = o.massH * size, M = Math.cbrt(A * B * V);
         const c = [at.p[0], at.p[1] + o.sit * size, at.p[2]];
         const toW = (e) => [lg[0] * e[0] + up[0] * e[1] + cr[0] * e[2], lg[1] * e[0] + up[1] * e[1] + cr[1] * e[2], lg[2] * e[0] + up[2] * e[1] + cr[2] * e[2]];
+        // LARGE CONVEX, SMALL CONCAVE.
+        //
+        // A mass had become a dozen small rounded puffs with knobs on them: every form in it convex and every
+        // form small, which is a boll of cotton whatever is done to its size. The two jobs had been given to
+        // one shape. They are two shapes:
+        //
+        //   BULBS    few and large. One to three smooth eggs to a mass, each most of the mass across, cutting
+        //            one another. They are the volume and nothing else. No knobs.
+        //   TONGUES  what breaks the outline. An open trough rooted in a bulb's surface and standing out of
+        //            it, leaning up and away, its HOLLOW turned outward so that what shows is a sharp rim and
+        //            the shadow inside it. Then smaller tongues out of the ends of those. Convex gives the
+        //            body; concave, percolating out of it and stepping down, gives the edge.
+        //
+        // The tongue is the flute, come back as the thing it was first asked to be.
+        if (solid && o.ont) {
+          const bulbs = [], nb = Math.max(1, Math.min(4, Math.round(n * o.bulbN))), ph0 = rb() * 6.283, cl = Math.cos(o.spread);
+          for (let n2 = 0; n2 < nb; n2++) {
+            const cs = nb === 1 ? 0.92 : 1 - (1 - cl) * (n2 + 0.3 + 0.4 * rb()) / nb, sn = Math.sqrt(Math.max(0, 1 - cs * cs)), az = ph0 + n2 * GOLD + (rb() - 0.5) * 0.5;
+            const d = [sn * Math.cos(az), cs, sn * Math.sin(az)], e = [d[0] * A, d[1] * V, d[2] * B], el = H(e[0], e[1], e[2]);
+            const lr = o.bulbR * M * (0.82 + 0.36 * rb()), qs = nb === 1 ? 0.15 : Math.max(0.1, (el - lr * o.proud) / el);
+            const nw = toW(unit([d[0] / A, d[1] / V, d[2] / B])), ew = toW(e);
+            const lv = unit(cross3(nw, Math.abs(nw[1]) < 0.95 ? [0, 1, 0] : lg)), cv2 = cross3(lv, nw), tw = (rb() - 0.5) * 1.2;
+            const pl = [0, 1, 2].map((k) => lv[k] * Math.cos(tw) + cv2[k] * Math.sin(tw)), pc = cross3(pl, nw);
+            const q = [c[0] + ew[0] * qs, c[1] + ew[1] * qs, c[2] + ew[2] * qs], rad = [lr * o.puffL, lr * o.puffH, lr * o.puffL * o.long * 1.25];
+            const bites = [], lips = [];
+            const bph = rb() * 6.283;
+            for (let bt = 0; bt < o.bites; bt++) { const th = o.biteSpiral ? Math.acos(1 - (1 - Math.cos(2.4)) * (bt + 0.5) / o.bites) : 0.15 + 1.5 * rb(), fi = o.biteSpiral ? bph + bt * GOLD : rb() * 6.283, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
+              const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ln = H(el2[0], el2[1], el2[2]), rbt = o.biteR * lr * (0.7 + 0.6 * rb()), far3 = (ln + rbt * (1 - o.biteDeep)) / ln;
+              bites.push({ q: [el2[0] * far3, el2[1] * far3, el2[2] * far3], r: rbt }); lips.push({ dl, el2, rbt }); }
+            bulbs.push({ c: q, fr: [pl, nw, pc], rad, lips, lr });
+            // A BALL OF CUPS. No body at all: cups set round the bulb's middle, each opening straight out, their
+            // lips crossing. What is seen from anywhere is a few hollows and the pleated rims between them.
+            if (o.cups > 0) { const cph = rb() * 6.283, w3 = (v) => [pl[0] * v[0] + nw[0] * v[1] + pc[0] * v[2], pl[1] * v[0] + nw[1] * v[1] + pc[1] * v[2], pl[2] * v[0] + nw[2] * v[1] + pc[2] * v[2]];
+              for (let cu = 0; cu < o.cups; cu++) { const th = Math.acos(1 - (1 - Math.cos(o.cupSpan)) * (cu + 0.5) / o.cups), fi = cph + cu * GOLD;
+                const dl = unit([Math.sin(th) * Math.cos(fi) + (rb() - 0.5) * 0.25, Math.cos(th) + (rb() - 0.5) * 0.25, Math.sin(th) * Math.sin(fi) + (rb() - 0.5) * 0.25]);
+                const el2 = [dl[0] * rad[0], dl[1] * rad[1], dl[2] * rad[2]], ax1 = w3(unit(el2)), eW = w3(el2), sc = 0.8 + 0.4 * rb();
+                const a0 = unit(cross3(ax1, Math.abs(ax1[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), a2 = cross3(a0, ax1);
+                const bc = [q[0] + eW[0] * o.cupIn, q[1] + eW[1] * o.cupIn, q[2] + eW[2] * o.cupIn];
+                flutes.push({ body: true, cup: true, pleats: 6 + Math.floor(rb() * 4), flute: o.cupFlute, ph: rb() * 6.283, p: bc, c: bc, fr: [a0, ax1, a2], rad: [o.cupR * lr * sc, o.cupD * lr * sc, o.cupR * lr * sc], lumps: [],
+                  t: a0, away: ax1, u: 0.5, L: lr, size: lr, cell, f: o.cupF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 }); }
+              continue; }
+            flutes.push({ body: true, p: q, c: q, fr: [pl, nw, pc], rad, lumps: [], bites, t: pl, away: nw, u: 0.5, L: lr, size: lr, cell: Math.max(0, cell - 1),
+              f: o.bulbF, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
+          }
+          const inBulb = (q, skip) => bulbs.some((b) => { if (b === skip) return false; const v = [q[0] - b.c[0], q[1] - b.c[1], q[2] - b.c[2]];
+            const x = (v[0] * b.fr[0][0] + v[1] * b.fr[0][1] + v[2] * b.fr[0][2]) / b.rad[0], y = (v[0] * b.fr[1][0] + v[1] * b.fr[1][1] + v[2] * b.fr[1][2]) / b.rad[1], z = (v[0] * b.fr[2][0] + v[1] * b.fr[2][1] + v[2] * b.fr[2][2]) / b.rad[2];
+            return x * x + y * y + z * z < 0.72; });
+          // one tongue: rooted at `q`, growing along `g`, its hollow turned toward `face`
+          const tongue = (q, g, face, sz, cl2) => { let ou = [face[0] - g[0] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[1] - g[1] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2]), face[2] - g[2] * (face[0] * g[0] + face[1] * g[1] + face[2] * g[2])];
+            if (H(ou[0], ou[1], ou[2]) < 0.05) ou = cross3(g, Math.abs(g[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]);
+            ou = unit(ou); const uc = cross3(g, ou), half = 0.62 * sz;
+            const p = [q[0] + g[0] * half * (1 - 2 * o.root), q[1] + g[1] * half * (1 - 2 * o.root), q[2] + g[2] * half * (1 - 2 * o.root)];
+            const T = { p, fr3: [g, uc, ou], t: g, away: ou, u: 0.5, L: sz, size: sz, cell: cl2, asp: o.long, bw: -o.bowT, f: 1, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 };
+            flutes.push(T); return { p, g, ou, uc, sz, half }; };
+          // BLADES, rooted in the bulbs: each stands out of a bulb's surface, leaning up and away from the
+          // mass's middle, its flat turned outward; and out of each one's flank, smaller ones, turned aside.
+          { const cm0 = [c[0], c[1] - 0.3 * V, c[2]], nS = Math.round(n * o.spkN);
+            const blade = (q, g, wideHint, Rb, L, cl2, fq) => { let F0 = [wideHint[0] - g[0] * (wideHint[0] * g[0] + wideHint[1] * g[1] + wideHint[2] * g[2]), wideHint[1] - g[1] * (wideHint[0] * g[0] + wideHint[1] * g[1] + wideHint[2] * g[2]), wideHint[2] - g[2] * (wideHint[0] * g[0] + wideHint[1] * g[1] + wideHint[2] * g[2])];
+              if (H(F0[0], F0[1], F0[2]) < 0.05) F0 = cross3(g, Math.abs(g[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]);
+              F0 = unit(F0); const F2 = cross3(F0, g), bend = (rb() - 0.35) * o.spkBend;
+              flutes.push({ body: true, spike: true, bend, p: q, c: q, fr: [F0, g, F2], rad: [Rb, L, Rb * o.spkFlat], lumps: [], t: g, away: F2, u: 0.5, L, size: L, cell: cl2,
+                f: fq, hub: E.hub, seat: E.seat, tone: 1, far: E.far, t0: 0 });
+              return { q, g, F0, F2, Rb, L, bend }; };
+            for (let n2 = 0; n2 < nS; n2++) { const b = bulbs[n2 % nb]; let q = null, nrm = null;
+              for (let tr = 0; tr < 4 && !q; tr++) { const th = 0.15 + 1.5 * rb(), fi = rb() * 6.283, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
+                const el2 = [dl[0] * b.rad[0], dl[1] * b.rad[1], dl[2] * b.rad[2]], nl = unit([dl[0] / b.rad[0], dl[1] / b.rad[1], dl[2] / b.rad[2]]);
+                const w2 = (v) => [b.fr[0][0] * v[0] + b.fr[1][0] * v[1] + b.fr[2][0] * v[2], b.fr[0][1] * v[0] + b.fr[1][1] * v[1] + b.fr[2][1] * v[2], b.fr[0][2] * v[0] + b.fr[1][2] * v[1] + b.fr[2][2] * v[2]];
+                const ew2 = w2(el2), qq = [b.c[0] + ew2[0] * 0.8, b.c[1] + ew2[1] * 0.8, b.c[2] + ew2[2] * 0.8];
+                if (!inBulb([b.c[0] + ew2[0], b.c[1] + ew2[1], b.c[2] + ew2[2]], b)) { q = qq; nrm = w2(nl); } }
+              if (!q) continue;
+              const lr0 = b.rad[1] / o.puffH, ow = unit([q[0] - cm0[0], 0, q[2] - cm0[2]]), jt = [rb() - 0.5, rb() - 0.5, rb() - 0.5];
+              const g = unit([nrm[0] + ow[0] * o.tOut + jt[0] * 0.5, nrm[1] + o.tUp + jt[1] * 0.3, nrm[2] + ow[2] * o.tOut + jt[2] * 0.5]);
+              const B1 = blade(q, g, cross3(g, nrm[1] > 0.8 ? ow : [0, 1, 0]), o.spkR * lr0 * (0.8 + 0.4 * rb()), o.spkL * lr0 * (0.75 + 0.6 * rb()), Math.min(3, cell + 1), o.spkF);
+              for (let m2 = 0; m2 < o.spk2; m2++) { const hf = 0.25 + 0.4 * rb(), sd = (m2 % 2 ? -1 : 1) * (rb() < 0.5 ? 1 : -1), wAt = Math.pow(1 - hf, 2) * B1.Rb * 0.6;
+                const bq = [B1.q[0] + B1.g[0] * hf * B1.L + B1.F0[0] * sd * wAt + B1.F2[0] * B1.bend * hf * hf * B1.L, B1.q[1] + B1.g[1] * hf * B1.L + B1.F0[1] * sd * wAt + B1.F2[1] * B1.bend * hf * hf * B1.L, B1.q[2] + B1.g[2] * hf * B1.L + B1.F0[2] * sd * wAt + B1.F2[2] * B1.bend * hf * hf * B1.L];
+                const g2 = unit([B1.g[0] * 0.8 + B1.F0[0] * sd * (0.6 + 0.4 * rb()) + B1.F2[0] * (rb() - 0.4) * 0.5, B1.g[1] * 0.8 + B1.F0[1] * sd * (0.6 + 0.4 * rb()) + B1.F2[1] * (rb() - 0.4) * 0.5 + 0.1, B1.g[2] * 0.8 + B1.F0[2] * sd * (0.6 + 0.4 * rb()) + B1.F2[2] * (rb() - 0.4) * 0.5]);
+                blade(bq, g2, B1.F2, B1.Rb * 0.5, B1.L * o.taper2 * (0.8 + 0.4 * rb()), Math.min(3, cell + 2), Math.min(1, o.spkF + 0.12)); }
+            } }
+          const cm = [c[0], c[1] - 0.3 * V, c[2]], t1 = Math.round(n * o.tongN);
+          const second = (T1g, sz) => { const t2n = o.tong2 <= 1 ? (rb() < o.tong2 ? 1 : 0) : Math.round(o.tong2);
+            for (let m2 = 0; m2 < t2n; m2++) { const sd = (m2 % 2 ? -1 : 1) * (rb() < 0.5 ? 1 : -1), bq = [T1g.p[0] + T1g.g[0] * T1g.half * 0.45 + T1g.uc[0] * sd * 0.25 * sz, T1g.p[1] + T1g.g[1] * T1g.half * 0.45 + T1g.uc[1] * sd * 0.25 * sz, T1g.p[2] + T1g.g[2] * T1g.half * 0.45 + T1g.uc[2] * sd * 0.25 * sz];
+              const g2 = unit([T1g.g[0] + T1g.uc[0] * sd * (0.4 + 0.5 * rb()) + T1g.ou[0] * (rb() - 0.3) * 0.5, T1g.g[1] + T1g.uc[1] * sd * (0.4 + 0.5 * rb()) + T1g.ou[1] * (rb() - 0.3) * 0.5 + 0.15, T1g.g[2] + T1g.uc[2] * sd * (0.4 + 0.5 * rb()) + T1g.ou[2] * (rb() - 0.3) * 0.5]);
+              tongue(bq, g2, T1g.ou, sz * o.taper2 * (0.85 + 0.3 * rb()), Math.min(3, cell + 2)); } };
+          // A LIP on each bite: a hollow tongue standing on the bite's rim, on its upper and outer side, its
+          // hollow turned back toward the bite, so the scoop does not stop at the bulb's surface but carries
+          // on out of it.
+          for (const b of bulbs) { const w2 = (v) => [b.fr[0][0] * v[0] + b.fr[1][0] * v[1] + b.fr[2][0] * v[2], b.fr[0][1] * v[0] + b.fr[1][1] * v[1] + b.fr[2][1] * v[2], b.fr[0][2] * v[0] + b.fr[1][2] * v[1] + b.fr[2][2] * v[2]];
+            for (const lp of b.lips) { if (rb() >= o.lipP) continue;
+              const nW = w2(unit([lp.dl[0] / b.rad[0], lp.dl[1] / b.rad[1], lp.dl[2] / b.rad[2]])), eW = w2(lp.el2), sp = [b.c[0] + eW[0], b.c[1] + eW[1], b.c[2] + eW[2]];
+              const ow = unit([sp[0] - cm[0], 0, sp[2] - cm[2]]), want = [ow[0] * 0.5 + (rb() - 0.5) * 0.6, 0.7 + (rb() - 0.5) * 0.4, ow[2] * 0.5 + (rb() - 0.5) * 0.6], dn = want[0] * nW[0] + want[1] * nW[1] + want[2] * nW[2];
+              let ta = [want[0] - nW[0] * dn, want[1] - nW[1] * dn, want[2] - nW[2] * dn]; if (H(ta[0], ta[1], ta[2]) < 0.05) ta = cross3(nW, [1, 0, 0]); ta = unit(ta);
+              const rq = [sp[0] + ta[0] * lp.rbt * 0.85 - nW[0] * lp.rbt * 0.15, sp[1] + ta[1] * lp.rbt * 0.85 - nW[1] * lp.rbt * 0.15, sp[2] + ta[2] * lp.rbt * 0.85 - nW[2] * lp.rbt * 0.15];
+              if (inBulb(rq, b)) continue;
+              const g = unit([nW[0] * 0.8 + ta[0] * 0.7, nW[1] * 0.8 + ta[1] * 0.7 + 0.15, nW[2] * 0.8 + ta[2] * 0.7]), sz = o.lipS * lp.rbt / 0.62 * (0.85 + 0.3 * rb());
+              const T1g = tongue(rq, g, [nW[0] - ta[0] * 0.9, nW[1] - ta[1] * 0.9, nW[2] - ta[2] * 0.9], sz, Math.min(3, cell + 1)); second(T1g, sz); } }
+          for (let n2 = 0; n2 < t1; n2++) { const b = bulbs[n2 % nb]; let q = null, nrm = null;
+            for (let tr = 0; tr < 4 && !q; tr++) { const th = 0.2 + 1.5 * rb(), fi = rb() * 6.283, dl = [Math.sin(th) * Math.cos(fi), Math.cos(th), Math.sin(th) * Math.sin(fi)];
+              const el2 = [dl[0] * b.rad[0], dl[1] * b.rad[1], dl[2] * b.rad[2]], nl = unit([dl[0] / b.rad[0], dl[1] / b.rad[1], dl[2] / b.rad[2]]);
+              const w2 = (v) => [b.fr[0][0] * v[0] + b.fr[1][0] * v[1] + b.fr[2][0] * v[2], b.fr[0][1] * v[0] + b.fr[1][1] * v[1] + b.fr[2][1] * v[2], b.fr[0][2] * v[0] + b.fr[1][2] * v[1] + b.fr[2][2] * v[2]];
+              const ew2 = w2(el2), qq = [b.c[0] + ew2[0] * 0.95, b.c[1] + ew2[1] * 0.95, b.c[2] + ew2[2] * 0.95];
+              if (!inBulb(qq, b)) { q = qq; nrm = w2(nl); } }
+            if (!q) continue;
+            const ow = unit([q[0] - cm[0], 0, q[2] - cm[2]]), jt = [rb() - 0.5, rb() - 0.5, rb() - 0.5];
+            const g = unit([nrm[0] + ow[0] * o.tOut + jt[0] * 0.5, nrm[1] + o.tUp + jt[1] * 0.3, nrm[2] + ow[2] * o.tOut + jt[2] * 0.5]);
+            const sz = o.tongS * size * (0.78 + 0.44 * rb()), T1g = tongue(q, g, [nrm[0] + ow[0] * 0.5, nrm[1] + 0.4, nrm[2] + ow[2] * 0.5], sz, Math.min(3, cell + 1));
+            second(T1g, sz);
+          }
+          return;
+        }
         const ph = rb() * 6.283, cosLo = Math.cos(o.spread), lumps = [], nn2 = solid ? Math.round(n * o.puffs) : n;
         for (let n2 = 0; n2 < nn2; n2++) {
           const cs = 1 - (1 - cosLo) * (n2 + 0.3 + 0.4 * rb()) / nn2, sn = Math.sqrt(Math.max(0, 1 - cs * cs)), az = ph + n2 * GOLD + (rb() - 0.5) * 0.5;
@@ -673,7 +796,7 @@
       const dress = (run, sE, E, bare) => {
         const s0 = E.ms, Lr = runLen(run), T1 = o.taper2;
         massAt(run, sE, o.nBig, s0, 1, E, true);
-        for (let sA = sE - o.pitch * s0, n2 = 0; sA > bare + 0.2 * s0 && n2 < 4; sA -= o.pitch * s0, n2++) massAt(run, sA, o.nIn, s0 * o.inner, 1, E, true);
+        for (let sA = sE - o.pitchM * s0, n2 = 0; sA > bare + 0.2 * s0 && n2 < 4; sA -= o.pitchM * s0, n2++) massAt(run, sA, o.nIn, s0 * o.innerM, 1, E, true);
         massAt(run, sE + 0.58 * (Lr - sE), o.nMed, s0 * T1, 2, E, true);
         massAt(run, Lr - 0.06 * s0, o.nSmall, s0 * T1 * T1, 3, E, o.tipSolid > 0);
       };
@@ -753,7 +876,7 @@
           const placed = [], covered = (q) => placed.some((m) => m.p[1] - q[1] > 0.3 * m.rc && H(q[0] - m.p[0], 0, q[2] - m.p[2]) < o.shadeK * m.rc);
           for (const c of cand) {
             const ov = c.kind ? c.out : unit([c.a[0] - ax0[0], 0, c.a[2] - ax0[1]]);
-            const dO = unit([c.d[0] * 0.3 + ov[0] * 0.8, o.rise, c.d[2] * 0.3 + ov[2] * 0.8]), at2 = (t) => [c.a[0] + dO[0] * t, c.a[1] + dO[1] * t, c.a[2] + dO[2] * t];
+            const dO = unit([c.d[0] * 0.3 + ov[0] * 0.8, o.riseB, c.d[2] * 0.3 + ov[2] * 0.8]), at2 = (t) => [c.a[0] + dO[0] * t, c.a[1] + dO[1] * t, c.a[2] + dO[2] * t];
             let t = c.kind ? c.tmin : 0, ok = false; const tMax = o.reachMax * stat.woodH;
             for (; t <= tMax; t += 0.04) if (!covered(at2(t))) { ok = true; break; }
             if (!ok) { stat.shaded = (stat.shaded || 0) + 1; continue; }
@@ -776,7 +899,7 @@
             const c0 = [c.p[0] + base[0] * 0.2 * Lx, c.p[1] + base[1] * 0.2 * Lx, c.p[2] + base[2] * 0.2 * Lx];
             massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
             for (let f = 0; f < o.forks; f++) {
-              const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fan) + (rb() - 0.5) * 0.3;
+              const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fanA) + (rb() - 0.5) * 0.3;
               const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb());
               const T = [c.p[0] + d2[0] * Ls, c.p[1] + d2[1] * Ls, c.p[2] + d2[2] * Ls];
               if (inOther(T, c)) { stat.gave = (stat.gave || 0) + 1; continue; }
@@ -867,7 +990,7 @@
           const inOther = (q) => L2.some((b) => b !== a && dist3(q, b.R.a) < 0.75 * b.s0);
           const turnY = (v, ang, lift2) => { const ca = Math.cos(ang), sa = Math.sin(ang); return unit([v[0] * ca - v[2] * sa, v[1] + lift2, v[0] * sa + v[2] * ca]); };
           for (let f = 0; f < o.forks; f++) {
-            const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fan) + (rb() - 0.5) * 0.3;
+            const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fanA) + (rb() - 0.5) * 0.3;
             const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb());
             const T = [far2.a[0] + d2[0] * Ls, far2.a[1] + d2[1] * Ls, far2.a[2] + d2[2] * Ls];
             if (inOther(T)) { stat.gave = (stat.gave || 0) + 1; continue; }
@@ -912,8 +1035,8 @@
         const main = limb(R.a, R.d, F, r0, rf, 0.07, 8, 1.0, 0.95), mt = endDir(main), Lm = runLen(main);
         // the bough carries some too, back from the fork, and none within `clearT` sizes of where it leaves
         // the trunk: hung on its whole outer half they slid down and sat round the trunk's top like a collar
-        const big = g.m.reduce((b, x) => (x.ms > b.ms ? x : b), g.m[0]), sm = big.ms * o.inner;
-        for (let sA = Lm - 0.6 * o.pitch * sm, n2 = 0; sA > o.clearT * sm && n2 < 3; sA -= o.pitch * sm, n2++) massAt(main, sA, o.nIn, sm, 1, big, true);
+        const big = g.m.reduce((b, x) => (x.ms > b.ms ? x : b), g.m[0]), sm = big.ms * o.innerM;
+        for (let sA = Lm - 0.6 * o.pitchM * sm, n2 = 0; sA > o.clearT * sm && n2 < 3; sA -= o.pitchM * sm, n2++) massAt(main, sA, o.nIn, sm, 1, big, true);
         for (const E of g.m) { const r1 = Math.min(E.rt, rf * 0.8);
           const br = limb(F, mt, E.e, r1, r1 * 0.55, 0.06, 6, 0.95, 0.88), tp = tipOf(br, E, r1 * 0.55);
           dress(br.concat(tp.slice(1)), runLen(br), E, 0); }
@@ -1035,9 +1158,9 @@
       const sk = C.sk !== undefined ? C.sk : o.seek;
       const aw = unit([0, 1, 2].map((i) => C.away[i] + (sky0[i] - C.away[i]) * sk));
       const per = unit(cross3(aw, face)), ang = (C.ct !== undefined ? C.ct : o.cant) * (r() - 0.5) * 2;
-      const out = unit([0, 1, 2].map((i) => aw[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
+      const out = C.fr3 ? C.fr3[2] : unit([0, 1, 2].map((i) => aw[i] * Math.cos(ang) + per[i] * Math.sin(ang)));
       // the card stands across the view out of the canopy, turned a little so the two on a branchlet do not align
-      const across = unit(cross3(out, face)), upc = unit(cross3(across, out));
+      const across = C.fr3 ? C.fr3[0] : unit(cross3(out, face)), upc = C.fr3 ? C.fr3[1] : unit(cross3(across, out));
       const flut = r(), phase = r();
       // the cull goes AFTER every draw, never before one. Skipping a card before it has taken its numbers
       // shifts the rng for every card behind it, so the render changes everywhere and the measurement says
@@ -1063,7 +1186,7 @@
       // difference.
       // `perk`: and it sits ABOVE the twig that carries it rather than on it, which is the other half of
       // being held to the light, and what lifts a plume off a branch it would otherwise trace.
-      const lift = [0, o.perk * sz, 0];
+      const lift = C.fr3 ? [0, 0, 0] : [0, o.perk * sz, 0];
       const asp = C.asp !== undefined ? C.asp : o.long;
       const wide = sz * 0.62, tall = sz * 0.62 * asp;
       // the bow is scaled by the half-extent of the axis it curves ACROSS, not by the card's overall size.
@@ -1104,13 +1227,33 @@
         let rr = 0, ph = 0;
         if (su !== 0 || sv !== 0) { if (Math.abs(su) > Math.abs(sv)) { rr = su; ph = (Math.PI / 4) * (sv / su); } else { rr = sv; ph = Math.PI / 2 - (Math.PI / 4) * (su / sv); } }
         const rho = Math.min(1, Math.abs(rr)), hx = rho > 1e-6 ? Math.cos(ph) * Math.sign(rr) : 0, hz = rho > 1e-6 ? Math.sin(ph) * Math.sign(rr) : 0;
+        // A BLADE. The same patch drawn over a point instead of a dome: its middle is the tip, its rim the
+        // foot, and between them the width falls away as the SQUARE of what is left of the height, so the
+        // flanks are hollow -- wide where it leaves the bulb, drawn in fast, and fine for most of its length.
+        // Flattened across, and bent a little the way it leans.
+        // A CUP. The patch's middle is the cup's floor and its rim the cup's lip: out from the floor the wall
+        // rises slowly and then steeply, and the lip is pleated, so many times round. It is drawn to be looked
+        // INTO. Nothing closes it.
+        if (C.cup) { const ang = Math.atan2(hz, hx), wd = Math.pow(rho, 0.85) * (1 + C.flute * Math.cos(C.pleats * ang + C.ph) * rho), hh = Math.pow(rho, 1.7), F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
+          const lx = hx * wd * C.rad[0], ly = hh * C.rad[1], lz = hz * wd * C.rad[2];
+          return { d: 0, P: [C.c[0] + F0[0] * lx + F1[0] * ly + F2[0] * lz, C.c[1] + F0[1] * lx + F1[1] * ly + F2[1] * lz, C.c[2] + F0[2] * lx + F1[2] * ly + F2[2] * lz] }; }
+        if (C.spike) { const wd = Math.pow(rho, 1.5), hh = 1 - Math.pow(rho, 0.75), F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
+          const lx = hx * wd * C.rad[0], ly = hh * C.rad[1], lz = hz * wd * C.rad[2] + C.bend * hh * hh * C.rad[1];
+          return { d: 0, P: [C.c[0] + F0[0] * lx + F1[0] * ly + F2[0] * lz, C.c[1] + F0[1] * lx + F1[1] * ly + F2[1] * lz, C.c[2] + F0[2] * lx + F1[2] * ly + F2[2] * lz] }; }
         const th2 = rho * o.skirt, sn = Math.sin(th2), cs = Math.cos(th2);
         const e = [hx * sn * C.rad[0], cs * C.rad[1], hz * sn * C.rad[2]], el = H(e[0], e[1], e[2]), w = [e[0] / el, e[1] / el, e[2] / el];
         const core = (C.lumps.length ? o.coreM : 1) * el; let acc = Math.pow(core, 8);
         for (const L of C.lumps) { const b = w[0] * L.q[0] + w[1] * L.q[1] + w[2] * L.q[2], disc = L.r * L.r - (L.q[0] * L.q[0] + L.q[1] * L.q[1] + L.q[2] * L.q[2]) + b * b;
           if (disc > 0) { const tt = b + Math.sqrt(disc); if (tt > 0) acc += Math.pow(tt, 8); } }
         const F0 = C.fr[0], F1 = C.fr[1], F2 = C.fr[2];
-        const R = Math.pow(acc, 1 / 8) * (1 + o.wobP * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3));
+        let R = Math.pow(acc, 1 / 8) * (1 + o.wobP * Math.sin(2.3 * su + ph2) * Math.sin(1.9 * sv + ph3));
+        // BITES. A ball set just outside the surface takes out of the body whatever of it lies inside the
+        // ball: along each line from the middle the surface is drawn back to where that line first meets a
+        // bite. What is left is a hollow with a sharp rim, and where two hollows meet, a point. This is the
+        // concave shape cut INTO the convex one, so that the bulb's own outline is arcs turned inward and not
+        // one arc turned out.
+        if (C.bites) for (const Bt of C.bites) { const b = w[0] * Bt.q[0] + w[1] * Bt.q[1] + w[2] * Bt.q[2], disc = Bt.r * Bt.r - (Bt.q[0] * Bt.q[0] + Bt.q[1] * Bt.q[1] + Bt.q[2] * Bt.q[2]) + b * b;
+          if (disc > 0) { const t1 = b - Math.sqrt(disc); if (t1 < R) R = Math.max(t1, o.biteFloor * el); } }
         return { d: R - core, P: [C.c[0] + (F0[0] * w[0] + F1[0] * w[1] + F2[0] * w[2]) * R, C.c[1] + (F0[1] * w[0] + F1[1] * w[1] + F2[1] * w[2]) * R, C.c[2] + (F0[2] * w[0] + F1[2] * w[1] + F2[2] * w[2]) * R] };
       };
       for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) {
@@ -1171,7 +1314,9 @@
         const a1 = at2(iu + 1, iv), a2 = at2(iu - 1, iv), b1 = at2(iu, iv + 1), b2 = at2(iu, iv - 1);
         let nn = unit(cross3([a1[0] - a2[0], a1[1] - a2[1], a1[2] - a2[2]],
                              [b1[0] - b2[0], b1[1] - b2[1], b1[2] - b2[2]]));
-        const oref = C.body ? [P[0] - C.c[0], P[1] - C.c[1], P[2] - C.c[2]] : out;
+        let oref = C.body ? [P[0] - C.c[0], P[1] - C.c[1], P[2] - C.c[2]] : out;
+        if (C.cup) { const ax1 = C.fr[1], k6 = 1.6 * C.rad[1]; oref = [C.c[0] + ax1[0] * k6 - P[0], C.c[1] + ax1[1] * k6 - P[1], C.c[2] + ax1[2] * k6 - P[2]]; }
+        if (C.spike) { const ax1 = C.fr[1], hgt = oref[0] * ax1[0] + oref[1] * ax1[1] + oref[2] * ax1[2]; oref = [oref[0] - ax1[0] * hgt * 0.9, oref[1] - ax1[1] * hgt * 0.9, oref[2] - ax1[2] * hgt * 0.9]; }
         if (nn[0] * oref[0] + nn[1] * oref[1] + nn[2] * oref[2] < 0) nn = nn.map((q) => -q);
         let px = unit([P[0] - pOrg[0], P[1] - pOrg[1], P[2] - pOrg[2]]);
         // `lump`: and out of its own MASS more than out of the crown, where it belongs to one. One gradient
@@ -1208,9 +1353,11 @@
       // (a body's patch is laid on by a different map and may come out wound the other way; it is tested, on
       // its middle facet against the line out from its centre, and turned if so)
       let turn = false;
-      if (C.body) { const m0 = at2(NU >> 1, NV >> 1), m1 = at2((NU >> 1) + 1, (NV >> 1) + 1), m2 = at2((NU >> 1) + 1, NV >> 1);
+      if (C.body) { const iu0 = (NU >> 1) + 2, iv0 = NV >> 1, m0 = at2(iu0, iv0), m1 = at2(iu0 + 1, iv0 + 1), m2 = at2(iu0 + 1, iv0);
         const fn = cross3([m1[0] - m0[0], m1[1] - m0[1], m1[2] - m0[2]], [m2[0] - m0[0], m2[1] - m0[1], m2[2] - m0[2]]);
-        turn = fn[0] * (m0[0] - C.c[0]) + fn[1] * (m0[1] - C.c[1]) + fn[2] * (m0[2] - C.c[2]) < 0; }
+        let rf = [m0[0] - C.c[0], m0[1] - C.c[1], m0[2] - C.c[2]];
+        if (C.cup) { const ax1 = C.fr[1], k6 = 1.6 * C.rad[1]; rf = [C.c[0] + ax1[0] * k6 - m0[0], C.c[1] + ax1[1] * k6 - m0[1], C.c[2] + ax1[2] * k6 - m0[2]]; }
+        turn = fn[0] * rf[0] + fn[1] * rf[1] + fn[2] * rf[2] < 0; }
       for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) {
         const q = base + iu * NV + iv;
         if (turn) { cidx[ci++] = q; cidx[ci++] = q + NV; cidx[ci++] = q + NV + 1; cidx[ci++] = q; cidx[ci++] = q + NV + 1; cidx[ci++] = q + 1; continue; }

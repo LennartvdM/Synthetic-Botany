@@ -8055,3 +8055,94 @@ and 378. At 50 the rule was cutting into the ordinary ones (54, 55 and 68
 went), which is what left seed 4 lopsided. The threshold belongs in the empty
 stretch: 100. It now takes 0, 1, 2 and 1, and seed 4's crown has both its
 sides. `puffs-four-seeds.png` is at this setting.
+
+---
+
+## The foliage belongs to the core
+
+Direction, on the last sheet, with a rectangle drawn round the trunk and its
+limbs: the shapes of the foliage are liked, but the core of the tree is in
+the rectangle and everything that is foliage exists on secondary branches
+sprouting out above it.
+
+That is the fault of the last entry one level up. Rooting the canopy's
+branches on the tree's own limbs made it one tree in its joints and left it
+two in its shape: a trunk and limbs with nothing on them, and above them, on
+stalks, everything else. The canopy was still laid out first, as a cloud
+sized and widened and lifted as a thing of its own, and wood was then sent to
+reach it. Every rule about the canopy's size since `fill` has been a rule
+about that cloud.
+
+So the order is turned round. The wood says where the foliage is.
+
+- A limb's mass sits ON THE END OF THE LIMB, the wood running up into it from
+  underneath and stopping inside it.
+- The limb is carried on by a continuation no longer than half the limb
+  (`ext`; the "+50% but no more" asked for some entries back, which the cloud
+  never honoured), leaving along the limb's own line and levelling outward.
+  That carries only the smaller masses.
+- Predicted: a crown lower and narrower than the cloud's, sitting on the
+  limbs; the trunk and fork clear.
+
+**First: the cloud's sizes on the core's limbs.** The limbs ran up into the
+foliage as predicted, and the foliage fused into one lump. The clusters'
+sizes were sizes for a layout whose neighbours stood a canopy's width apart;
+limb ends stand a hand apart.
+
+**A mass sized by its room**: `massK` of the way to the nearest other mass.
+At 0.9, sizes of 0.2 to 0.5 against the cloud's 0.5 to 1.0, and the picture
+became a tree with a few separate masses on the ends of its limbs. Too few:
+three or four, with several of the core's largest limbs bare. Which limbs
+bore foliage was still being decided by the cloud (a dozen seats picked to be
+far apart, each one's limb favoured).
+
+**Every limb, not a sample.** Every limb with thin wood is a candidate; there
+turn out to be only 9 to 11 of them a tree. Thinned by `shed` as before,
+asked now of the limb's end: is there sky over it.
+
+`join`, limb ends within a share of the tree's height holding up one mass
+between them, was tried at 10, 16 and 25 percent:
+
+    join    masses before shed, seeds 2 and 4
+    0.10    9   9      (nothing joins)
+    0.16    5   6
+    0.25    3   2
+
+At 25 percent a mass appeared halfway down seed 4's trunk. A joined mass was
+being set at the middle of its limb ends, joining was by chains (a near b, b
+near c), and the middle of a chain of limb ends is a point in the air or, as
+here, in the trunk. Two changes: a joined mass is set on the member's end
+nearest the middle, never on the middle; and `join` is left at 0.10, where it
+only gathers strands of one horn that end a finger apart.
+
+### What came of it
+
+The measure that was built four entries ago to hold the canopy to the wood,
+and then declared meaningless because nothing could make it behave, reads on
+its own now: the foliage stands 38, 43, 42 and 25 percent beyond the wood
+across, on the four seeds. Nothing was tuned toward it. It is what +50% on
+the limbs, less a little, comes to.
+
+What surprised: how few limbs there are. I had been treating the wood as
+something with dozens of ends to choose among. Nine to eleven, and the tree
+is those.
+
+### What is wrong or unknown
+
+- The continuations are short enough (half of a short limb) that the middling
+  and small masses mostly sit against the big one's flank rather than
+  standing clear of it. The stepping-down along a limb that showed so plainly
+  on the long stalks is mostly hidden. Lengthening them is not open; the
+  limit was asked for. Smaller main masses would show it, at the cost of
+  foliage.
+- The crown is now about as wide as the roots' spread and the core is most of
+  the picture. Earlier directions asked for twice the foliage and a wide
+  dome; they were given about the cloud, and this entry's direction is later.
+  Whether the balance is now right is a question for the person looking.
+- `slender` (mass size over wood thickness, as it now is) runs 12 to 92 over
+  the four seeds with no gap in it, so there is no threshold to set and it is
+  off. The hairs it was written for were long stalks, and there are none.
+- `fill`, `lay`, `grand`, `flare`, `perk`, `share`, `forkAt`, `tipLen`,
+  `pitch`, `nIn`, `inner` now reach nothing in the default tree. They are the
+  cloud's dials. Left in with the old path (`onCore: 0`) so the two can be
+  set side by side; to be cleared out once this is settled.

@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.2, massMin: 0.2, massMax: 0.8, allLimbs: 1, join: 0.1, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -555,7 +555,7 @@
           const dy = F.e[1] - E.e[1], dh = H(F.e[0] - E.e[0], 0, F.e[2] - E.e[2]);
           if (dy > 0.4 * (F.R + E.R)) E.cover += Math.max(0, 1 - dh / (F.R + E.R)); } }
       dbg.ends = ends.map((E) => ({ e: E.e.map((v) => +v.toFixed(2)), ms: +E.ms.toFixed(2), R: +E.R.toFixed(2), cover: +E.cover.toFixed(2) }));
-      if (o.shed > 0) for (let i = ends.length - 1; i >= 0; i--) if (ends[i].cover > o.shed && ends.length > 3) ends.splice(i, 1);
+      if (o.shed > 0 && !o.onCore) for (let i = ends.length - 1; i >= 0; i--) if (ends[i].cover > o.shed && ends.length > 3) ends.splice(i, 1);
       // ONE TREE, NOT TWO. Walked back from its seat until the wood was thick enough to bear it, a bough
       // rooted on the trunk, and the canopy was carried by a second set of limbs springing from the trunk's
       // top while the tree's own stood bare beside them, ending in points. A tree is one hierarchy: a branch
@@ -681,6 +681,87 @@
       const tipOf = (pts, E, r) => { const d = endDir(pts), fl = unit([d[0], d[1] * 0.35 - 0.12, d[2]]), l = o.tipLen * E.ms;
         const T = [E.e[0] + fl[0] * l, E.e[1] + fl[1] * l, E.e[2] + fl[2] * l];
         return limb(E.e, d, T, r, Math.max(0.004, r * 0.3), 0.05, 5, 0.9, 0.84); };
+      // THE FOLIAGE BELONGS TO THE CORE.
+      //
+      // Up to here the canopy was laid out as a cloud of clusters, sized and widened and lifted as a thing
+      // of its own, and wood was then sent out to reach it. Rooting that wood on the tree's own limbs made
+      // it one tree in its joints and left it two in its shape: a trunk and limbs with nothing on them, and
+      // above them everything that is foliage, on stalks. The limbs are the tree. So:
+      //
+      //   - a limb that was given a cluster carries that cluster's mass ON ITS OWN END, the wood running up
+      //     into it from underneath and stopping inside it;
+      //   - the limb is carried on by a continuation no longer than `ext` of the limb itself, leaving along
+      //     the limb's line and levelling outward, and that carries only the smaller masses: a middling one
+      //     and, at its end, a small one;
+      //   - a second cluster seated further back on the same limb sits where it was seated, smaller.
+      //
+      // The clusters still say WHICH limbs bear foliage and HOW LARGE its masses are. They no longer say
+      // where it is. Where it is, is where the wood is.
+      if (o.onCore) {
+        const T1 = o.taper2, ax0 = [0, 0]; let nA = 0;
+        for (const st of seats) { ax0[0] += st.p[0]; ax0[1] += st.p[2]; nA++; }
+        if (nA) { ax0[0] /= nA; ax0[1] /= nA; }
+        let L2 = groups.map((g) => { const E0 = g.m.reduce((b, x) => (x.ms > b.ms ? x : b), g.m[0]), want = Math.max(...g.m.map((x) => x.rt)), R = rootOf(E0, want);
+          return { E0, R, r0: Math.max(0.005, Math.min(want, R.rho * 0.9)), cap: o.massS * 1.25 * E0.ms, tips: [R] }; });
+        const dist3 = (a, b) => H(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        // EVERY LIMB, NOT A SAMPLE OF THEM. Which limbs bore foliage had been decided by the cloud: a dozen
+        // seats picked to be far apart, each one's limb then favoured. That left several of the core's
+        // largest limbs bare for no reason the tree could give. So every limb that has thin wood at all is a
+        // candidate, and two things thin them, both of them about the wood:
+        //
+        //   `join`   limb ends that stand within this of one another (as a share of the tree's height) hold
+        //            up ONE mass between them. A horn is often several strands ending a finger apart, and
+        //            limbs that fork late end side by side; each wearing its own mass made a head of small
+        //            ones. One mass on several limbs is also what a mass on a tree is.
+        //   `shed`   as before: an end with the crown over it bears nothing.
+        if (o.allLimbs) {
+          const last = new Map(); for (const se of seats) { const c0 = last.get(se.s); if (!c0 || se.k > c0.k) last.set(se.s, se); }
+          const one = []; let hi = 0;
+          for (const [st, se] of last) { const E0 = { st, seat: se, hub: 1000 + hi++, far: 0, k: se.k, rt: 0.035 * o.bough }, R = rootOf(E0, E0.rt);
+            one.push({ E0, R, r0: Math.max(0.005, Math.min(E0.rt, R.rho * 0.9)) }); }
+          const par = one.map((_, i2) => i2), find = (i2) => (par[i2] === i2 ? i2 : (par[i2] = find(par[i2]))), jd = o.join * stat.woodH;
+          for (let a = 0; a < one.length; a++) for (let b = a + 1; b < one.length; b++) if (dist3(one[a].R.a, one[b].R.a) < jd) par[find(a)] = find(b);
+          const bag = new Map(); one.forEach((x, i2) => { const r2 = find(i2); if (!bag.has(r2)) bag.set(r2, []); bag.get(r2).push(x); });
+          L2 = [...bag.values()].map((m) => { const c = [0, 0, 0], d = [0, 0, 0]; for (const x of m) for (let q = 0; q < 3; q++) { c[q] += x.R.a[q] / m.length; d[q] += x.R.d[q] / m.length; }
+            const lead = m.reduce((b, x) => (x.r0 > b.r0 ? x : b), m[0]);
+            // ...set on the member's end that stands nearest the middle of them, never on the middle itself:
+            // the middle of several limb ends is a point in the air, and at a wide `join` it was a point on
+            // the trunk, where a mass duly appeared
+            const mid3 = m.reduce((b, x) => (dist3(x.R.a, c) < dist3(b.R.a, c) ? x : b), m[0]);
+            return { E0: lead.E0, R: { a: mid3.R.a, d: mid3.R.d, rho: lead.R.rho }, r0: lead.r0, cap: o.massMax, tips: m.map((x) => x.R), lead }; });
+          dbg.limbs = [one.length, L2.length];
+        }
+        // HOW LARGE, FROM WHERE IT IS. The clusters' sizes were sizes for the cloud, where a cluster's
+        // neighbours had been spread a canopy's width apart. The ends of the core's limbs stand a hand apart,
+        // and masses of the cloud's size set on them fused into one lump with the limbs poking into its
+        // underside. So a mass is sized by its room: `massK` of the way to the nearest other mass, and never
+        // more than `cap`.
+        const sizeAll = () => { for (const a of L2) { let dn = Infinity; for (const b of L2) if (b !== a) dn = Math.min(dn, dist3(a.R.a, b.R.a));
+          a.s0 = Math.max(o.massMin, Math.min(a.cap, o.massK * (isFinite(dn) ? dn : 1))); } };
+        sizeAll();
+        // SHED, asked of the limb's end: is there sky over it
+        for (const a of L2) { a.cover = 0;
+          for (const b of L2) { if (b === a) continue; const dy = b.R.a[1] - a.R.a[1], dh = H(b.R.a[0] - a.R.a[0], 0, b.R.a[2] - a.R.a[2]), rr2 = 0.75 * (a.s0 + b.s0);
+            if (dy > 0.4 * rr2) a.cover += Math.max(0, 1 - dh / rr2); } }
+        dbg.cover = L2.map((a) => +a.cover.toFixed(2));
+        if (o.shed > 0) { L2 = L2.filter((a) => a.cover <= o.shed || L2.length <= 3); sizeAll(); }
+        dbg.sizes = L2.map((a) => +a.s0.toFixed(2));
+        for (const a of L2) { const E0 = a.E0, R = a.R, r0 = a.r0, s0 = a.s0;
+          // a shoot too slight for the mass it would carry carries nothing
+          (dbg.slender = dbg.slender || []).push(+(s0 / r0).toFixed(0));
+          if (s0 / r0 > o.frail) { stat.frail = (stat.frail || 0) + 1; continue; }
+          // the continuation leaves the end that stands furthest out
+          const far2 = a.tips.reduce((b, x) => (H(x.a[0] - ax0[0], 0, x.a[2] - ax0[1]) > H(b.a[0] - ax0[0], 0, b.a[2] - ax0[1]) ? x : b), a.tips[0]);
+          const Ll = H(far2.a[0] - ax0[0], far2.a[1] - yLow, far2.a[2] - ax0[1]), ov = unit([R.a[0] - ax0[0], 0, R.a[2] - ax0[1]]);
+          const dir = unit([far2.d[0] * 0.5 + ov[0] * 0.6, far2.d[1] * 0.3 + 0.12, far2.d[2] * 0.5 + ov[2] * 0.6]), Lx = o.ext * Ll;
+          const T = [far2.a[0] + dir[0] * Lx, far2.a[1] + dir[1] * Lx, far2.a[2] + dir[2] * Lx];
+          const br = limb(far2.a, far2.d, T, r0, Math.max(0.004, r0 * 0.35), 0.05, 7, 1.0, 0.88), Lb = runLen(br);
+          massAt([[R.a[0] - R.d[0] * 0.05, R.a[1] - R.d[1] * 0.05, R.a[2] - R.d[2] * 0.05], [R.a[0] + R.d[0] * 0.05, R.a[1] + R.d[1] * 0.05, R.a[2] + R.d[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
+          massAt(br, 0.7 * Lb, o.nMed, s0 * T1, 2, E0, true);
+          massAt(br, Lb, o.nSmall, s0 * T1 * T1, 3, E0, o.tipSolid > 0);
+        }
+        stat.masses = L2.length;
+      } else
       for (const g of groups) {
         // A shoot too thin for its reach carries nothing. (One cluster was seated on a sprout low on the trunk
         // and laid out a whole unit away: a hair, a unit long, with a mass on the end of it.)

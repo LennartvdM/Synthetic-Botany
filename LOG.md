@@ -8556,3 +8556,32 @@ recorded two entries ago, made again, a day after writing it down and
 writing the check for it. The check is now run before a render, not after
 one fails, and it also lists any dial used but never given a default (one:
 `biteSpiral`, now given).
+
+---
+
+## Convex wants a narrow spread; concave takes a wide one
+
+Said of the last sheet: the unevenness clearly only works in concave; convex
+probably needs lower variance.
+
+That is the right cut, and a better one than the per-kind narrowing I had
+proposed. A hollow form at twice the size is still a broken edge. A smooth
+bulb at twice the size is a bigger balloon, and one of them takes over the
+tree. So the draws are split by what they size, not by which tree they are
+on:
+
+- CONVEX: how large a mass is, how many bulbs it has, how far one leads the
+  rest, and the share a branch or twig mass takes. Drawn through bounds
+  narrowed by `convexU`.
+- CONCAVE, and the branching: bites, cups, tongues, blades; how many a fan
+  has and how long. Full bounds, as before.
+
+`convexU` is 0.35 where the bulbs are smooth (bites, blades) and 1 for the
+cups, which have no convex surface at all.
+
+Seen, two seeds, full against narrow: with blades the one bulb that had been
+most of seed 2's left side is gone and the bulbs run within about a third of
+each other; with bites the same, and the tongues are as various as they were.
+
+Not looked at: whether 0.35 is the right narrowness or only a working one.
+One value was tried.

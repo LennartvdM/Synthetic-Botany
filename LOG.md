@@ -8254,3 +8254,91 @@ ratio is still short, the next thing is not more puffs but the reach, which
 means either the half-a-limb limit on the branches or the box the core's
 limbs are grown in (0.9 either side), and both of those are decisions, not
 tunings.
+
+---
+
+## Branches all the way up the trunk, each reaching for its own sky
+
+Direction, with a photograph of a small tree and the same photograph drawn
+over: the trunk in one line running up through the whole of it, and branches
+leaving that line at every height from near the bottom to the top, each with
+foliage. In words: the trunk keeps being avoided, so everything is a tuft
+above a bare fork; that is not how trees organise themselves; the lowest
+secondary branches are in play too and bear foliage. And consider light: the
+foliage is a crude and sporadic cone because the lower branches compete with
+the upper ones for it and have to fan out further than their upper peers.
+
+Two things in this log are wrong by that, and they are wrong together.
+
+**Retracted: `shed`**, adopted in "Wood through the foliage" and applied in
+every entry since. It dropped any cluster, and later any limb, that had
+crown standing over it, on the grounds that a tree does not keep what it
+shades. A tree does not keep a SHOOT that stays shaded. A branch that is
+shaded grows on until it is not. The brief this repository opens with says
+so in its own terms -- an edge that goes without when other bodies are ahead
+of it grows on its open side only -- and I applied the opposite for six
+entries and praised the result for looking tidy.
+
+**And foliage only above the fork.** Every layout has taken its candidates
+from the ends of the core's limbs, all of which stand at the top.
+
+The rule now:
+
+- candidates are every end of the core's limbs AND branches leaving the
+  trunk's own side, `sprouts` of them between `low` of the way up it and its
+  fork, turned round it by the golden angle;
+- taken from the top down, each is run outward from where it starts until
+  the place it has reached has no foliage standing over it, and there it
+  bears. A limb end already in the open bears where it is;
+- `ragged` makes the reach uneven.
+
+Predicted: foliage down the trunk; the lower a branch leaves, the further it
+reaches; an outline that narrows upward, unevenly.
+
+**First render: a mushroom.** The direction was right and three numbers ran
+away. A mass was sized by its room, the lowest branches had reached furthest
+and so had most room and came out at the cap (1.2); a larger mass cast a
+larger shade on everything under it, which then had to reach further and had
+more room still. And the trunk's branches all left at one height, because
+"the ground" was taken as the mean of where strands start, and a strand that
+forked off another starts at its fork: the mean is a height halfway up the
+tree. Leaf area nine to eleven, three times the last sheet's, in one fused
+body.
+
+Corrected: the ground is where the lowest strand leaves it; a mass is no
+larger than 0.7; the shade a branch casts counts less of its fan; fans of two
+again.
+
+**Second render, four seeds**, how far each bearing branch reached, by the
+height it starts at (seed 2):
+
+    height   1.47 1.40 1.38 1.25 1.10 1.10 1.06 1.03 0.76 0.52 0.48 0.44
+    reach    0    0    0    0    0.37 0    0.23 0.65 1.16 1.17 1.19 0.83
+
+Nought at the top, rising downward, uneven. That is the cone, and nothing
+describes a cone anywhere in the rule. On all four seeds: pads at several
+heights, the trunk showing between them, the lowest furthest out.
+
+`crownR`, the spread of the drawn foliage against the wood's height: 0.51 to
+0.60, from 0.31 to 0.44 on the last sheet. The cloud whose size was last
+approved was held at 0.59. The last entry said the crown could not get wider
+without longer wood and offered two decisions to choose between. Neither was
+needed. The width was in the lower branches all along and I had been deleting
+them.
+
+Leaf area 3.5 to 3.8, about what the last sheet had. It is not more foliage
+that changed the balance against the trunk. It is where it is.
+
+### What is wrong
+
+- The branches from the trunk's side are tubes drawn by the foliage's
+  generator. The core's limbs are grown; these are not. They leave where a
+  rule says and go straight out. Their right home is the growth of the wood
+  itself (`trees.js`), where they would bend, thicken the trunk below them
+  and be shaped by what they meet. As they stand they are a stand-in.
+- The lowest reach 1.1 to 1.2, on one slender stem each, bare until the pad.
+  Too long and too plain for what they carry; one on seed 1 is a bare rod.
+- Up to three candidates a tree still cannot get clear within `reachMax` and
+  bear nothing.
+- Still untouched: mass outlines have no leaf in them; the texture on large
+  caps; the shading.

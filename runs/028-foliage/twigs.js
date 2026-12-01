@@ -39,7 +39,7 @@
       orders: 3, kids: 2, shrink: 0.56, open: 1.5, distal: 2.0, sprout: 0.2, inner: 0.5,
       core: 1.4, cores: 1, bend: 0, ride: 0.4, long: 0.6, cant: 1.1, bow: 0.9, dish: 0.35, facets: 9, facets0: 28, ribs: 7, lobe: 0, pocket: 0.6, fine: 0, wob: 0.18, scallop: 0, bulbs: 12, bulb: 6.2, gens: 1, spawn: 10, taper: 0.7, reach: 0.6, flare: 0.7, fan: 1, grand: 1, fill: 0.59, lay: 1.3, round: 0.95, seek0: 0.2, bow0: 0.4, blush: 0.5, seek: 0.7, perk: 0.6, coreOn: 0, mid: null,
       sprigs: 0, size: 0.098, wide: 0.0082, seed: 23, R0: 0.2,
-      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.8, massMin: 0.2, massMax: 1.2, allLimbs: 1, join: 0.1, forks: 3, fan: 0.75, sec: 0.8, ter: 0.58, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
+      node: 1, turn: 0, vigour: 0.8, pitch: 1.4, splay: 0.4, fall: 0.35, lie: 0, norm: 0.7, dome: 1, sink: 0.25, ghost: 1, bough: 1.4, share: 3, forkAt: 0.55, impale: 1, nBig: 7, nMed: 5, nSmall: 5, nIn: 4, pitch: 1.6, inner: 0.7, clearT: 1.6, shed: 0.5, sit: 0.1, massW: 0.6, massB: 0.75, massH: 0.55, skirt: 2.55, spread: 1.65, puff: 1, puffs: 1.3, puffL: 1.25, puffH: 0.85, puffF: 0.45, proud: 0.55, wobP: 0.12, knobs: 4, knobR: 0.5, slender: 100, tipSolid: 1, onCore: 1, ext: 0.5, massS: 1, massK: 1.3, massMin: 0.2, massMax: 0.7, allLimbs: 1, join: 0.1, forks: 2, fan: 0.6, sec: 0.7, ter: 0.45, tiers: 1, sprouts: 5, low: 0.4, stand: 0.25, rise: 0.16, shadeK: 0.9, reachMax: 0.6, ragged: 0.3, fanMax: 0.5, frail: 100000, cropU: 0.75, rootQ: 0.3, sinkM: 1.2, seekM: 0.12, cantM: 0.3, belly: 0, lump: 0, body: 0, bodyF: 0.35, coreM: 0.82, lumpR: 0.44, embed: 0.3, fluteOn: 1, domeB: 0.15, tipLen: 1.3, taper2: 0.58, tuft: 2, hide: 0.75, crest: 0.62, brow: 0.45, light: 1.3, rim: 0.4, vary: 0.12, bunch: 0.6, prune: 0.3, wave: 0.72, tier: 0.14, shade: 0.8, curve: 1.1, span: 1.6, tuck: 0.26, sky: 0.56, skew: 1.3 }, opt);
     const r = rng(o.seed * 374761393), rv = rng(o.seed * 2654435761 + 17);
 
     // where a branchlet may sprout: along a core branch, once the wood is thin enough to carry one
@@ -701,6 +701,96 @@
         const T1 = o.taper2, ax0 = [0, 0]; let nA = 0;
         for (const st of seats) { ax0[0] += st.p[0]; ax0[1] += st.p[2]; nA++; }
         if (nA) { ax0[0] /= nA; ax0[1] /= nA; }
+        if (o.tiers) {
+          // BRANCHES ALL THE WAY UP THE TRUNK, AND EACH REACHING FOR ITS OWN SKY.
+          //
+          // Every layout so far has put foliage only on what stands above the trunk's fork, and has DROPPED
+          // any limb with crown over it ("a tree does not keep what it shades"). Both are wrong, and wrong
+          // together: the trunk came out bare to the fork with a tuft on top. A tree is organised the other
+          // way. Branches leave the trunk at many heights, the lowest included, and all of them bear. And a
+          // shaded branch is not lost; it grows on until it is out from under what stands over it. The brief
+          // has had this all along -- an edge that goes without when other bodies are ahead of it grows on
+          // its open side only -- and it is what makes a crown a crude cone: each branch has to reach past
+          // everything above it, so the lower it leaves the trunk the further out it must go.
+          //
+          //   - candidates are every end of the core's limbs, and `sprouts` branches leaving the trunk's own
+          //     side between `low` of the way up it and its fork, turned round it by the golden angle;
+          //   - taken from the top down, each is run OUTWARD from where it starts until the place it has got
+          //     to has no foliage standing over it, and there it bears. A limb's end already in the open
+          //     bears where it is. One that cannot get clear within `reachMax` bears nothing;
+          //   - `ragged` makes the reach uneven, so the cone is crude and has gaps in it.
+          const dist3 = (a, b) => H(a[0] - b[0], a[1] - b[1], a[2] - b[2]), up3 = [0, 1, 0];
+          const cellOf = (ratio) => Math.max(1, Math.min(3, 1 + Math.round(Math.log(ratio) / Math.log(T1))));
+          const turnY = (v, ang, lift2) => { const ca = Math.cos(ang), sa = Math.sin(ang); return unit([v[0] * ca - v[2] * sa, v[1] + lift2, v[0] * sa + v[2] * ca]); };
+          const thinLen = (R) => { const st = R.st, X = st.X; let k1 = R.k, L = 0; while (k1 > st.root + 1 && st.rho[k1 - 1] <= o.from * o.R0) k1--;
+            for (let k2 = k1 + 1; k2 <= R.k; k2++) L += H(X[k2 * 3] - X[k2 * 3 - 3], X[k2 * 3 + 1] - X[k2 * 3 - 2], X[k2 * 3 + 2] - X[k2 * 3 - 1]);
+            return { L, y: X[k1 * 3 + 1] }; };
+          const cand = [];
+          // the ends of the core's limbs (strands of one horn that end a finger apart count once, the stouter)
+          { const last = new Map(); for (const se of seats) { const c0 = last.get(se.s); if (!c0 || se.k > c0.k) last.set(se.s, se); }
+            const one = []; let hi = 0;
+            for (const [st, se] of last) { const E0 = { st, seat: se, hub: 1000 + hi++, far: 0, k: se.k, rt: 0.035 * o.bough }, R = rootOf(E0, E0.rt), tl = thinLen(R);
+              one.push({ kind: 0, a: R.a, d: R.d, r0: Math.max(0.005, Math.min(E0.rt, R.rho * 0.9)), E0, len: tl.L, yFork: tl.y }); }
+            one.sort((x, y) => y.r0 - x.r0); const jd = o.join * stat.woodH;
+            for (const x of one) if (!cand.some((c) => dist3(c.a, x.a) < jd)) cand.push(x); }
+          // the trunk: where it stands at a height, and how thick
+          // (the ground is where the LOWEST strand leaves it. A strand that forked off another starts at its
+          // fork, not at the ground, so the mean of where strands start is a height halfway up the tree: taken
+          // as the ground, it put every trunk branch at one height just under the fork.)
+          let yG = Infinity; for (const st of tree.strands) { if (st.loop) continue; yG = Math.min(yG, st.X[st.root * 3 + 1]); } if (!isFinite(yG)) yG = 0;
+          const fk = cand.map((c) => c.yFork).sort((x, y) => x - y), yF = fk.length ? fk[fk.length >> 1] : yG + 1;
+          const trunkAt = (h) => { let w = 0, cx = 0, cz = 0, r = 0;
+            for (const st of tree.strands) { if (st.loop) continue; for (let k = st.root; k < st.K; k++) { if (Math.abs(st.X[k * 3 + 1] - h) > 0.05 || st.rho[k] < 0.35 * o.R0) continue;
+              const m = st.rho[k] * st.rho[k]; w += m; cx += st.X[k * 3] * m; cz += st.X[k * 3 + 2] * m; r = Math.max(r, st.rho[k]); } }
+            return w ? { c: [cx / w, h, cz / w], r } : null; };
+          const az0 = rb() * 6.283;
+          for (let i2 = 0; i2 < o.sprouts; i2++) { const h = yG + (yF - yG) * (o.low + (0.97 - o.low) * (i2 + 0.5 + 0.4 * (rb() - 0.5)) / o.sprouts), tk = trunkAt(h);
+            if (!tk) continue; const az = az0 + i2 * GOLD, out = [Math.cos(az), 0, Math.sin(az)];
+            cand.push({ kind: 1, a: [tk.c[0] + out[0] * tk.r * 0.3, h, tk.c[2] + out[2] * tk.r * 0.3], d: unit([out[0], 0.3, out[2]]), out, r0: Math.max(0.02, Math.min(0.06, tk.r * 0.3)) * o.bough / 1.4,
+              E0: { hub: 2000 + i2, seat: null, far: 0 }, len: 0, tmin: tk.r + o.stand }); }
+          dbg.tiers = [cand.filter((c) => !c.kind).length, cand.filter((c) => c.kind).length, +(yF - yG).toFixed(2)];
+          cand.sort((x, y) => y.a[1] - x.a[1]);
+          const placed = [], covered = (q) => placed.some((m) => m.p[1] - q[1] > 0.3 * m.rc && H(q[0] - m.p[0], 0, q[2] - m.p[2]) < o.shadeK * m.rc);
+          for (const c of cand) {
+            const ov = c.kind ? c.out : unit([c.a[0] - ax0[0], 0, c.a[2] - ax0[1]]);
+            const dO = unit([c.d[0] * 0.3 + ov[0] * 0.8, o.rise, c.d[2] * 0.3 + ov[2] * 0.8]), at2 = (t) => [c.a[0] + dO[0] * t, c.a[1] + dO[1] * t, c.a[2] + dO[2] * t];
+            let t = c.kind ? c.tmin : 0, ok = false; const tMax = o.reachMax * stat.woodH;
+            for (; t <= tMax; t += 0.04) if (!covered(at2(t))) { ok = true; break; }
+            if (!ok) { stat.shaded = (stat.shaded || 0) + 1; continue; }
+            t = Math.min(tMax, t * (1 + o.ragged * (rb() - 0.35)) + (c.kind ? 0.1 * rb() : 0));
+            c.t = t; c.p = at2(t); c.dO = dO; c.Ll = Math.min(o.fanMax * stat.woodH, c.kind ? t : c.len);
+            let dn = Infinity; for (const m of placed) dn = Math.min(dn, dist3(m.p, c.p));
+            c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax)));
+            c.rc = 0.75 * c.s0 + 0.3 * o.ext * c.Ll; placed.push(c);
+          }
+          // sized again by the room each has now that all are placed
+          for (const c of placed) { let dn = Infinity; for (const m of placed) if (m !== c) dn = Math.min(dn, dist3(m.p, c.p));
+            c.s0 = Math.max(o.massMin, Math.min(o.massMax, o.massK * (isFinite(dn) ? dn : o.massMax))); }
+          dbg.sizes = placed.map((c) => +c.s0.toFixed(2)); dbg.reach = placed.map((c) => [c.kind, +c.a[1].toFixed(2), +c.t.toFixed(2)]);
+          const inOther = (q, me) => placed.some((b) => b !== me && dist3(q, b.p) < 0.75 * b.s0);
+          for (const c of placed) { const s0 = c.s0, E0 = c.E0;
+            // its own wood out to where it bears, if it had to reach
+            let dEnd = c.d;
+            if (c.t > 0.05) { const stem = limb(c.a, c.d, c.p, c.r0, Math.max(0.006, c.r0 * 0.7), 0.07, 7, 1.0, 0.92); dEnd = endDir(stem); }
+            const r0 = c.t > 0.05 ? c.r0 * 0.7 : c.r0, Lx = o.ext * Math.max(c.Ll, 0.3), base = unit([dEnd[0] * 0.5 + c.dO[0] * 0.6, dEnd[1] * 0.3 + 0.1, dEnd[2] * 0.5 + c.dO[2] * 0.6]);
+            const c0 = [c.p[0] + base[0] * 0.2 * Lx, c.p[1] + base[1] * 0.2 * Lx, c.p[2] + base[2] * 0.2 * Lx];
+            massAt([[c0[0] - base[0] * 0.05, c0[1] - base[1] * 0.05, c0[2] - base[2] * 0.05], [c0[0] + base[0] * 0.05, c0[1] + base[1] * 0.05, c0[2] + base[2] * 0.05]], 0.05, o.nBig, s0, 1, E0, true);
+            for (let f = 0; f < o.forks; f++) {
+              const ang = (o.forks === 1 ? 0 : (f / (o.forks - 1) - 0.5) * 2 * o.fan) + (rb() - 0.5) * 0.3;
+              const d2 = turnY(base, ang, (rb() - 0.4) * 0.22), Ls = Lx * (0.8 + 0.35 * rb());
+              const T = [c.p[0] + d2[0] * Ls, c.p[1] + d2[1] * Ls, c.p[2] + d2[2] * Ls];
+              if (inOther(T, c)) { stat.gave = (stat.gave || 0) + 1; continue; }
+              const r1 = r0 * 0.75, br = limb(c.p, dEnd, T, r1, Math.max(0.004, r1 * 0.45), 0.06, 6, 1.0, 0.9), Lb = runLen(br);
+              massAt(br, 0.94 * Lb, o.nMed, s0 * o.sec, cellOf(o.sec), E0, true);
+              const at6 = along(br, 0.55 * Lb), d3 = turnY(at6.d, (rb() < 0.5 ? -1 : 1) * (0.55 + 0.35 * rb()), 0.12), L3 = Ls * 0.5;
+              const T3 = [at6.p[0] + d3[0] * L3, at6.p[1] + d3[1] * L3, at6.p[2] + d3[2] * L3];
+              if (inOther(T3, c)) continue;
+              const tw = limb(at6.p, at6.d, T3, r1 * 0.5, 0.004, 0.05, 5, 0.95, 0.85);
+              massAt(tw, runLen(tw), o.nSmall, s0 * o.ter, cellOf(o.ter), E0, o.tipSolid > 0);
+            }
+          }
+          stat.masses = placed.length;
+        } else {
         let L2 = groups.map((g) => { const E0 = g.m.reduce((b, x) => (x.ms > b.ms ? x : b), g.m[0]), want = Math.max(...g.m.map((x) => x.rt)), R = rootOf(E0, want);
           return { E0, R, r0: Math.max(0.005, Math.min(want, R.rho * 0.9)), cap: o.massS * 1.25 * E0.ms, tips: [R] }; });
         const dist3 = (a, b) => H(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -791,6 +881,7 @@
           }
         }
         stat.masses = L2.length;
+        }
         // HOW MUCH FOLIAGE, measured on what is drawn: the spread of the puffs about their own middle, each
         // weighed by its face, against the height of the wood. (`canopyR` above is the cloud's, and the cloud
         // is no longer drawn.)

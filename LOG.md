@@ -8967,3 +8967,63 @@ The drawn branches are kept behind `secondary: 1`, as a record.
 The along-limb places were given no outward direction and the placement loop
 asked each for one: three seeds of four failed to draw. Caught by the page's
 own error, in the log, before any picture was looked at.
+
+---
+
+## Corrected: it is the trunks. A first range on the bare wood
+
+Corrected at once on the last entry: I had it backwards. The point of the
+photographs was not where foliage sits. It was that OUR TRUNKS ARE NOT GOOD
+ENOUGH, and that the secondary branches were a cheap, tacked-on answer to
+that which then got in the way of everything else.
+
+So the last entry's change stands (the drawn wood is off) and its reading
+does not. I had written that the grown tree was the real thing and the drawn
+wood the cheap one. The drawn wood was cheap; that does not make the grown
+tree good. Set against the photographs as geometry, the bare trees here are:
+a trunk a fifth as wide as the tree is tall, where those are a third; its
+surface smooth plates with ragged seams, where those are ropes winding round
+the trunk's line; limbs of nearly one girth that fine only over their last
+stretch, where those taper over their whole length and twist as they go.
+
+The work moves to the wood. First step, as the brief asks: one rule at a
+time, the range each gives, side by side. The growing already has dials for
+some of this, which the foliage bench had never let through; they are now
+read off the query (`g_twist`, `g_wind`, `foot`, `g_mixed`, and others).
+
+Predicted: `twist` (turns of the bundle about the trunk's line, 0.5) winds
+the ropes; `wind` (the same along a limb, 1.1) twists the limbs; `foot` (the
+trunk's radius at the ground, 0.2) gives girth; `mixed` gives strands of
+unequal weight and so ropes of unequal weight.
+
+Seed 4, bare, from two sides and close on the trunk:
+
+- **twist 2**: the largest change for one dial. The trunk's surface breaks
+  into bands that run diagonally round it, with dark creases between; it
+  bulges and is no longer a column. Limbs unchanged.
+- **wind 3**: little. The limbs kink slightly more near their ends. Whatever
+  winding there is inside a limb, its surface does not show it.
+- **foot 0.3**: girth, as predicted, and two things not predicted. The limbs
+  thicken with the trunk and come out as broad flat paddles; and the tree is
+  pressed against the top of the box the wood is grown in, so the limbs are
+  short. The roots thicken in proportion and that part is good.
+- **all three with mixed weights**: a heavy wound trunk carrying a few thin
+  limbs. The trunk is closest of the five to what was shown; the tree as a
+  whole is a post with a tuft of wood on it.
+
+`mixed` on its own did not draw: an error in this bench's own reporting, not
+in the wood (a figure it prints was missing). Not chased yet.
+
+What the range does not reach at any setting, and so wants a rule and not a
+dial:
+
+- limbs that taper over their whole length. The wood's stated rule is the
+  opposite (a strand keeps its girth and gets finer by dividing), and it is
+  a deliberate one;
+- ropes that stand proud of the trunk as ridges. The surface draws the
+  bundle as plates;
+- a limb's girth independent of the trunk's. At present thickening one
+  thickens the other;
+- height. The box.
+
+Nothing has been adopted. The bench's defaults are as they were.

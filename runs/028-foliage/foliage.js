@@ -22,12 +22,12 @@
   for (const k of ['twist', 'wind', 'fill', 'taut', 'stiff', 'swell', 'hug', 'kink', 'weave', 'snake', 'collar', 'flare', 'tip', 'sinew'])
     if (q && q.get('g_' + k) !== null) g[k] = +q.get('g_' + k);
   if (q && q.get('g_mixed') !== null) g.mixed = !!+q.get('g_mixed');
-  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range']) if (q && q.get(k) !== null) w[k] = +q.get(k);
+  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH']) if (q && q.get(k) !== null) w[k] = +q.get(k);
   // THIS BENCH'S WOOD: forks drawn over a range of sizes (`range`), on more and finer strands so that there
   // are sizes to draw, closer together, the small ones short and the large ones long, and the trunk's bundle
   // wound two turns about its line. `range=0&strands=18&every=0.1&fall=0.5&twig=0.22&reach=1.15&g_twist=0.5`
-  // gives back the wood every sheet before this was drawn on. Nothing outside this bench is changed.
-  for (const [k, v] of [['range', 1], ['strands', 40], ['every', 0.06], ['fall', 0.6], ['twig', 0.1], ['reach', 1.3]]) if (w[k] === undefined) w[k] = v;
+  // (with `lengths=0&dome=0` besides) gives back the wood every sheet before this was drawn on. Nothing outside this bench is changed.
+  for (const [k, v] of [['range', 1], ['strands', 40], ['every', 0.06], ['fall', 0.6], ['twig', 0.1], ['reach', 1.3], ['lengths', 1.5], ['dome', 1]]) if (w[k] === undefined) w[k] = v;
   if (g.twist === undefined) g.twist = 2;
   const S = [['foliage s' + seed, tree(Object.assign({ seed }, Trees.sprout(Object.assign({ share: 0.35, seed, ground: level }, w)), g))]];
   window.Fantastic = { fields: S.map((s) => s[1]), names: S.map((s) => s[0]), orbs: S.map((s) => s[1].orb), counts: S.map((s) => s[1].count),

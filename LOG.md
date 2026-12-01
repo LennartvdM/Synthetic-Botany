@@ -9108,3 +9108,51 @@ page.
 - The single-strand floor. Strands of unequal weight would break it up.
 - Whether the foliage's settings, all tuned on the old wood, still suit.
   The leafed sheet is the first look and nothing was changed for it.
+
+---
+
+## Lengths drawn too, inside a dome
+
+Direction: beside variance in girth, variance in length. But more
+constrained, so that a branch cannot wander far from the fictional dome.
+
+A shoot's length was read off its weight, give or take a third: heavy long,
+light short. So lengths fell into the classes the girths had been in. Two
+additions to the sprouting rule, both off by default:
+
+`lengths`. A shoot runs anywhere from 1/(1+lengths) to (1+lengths) times
+what its weight would give, drawn evenly in ratio.
+
+`dome`. An egg standing on the ground at the tree's foot, `domeR` wide and
+`domeH` high. Nothing draws it. Each shoot is given its own share of it,
+between four fifths and a little over the whole, and stops there if it has
+not stopped already; and at its corners a shoot prefers the way that keeps
+it in. (The box the wood was always grown in is still there outside it.)
+
+Measured on the lines alone before anything was drawn, four seeds. Length
+of the shoots that carry a single strand, which were the tightest class:
+
+    as adopted last entry      0.16 to 0.40
+    lengths 1                  0.16 to 0.56
+    lengths 1.5                0.16 to 0.72
+
+and the longest shoot of any weight on seed 4 went from 0.64 to 1.36.
+Furthest tip as a share of the dome: without the dome one seed of four had
+two tips at 1.16; with it, none past 0.96 on any seed. So the dome is doing
+what was asked, and more strictly than I wrote it: "a little over the
+whole" does not happen, because the old box catches those first.
+
+Seen, four seeds bare and in leaf, and two seeds before and after: long
+limbs sweep out beside spurs a quarter their length off the same stretch of
+trunk; the trees are less stump and more crown than in the last entry; the
+outlines are compact and differ, tree to tree, in which side is long.
+
+Adopted for this bench at `lengths` 1.5 with the dome on.
+
+Lengths come in steps of 0.08, the stride the lines are walked at, so the
+shortest shoot there can be is 0.16 and every length is a multiple. Among a
+few dozen shoots it does not show. It is there.
+
+Not looked at: the dome's own proportions (one setting, 1.05 by 1.95); and
+whether `company` should press on the dome's width, which it plainly
+should and does not.

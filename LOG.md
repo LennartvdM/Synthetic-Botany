@@ -9847,3 +9847,37 @@ canopy `shelves`. Pictures `kind-shelves.png`, `whorled-bare.png`.
 Before being stopped I had begun to taper the crown by making shelves near
 the leader smaller (`size.central` below 1). It did not taper it: the
 shelves near the leader are at every height, not only the top.
+
+---
+
+## Skirts: the cold tree, put in rather than grown
+
+So it is cheated, deliberately, and simply. `skirts` is a canopy that grows
+nothing: a stack of drooping skirts round the leader, each one cone of
+needles from the trunk to a ragged rim, the lowest widest and narrowing
+upward. All it reads of the tree is its height and where the leader stands
+at each height. It breaks the brief's first rule (no shape is put in), at
+the person's direction, and the code says so where it does it.
+
+About forty lines. One kind of piece. The leaf sheet is laid on each skirt
+as a cone unrolls, which for a cone is exact: stretch 1.05 to 1.13.
+
+A trunk to hang it on, `mast`: a straight leader the whole height, a few
+short limbs at the very top.
+
+First render, four fresh seeds (91 to 94): unmistakably the thing, at once.
+Too clean: evenly spaced, level, and the top tiers flat discs on a bare
+pole. On `whorled` wood the branches poke out through the skirts.
+
+Second: steeper toward the top (`steep`), uneven spacing (`uneven`), each
+skirt tilted a little (`tilt`), more scallop and wave. Thirteen skirts,
+a little narrower and deeper, is the default. Seen, four seeds: pointed,
+staggered, each tree leaning its tiers differently.
+
+Still a little too tidy for this world, and the topmost skirt is a small
+cap on the leader's tip.
+
+What it says about the others: every kind until now has been grown from the
+wood, and that is why the wood mattered so much. This one would sit on any
+straight pole. For a cold tree that is right; nothing about it should be
+particular.

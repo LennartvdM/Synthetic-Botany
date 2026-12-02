@@ -4,6 +4,7 @@
 //   seat     where masses sit: places on the thin wood, each as far from the others as can be found
 //   size     how large each is: by the room it has, by how near the trunk it is, by what stands over it
 //   fan      lesser masses standing off each, stepping down in size outward
+//   (or, for `skirts`, none of the above: a stack of skirts is put round the leader; see skirts())
 //   pieces   what a mass is made of. Always a few large BULBS; what breaks them is the `body`:
 //              cups     no bulb is drawn; each is an assembly of pleated cups opening outward
 //              bites    hollows scooped out of the bulbs, a hollow tongue on the rim of each, loose tongues
@@ -63,6 +64,10 @@
     blades: { n: 1.2, wide: 0.5, long: 1.5, flat: 0.55, bend: 0.5, facets: 12,
       side: 2, again: 1, step: 0.58, splay: 1 },        // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
     lean: { up: 0.55, out: 0.45 },   // which way what stands on a bulb leans: to the sky, out of the mass (negative up: it hangs)
+    skirts: { n: 13, low: 0.18, top: 0.97,   // how many, and from what share of the tree's height to what
+      wide: 0.38, shrink: 1.1,  // the lowest one's reach as a share of the height, and how fast they narrow upward
+      drop: 0.65, steep: 2.2,    // how far a skirt's rim falls against its reach, and how much more so toward the top
+      uneven: 0.7, tilt: 0.12, jitter: 0.2, scallop: 0.18, wave: 0.07, soft: 0.5, facets: 30 },
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
       fleck: [1, 1, 1],     // the tint of what is too fine to wear leaves
       pad: 0.3,             // light along the top of a mass, dark under its skirts
@@ -80,6 +85,7 @@
     nested: { body: 'cups', cups: { n: 3, again: 3, brood: 3, step: 0.62, deep: 1.1, wide: 0.42, up: 0.5 }, tongues: { n: 0 }, sheet: { fine: 0.7 }, tone: { fleck: [1.25, 1.1, 0.95] } },
     // SHELVES: leaves narrowed to needles on the sheet itself, laid in flat shelves along every branch from near
     // the ground, mouths up, darker; nothing of a mass's own shape is left but the shelf. (Goes with `whorled`.)
+    skirts: { body: 'skirts', sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
       shade: { lesser: 0.25, drop: 2 }, fan: { n: 1, spread: 0.4 }, mass: { wide: 0.9, tall: 0.25 }, cups: { n: 6, deep: 0.25, wide: 0.9, up: 1.2, span: 1.3, pleat: 0.25 },
       tongues: { n: 0 }, lean: { up: -0.3, out: 0.6 }, sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
@@ -337,6 +343,30 @@
         T.push([hi / lo, Math.sqrt(hi * lo) / o.sheet.tile, area]); } }
   }
 
+  // SKIRTS: A CHEAT, ON PURPOSE. Everything above grows foliage out of where the wood is. A tree for the cold
+  // is not found that way (`whorled` and `shelves` are what came of trying), so it is not grown: it is PUT.
+  // A stack of drooping skirts round the leader, each a cone of needles from the trunk to a ragged rim, the
+  // lowest widest and the rest narrowing to the top. All this reads of the tree is how tall it is and where its
+  // leader stands at each height. It breaks the rule this run started from (no shape is put in) and is meant to.
+  function skirts(tree, W, o, r) {
+    const S = tree.strands.filter((s) => !s.loop), k = o.skirts, out = [];
+    const centre = (h) => { let w = 0, x = 0, z = 0;
+      for (const s of S) for (let i = s.root; i < s.K; i++) { if (Math.abs(s.X[i * 3 + 1] - h) > 0.05) continue; const m = s.rho[i] * s.rho[i]; w += m; x += s.X[i * 3] * m; z += s.X[i * 3 + 2] * m; }
+      return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
+    const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top;
+    for (let i = 0; i < k.n; i++) {
+      const f = clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
+      const R = k.wide * W.height * Math.pow(1 - 0.92 * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
+      const c = centre(h), ph = r() * TAU, ph2 = r() * TAU, lobes = 7 + Math.floor(r() * 5), tw = r() * TAU, tilt = k.tilt * (2 * r() - 1), tdir = r() * TAU;
+      const M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
+      out.push([{ kind: 'skirt', nu: k.facets, soft: k.soft, half: R, anchor: c, lit: true, turned: true, pole: 0, rims: [0, 0, 0, 1], plain: false,
+        ref: (P) => [P[0] - c[0], R, P[2] - c[2]],
+        at: (su, sv) => { const t = (sv + 1) / 2, an = su * Math.PI + tw, rr = (0.02 + R * t) * (1 + k.scallop * Math.cos(lobes * an + ph) * t * t);
+          return [c[0] + Math.cos(an) * rr, h - drop * Math.pow(t, 1.4) + k.wave * R * Math.sin(3 * an + ph2) * t * t + tilt * rr * Math.cos(an - tdir), c[2] + Math.sin(an) * rr]; } }, M]);
+    }
+    return out;
+  }
+
   function build(tree, opt) {
     const o = settle(opt), r = rng(o.seed * 7919 + 13), W = read(tree, o);
     // EVERY SIZE IS DRAWN HERE: evenly in ratio between two bounds, as often halved as doubled. `uneven`
@@ -344,7 +374,8 @@
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
     const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), halves = []; let masses = [], seats = [];
-    if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
+    if (!o.leafless && o.body === 'skirts') for (const [pc, M] of skirts(tree, W, o, r)) { halves.push(pc.half); emit(G, pc, M, W, o, r); }
+    else if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
       for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); pc.plain = !!pc.along && pc.half < o.sheet.fine * o.sheet.leaf; emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
     const f2 = (v) => +v.toFixed(3), mid = quant(halves, 0.5);

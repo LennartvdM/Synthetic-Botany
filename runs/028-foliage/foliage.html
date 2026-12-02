@@ -93,7 +93,7 @@ function addShape(i) {
     //   noshadow: true                                     the foliage takes no shadow
     const build = (over) => {
       while (fol.children.length) fol.remove(fol.children[0]);
-      const o = Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i }, over || {}), sv = o.sun || [4, 9, 6, 0.62, 0.62], noshadow = !!o.noshadow;
+      const o = Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i + 97 * (+qs.get('seed') || 1) }, over || {}), sv = o.sun || [4, 9, 6, 0.62, 0.62], noshadow = !!o.noshadow;
       delete o.sun; delete o.noshadow;
       if (qs.get('cut') && o.cut === undefined) o.cut = qs.get('cut');
       if (qs.get('company') !== null && o.company === undefined) o.company = +qs.get('company');

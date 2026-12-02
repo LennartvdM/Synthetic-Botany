@@ -9881,3 +9881,37 @@ What it says about the others: every kind until now has been grown from the
 wood, and that is why the wood mattered so much. This one would sit on any
 straight pole. For a cold tree that is right; nothing about it should be
 particular.
+
+---
+
+## Ragged pines, on a slim mast
+
+Said of the skirts: no elaborate trunks for a tree like that, it is a
+waste; but such cartoony ones will not do either. Gritty, rugged pines are
+needed too. And, mid-way: stop generating massive trunk fountains.
+
+Kept the cheat and broke it the way weather breaks a real one. In
+`skirts` (all off by default):
+
+- `fill`, `clumps`: a tier is not a ring but a few arcs covering a share of
+  it, each with its own reach and droop;
+- `miss`: some tiers are simply gone;
+- `lee`: higher up, what is left is on one side, and less of it;
+- `inner`: a clump starts part way out, so the inner wood is bare and the
+  needles are at the ends;
+- `layers`: a clump is a few stacked layers, so it has thickness and is a
+  tuft rather than a fan;
+- `follow`: seat clumps at the ends of the tree's own branches. Tried on
+  `whorled` wood: the branches spiked far past the foliage and the trunk
+  was a fountain of roots. Kept, off.
+
+`ragged` is the cut. `mast` is slimmed (18 strands, foot 0.1): a single
+pole with a few short roots. The pines go on that and nothing else.
+
+Fixed on the way: every tree on the bench wore the IDENTICAL canopy, since
+its seed was fixed per page and not taken from the tree's. Pictures before
+this entry that show several seeds with one canopy kind have that fault.
+
+Seen, four seeds, ragged and skirts side by side: the skirts are full
+cones, the ragged ones broken, bare-trunked low, one leaning wide on a
+single long tier, each different.

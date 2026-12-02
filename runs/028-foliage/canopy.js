@@ -67,7 +67,13 @@
     skirts: { n: 13, low: 0.18, top: 0.97,   // how many, and from what share of the tree's height to what
       wide: 0.38, shrink: 1.1,  // the lowest one's reach as a share of the height, and how fast they narrow upward
       drop: 0.65, steep: 2.2,    // how far a skirt's rim falls against its reach, and how much more so toward the top
-      uneven: 0.7, tilt: 0.12, jitter: 0.2, scallop: 0.18, wave: 0.07, soft: 0.5, facets: 30 },
+      uneven: 0.7, tilt: 0.12, jitter: 0.2, scallop: 0.18, wave: 0.07, soft: 0.5, facets: 30,
+      fill: 1, clumps: 3,     // under 1, a skirt is not a ring but about `clumps` arcs covering this share of it
+      miss: 0,              // the chance a tier is simply not there
+      lee: 0,               // weather from one side: higher up, what is left is on the other side, and less of it
+      inner: 0,             // a clump starts this share of its reach out from the trunk: bare wood inward, needles at the ends
+      layers: 1,            // a clump is this many layers, each smaller and a little above the last: a tuft and not a fan
+      follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
       fleck: [1, 1, 1],     // the tint of what is too fine to wear leaves
       pad: 0.3,             // light along the top of a mass, dark under its skirts
@@ -86,6 +92,10 @@
     // SHELVES: leaves narrowed to needles on the sheet itself, laid in flat shelves along every branch from near
     // the ground, mouths up, darker; nothing of a mass's own shape is left but the shelf. (Goes with `whorled`.)
     skirts: { body: 'skirts', sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // RAGGED: the same skirts, broken by weather. Tiers are a few clumps with sky and trunk between, some tiers are
+    // gone, the bare trunk shows below, and higher up what is left is on the lee side.
+    ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
+      sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
       shade: { lesser: 0.25, drop: 2 }, fan: { n: 1, spread: 0.4 }, mass: { wide: 0.9, tall: 0.25 }, cups: { n: 6, deep: 0.25, wide: 0.9, up: 1.2, span: 1.3, pleat: 0.25 },
       tongues: { n: 0 }, lean: { up: -0.3, out: 0.6 }, sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
@@ -295,9 +305,9 @@
 
   // ONE PATCH OF SURFACE. Whatever the piece, this is the only place geometry is written.
   function emit(G, pc, M, W, o, r) {
-    const NU = pc.nu, NV = Math.max(3, Math.round(NU * 0.8)), P = [], base = G.pos.length / 3;
+    const NU = pc.nu, NV = pc.nv || Math.max(3, Math.round(NU * 0.8)), P = [], base = G.pos.length / 3;
     // (a turned piece closes on itself: the column before its first is its last but one)
-    const id = (iu, iv) => (pc.turned ? (iu < 0 ? iu + NU - 1 : iu > NU - 1 ? iu - (NU - 1) : iu) : clamp(iu, 0, NU - 1)) * NV + clamp(iv, 0, NV - 1);
+    const id = (iu, iv) => (pc.turned && pc.closed !== false ? (iu < 0 ? iu + NU - 1 : iu > NU - 1 ? iu - (NU - 1) : iu) : clamp(iu, 0, NU - 1)) * NV + clamp(iv, 0, NV - 1);
     for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) P.push(pc.at(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1));
     // how far along the surface each point is, across and up, in the world's own units
     const ua = new Float32Array(NU * NV), va = new Float32Array(NU * NV), ul = new Float32Array(NV), vl = new Float32Array(NU);
@@ -312,7 +322,7 @@
     // round it would be flat), weighed by the ring's area, and a leaf is out by how far its ring is from that.
     let fold = 1;
     if (pc.turned) { let num = 0, den = 0; for (let iv = 0; iv < NV; iv++) { let sm = 0; for (let iu = 0; iu < NU; iu++) sm += pc.pole ? vl[iu] - va[id(iu, iv)] : va[id(iu, iv)]; sm /= NU;
-        if (sm < 1e-6) continue; const w = ul[iv] * sm; num += w * Math.min(1, ul[iv] / (2 * Math.PI * sm)); den += w; } fold = den ? clamp(num / den, 0.03, 1) : 1; }
+        sm += pc.poleAt || 0; if (sm < 1e-6) continue; const w = ul[iv] * sm; num += w * Math.min(1, ul[iv] / (2 * Math.PI * sm)); den += w; } fold = den ? clamp(num / den, 0.03, 1) : 1; }
     const R = pc.rims || [1, 1, 1, 1];   // which of the patch's four edges are open rims: where su is least, most, and sv likewise
     const tw = r() * TAU, ct = Math.cos(tw), st = Math.sin(tw), ou = r(), ov = r(), shade = M.dim * (0.94 + 0.12 * r());
     const birth = dist(pc.anchor, W.foot) / W.far * 0.82 + 0.1, ax = unit(sub(P[id(NU - 1, NV >> 1)], P[id(0, NV >> 1)]));
@@ -320,7 +330,7 @@
       let n = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)])));
       if (dot(n, pc.ref(p)) < 0) n = [-n[0], -n[1], -n[2]];
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
-      const sP = pc.pole ? vl[iu] - va[k] : va[k], an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
+      const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
       G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t * o.tone.tint[0], t * o.tone.tint[1], t * o.tone.tint[2]);
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
@@ -353,16 +363,31 @@
     const centre = (h) => { let w = 0, x = 0, z = 0;
       for (const s of S) for (let i = s.root; i < s.K; i++) { if (Math.abs(s.X[i * 3 + 1] - h) > 0.05) continue; const m = s.rho[i] * s.rho[i]; w += m; x += s.X[i * 3] * m; z += s.X[i * 3 + 2] * m; }
       return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
-    const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top;
+    const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top, lee = r() * TAU;
     for (let i = 0; i < k.n; i++) {
       const f = clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
+      if (r() < k.miss) continue;
       const R = k.wide * W.height * Math.pow(1 - 0.92 * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
-      const c = centre(h), ph = r() * TAU, ph2 = r() * TAU, lobes = 7 + Math.floor(r() * 5), tw = r() * TAU, tilt = k.tilt * (2 * r() - 1), tdir = r() * TAU;
-      const M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
-      out.push([{ kind: 'skirt', nu: k.facets, soft: k.soft, half: R, anchor: c, lit: true, turned: true, pole: 0, rims: [0, 0, 0, 1], plain: false,
-        ref: (P) => [P[0] - c[0], R, P[2] - c[2]],
-        at: (su, sv) => { const t = (sv + 1) / 2, an = su * Math.PI + tw, rr = (0.02 + R * t) * (1 + k.scallop * Math.cos(lobes * an + ph) * t * t);
-          return [c[0] + Math.cos(an) * rr, h - drop * Math.pow(t, 1.4) + k.wave * R * Math.sin(3 * an + ph2) * t * t + tilt * rr * Math.cos(an - tdir), c[2] + Math.sin(an) * rr]; } }, M]);
+      const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
+      // a whole ring, or BROKEN: a few arcs, each its own reach and droop, the windward side thinning with height
+      const full = k.fill >= 1, nA = full ? 1 : Math.max(1, Math.round(k.clumps * (0.6 + 0.8 * r()))), share = full ? 1 : clamp(k.fill * (1 - 0.6 * k.lee * f) * (0.7 + 0.6 * r()), 0.08, 1);
+      // (following the wood: the thin places near this height, out from the trunk, give where clumps are and how far they reach)
+      const ends = full || !k.follow ? [] : W.thin.filter((t) => Math.abs(t.p[1] - h) < 0.5 * (y1 - y0) / Math.max(1, k.n - 1) + 0.03 && flat(t.p, c) > 0.25 * R);
+      for (let a = 0; a < nA; a++) {
+        const end = ends.length ? ends[Math.floor(r() * ends.length)] : null, width = full ? TAU : TAU * share / nA * (0.5 + r());
+        const mid0 = end ? Math.atan2(end.p[2] - c[2], end.p[0] - c[0]) : full || !(r() < k.lee * (0.3 + f)) ? r() * TAU : lee + (r() - 0.5) * 1.4;
+        const Ra = full ? R : end ? Math.max(0.6 * R, 1.08 * flat(end.p, c)) : R * (0.7 + 0.5 * r()), dA = full ? drop : drop * (0.75 + 0.6 * r());
+        const rin0 = full ? 0.02 : 0.02 + k.inner * Ra * (0.7 + 0.6 * r());
+        for (let L = 0; L < (full ? 1 : k.layers); L++) {
+          const RL = Ra * (1 - 0.16 * L), rin = Math.min(rin0 + 0.1 * Ra * L, 0.8 * RL), wL = width * (1 - 0.15 * L), mL = mid0 + (r() - 0.5) * 0.25 * width, hL = h + 0.18 * dA * L;
+          const ph = r() * TAU, ph2 = r() * TAU, lobes = 7 + Math.floor(r() * 5), tilt = k.tilt * (2 * r() - 1), tdir = r() * TAU;
+          out.push([{ kind: 'skirt', nu: full ? k.facets : Math.max(6, Math.round(k.facets * wL / TAU) + 3), nv: full ? 0 : 16, soft: k.soft, half: RL, anchor: c, lit: true,
+            turned: true, closed: full, pole: 0, poleAt: rin, rims: full ? [0, 0, 0, 1] : [1, 1, rin > 0.05 ? 1 : 0, 1], plain: false,
+            ref: (P) => [P[0] - c[0], RL, P[2] - c[2]],
+            at: (su, sv) => { const t = (sv + 1) / 2, an = mL + su * wL / 2, rr = (rin + (RL - rin) * t) * (1 + k.scallop * Math.cos(lobes * an + ph) * t * t);
+              return [c[0] + Math.cos(an) * rr, hL - dA * Math.pow(t, 1.4) + k.wave * RL * Math.sin(3 * an + ph2) * t * t + tilt * rr * Math.cos(an - tdir), c[2] + Math.sin(an) * rr]; } }, M]);
+        }
+      }
     }
     return out;
   }

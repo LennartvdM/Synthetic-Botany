@@ -10475,3 +10475,10 @@ needles' colour is as it was.
 Still not right: the stem's ridges remain faint; where a hollow opens, the
 shaded roots of the shingles behind show as dark hatching; and the lower
 hem of the lowest tier is fairly even from tree to tree.
+
+**After the pass:** the thickened tip stood out of the crown as a blunt
+stub (`taste-pass-near.png`, middle and right). The bud is now seated on
+the very tip of the stem's line, not at the crown's top height
+(`taste-pass-final.png`, four seeds and two tops). A short stub still
+shows on some. In sunlight the bark comes out lighter and pinker than the
+colour it was given.

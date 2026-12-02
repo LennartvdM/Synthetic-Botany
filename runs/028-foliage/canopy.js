@@ -431,8 +431,8 @@
     if (k.grain && k.bud) fs.push(1);
     out.tiers = k.grain ? fs.length : k.n;
     for (let i = 0; i < out.tiers; i++) {
-      const f = k.grain ? fs[i] : clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
-      const bud = !!(k.grain && k.bud && i === out.tiers - 1);
+      const f = k.grain ? fs[i] : clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), budAt = k.grain && k.bud && i === out.tiers - 1, h = budAt && tree.axis ? tree.axis[tree.axis.length - 1][1] + 0.02 : y0 + (y1 - y0) * f;   // (the bud sits on the very tip of the stem, over it)
+      const bud = !!budAt;
       if (r() < k.miss && !bud) continue;
       const R = (bud ? 0.45 : 1) * k.wide * W.height * Math.pow(1 - k.point * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
       const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };

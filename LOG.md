@@ -10036,3 +10036,29 @@ Still wrong, as structure:
 - the crown has no dark core and no lit outside. That is partly value,
   which is not being touched, but partly structure: the inner fronds are
   as open and as far out as the outer.
+
+**Another reference: a single stylised conifer**, and it argues against the
+last entry. Its character comes from FEW big pieces: about ten clear tiers
+of broad flat drooping fronds with the trunk showing between every tier,
+each frond with a sawtooth edge and a ragged tip, and a thick trunk that
+carries the tree, on a solid flared foot. A few dozen cards.
+
+`tiered`, a cut: ten tiers of about five fronds, each half as wide as long,
+edges cut into teeth (`skirts.saw`, `sawN`). 39 pieces and 6,825 vertices a
+tree, against 1,365 and 172,000 for `fronds`.
+
+The structure was right on the first render. The texture was not: worst
+tenth of each frond stretched 4.9 times, streaked in the close-up
+(`tiered-close-streaked-before.png`). The teeth make the patch's columns
+zig-zag, and the sheet followed them. My first fix (lay it by length along
+the frond's middle) left 4.5: it was the other direction, since teeth
+alternate sides and each row was centred on its own middle and not on the
+rib. Measured from the rib, it is 1.38 to 1.45 on four seeds, the same as
+any other frond. The same laying is used by `fronds` and did not change it.
+
+Trunk: `foot` 0.11 with a little `flare` in the wood. On two seeds a solid
+flared foot, as the reference; on two a stump on stilts, as before. Not
+solved; the wood decides it.
+
+Also wrong: the top two or three tiers are scraps, a few small fronds on a
+long bare leader; the reference keeps a full small tier near the top.

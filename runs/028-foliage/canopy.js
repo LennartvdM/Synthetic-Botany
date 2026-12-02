@@ -76,6 +76,7 @@
       fronds: 0, frond: 0.18, // a tier is this many separate fronds, each a long narrow strip this wide (of its length), drooping
       frondLayers: 1,       // each frond this many stacked layers, a little shorter and higher each: a frond with thickness
       reachVar: 0.25,       // how unevenly long fronds are: from 1/(1+this) to (1+this) of the tier's reach
+      saw: 0, sawN: 6,      // a frond's edges cut into this many teeth a side, this deep
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
@@ -107,6 +108,10 @@
     fronds: { body: 'skirts', skirts: { n: 46, fronds: 4.5, frond: 0.42, frondLayers: 1, sprays: 7, sprayLen: 0.42, ribShare: 0.45, reachVar: 0.6, flare: 1.6, uneven: 1, low: 0.3, top: 0.96, wide: 0.24, shrink: 0.8, drop: 0.5, steep: 0.8, miss: 0.04, lee: 0.2, inner: 0.03, jitter: 0.3 },
       sheet: { leaf: 0.06, broad: 0.07, lobes: 0, notch: 0, blunt: 0.05, cover: 3.0, comb: 0.6, rim: 0.9, tile: 0.6 },
       tone: { tint: [0.68, 0.82, 0.78] } },   // (the skirts' colour; colour is not being worked on yet)
+    // TIERED: few big broad fronds with sawtooth edges, in clear tiers with the trunk showing between them.
+    // A few dozen pieces where `fronds` has well over a thousand; the trunk carries the tree.
+    tiered: { body: 'skirts', skirts: { n: 10, fronds: 5, frond: 0.55, frondLayers: 1, saw: 0.35, sawN: 5, reachVar: 0.3, flare: 1.3, uneven: 0.35, low: 0.3, top: 0.98, wide: 0.27, shrink: 0.9, drop: 0.45, steep: 0.8, miss: 0.05, lee: 0.15, inner: 0.02, jitter: 0.25 },
+      sheet: { leaf: 0.07, broad: 0.08, lobes: 0, notch: 0, blunt: 0.05, cover: 3.0, comb: 0.6, rim: 0.7, tile: 0.7 }, tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
       sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
@@ -345,7 +350,8 @@
       let n = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)])));
       if (dot(n, pc.ref(p)) < 0) n = [-n[0], -n[1], -n[2]];
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
-      const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
+      const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
+         1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
       G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else { const tt = t * (pc.tip ? 1 + o.tone.tip * (pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1) - 0.5) : 1), C = Z0.tint; G.tin.push(tt * C[0], tt * C[1], tt * C[2]); }
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
@@ -392,9 +398,9 @@
         const frond = (base, out1, L, wF, dF, layers, shade) => { const side = [-out1[2], 0, out1[0]], twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
           const at0 = (t) => [base[0] + out1[0] * L * t + side[0] * curl * t * t, base[1] - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), base[2] + out1[2] * L * t + side[2] * curl * t * t];
           for (let Lf = 0; Lf < layers; Lf++) { const sh = 1 - 0.18 * Lf, up = 0.12 * dF * Lf;
-            out.push([{ kind: 'frond', nu: 7, nv: 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade, rims: [1, 1, 0, 1], plain: false,
+            out.push([{ kind: 'frond', nu: 7, nv: k.saw ? Math.max(18, 5 * k.sawN) : 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade, rims: [1, 1, 0, 1], plain: false,
               along: (su, sv) => (sv + 1) / 2, ref: () => UP,
-              at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * Math.min(0.97, 0.12 + 0.88 * Math.pow(t, k.flare))), 0.55) * (1 - 0.25 * t), x = su * w;
+              at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * Math.min(0.97, 0.12 + 0.88 * Math.pow(t, k.flare))), 0.55) * (1 - 0.25 * t) * (1 - k.saw * ((k.sawN * t + (su > 0 ? 0.5 : 0)) % 1) * Math.min(1, 2 * t)), x = su * w;   // (`saw`: the edge cut back in teeth, `sawN` to a side)
                 return [p0[0] + side[0] * x * Math.cos(twist), p0[1] + up - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); }
           return at0; };
         for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;

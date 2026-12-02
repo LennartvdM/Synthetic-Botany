@@ -10237,3 +10237,10 @@ them, more so with fewer tiers (`s92 sparser`, last panels). At tree
 distance the branching inside a shingle is mostly lost; it shows as
 ragged lobes with dark slits between, which is what it should come to.
 Still a flat value throughout, and still 100 cards of one size.
+
+**A little more play in the angles**, asked for as "only a tiny bit": a
+shingle's steepness now varies by a fifth either way (was three twentieths),
+it may lean a little sideways (new, about eight degrees either way), and its
+turn about its own length is half as much again. One extra draw per shingle,
+so every tree's layout below this point is re-rolled as well; the
+difference between this sheet and the last is not all the angles.

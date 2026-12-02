@@ -415,7 +415,7 @@
         // eight; and with `cross`, a second through it standing upright, so it has a body seen end-on.
         // A SHINGLE: a broad card hanging from the trunk, steeply down and out, cupped a little round it, wearing
         // one of sixteen hanging fans with its top at the trunk.
-        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = k.steepS * (0.85 + 0.3 * r()), dirv = [out1[0] * Math.cos(st), -Math.sin(st), out1[2] * Math.cos(st)], w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 16), tw = (r() - 0.5) * 0.25;
+        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = k.steepS * (0.8 + 0.4 * r()), yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 16), tw = (r() - 0.5) * 0.4;   // (a little play in how steep, which way, and how turned)
           out.push([{ kind: 'card', card: cell, grid: 4, nu: 7, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,
             at: (su, sv) => { const t = (sv + 1) / 2, x = su * w * (0.35 + 0.65 * t), bow = k.cup * L * (su * su) * t, sag = 0.08 * L * Math.sin(Math.PI * t);
               return [base[0] + dirv[0] * L * t + side[0] * x * Math.cos(tw) - out1[0] * bow, base[1] + dirv[1] * L * t + x * Math.sin(tw) - sag, base[2] + dirv[2] * L * t + side[2] * x * Math.cos(tw) - out1[2] * bow]; } }, M]); };

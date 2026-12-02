@@ -10350,3 +10350,34 @@ in about eleven tiers, the median shingle 0.43 half-width against 0.31
 separate ragged tiers, with gaps showing the trunk near the top. The
 `cover` number is a model's count, not measured overlap: read the
 pictures, not it.
+
+## Pines: shingles lie unevenly (`clump`)
+
+Asked: "Foliage is too homogenously distributed."
+
+New skirts setting `clump` (with `grain`; nought is the even spread of
+the last entry). Predicted: swellings and hollows on the cone, uneven
+gaps between tiers, shingles gathered round each ring.
+
+First version (`clump-first.png`): eight broad blobs over height and
+the way round, half raising the vigour there and half lowering it (fewer,
+shorter shingles in a hollow); the steps between tiers drawn uneven; each
+tier's shingles pulled toward two or three places on its ring. At strong
+settings the outline went lopsided, but the cone still read as evenly
+peppered. Why: a gap in one ring is filled from the front by the shingles
+of the far side and the sides. Gaps in a ring don't show; gaps through
+the whole tree do.
+
+Second version (`clump-range.png`, 1.2 and 1.8 on four seeds): each
+tier now also draws its own strength (from about a third to twice; more
+and longer shingles, or fewer and shorter), and hollows empty harder.
+Trees now differ from each other and within themselves: a heavy low skirt
+under a thin upper crown, a bare stretch of trunk between tiers, one side
+hollowed to the trunk. What broke: a strong low tier escaped the ground
+cap (the length was scaled after it) and sat on the ground as a solid
+cone; the cap is now applied last.
+
+Default `shingled`: clump 1.3 (`clump-seeds.png`, six seeds against the
+even version). Still in places a continuous surface of shingles (s92,
+s5), and the flat value throughout makes any mass read as one. The
+blobs are put in, like the rest of the skirts.

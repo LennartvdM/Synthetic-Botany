@@ -10000,3 +10000,39 @@ scattered fan-ended fronds.
 Not right: the foot. With roots that short the trunk ends in a blocky stump
 with a few thin spikes; the references' trunks just flare a little into the
 ground. That is the wood's way of making a foot, and has not been touched.
+
+**Told to be harder on myself.** Fair: the last entry called the cones
+"much closer" to the references when only the outline was. Against them,
+plainly:
+
+- each frond was a flat paddle. Theirs are a rib carrying many smaller
+  drooping sprays, which is where the feathered edge and the depth come
+  from. Edge-on ours read as planks;
+- the leaflets were fat flat dabs. Theirs are fine needle strokes;
+- few big fronds and an empty middle, where theirs are many, dense at the
+  trunk and thinning outward;
+- the trunk wrong at both ends: a pale blocky stump on stilts below, a fat
+  pole through the crown above;
+- the bare lower trunk hidden by the lowest fronds drooping to the ground.
+
+Done: a frond is now a rib (`skirts.sprays` side sprays, each its own
+smaller drooping frond, `sprayLen`, the rib narrower by `ribShare`); finer
+needles on the sheet; foliage starts higher and droops less.
+
+First render (`fronds-sprays-sparse-fat-trunk.png`): edges feathered, which
+is the one thing that came right. Otherwise worse: the crown went thin and
+see-through, and the trunk, made broader in the last entry, was a seventh of
+the tree's height across at the foot (theirs about a twentieth) and became
+the subject. Second: trunk half as wide, nearly twice the fronds. Adopted.
+
+Still wrong, as structure:
+
+- the four trees are one shape at four sizes. Same proportions, same
+  density, same droop. The references vary in width and fullness tree to
+  tree; ours vary only in where single fronds stick out;
+- the leader shows as a pale pole through the upper crown;
+- 1,340 pieces and 169,000 vertices a tree. A painted tree of that kind is
+  a few hundred cards. This is the expensive way to get the look.
+- the crown has no dark core and no lit outside. That is partly value,
+  which is not being touched, but partly structure: the inner fronds are
+  as open and as far out as the outer.

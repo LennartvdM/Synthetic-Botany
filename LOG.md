@@ -10244,3 +10244,54 @@ it may lean a little sideways (new, about eight degrees either way), and its
 turn about its own length is half as much again. One extra draw per shingle,
 so every tree's layout below this point is re-rolled as well; the
 difference between this sheet and the last is not all the angles.
+
+## Pines: fuller top, and a mast that sways (tube cheat)
+
+Asked: more at the top, and the trunk more gnarly and twisty, "even
+corkscrewing, but in a mild manner".
+
+**Top.** The tiers now run to 0.99 of the height, and their width falls
+off more slowly toward the top (`point` 0.78: at the top a tier is a
+fifth of the bottom's width, not a twentieth). Every tier carries the same
+number of fronds (`thin` 0). The crown is now foliage to the tip, not a
+bare leader with a little cap.
+
+**Trunk, first try: wind the leader.** New sprout setting `helix`: the
+leader is pushed sideways, the push turning round it `helixF` times per
+unit of height. Predicted a gentle corkscrew. The line did corkscrew, but
+the stem grown on it frayed into ribbons with holes, and the top broke into
+loose bits, at every twist tried (2.5, 1.7, 1.3) and with fewer, fatter
+strands (6–7) as well (`mast-frayed-before.png`). Why: at a foot of 0.065
+each of 18 strands is about 0.013 across, one cell of the mesh (0.011), and
+winding them pulls them apart below what the mesh can hold.
+
+**Trunk, second try: the cheat.** For `habit=mast` the grown bundle is now
+read for its line only (the middle of the trunk's strands, height by height,
+following the leader and not the limbs, carried down to the ground) and the
+stem is drawn as one tapering tube round it: three ridges turning 1.5 times
+up the height, standing proud toward the foot as buttresses; a little
+swelling and thinning along the length; a few small knots; a flared foot;
+a sharp tip. Limbs are dropped; the skirts hide where they would be. Put in
+by hand, so a cheat, like the skirts, and used only by the pines (`tube` 0
+elsewhere). The skirts still follow the grown strands, which share the
+tube's line.
+
+What came out (`mast-tube.png`, `mast-tube-near.png`): one unbroken stem
+on every seed, an S-sway of about a trunk's width either way, toes at the
+foot. Stronger setting (`helix=3&t_spin=2.2`, `mast-tube-stronger.png`)
+leans the whole tree and on one seed swings the trunk out of the skirts.
+
+What broke on the way: the tube was empty at first (a smooth-union of the
+knots had its two terms swapped, so the farthest knot won everywhere); then
+the foot was a flat-topped puck, because the line started above the ground
+and the flared end capped off as a ball; then the tip was a blunt stub.
+All three fixed.
+
+Not good enough yet: the ridges barely read. At this thickness they are
+one or two mesh cells deep, and show as faint banding, not as wood
+twisting. So the stem reads as smooth and swaying rather than gnarly. The
+knots at first read as round cysts; now smaller and kept off the foot. The
+trunk colour is the old pale clay, unchanged.
+
+`trees.js`: the helix's phase is drawn only when `helix` is set, so no
+other tree's random stream moves.

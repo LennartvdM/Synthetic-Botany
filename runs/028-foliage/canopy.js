@@ -73,13 +73,17 @@
       lee: 0,               // weather from one side: higher up, what is left is on the other side, and less of it
       inner: 0,             // a clump starts this share of its reach out from the trunk: bare wood inward, needles at the ends
       layers: 1,            // a clump is this many layers, each smaller and a little above the last: a tuft and not a fan
+      fronds: 0, frond: 0.18, // a tier is this many separate fronds, each a long narrow strip this wide (of its length), drooping
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
+      alt: [1, 1, 1], vary: 0,   // ...and each tree is moved toward `alt` by up to `vary`, at random, so no two are one colour
+      tip: 0,               // a frond is lighter toward its tip by this much
       fleck: [1, 1, 1],     // the tint of what is too fine to wear leaves
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
+      comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       fine: 0 }             // a piece narrower than this many leaf-lengths wears no leaves: it is toned as one thing, root to tip
   };
   // A CUT is a kind of tree: what it changes from the above. Three differ in what breaks the bulbs; one is cups
@@ -94,6 +98,11 @@
     skirts: { body: 'skirts', sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // RAGGED: the same skirts, broken by weather. Tiers are a few clumps with sky and trunk between, some tiers are
     // gone, the bare trunk shows below, and higher up what is left is on the lee side.
+    // FRONDS: tiers of separate drooping fronds with a combed sheet laid along each.
+    // The skirt cheat again, made of separate parts.
+    fronds: { body: 'skirts', skirts: { n: 19, fronds: 10, frond: 0.27, low: 0.3, top: 1.0, wide: 0.37, shrink: 0.95, drop: 0.55, steep: 1.2, miss: 0.08, lee: 0.25, inner: 0.1, jitter: 0.3 },
+      sheet: { leaf: 0.055, broad: 0.1, lobes: 0, notch: 0, blunt: 0.3, cover: 2.6, comb: 0.75, rim: 1.2 },
+      tone: { tint: [0.68, 0.82, 0.78] } },   // (the skirts' colour; colour is not being worked on yet)
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
       sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
@@ -324,7 +333,9 @@
     if (pc.turned) { let num = 0, den = 0; for (let iv = 0; iv < NV; iv++) { let sm = 0; for (let iu = 0; iu < NU; iu++) sm += pc.pole ? vl[iu] - va[id(iu, iv)] : va[id(iu, iv)]; sm /= NU;
         sm += pc.poleAt || 0; if (sm < 1e-6) continue; const w = ul[iv] * sm; num += w * Math.min(1, ul[iv] / (2 * Math.PI * sm)); den += w; } fold = den ? clamp(num / den, 0.03, 1) : 1; }
     const R = pc.rims || [1, 1, 1, 1];   // which of the patch's four edges are open rims: where su is least, most, and sv likewise
-    const tw = r() * TAU, ct = Math.cos(tw), st = Math.sin(tw), ou = r(), ov = r(), shade = M.dim * (0.94 + 0.12 * r());
+    // (an `align`ed piece lays the sheet square to itself, across and along, its middle on the sheet's middle,
+    // so a combed sheet runs along it with its rib down the piece's middle)
+    const tw = pc.align ? 0 : r() * TAU, ct = Math.cos(tw), st = Math.sin(tw), ou = pc.align ? 0.5 : r(), ov = r(), shade = M.dim * (0.94 + 0.12 * r()) * (pc.shade || 1);
     const birth = dist(pc.anchor, W.foot) / W.far * 0.82 + 0.1, ax = unit(sub(P[id(NU - 1, NV >> 1)], P[id(0, NV >> 1)]));
     for (let iu = 0; iu < NU; iu++) for (let iv = 0; iv < NV; iv++) { const k = id(iu, iv), p = P[k];
       let n = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)])));
@@ -332,7 +343,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
-      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t * o.tone.tint[0], t * o.tone.tint[1], t * o.tone.tint[2]);
+      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else { const tt = t * (pc.tip ? 1 + o.tone.tip * (pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1) - 0.5) : 1), C = Z0.tint; G.tin.push(tt * C[0], tt * C[1], tt * C[2]); }
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
     // wound to agree with the normals, tested on the middle facet
     const mu = NU >> 1, mv = NV >> 1, g = cross(sub(P[id(mu + 1, mv + 1)], P[id(mu, mv)]), sub(P[id(mu + 1, mv)], P[id(mu, mv)]));
@@ -358,6 +369,7 @@
   // A stack of drooping skirts round the leader, each a cone of needles from the trunk to a ragged rim, the
   // lowest widest and the rest narrowing to the top. All this reads of the tree is how tall it is and where its
   // leader stands at each height. It breaks the rule this run started from (no shape is put in) and is meant to.
+  const Z0 = { tint: [1, 1, 1] };   // what is chosen once for a whole tree
   function skirts(tree, W, o, r) {
     const S = tree.strands.filter((s) => !s.loop), k = o.skirts, out = [];
     const centre = (h) => { let w = 0, x = 0, z = 0;
@@ -369,6 +381,17 @@
       if (r() < k.miss) continue;
       const R = k.wide * W.height * Math.pow(1 - 0.92 * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
       const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
+      // FRONDS: the tier as separate drooping fronds round the trunk, each its own strip, with sky between.
+      if (k.fronds > 0) { const nF = Math.max(4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - 0.2 * f))), ph0 = r() * TAU;
+        for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;
+          const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
+          const L = R * (0.75 + 0.5 * r()) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), wF = k.frond * L * (0.8 + 0.4 * r()), twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
+          const at0 = (t) => [c[0] + out1[0] * (rin + L * t) + side[0] * curl * t * t, h - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), c[2] + out1[2] * (rin + L * t) + side[2] * curl * t * t];
+          out.push([{ kind: 'frond', nu: 7, nv: 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade: 0.9 + 0.2 * r(), rims: [1, 1, 0, 1], plain: false,
+            along: (su, sv) => (sv + 1) / 2, ref: () => UP,
+            at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t), w = wF * Math.pow(Math.sin(Math.PI * (0.12 + 0.88 * t)), 0.55) * (1 - 0.25 * t), x = su * w;
+              return [p0[0] + side[0] * x * Math.cos(twist), p0[1] - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); }
+        continue; }
       // a whole ring, or BROKEN: a few arcs, each its own reach and droop, the windward side thinning with height
       const full = k.fill >= 1, nA = full ? 1 : Math.max(1, Math.round(k.clumps * (0.6 + 0.8 * r()))), share = full ? 1 : clamp(k.fill * (1 - 0.6 * k.lee * f) * (0.7 + 0.6 * r()), 0.08, 1);
       // (following the wood: the thin places near this height, out from the trunk, give where clumps are and how far they reach)
@@ -394,6 +417,7 @@
 
   function build(tree, opt) {
     const o = settle(opt), r = rng(o.seed * 7919 + 13), W = read(tree, o);
+    { const m = o.tone.vary * r(); Z0.tint = o.tone.tint.map((v, i) => v + (o.tone.alt[i] - v) * m); }
     // EVERY SIZE IS DRAWN HERE: evenly in ratio between two bounds, as often halved as doubled. `uneven`
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };

@@ -28,7 +28,9 @@
     x.fillStyle = 'rgb(118,140,146)'; x.fillRect(0, 0, N, N);   // what shows between texels at a leaf's edge
     const ll0 = S.leaf / S.tile * N, count = Math.round(S.cover * N * N / (1.04 * ll0 * ll0 * S.broad));
     for (let i = 0; i < count; i++) {
-      const px = rnd() * N, py = rnd() * N, an = rnd() * Math.PI * 2, ll = ll0 * (0.8 + 0.4 * rnd()), lw = ll * S.broad * (0.82 + 0.36 * rnd());
+      // `comb`: leaves set along one axis of the sheet, each half of it pointing its own way off the middle, like
+      // the two ranks off a frond's rib; the angle off the axis is `comb`. (0: any way at all.)
+      const px = rnd() * N, py = rnd() * N, side = px < N / 2 ? -1 : 1, an = S.comb ? -Math.PI / 2 + side * (Math.PI / 2 - S.comb) + 0.25 * (rnd() - 0.5) : rnd() * Math.PI * 2, ll = ll0 * (0.8 + 0.4 * rnd()), lw = ll * S.broad * (0.82 + 0.36 * rnd());
       const t = Math.round(104 + 50 * i / count + 36 * rnd()), rk = Math.round(255 * (0.46 + 0.54 * rnd()));   // those drawn first lie under, and are darker
       x.fillStyle = 'rgb(' + (t - 22) + ',' + t + ',' + (t + 6) + ')'; k.fillStyle = 'rgb(' + rk + ',' + rk + ',' + rk + ')';
       for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) {   // drawn across the sheet's edges, so it tiles

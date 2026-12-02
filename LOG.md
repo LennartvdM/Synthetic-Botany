@@ -9915,3 +9915,46 @@ this entry that show several seeds with one canopy kind have that fault.
 Seen, four seeds, ragged and skirts side by side: the skirts are full
 cones, the ragged ones broken, bare-trunked low, one leaning wide on a
 single long tier, each different.
+
+---
+
+## Fronds: the cheat made of separate parts
+
+Shown: screenshots of painted conifer forests from games of 2004, 2008 and
+2022, as a bar to beat at least the oldest. Then: never mind colour yet,
+structure only, colours the same.
+
+Read as geometry, what those have and ours lacked:
+
+- every tier is many separate drooping fronds, each a long narrow strip,
+  so the outline is serrated at every scale and there is sky between;
+- the leaf texture has a DIRECTION: needles run along the frond in two
+  ranks off its middle. Ours was random needle noise, which reads as fur;
+- (light along each frond, colour per tree, and a warm straight trunk:
+  noted, left for when colour is worked on.)
+
+Done, in the skirt cheat:
+
+- `skirts.fronds`, `skirts.frond`: a tier is that many fronds, each a strip
+  that many times as wide as long, drooping, curling a little sideways,
+  twisted, edges hanging lower than the middle, widest a third of the way
+  out;
+- `sheet.comb`: leaves set along one axis of the sheet, each half pointing
+  its own way off the middle;
+- `align` on a piece: the sheet is laid square to it with its middle on the
+  piece's middle, so the comb's rib runs down the frond.
+
+Also put in and not used yet: `tone.alt`, `tone.vary`, `tone.tip` (each
+tree moved toward another colour; lighter tips) and `bark=` in the bench's
+query. All off.
+
+`fronds` is the cut. Four seeds on the slim mast. First setting: the
+structure is right at once (combed fronds, ragged at every scale, sky
+through), but wispy at tree distance with the leader bare above. Second,
+adopted: nineteen tiers of about ten fronds, each a quarter as wide as
+long, and the top tiers not thinned away. Stretch of the sheet on a frond
+1.15, worst tenth 1.36.
+
+Still short of the bar, as structure: the fronds are all one length within
+a tier, so each tier is a clean umbrella; the trunk shows only at the foot;
+there is no tree here old enough to have lost a limb.

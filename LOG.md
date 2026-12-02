@@ -10295,3 +10295,20 @@ trunk colour is the old pale clay, unchanged.
 
 `trees.js`: the helix's phase is drawn only when `helix` is set, so no
 other tree's random stream moves.
+
+## Pines: thinner trunk, more foliage
+
+Asked: "too much girth and not enough foliage."
+
+Trunk foot 0.11 → 0.07, its flare at the ground halved (0.8 → 0.5).
+Foliage: each shingle is one card, so more foliage is more cards. Tiers
+17 → 27, shingles per tier 7 → 13, tier width 0.30 → 0.35 of the height:
+about three times the cards. A middle setting (22 tiers, 10 per tier) was
+rendered beside it (`mast-more-foliage.png`: bare, before, middle, full,
+then the full setting on three more seeds).
+
+What came out: a full cone with ragged, drooping edges; trunk visible only
+below the lowest tier. The sway of the trunk now shows mostly as a lean
+of the whole cone, the stem itself hidden. Edges still break up; the body
+risks reading as one dense mass, with gaps between tiers now few. Flat
+value throughout, as before.

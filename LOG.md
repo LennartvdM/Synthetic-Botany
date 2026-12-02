@@ -10381,3 +10381,27 @@ Default `shingled`: clump 1.3 (`clump-seeds.png`, six seeds against the
 even version). Still in places a continuous surface of shingles (s92,
 s5), and the flat value throughout makes any mass read as one. The
 blobs are put in, like the rest of the skirts.
+
+## Pines: no giant shingles (`longest`)
+
+Asked: "The very large flutes look terrible."
+
+Measured first: with grain 0.6 and clump 1.3, shingle half-widths ran
+middle 0.28–0.37, ninetieth part ~0.48, largest 0.58–0.67 (before
+`grain`: 0.20 / 0.31 / 0.41). Each shingle's painting grows with it, so
+the largest wore leaflets twice the size of the rest: the same-leaves
+rule broken by size alone.
+
+New skirts setting `longest` (0.42 of the tree's height): a ceiling on a
+shingle's length, applied before the counts, so a tier whose shingles
+would have been longer gets more of the capped size instead. Tier
+strength and swellings now stretch a shingle far less (tier strength to
+the 0.2 power, was 0.4; swellings 0.15, was 0.35); they work by count.
+
+Now (`longest-seeds.png`, `longest-s92.png`): largest 0.39–0.43,
+ninetieth 0.35–0.41, middle 0.27–0.33, the middle about as before. The
+big drooping sheets at the lowest tiers are gone; tiers read as separate
+masses with the same leaflets throughout.
+
+Still there: where a card is seen nearly edge-on it smears into long thin
+streaks, most visible at the tier edges and along the leader at the top.

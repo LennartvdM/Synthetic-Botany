@@ -85,6 +85,8 @@
                             // cone (more shingles, and longer, in a swelling; few or none in a hollow), the gaps between
                             // tiers drawn uneven, and each tier's shingles drawn together toward two or three places on its
                             // ring. Nought: spread evenly, as before.
+      longest: 0.42,        // with `grain`: no shingle longer than this share of the tree's height. Its painting grows with it,
+                            // so a big one wears big leaves, and that is what looks wrong, not the count.
       grain: 0, cover: 2,   // with shingles: `grain` is how long a shingle is, a share of the tree's height at the foot of the
                             // crown (a little less toward the top), and `cover` how many shingles deep the cone lies. The
                             // counts follow: tiers spaced by how far a shingle hangs, as many to a tier as fill its ring
@@ -413,7 +415,7 @@
       return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
     const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top, lee = r() * TAU;
     // (with `grain`: the tiers are walked up from the lowest, each a shingle's hang over `cover` above the last)
-    const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.55 * f), 0.8 * (y0 + (y1 - y0) * f - W.foot[1]));   // (never hanging to the ground)
+    const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.55 * f), k.longest * W.height, 0.8 * (y0 + (y1 - y0) * f - W.foot[1]));   // (never hanging to the ground)
     const hangOf = (f) => { const L = lenAt(f), R = reachAt(f); return L * Math.sin(Math.max(k.steepS, Math.acos(clamp(R / L, 0, 1)))); };
     const fs = []; if (k.grain) for (let f = 0; f <= 1 && fs.length < 200; f += Math.max(0.01, hangOf(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.7 * k.clump * (2 * r() - 1)) : 1)) fs.push(f);
     // (the swellings and hollows: broad blobs over height and the way round, each raising or lowering the vigour there)
@@ -459,7 +461,7 @@
           if (spots) { let near = 9; for (const sp of spots) { const da = Math.atan2(Math.sin(sp - az), Math.cos(sp - az)); if (Math.abs(da) < Math.abs(near)) near = da; } az += Math.min(0.8, 0.5 * k.clump) * near; }
           const vv = spots ? vig(f, az) : 0; if (spots && vv < 0 && r() < Math.min(0.98, -vv * k.clump * 2)) continue;
           const out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
-          const L = Math.min(k.grain ? 0.85 * (h - W.foot[1]) : 9, (k.grain ? Lg : R) * (spots ? Math.pow(tv, 0.4) * Math.exp(0.35 * k.clump * vv) : 1) * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1))), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), sh0 = 0.9 + 0.2 * r();
+          const L = Math.min(k.grain ? Math.min(0.85 * (h - W.foot[1]), k.longest * W.height) : 9, (k.grain ? Lg : R) * (spots ? Math.pow(tv, 0.2) * Math.exp(0.15 * k.clump * vv) : 1) * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1))), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), sh0 = 0.9 + 0.2 * r();
           // SPRAYS: a frond is a rib carrying smaller drooping sprays off both sides, which is what gives it a
           // feathered edge and depth; without them it is a paddle. The rib itself is then narrower.
           const nS = k.sprays > 0 ? Math.round(k.sprays * (0.7 + 0.6 * r())) : 0, wMain = k.frond * L * (0.8 + 0.4 * r()) * (nS ? k.ribShare : 1);

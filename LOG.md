@@ -10192,3 +10192,21 @@ more than as foliage. That wants light and dark at the scale of the whole
 tree (outer tips of a tier against its shadowed underside), not at the
 scale of a leaflet. On two seeds the lowest shingles still reach the
 ground; on one the bare leader still pokes above the top tier.
+
+**Corrected: burnt, not frosted.** Said: it is not frosted borders but
+BURNT borders; probably taken from the reference with scorched edges, which
+is realistic but too early to account for. Not taken from it: an artefact
+of mine, and the last entry misread it as frost and half fixed it.
+
+Measured on one painted shingle, zoomed: every leaflet had a dark rim. Two
+causes. The under-layer was drawn larger than the leaflets (and, until the
+last entry, offset beneath), so it showed round each one. And the texture's
+background under the cut-out was dark slate: mean colour at the cut-out
+edge 60, 77, 82, which filtering blends into every edge seen from any
+distance. Now the under-layer is drawn smaller than its leaflet and near its
+value, filling gaps only, and the background is the leaflets' own middle
+tone: edge mean 83, 103, 109. The same background fix in the spray texture.
+
+What is left dark at a shingle's edge is single leaflets drawn dark at
+random, which do not join into a rim; and the shaded undersides of tiers,
+which are shading and not texture.

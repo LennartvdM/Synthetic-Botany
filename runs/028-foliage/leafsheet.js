@@ -110,7 +110,7 @@
     const W = 512, Hc = 1024, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = 4 * W; c.height = a.height = 2 * Hc;
     const x = c.getContext('2d'), k = a.getContext('2d');
     let seed = 777; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-    x.fillStyle = 'rgb(70,86,90)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
+    x.fillStyle = 'rgb(90,108,114)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
     const needle = (px, py, ang, len, wid, lo, hi, dx, dy, bend) => { for (const [cx, alpha] of [[x, false], [k, true]]) {
       cx.save(); cx.translate(px + dx, py + dy); cx.rotate(ang);
       if (alpha) cx.fillStyle = '#fff'; else { const g = cx.createLinearGradient(0, 0, len, 0); g.addColorStop(0, 'rgb(' + (lo - 20) + ',' + lo + ',' + (lo + 6) + ')'); g.addColorStop(1, 'rgb(' + (hi - 20) + ',' + hi + ',' + (hi + 6) + ')'); cx.fillStyle = g; }
@@ -154,7 +154,9 @@
     const C = 512, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = c.height = a.height = 4 * C;
     const x = c.getContext('2d'), k = a.getContext('2d');
     let seed = 991; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-    x.fillStyle = 'rgb(60,74,78)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
+    // the background under the cut-out is the leaflets' own middle tone: it is what filtering blends into every edge,
+    // and dark here put a burnt rim on every leaflet seen from any distance
+    x.fillStyle = 'rgb(84,104,110)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
     // one finger: from (0,0) straight down `len`, `w0` wide at its root, cut into teeth along both edges
     const finger = (cx, ang, len, w0, lo, hi, teeth, dx, dy) => { const n = 4 * teeth, pts = [];
       for (let i = 0; i <= n; i++) { const t = i / n, tooth = (i % 4 === 1 ? 1 : i % 4 === 3 ? 0.35 : 0.65); pts.push([-w0 * (1 - t) * (0.55 + 0.45 * tooth), len * t + (i % 4 === 1 ? 0.02 * len : 0)]); }
@@ -181,10 +183,10 @@
           for (const sd of [-1, 1]) { const ang = f.ang + sd * (0.55 + 0.45 * rnd());
             // (no light rim and no dark outline: both read as snow on the edges. The under-layer sits right beneath and
             // only a little darker; the leaflets vary in value among themselves, not from root to tip.)
-            if (pass === 0) leafAt(px, py + 2, ang, ll * 1.08, lw * 1.15, 62 + Math.floor(14 * rnd()));
+            if (pass === 0) leafAt(px, py, ang, ll * 0.8, lw * 0.8, 74 + Math.floor(14 * rnd()));   // (inside the leaflets, never past them)
             else if (rnd() < 0.92) leafAt(px, py, ang, ll, lw, Math.floor(80 + 12 * t + 14 * (1 - f.d) + 34 * rnd())); } }
         const ex = top[0] + dx * f.len, ey = top[1] + dy * f.len, tl = (S.leaflet || 62) * (0.8 + 0.4 * rnd());
-        if (pass === 0) leafAt(ex, ey + 2, f.ang, tl * 1.08, tl * 0.5, 66); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(88 + 34 * rnd()));
+        if (pass === 0) leafAt(ex, ey, f.ang, tl * 0.8, tl * 0.36, 78); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(88 + 34 * rnd()));
       }
     }
     const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;

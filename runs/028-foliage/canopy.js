@@ -75,6 +75,8 @@
       layers: 1,            // a clump is this many layers, each smaller and a little above the last: a tuft and not a fan
       fronds: 0, frond: 0.18, // a tier is this many separate fronds, each a long narrow strip this wide (of its length), drooping
       frondLayers: 1,       // each frond this many stacked layers, a little shorter and higher each: a frond with thickness
+      reachVar: 0.25,       // how unevenly long fronds are: from 1/(1+this) to (1+this) of the tier's reach
+      flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
       alt: [1, 1, 1], vary: 0,   // ...and each tree is moved toward `alt` by up to `vary`, at random, so no two are one colour
@@ -101,7 +103,7 @@
     // gone, the bare trunk shows below, and higher up what is left is on the lee side.
     // FRONDS: tiers of separate drooping fronds with a combed sheet laid along each.
     // The skirt cheat again, made of separate parts.
-    fronds: { body: 'skirts', skirts: { n: 11, fronds: 7, frond: 0.45, frondLayers: 2, low: 0.28, top: 1.0, wide: 0.42, shrink: 0.95, drop: 0.5, steep: 1.2, miss: 0.06, lee: 0.25, inner: 0.05, jitter: 0.35 },
+    fronds: { body: 'skirts', skirts: { n: 40, fronds: 2.5, frond: 0.42, frondLayers: 2, reachVar: 0.7, flare: 1.8, uneven: 1, low: 0.25, top: 0.96, wide: 0.24, shrink: 0.8, drop: 0.7, steep: 0.8, miss: 0.04, lee: 0.2, inner: 0.03, jitter: 0.3 },
       sheet: { leaf: 0.1, broad: 0.11, lobes: 0, notch: 0, blunt: 0.1, cover: 2.6, comb: 0.65, rim: 0.8, tile: 0.9 },
       tone: { tint: [0.68, 0.82, 0.78] } },   // (the skirts' colour; colour is not being worked on yet)
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
@@ -383,15 +385,15 @@
       const R = k.wide * W.height * Math.pow(1 - 0.92 * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
       const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
       // FRONDS: the tier as separate drooping fronds round the trunk, each its own strip, with sky between.
-      if (k.fronds > 0) { const nF = Math.max(4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - 0.2 * f))), ph0 = r() * TAU;
+      if (k.fronds > 0) { const nF = Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - 0.2 * f))), ph0 = r() * TAU;
         for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;
           const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
-          const L = R * (0.75 + 0.5 * r()) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), wF = k.frond * L * (0.8 + 0.4 * r()), twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
+          const L = R * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), wF = k.frond * L * (0.8 + 0.4 * r()), twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
           const at0 = (t) => [c[0] + out1[0] * (rin + L * t) + side[0] * curl * t * t, h - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), c[2] + out1[2] * (rin + L * t) + side[2] * curl * t * t];
           for (let Lf = 0; Lf < (k.frondLayers || 1); Lf++) { const sh = 1 - 0.18 * Lf, up = 0.12 * dF * Lf;
           out.push([{ kind: 'frond', nu: 7, nv: 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade: 0.9 + 0.2 * r(), rims: [1, 1, 0, 1], plain: false,
             along: (su, sv) => (sv + 1) / 2, ref: () => UP,
-            at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * (0.12 + 0.88 * t)), 0.55) * (1 - 0.25 * t), x = su * w;
+            at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * Math.min(0.97, 0.12 + 0.88 * Math.pow(t, k.flare))), 0.55) * (1 - 0.25 * t), x = su * w;
               return [p0[0] + side[0] * x * Math.cos(twist), p0[1] + up - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); } }
         continue; }
       // a whole ring, or BROKEN: a few arcs, each its own reach and droop, the windward side thinning with height

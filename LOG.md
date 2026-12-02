@@ -9973,3 +9973,30 @@ Leaflets made long, narrow and pointed again at their larger size: chunky
 and still combed. Adopted.
 
 Left: the topmost tier floats as a small tuft on a bare stretch of leader.
+
+**Four more things, from asset sheets of single painted conifers.** Shown
+without comment; read as geometry against ours:
+
+1. no tiers: fronds leave the trunk at every height a few at a time, at
+   scattered angles. Ours were rings, each an umbrella;
+2. lengths vary a lot: some fronds reach well past the outline, others are
+   stubs;
+3. a frond is narrow at the trunk and widest toward its end, a drooping fan.
+   Ours were widest near the trunk;
+4. the trunk is a plain tapered column, bare for its lowest quarter or so,
+   a thin spike of leader above. Ours still had a small fountain of roots.
+
+Done: `skirts.reachVar` (fronds from 1/(1+v) to 1+v of the reach),
+`skirts.flare` (above 1, widest out toward the end), and a frond count per
+tier allowed under four, so forty "tiers" of two or three fronds each is a
+scatter and not a stack. `mast` trunk: foot a little broader, roots a
+twentieth as long.
+
+First go (`fronds-scattered-wide.png`): the tiers are gone and the outline
+is ragged, but the crown is wider than tall and sits low. Second, adopted:
+narrower and drooping more. Four seeds: narrow, irregular cones of
+scattered fan-ended fronds.
+
+Not right: the foot. With roots that short the trunk ends in a blocky stump
+with a few thin spikes; the references' trunks just flare a little into the
+ground. That is the wood's way of making a foot, and has not been touched.

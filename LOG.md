@@ -10482,3 +10482,50 @@ the very tip of the stem's line, not at the crown's top height
 (`taste-pass-final.png`, four seeds and two tops). A short stub still
 shows on some. In sunlight the bark comes out lighter and pinker than the
 colour it was given.
+
+## Pines: limbs (the tree was a coat on a pole)
+
+Asked: "Still feels dead to me", and: "it's not in the colour it's in the
+structure."
+
+Read of it: every shingle hung straight off the stem at one steep pitch,
+foot to tip. No part of the tree reached anywhere, and there was no wood
+but the pole.
+
+**Try 1: bend the shingles.** `pitch`: a shingle leaves the stem below
+level at the foot of the crown and above level at its top, and turns
+toward level along its length (`sweep`), its sides drooping from its
+spine. Predicted a spiky crown and a jagged outline. Got a bottle-brush
+(`limbs-try1-brush.png`): about 1,300 cards in 46 tiers, because a level
+card takes up little height and the tiers were spaced by that. Re-spaced
+to whorls (`limbs-try2-bent-cards.png`): fans of streaks, a black top
+where upward cards show their undersides, a lumpy outline. A card reads
+only when it hangs facing out. Laid level it is edge-on; reaching up it
+is seen from beneath. Retracted: the shingle is not what should bend.
+
+**Try 2: limbs, and shingles hung from them.** With `pitch`, a tier is now
+a whorl of limbs (`limbs`, about seven): thin dark wood leaving the stem
+at the tier's pitch (0.7 below level at the foot of the crown, 0.6 above
+at its top) and turning toward level by its tip, so the low ones sag
+and lift at their ends and the high ones reach up and arch over. Shingles
+hang from the limb, down and outward, alternately to either side
+(`every` 0.045 of the height apart) and one off its tip, all much of a
+size. Limbs are longer to one side of the tree (`flag` 0.2), leave at
+slightly different heights within a whorl, and stop at 0.88 of the height;
+above that the stem's tip carries a few hanging shingles and makes the
+point. First render far too bare (`limbs-try3-bare.png`, ~100 shingles,
+washing on a line); then more and larger shingles per limb.
+
+What came out (`limbs-seeds.png`, six seeds against the last version;
+`limbs-near.png`): 220–530 shingles on 8–13 whorls. The stem's sway
+shows; the limbs carry the gesture; foliage lies at many depths, with
+gaps one sees wood through; the outline is a ragged cone of limb tips and
+hanging ends, different on every seed.
+
+Not right yet: near, a full whorl reads as a rake of parallel rods, all
+one thickness and nearly straight; limbs come out a lighter, more orange
+brown than the stem; some crowns are still flat-shouldered under the tip;
+shingle size is back down (middle half-width ~0.25) because a hanger is
+sized to its limb.
+
+The limbs and their pitch are put in, like everything in the skirts.

@@ -10175,3 +10175,20 @@ Measured against the references, what is still wrong:
 - one value range throughout: no lit outer tips against a dark interior at
   the scale of the whole tree, which the references have even before
   colour.
+
+**Not snow.** Said: don't like the borders; we are not doing snow yet. The
+leaflets ran from dark at the root to pale at the point, over a near-black
+under-layer offset beneath them, so every shingle had a light rim and a
+dark outline: frost. The under-layer now sits right beneath, only a little
+darker than the leaflets, and the leaflets vary in value among themselves
+and not from root to tip. Colour unchanged. In the same step: foliage
+starts higher (`low` 0.34) and the topmost tiers are pulled down (`top`
+0.93, less uneven), so the lower trunk shows and the top is closed.
+
+Seen, four seeds: the frost is gone; a dense dark shaggy cone. What it
+cost: the tree is now one value throughout, a flat dark shape with no lit
+side and no depth, and close up the leaflets read as a mottled pattern
+more than as foliage. That wants light and dark at the scale of the whole
+tree (outer tips of a tier against its shadowed underside), not at the
+scale of a leaflet. On two seeds the lowest shingles still reach the
+ground; on one the bare leader still pokes above the top tier.

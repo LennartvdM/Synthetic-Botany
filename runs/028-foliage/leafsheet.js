@@ -179,10 +179,12 @@
         const st = S.leafStep || 15, nS = Math.round(f.len / st), dx = Math.cos(f.ang), dy = Math.sin(f.ang);
         for (let q = 1; q <= nS; q++) { const t = q / nS, px = top[0] + dx * f.len * t + (rnd() - 0.5) * 6, py = top[1] + dy * f.len * t, ll = (S.leaflet || 62) * (0.55 + 0.6 * rnd()) * (1 - 0.35 * t), lw = ll * (0.38 + 0.15 * rnd());
           for (const sd of [-1, 1]) { const ang = f.ang + sd * (0.55 + 0.45 * rnd());
-            if (pass === 0) leafAt(px + 3, py + 6, ang, ll * 1.12, lw * 1.25, 30 + Math.floor(18 * rnd()));
-            else if (rnd() < 0.9) leafAt(px, py, ang, ll, lw, Math.floor(55 + 70 * t + 40 * (1 - f.d) + 70 * rnd())); } }
+            // (no light rim and no dark outline: both read as snow on the edges. The under-layer sits right beneath and
+            // only a little darker; the leaflets vary in value among themselves, not from root to tip.)
+            if (pass === 0) leafAt(px, py + 2, ang, ll * 1.08, lw * 1.15, 62 + Math.floor(14 * rnd()));
+            else if (rnd() < 0.92) leafAt(px, py, ang, ll, lw, Math.floor(80 + 12 * t + 14 * (1 - f.d) + 34 * rnd())); } }
         const ex = top[0] + dx * f.len, ey = top[1] + dy * f.len, tl = (S.leaflet || 62) * (0.8 + 0.4 * rnd());
-        if (pass === 0) leafAt(ex + 3, ey + 6, f.ang, tl * 1.1, tl * 0.5, 34); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(130 + 70 * rnd()));
+        if (pass === 0) leafAt(ex, ey + 2, f.ang, tl * 1.08, tl * 0.5, 66); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(88 + 34 * rnd()));
       }
     }
     const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;

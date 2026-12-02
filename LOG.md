@@ -10210,3 +10210,30 @@ tone: edge mean 83, 103, 109. The same background fix in the spray texture.
 What is left dark at a shingle's edge is single leaflets drawn dark at
 random, which do not join into a rim; and the shaded undersides of tiers,
 which are shading and not texture.
+
+**A shingle is a branching twig.** Shown: one painted shingle with red lines
+drawn over it (a short rib forking into limbs that run out and droop, the
+middle carrying on down, each forking again) and purple lines round the
+foliage (ragged lobes following those branches, with gaps between them and
+points hanging from their lower edges). And two sheets of stylised dark
+conifers whose foliage is exactly that: ragged clumps hanging under visible
+branches.
+
+The fan of straight fingers from one point is gone. A shingle is now grown:
+a rib, two limbs leaving it nearly level and a middle one down, each
+drooping as it runs and forking two or three times; the twigs drawn dark;
+leaflets hung along every twig, mostly pointing down, longest toward the
+twigs' ends. The under-layer stays inside the leaflets.
+
+Three renders. First: the branching was right but squat, in the top two
+fifths of each cell, and the foliage fused into blobs
+(`shingled-atlas-squat-before.png`), so each card was half empty on the
+tree. Second: full height, narrower bands along the twigs; but limbs ran
+out of their cells and were cut off straight at the sides. Third: limbs
+held in; measured, no opaque pixel on any cell's side or bottom edge.
+
+On the tree: tiers of drooping lobed clumps, gaps and twigs showing between
+them, more so with fewer tiers (`s92 sparser`, last panels). At tree
+distance the branching inside a shingle is mostly lost; it shows as
+ragged lobes with dark slits between, which is what it should come to.
+Still a flat value throughout, and still 100 cards of one size.

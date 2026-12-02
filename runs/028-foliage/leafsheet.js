@@ -172,22 +172,36 @@
       for (let i = 1; i <= n; i++) ctx.lineTo(ll * i / n, -half(i / n)); for (let i = n - 1; i >= 0; i--) ctx.lineTo(ll * i / n, half(i / n));
       ctx.closePath(); ctx.fill(); ctx.restore(); };
     const leafAt = (px, py, ang, ll, lw, v) => { lobed(x, px, py, ang, ll, lw, 'rgb(' + (v - 20) + ',' + v + ',' + (v + 6) + ')'); lobed(k, px, py, ang, ll, lw, '#fff'); };
+    // A SHINGLE IS A BRANCHING TWIG, with the foliage hanging off it. From a short rib at the top, limbs run out
+    // nearly level and droop, the middle carries on down, and each forks again, two or three times. Leaflets are
+    // hung along every twig, pointing mostly down, longest toward the twigs' ends, so the foliage is a set of
+    // ragged lobes following the branches, with gaps between them and points dripping from their lower edges.
+    // The twigs themselves are drawn first, dark, and show through the gaps.
     for (let ci = 0; ci < 16; ci++) {
-      const ox = (ci % 4) * C, oy = Math.floor(ci / 4) * C, top = [ox + C / 2 + (rnd() - 0.5) * 30, oy + 16], nF = 7 + Math.floor(rnd() * 4), span = (S.span || 1.0) * (0.85 + 0.3 * rnd());
-      const fs = [];
-      for (let f = 0; f < nF; f++) { const u = (f + 0.5) / nF * 2 - 1; fs.push({ ang: Math.PI / 2 - u * span + 0.15 * (rnd() - 0.5), len: (C - 60) * (1 - 0.35 * u * u) * (0.7 + 0.4 * rnd()), d: Math.abs(u) }); }
-      fs.sort((p, q) => q.d - p.d);
-      for (const pass of [0, 1]) for (const f of fs) {
-        const st = S.leafStep || 15, nS = Math.round(f.len / st), dx = Math.cos(f.ang), dy = Math.sin(f.ang);
-        for (let q = 1; q <= nS; q++) { const t = q / nS, px = top[0] + dx * f.len * t + (rnd() - 0.5) * 6, py = top[1] + dy * f.len * t, ll = (S.leaflet || 62) * (0.55 + 0.6 * rnd()) * (1 - 0.35 * t), lw = ll * (0.38 + 0.15 * rnd());
-          for (const sd of [-1, 1]) { const ang = f.ang + sd * (0.55 + 0.45 * rnd());
-            // (no light rim and no dark outline: both read as snow on the edges. The under-layer sits right beneath and
-            // only a little darker; the leaflets vary in value among themselves, not from root to tip.)
-            if (pass === 0) leafAt(px, py, ang, ll * 0.8, lw * 0.8, 74 + Math.floor(14 * rnd()));   // (inside the leaflets, never past them)
-            else if (rnd() < 0.92) leafAt(px, py, ang, ll, lw, Math.floor(80 + 12 * t + 14 * (1 - f.d) + 34 * rnd())); } }
-        const ex = top[0] + dx * f.len, ey = top[1] + dy * f.len, tl = (S.leaflet || 62) * (0.8 + 0.4 * rnd());
-        if (pass === 0) leafAt(ex, ey, f.ang, tl * 0.8, tl * 0.36, 78); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(88 + 34 * rnd()));
-      }
+      const ox = (ci % 4) * C, oy = Math.floor(ci / 4) * C, segs = [];
+      const grow = (p, ang, L, depth) => { const n = 8, st = L / n; let a = ang, q = p.slice();
+        for (let i = 0; i < n; i++) { a += (Math.PI / 2 - a) * (S.droop || 0.12) + 0.12 * (rnd() - 0.5);
+          const q2 = [q[0] + Math.cos(a) * st, q[1] + Math.sin(a) * st]; segs.push({ a: q, b: q2, ang: a, depth, t: (i + 1) / n }); q = q2;
+          if (depth < (S.depth || 3) && i === Math.floor(n * (0.45 + 0.3 * rnd())) && rnd() < 0.75) grow(q, a + (rnd() < 0.5 ? -1 : 1) * (0.5 + 0.35 * rnd()), L * (0.55 + 0.15 * rnd()), depth + 1); }
+        if (depth < (S.depth || 3)) for (const sd of [-1, 1]) if (rnd() < 0.8) grow(q, a + sd * (0.35 + 0.35 * rnd()), L * (0.5 + 0.2 * rnd()), depth + 1); };
+      const top = [ox + C / 2 + (rnd() - 0.5) * 24, oy + 14], rib = [top[0], top[1] + C * 0.1];
+      segs.push({ a: top, b: rib, ang: Math.PI / 2, depth: 0, t: 1 });
+      const sp = (S.limb || 1.0) * (0.85 + 0.3 * rnd());
+      grow(rib, Math.PI / 2 - sp, C * 0.33 * (0.85 + 0.25 * rnd()), 1); grow(rib, Math.PI / 2 + sp, C * 0.33 * (0.85 + 0.25 * rnd()), 1);
+      grow(rib, Math.PI / 2 + 0.2 * (rnd() - 0.5), C * 0.33, 1);
+      for (const ctx of [x, k]) { ctx.save(); ctx.beginPath(); ctx.rect(ox + 2, oy + 2, C - 4, C - 4); ctx.clip(); }
+      // the twigs
+      for (const sg of segs) { const wd = Math.max(1.5, 7 - 1.6 * sg.depth);
+        for (const [ctx, col] of [[x, 'rgb(46,56,58)'], [k, '#fff']]) { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sg.a[0], sg.a[1]); ctx.lineTo(sg.b[0], sg.b[1]); ctx.stroke(); } }
+      // the foliage: an under-layer inside the leaflets, then the leaflets; mostly down, longest at the twigs' ends
+      for (const pass of [0, 1]) for (const sg of segs) { if (sg.depth === 0) continue;
+        const nL = sg.depth >= 2 ? 2 : 1;
+        for (let q = 0; q < nL; q++) { if (rnd() < 0.12) continue;
+          const f = rnd(), px = sg.a[0] + (sg.b[0] - sg.a[0]) * f, py = sg.a[1] + (sg.b[1] - sg.a[1]) * f, end = sg.depth >= (S.depth || 3) ? 0.6 + 0.4 * sg.t : 0.3 * sg.t;
+          const ang = Math.PI / 2 + (sg.ang - Math.PI / 2) * 0.35 + 1.3 * (rnd() - 0.5), ll = (S.leaflet || 40) * (0.6 + 0.5 * rnd()) * (1 + 0.7 * end), lw = ll * (0.3 + 0.1 * rnd());
+          if (pass === 0) leafAt(px, py, ang, ll * 0.8, lw * 0.8, 74 + Math.floor(12 * rnd()));
+          else leafAt(px, py, ang, ll, lw, Math.floor(80 + 14 * (1 - end) + 32 * rnd())); } }
+      for (const ctx of [x, k]) ctx.restore();
     }
     const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;
     for (let i = 0; i < ci2.data.length; i += 4) ci2.data[i + 3] = ai[i];

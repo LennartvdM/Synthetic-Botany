@@ -10312,3 +10312,41 @@ below the lowest tier. The sway of the trunk now shows mostly as a lean
 of the whole cone, the stem itself hidden. Edges still break up; the body
 risks reading as one dense mass, with gaps between tiers now few. Flat
 value throughout, as before.
+
+## Pines: shingle size and density as two settings
+
+Asked: the last round raised the count but not the size of the shingles;
+better if one could set the balance.
+
+Until now a shingle was as long as its tier reached, and density came
+only from `n` tiers × `fronds` per tier, so size and count could not be
+traded. Two settings now, on the skirts, with shingles:
+
+- `grain`: how long a shingle is, a share of the tree's height (about
+  half that by the top), and never so long it would hang to the ground.
+- `cover`: how many shingles deep the cone lies.
+
+Counts follow from them: tiers are walked up from the lowest, each a
+shingle's hang over `cover` above the last; each tier gets as many as fill
+its ring `cover` times. A shingle longer than its tier's reach hangs
+steeper, so the outline keeps its width. `grain` 0 is the old way.
+
+Predicted: at fixed cover, bigger grain gives fewer, larger shingles at
+about the same fullness. First grid (`grain-cover-first.png`): the
+direction held, but my cover scale was far too low (2.5 still sparse;
+the tree before was about 18 deep by the same count), and long shingles
+on the lowest tier hung to the ground. Capped the hang; second grid at
+cover 5–12 (`grain-cover.png`).
+
+What surprised: grain's range came out compressed. The ground cap limits
+the lowest tiers and the length halves toward the top, so the median
+shingle only goes from 0.31 (grain 0.35) to 0.50 (grain 0.8) half-width.
+To get much larger shingles low down, the crown would have to start
+higher or widen at its foot.
+
+Now `shingled` is grain 0.6, cover 5: 124 shingles where there were 357,
+in about eleven tiers, the median shingle 0.43 half-width against 0.31
+(`grain-cover-seeds.png`). Fuller-looking silhouettes in larger, clearly
+separate ragged tiers, with gaps showing the trunk near the top. The
+`cover` number is a model's count, not measured overlap: read the
+pictures, not it.

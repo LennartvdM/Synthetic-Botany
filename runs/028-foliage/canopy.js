@@ -81,6 +81,11 @@
       hang: 0.45,           // how far a frond's edges hang below its middle, against their distance from it
       cards: 0, cross: 0,   // a frond is a card wearing one whole painted branch; and a second card crossed through it, upright
       shingle: 0, steepS: 1.0, cup: 0.25,   // ...or a card hanging steeply from the trunk like a scale, this steep, cupped round it
+      grain: 0, cover: 2,   // with shingles: `grain` is how long a shingle is, a share of the tree's height at the foot of the
+                            // crown (a little less toward the top), and `cover` how many shingles deep the cone lies. The
+                            // counts follow: tiers spaced by how far a shingle hangs, as many to a tier as fill its ring
+                            // `cover` times. A shingle longer than its tier's reach hangs steeper, so the outline keeps its
+                            // width. Nought: `n` tiers of `fronds`, each shingle as long as its tier reaches, as before.
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
@@ -121,7 +126,7 @@
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
     // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
-    shingled: { body: 'skirts', skirts: { n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, cup: 0.3, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.99, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 5, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, cup: 0.3, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.99, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'shingle' } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -403,20 +408,26 @@
       for (const s of S) for (let i = s.root; i < s.K; i++) { if (Math.abs(s.X[i * 3 + 1] - h) > 0.05) continue; const m = s.rho[i] * s.rho[i]; w += m; x += s.X[i * 3] * m; z += s.X[i * 3 + 2] * m; }
       return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
     const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top, lee = r() * TAU;
-    for (let i = 0; i < k.n; i++) {
-      const f = clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
+    // (with `grain`: the tiers are walked up from the lowest, each a shingle's hang over `cover` above the last)
+    const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.55 * f), 0.8 * (y0 + (y1 - y0) * f - W.foot[1]));   // (never hanging to the ground)
+    const hangOf = (f) => { const L = lenAt(f), R = reachAt(f); return L * Math.sin(Math.max(k.steepS, Math.acos(clamp(R / L, 0, 1)))); };
+    const fs = []; if (k.grain) for (let f = 0; f <= 1 && fs.length < 200; f += Math.max(0.01, hangOf(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5))) fs.push(f);
+    out.tiers = k.grain ? fs.length : k.n;
+    for (let i = 0; i < out.tiers; i++) {
+      const f = k.grain ? fs[i] : clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
       if (r() < k.miss) continue;
       const R = k.wide * W.height * Math.pow(1 - k.point * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
       const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
       // FRONDS: the tier as separate drooping fronds round the trunk, each its own strip, with sky between.
-      if (k.fronds > 0) { const nF = Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
+      const Lg = k.grain ? lenAt(f) : 0;   // (with `grain`, as many to the tier as fill a ring at six tenths of its reach `cover` times; a shingle is as wide as it is long)
+      if (k.fronds > 0) { const nF = k.grain ? Math.max(3, Math.round(k.cover * TAU * 0.6 * R / Lg * (0.8 + 0.4 * r()))) : Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
         // ONE FROND: a strip from `base` out along `out1`, `L` long and `wF` at its widest, falling `dF` by its end;
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
         // A CARD: the frond's path, a card as wide as the painted branch is (half its length), wearing one of the
         // eight; and with `cross`, a second through it standing upright, so it has a body seen end-on.
         // A SHINGLE: a broad card hanging from the trunk, steeply down and out, cupped a little round it, wearing
         // one of sixteen hanging fans with its top at the trunk.
-        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = k.steepS * (0.8 + 0.4 * r()), yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 16), tw = (r() - 0.5) * 0.4;   // (a little play in how steep, which way, and how turned)
+        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = Math.min(1.35, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r())), yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 16), tw = (r() - 0.5) * 0.4;   // (a little play in how steep, which way, and how turned)
           out.push([{ kind: 'card', card: cell, grid: 4, nu: 7, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,
             at: (su, sv) => { const t = (sv + 1) / 2, x = su * w * (0.35 + 0.65 * t), bow = k.cup * L * (su * su) * t, sag = 0.08 * L * Math.sin(Math.PI * t);
               return [base[0] + dirv[0] * L * t + side[0] * x * Math.cos(tw) - out1[0] * bow, base[1] + dirv[1] * L * t + x * Math.sin(tw) - sag, base[2] + dirv[2] * L * t + side[2] * x * Math.cos(tw) - out1[2] * bow]; } }, M]); };
@@ -435,7 +446,7 @@
           return at0; };
         for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;
           const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
-          const L = R * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), sh0 = 0.9 + 0.2 * r();
+          const L = (k.grain ? Lg : R) * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), sh0 = 0.9 + 0.2 * r();
           // SPRAYS: a frond is a rib carrying smaller drooping sprays off both sides, which is what gives it a
           // feathered edge and depth; without them it is a paddle. The rib itself is then narrower.
           const nS = k.sprays > 0 ? Math.round(k.sprays * (0.7 + 0.6 * r())) : 0, wMain = k.frond * L * (0.8 + 0.4 * r()) * (nS ? k.ribShare : 1);
@@ -475,7 +486,8 @@
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
     const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = fresh(), halves = []; let masses = [], seats = [];
-    if (!o.leafless && o.body === 'skirts') for (const [pc, M] of skirts(tree, W, o, r)) { halves.push(pc.half); emit(pc.card !== undefined ? Gc : G, pc, M, W, o, r); }
+    let tiersMade = 0;
+    if (!o.leafless && o.body === 'skirts') { const sk = skirts(tree, W, o, r); tiersMade = sk.tiers; for (const [pc, M] of sk) { halves.push(pc.half); emit(pc.card !== undefined ? Gc : G, pc, M, W, o, r); } }
     else if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
       for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); pc.plain = !!pc.along && pc.half < o.sheet.fine * o.sheet.leaf; emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
@@ -489,7 +501,7 @@
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
       stat: { sheet: lie, seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],
-        spread: mid ? f2((halves[halves.length - 1] || 0) / mid) : 0 } };
+        spread: mid ? f2((halves[halves.length - 1] || 0) / mid) : 0, tiers: tiersMade } };
   }
 
   root.Canopy = { build, front, DEFAULTS, CUTS };

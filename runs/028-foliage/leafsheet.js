@@ -151,7 +151,7 @@
   // point, the outer ones drawn first so the middle lies over them. No midrib: the fan IS the shape. A card that
   // wears one hangs from the trunk like a scale, and many overlap tier over tier.
   function shingles(S) {
-    const C = 512, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = c.height = a.height = 4 * C;
+    const GN = 5, C = 410, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = c.height = a.height = GN * C;
     const x = c.getContext('2d'), k = a.getContext('2d');
     let seed = 991; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     // the background under the cut-out is the leaflets' own middle tone: it is what filtering blends into every edge,
@@ -177,30 +177,42 @@
     // hung along every twig, pointing mostly down, longest toward the twigs' ends, so the foliage is a set of
     // ragged lobes following the branches, with gaps between them and points dripping from their lower edges.
     // The twigs themselves are drawn first, dark, and show through the gaps.
-    for (let ci = 0; ci < 16; ci++) {
-      const ox = (ci % 4) * C, oy = Math.floor(ci / 4) * C, segs = [];
-      const grow = (p, ang, L, depth) => { const n = 8, st = L / n; let a = ang, q = p.slice();
-        for (let i = 0; i < n; i++) { a += (Math.PI / 2 - a) * (S.droop || 0.12) + 0.12 * (rnd() - 0.5);
-          const q2 = [q[0] + Math.cos(a) * st, q[1] + Math.sin(a) * st]; segs.push({ a: q, b: q2, ang: a, depth, t: (i + 1) / n }); q = q2;
-          if (depth < (S.depth || 3) && i === Math.floor(n * (0.45 + 0.3 * rnd())) && rnd() < 0.75) grow(q, a + (rnd() < 0.5 ? -1 : 1) * (0.5 + 0.35 * rnd()), L * (0.55 + 0.15 * rnd()), depth + 1); }
-        if (depth < (S.depth || 3)) for (const sd of [-1, 1]) if (rnd() < 0.8) grow(q, a + sd * (0.35 + 0.35 * rnd()), L * (0.5 + 0.2 * rnd()), depth + 1); };
-      const top = [ox + C / 2 + (rnd() - 0.5) * 24, oy + 14], rib = [top[0], top[1] + C * 0.1];
-      segs.push({ a: top, b: rib, ang: Math.PI / 2, depth: 0, t: 1 });
-      const sp = (S.limb || 1.0) * (0.85 + 0.3 * rnd());
-      grow(rib, Math.PI / 2 - sp, C * 0.33 * (0.85 + 0.25 * rnd()), 1); grow(rib, Math.PI / 2 + sp, C * 0.33 * (0.85 + 0.25 * rnd()), 1);
-      grow(rib, Math.PI / 2 + 0.2 * (rnd() - 0.5), C * 0.33, 1);
+    // NOT ONE RECIPE. Each of the 25 draws its own build: how many limbs (two to five) and how far they splay, one
+    // side longer than the other, how far it droops, how deep it forks, how coarse its leaflets are and how thickly
+    // they hang, and each limb its own value a little, so its lobes read as a tuft apart from its neighbours'.
+    // Then the whole is fitted into its cell from the top, leaflets and all, so no limb is cut off straight.
+    for (let ci = 0; ci < GN * GN; ci++) {
+      const ox = (ci % GN) * C, oy = Math.floor(ci / GN) * C, segs = [];
+      const droop = (S.droop || 0.12) * (0.5 + 1.2 * rnd()), depthMax = rnd() < 0.35 ? 2 : (S.depth || 3), grain = 0.75 + 0.6 * rnd(), slim = 0.24 + 0.18 * rnd(), sparse = 0.05 + 0.3 * rnd() * rnd(), lean = 0.7 + 0.6 * rnd();
+      let limbNo = 0;
+      const grow = (p, ang, L, depth, limb) => { const n = 8, st = L / n; let a = ang, q = p.slice();
+        for (let i = 0; i < n; i++) { a += (Math.PI / 2 - a) * droop + 0.16 * (rnd() - 0.5);
+          const q2 = [q[0] + Math.cos(a) * st, q[1] + Math.sin(a) * st]; segs.push({ a: q, b: q2, ang: a, depth, t: (i + 1) / n, limb }); q = q2;
+          if (depth < depthMax && i === Math.floor(n * (0.35 + 0.4 * rnd())) && rnd() < 0.7) grow(q, a + (rnd() < 0.5 ? -1 : 1) * (0.4 + 0.5 * rnd()), L * (0.45 + 0.25 * rnd()), depth + 1, limb); }
+        if (depth < depthMax) for (const sd of [-1, 1]) if (rnd() < 0.75) grow(q, a + sd * (0.3 + 0.45 * rnd()), L * (0.4 + 0.3 * rnd()), depth + 1, limb); };
+      const top = [ox + C / 2, oy + 14], rib = [top[0], top[1] + C * (0.06 + 0.08 * rnd())];
+      segs.push({ a: top, b: rib, ang: Math.PI / 2, depth: 0, t: 1, limb: 0 });
+      const nLimb = 2 + Math.floor(rnd() * 4), spread = (S.limb || 1.0) * (0.6 + 0.7 * rnd());
+      for (let j = 0; j < nLimb; j++) { const u = nLimb === 1 ? 0 : j / (nLimb - 1) * 2 - 1, side = u < 0 ? lean : 1 / lean;
+        grow(rib, Math.PI / 2 + u * spread + 0.25 * (rnd() - 0.5), C * 0.33 * side * (0.7 + 0.45 * rnd()) * (1 - 0.25 * Math.abs(u) * rnd()), 1, ++limbNo); }
+      const limbV = Array.from({ length: limbNo + 1 }, () => Math.floor(14 * (rnd() - 0.5)));
+      // (fit: the reach of the twigs plus the longest leaflet, scaled about the top so it all lies inside the cell)
+      const llMax = (S.leaflet || 40) * grain * 1.1 * 1.7 * C / 512, xs = [], ys = []; for (const sg of segs) for (const q of [sg.a, sg.b]) { xs.push(q[0]); ys.push(q[1]); }
+      const fx = Math.min(1, (C / 2 - 6 - llMax) / Math.max(1, Math.max(...xs) - top[0], top[0] - Math.min(...xs))), fy = Math.min(1, (C - 20 - llMax) / Math.max(1, Math.max(...ys) - top[1])), fit = Math.min(fx, fy);
+      const sc = (q) => [top[0] + (q[0] - top[0]) * fit, top[1] + (q[1] - top[1]) * fit]; for (const sg of segs) { sg.a = sc(sg.a); sg.b = sc(sg.b); }
+      const lf = (S.leaflet || 40) * grain * C / 512 * Math.max(0.8, fit);
       for (const ctx of [x, k]) { ctx.save(); ctx.beginPath(); ctx.rect(ox + 2, oy + 2, C - 4, C - 4); ctx.clip(); }
       // the twigs
-      for (const sg of segs) { const wd = Math.max(1.5, 7 - 1.6 * sg.depth);
+      for (const sg of segs) { const wd = Math.max(1.2, (7 - 1.6 * sg.depth) * C / 512);
         for (const [ctx, col] of [[x, 'rgb(46,56,58)'], [k, '#fff']]) { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sg.a[0], sg.a[1]); ctx.lineTo(sg.b[0], sg.b[1]); ctx.stroke(); } }
-      // the foliage: an under-layer inside the leaflets, then the leaflets; mostly down, longest at the twigs' ends
+      // the foliage: an under-layer inside the leaflets, then the leaflets; mostly down, longest and slimmest at the twigs' ends
       for (const pass of [0, 1]) for (const sg of segs) { if (sg.depth === 0) continue;
         const nL = sg.depth >= 2 ? 2 : 1;
-        for (let q = 0; q < nL; q++) { if (rnd() < 0.12) continue;
-          const f = rnd(), px = sg.a[0] + (sg.b[0] - sg.a[0]) * f, py = sg.a[1] + (sg.b[1] - sg.a[1]) * f, end = sg.depth >= (S.depth || 3) ? 0.6 + 0.4 * sg.t : 0.3 * sg.t;
-          const ang = Math.PI / 2 + (sg.ang - Math.PI / 2) * 0.35 + 1.3 * (rnd() - 0.5), ll = (S.leaflet || 40) * (0.6 + 0.5 * rnd()) * (1 + 0.7 * end), lw = ll * (0.3 + 0.1 * rnd());
+        for (let q = 0; q < nL; q++) { if (rnd() < sparse) continue;
+          const f = rnd(), px = sg.a[0] + (sg.b[0] - sg.a[0]) * f, py = sg.a[1] + (sg.b[1] - sg.a[1]) * f, end = sg.depth >= depthMax ? 0.6 + 0.4 * sg.t : 0.3 * sg.t;
+          const ang = Math.PI / 2 + (sg.ang - Math.PI / 2) * 0.35 + 1.4 * (rnd() - 0.5), ll = lf * (0.55 + 0.6 * rnd()) * (1 + 0.7 * end), lw = ll * slim * (1 - 0.3 * end) * (0.85 + 0.3 * rnd());
           if (pass === 0) leafAt(px, py, ang, ll * 0.8, lw * 0.8, 74 + Math.floor(12 * rnd()));
-          else leafAt(px, py, ang, ll, lw, Math.floor(80 + 14 * (1 - end) + 32 * rnd())); } }
+          else leafAt(px, py, ang, ll, lw, Math.floor(80 + 14 * (1 - end) + 32 * rnd() + limbV[sg.limb])); } }
       for (const ctx of [x, k]) ctx.restore();
     }
     const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;

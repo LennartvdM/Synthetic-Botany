@@ -10405,3 +10405,35 @@ masses with the same leaflets throughout.
 
 Still there: where a card is seen nearly edge-on it smears into long thin
 streaks, most visible at the tier edges and along the leader at the top.
+
+## Pines: shingles of many builds, ruffled
+
+Asked: the shingles themselves are too smooth and repetitive.
+
+Looked at the painting flat first (`shingle-atlas-before.png`): all 16
+cells were one recipe: three limbs in the same A-shaped spread, nearly
+symmetric, the same size, one leaflet size, an even mottle. On the tree,
+each card a smooth curved shell, always the same way round.
+
+Painting: 25 cells (5×5), each drawing its own build: two to five limbs
+and how far they splay, one side up to 40% longer than the other, droop
+from half to nearly twice as much as before, forking two or three deep,
+leaflets from three quarters to one and a third the size and from a
+quarter to two fifths as wide as long, between 5% and 35% of them left
+out, and each limb its own value (±7) so its lobes read as a tuft apart.
+Every cell is fitted into its square from the top, leaflets included:
+measured, no opaque pixel on any cell's sides or foot
+(`shingle-atlas-varied.png`).
+
+Cards: mirrored at random (so fifty faces), ruffled across their width in
+one to two and a half waves, deepening toward the foot (5–12% of the
+length), and hanging lower on one side by up to 14%.
+
+What broke: the varied cells carry less painting. Measured, 16% of the
+atlas painted against 26% before, and the trees came out visibly thinner.
+`cover` raised from 5 to 7.5 to give the fullness back
+(`shingle-varied-seeds.png`, before/now pairs; `shingle-varied-near.png`).
+
+Near, the shingles now read as separate ragged hanging lobes of
+different shapes. Still there: cards seen nearly edge-on smear into long
+thin streaks, worst at the top along the leader.

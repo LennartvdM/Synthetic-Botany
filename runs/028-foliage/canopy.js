@@ -63,7 +63,8 @@
     blades: { n: 1.2, wide: 0.5, long: 1.5, flat: 0.55, bend: 0.5, facets: 12,
       side: 2, again: 1, step: 0.58, splay: 1 },        // off a blade's flanks `side` smaller blades, and off theirs, `again` deep
     lean: { up: 0.55, out: 0.45 },   // which way what stands on a bulb leans: to the sky, out of the mass (negative up: it hangs)
-    tone: { fleck: [1, 1, 1],   // the tint of what is too fine to wear leaves
+    tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
+      fleck: [1, 1, 1],     // the tint of what is too fine to wear leaves
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
@@ -77,6 +78,11 @@
     bites: { body: 'bites', size: { convex: 0.35 } },
     blades: { body: 'blades', size: { convex: 0.35 }, tongues: { n: 0 } },
     nested: { body: 'cups', cups: { n: 3, again: 3, brood: 3, step: 0.62, deep: 1.1, wide: 0.42, up: 0.5 }, tongues: { n: 0 }, sheet: { fine: 0.7 }, tone: { fleck: [1.25, 1.1, 0.95] } },
+    // SHELVES: leaves narrowed to needles on the sheet itself, laid in flat shelves along every branch from near
+    // the ground, mouths up, darker; nothing of a mass's own shape is left but the shelf. (Goes with `whorled`.)
+    shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
+      shade: { lesser: 0.25, drop: 2 }, fan: { n: 1, spread: 0.4 }, mass: { wide: 0.9, tall: 0.25 }, cups: { n: 6, deep: 0.25, wide: 0.9, up: 1.2, span: 1.3, pleat: 0.25 },
+      tongues: { n: 0 }, lean: { up: -0.3, out: 0.6 }, sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.68, 0.82, 0.78] } },
     hanging: { body: 'cups', cups: { n: 5 }, tongues: { n: 2.2, chain: 7, step: 0.9, second: 1, size: 0.28, swing: 0.35 }, lean: { up: -1.1, out: 0.15 } },
     standing: { body: 'bites', size: { convex: 0.35 }, bites: { n: 3, lip: 1 }, tongues: { n: 1.5, chain: 6, step: 0.85, second: 1, size: 0.45, swing: 0.3 }, lean: { up: 1.6, out: 0.1 } } };
 
@@ -310,7 +316,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       const sP = pc.pole ? vl[iu] - va[k] : va[k], an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : va[k] - vl[iu] / 2, pad = 1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
-      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t, t, t);
+      G.rim.push(pc.plain ? 1 : clamp(Math.min(R[0] ? ua[k] : 9, R[1] ? ul[iv] - ua[k] : 9, R[2] ? va[k] : 9, R[3] ? vl[iu] - va[k] : 9) / eat, 0, 1)); if (pc.plain) { const k = t * (0.8 + 0.35 * pc.along(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1)), F = o.tone.fleck; G.tin.push(k * F[0], k * F[1], k * F[2]); } else G.tin.push(t * o.tone.tint[0], t * o.tone.tint[1], t * o.tone.tint[2]);
       G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); }
     // wound to agree with the normals, tested on the middle facet
     const mu = NU >> 1, mv = NV >> 1, g = cross(sub(P[id(mu + 1, mv + 1)], P[id(mu, mv)]), sub(P[id(mu + 1, mv)], P[id(mu, mv)]));

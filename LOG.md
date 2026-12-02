@@ -9819,3 +9819,31 @@ seed. Two seeds each is a look, not a range.
 
 The canopy settings used are in `habitats.json`. Neither habit is a
 default.
+
+---
+
+## Banked: whorled wood with shelves. Not the cold tree
+
+Said of the cold trees: concede it. Whatever grows in the cold, here or on
+another habitable planet, converges on the cone; we will not out-invent
+it. So I built it on purpose from our own parts: in the wood, `whorl` (the
+leader gives off its branches in rings and goes on straight), `tier` (how
+far apart the rings), `take` (what each branch takes), `age` (lower rings
+are older and run longer); a habit using them with `sag` and `plumb`; and
+a canopy of flat shelves of needles (the leaf sheet itself narrowed:
+`lobes` 0, `broad` 0.07), mouths up, darker (`tone.tint`, new).
+
+Four fresh seeds (81 to 84). Bare: a straight leader with rings of drooping
+branches the whole height, lower ones longer: the skeleton asked for. In
+leaf: tiered, layered, dark, and as wide at the top as at the foot.
+
+Said of those: beautiful, bank them; but it is the same mistake again,
+building a cold-resistant tree out of an ontology that would need to CHEAT
+and be simpler.
+
+Banked under names that say what they are: the habit is `whorled`, the
+canopy `shelves`. Pictures `kind-shelves.png`, `whorled-bare.png`.
+
+Before being stopped I had begun to taper the crown by making shelves near
+the leader smaller (`size.central` below 1). It did not taper it: the
+shelves near the leader are at every height, not only the top.

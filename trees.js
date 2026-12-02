@@ -613,7 +613,7 @@
   // rule, and `share` is its main number (small: a leader with side shoots; a half: even forks and no leader).
   // Returns { strands, trunk, limbs } for grow(), and what it made (shoots, tips, deepest).
   function sprout(rule) {
-    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95, wide: 0.9, high: 1.9, sag: 0, plumb: 0, taper: 0.5 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
+    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95, wide: 0.9, high: 1.9, sag: 0, plumb: 0, taper: 0.5, whorl: 0, tier: 0.2, take: 0.05, age: 0 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
     // HOW FAST A SHOOT SHORTENS as it carries fewer strands. At `fall` 0.5 this is the square root it has
     // always been, and a child carrying a third of its parent's strands still runs about two thirds as far,
     // so every limb is nearly as long as the one it left and the wood keeps extending. Raising it makes a
@@ -661,7 +661,18 @@
         // at a corner, anything. Held to the corners, as every fork used to be, a trunk could fork four times
         // in its length whatever was asked of it.)
         const spur = Q.range > 0 && gone < node;
-        if (c >= 2 && gone >= next && (gone >= node || spur) && len - gone > 0.15) {
+        // `whorl`: A RING. The leader gives off about this many shoots at once, round itself, and goes on straight;
+        // the next ring comes `tier` further up. Each takes `take` of what the leader carries. And with `age`, a
+        // ring is older the lower it is, and its shoots run longer for it. (Nought by default: no rings.)
+        if (lead && Q.whorl > 1 && c > 3 && gone >= next && len - gone > 0.15) {
+          const T = d, N = unit(cross(T, Math.abs(T[1]) < 0.9 ? UP : [1, 0, 0])), B = cross(T, N), ph0 = phase + turnN * GA, m = Q.whorl + (r() < 0.2 ? 1 : 0) - (r() < 0.35 ? 1 : 0), older = 1 + Q.age * (1 - gone / len);
+          for (let e = 0; e < m && c > 3; e++) {
+            const k = Math.max(1, Math.min(c - 3, Math.round(Q.take * c * (0.7 + 0.6 * r())))), kl = length(k) * runs() * older, th = Q.spread * (0.85 + 0.3 * r()), ph = ph0 + e * TAU / m + 0.6 * (r() - 0.5);
+            const side = N.map((v, j) => v * Math.cos(ph) + B[j] * Math.sin(ph)), dir = unit(T.map((v, j) => v * Math.cos(th) + side[j] * Math.sin(th)));
+            const kid = shoot(p, dir, k, kl, depth + 1, false); if (kid.path.length >= 2) { kid.s = gone; kid.count = k; kid.from = p; kid.dir = dir; kids.push(kid); forks.push([k, c, depth]); c -= k; }
+          }
+          turnN++; next = gone + Q.tier * (0.8 + 0.4 * r());
+        } else if (c >= 2 && gone >= next && (gone >= node || spur) && len - gone > 0.15) {
           const k = Math.max(1, Math.min(c - 1, Math.round(forkShare(c, spur ? 0.2 : 0.55) * c))), kl = length(k) * runs(), th = Q.spread * (0.75 + 0.5 * r()), T = d, N = unit(cross(T, Math.abs(T[1]) < 0.9 ? UP : [1, 0, 0])), B = cross(T, N);
           let best = null; for (let e = 0; e < 6; e++) { const ph = phase + turnN * GA + e * TAU / 6 + 0.5 * (r() - 0.5), side = N.map((v, j) => v * Math.cos(ph) + B[j] * Math.sin(ph)), dir = unit(T.map((v, j) => v * Math.cos(th) + side[j] * Math.sin(th))), probe = p.map((v, j) => v + dir[j] * kl * 0.6);
             const score = (inside(probe) && inDome(probe, mine) ? 0 : -1) + open(probe) + 0.15 * dir[1]; if (!best || score > best.score) best = { score, side, dir }; }

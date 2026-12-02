@@ -14,7 +14,7 @@
   for (const k of ['twist', 'wind', 'fill', 'taut', 'stiff', 'swell', 'hug', 'kink', 'weave', 'snake', 'collar', 'flare', 'tip', 'sinew'])
     if (q && q.get('g_' + k) !== null) g[k] = +q.get('g_' + k);
   if (q && q.get('g_mixed') !== null) g.mixed = !!+q.get('g_mixed');
-  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH', 'wide', 'high', 'sag', 'plumb', 'taper', 'perch']) if (q && q.get(k) !== null) w[k] = +q.get(k);
+  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH', 'wide', 'high', 'sag', 'plumb', 'taper', 'perch', 'whorl', 'tier', 'take', 'age']) if (q && q.get(k) !== null) w[k] = +q.get(k);
   // `habit`: A KIND OF TRUNK. Four ways for the wood to carry itself, each only settings the wood already had,
   // laid under whatever the query gives. They are described by what they do to the wood, nothing more:
   //   stout      a broad foot and a short heavy trunk, wound hard, parting low into few thick limbs
@@ -32,6 +32,12 @@
     // shoots from near the ground to the top, leaving it pointed a little downward; each would run long, and is
     // stopped by a narrow tall dome, so the low ones are the long ones.
     spire: { w: { foot: 0.16, tall: 1.8, first: 0.1, share: 0.1, up: 0, sag: 1.4, plumb: 2, spread: 1.45, strands: 48, every: 0.035, range: 2.5, reach: 1.0, twig: 0.55, fall: 0.6, lengths: 0.4, kink: 0.3, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.62, domeH: 2.15, high: 2.0 }, g: { twist: 1 } },
+    // WHORLED: one upright leader giving off its branches in rings, the lower rings older and longer, all of
+    // them borne down. Made as an attempt at a tree for cold, which it is not; kept because, with the `shelves`
+    // canopy, it is a good tree of its own.
+    whorled: { w: { foot: 0.17, tall: 1.85, first: 0.1, whorl: 5, tier: 0.15, take: 0.045, age: 0.9, up: 0, sag: 1.1, plumb: 2.5, spread: 1.4, strands: 56, every: 0.05, range: 1.5, reach: 0.9, twig: 0.35, fall: 0.6, lengths: 0.3, kink: 0.25, wander: 0.15, roots: 0.3, feet: 5, domeR: 0.75, domeH: 2.15, high: 2.0 }, g: { twist: 0.8 } },
+    // MAST: a straight leader the whole height, a few short limbs only at the top. A pole to hang skirts on.
+    mast: { w: { foot: 0.16, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 32, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.3, feet: 5, taper: 0.7, domeR: 0.4, domeH: 2.1, high: 2.0 }, g: { twist: 0.8 } },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');

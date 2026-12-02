@@ -9958,3 +9958,18 @@ long, and the top tiers not thinned away. Stretch of the sheet on a frond
 Still short of the bar, as structure: the fronds are all one length within
 a tier, so each tier is a clean umbrella; the trunk shows only at the foot;
 there is no tree here old enough to have lost a limb.
+
+**Too dainty.** Said of the fronds: dainty beside the references. True: each
+of theirs is a big broad card, a third to half as wide as long, with
+leaflets large enough to count from a distance.
+
+Fewer and bigger: eleven tiers of about seven fronds, each frond nearly half
+as wide as it is long, laid in two layers (`frondLayers`) so it has
+thickness, and the leaflets on the sheet about twice the size.
+
+First go overshot: the leaflets came out broad and round, and the trees read
+as leafy, with the rib-and-ranks lost (`fronds-round-leaflets-rejected.png`).
+Leaflets made long, narrow and pointed again at their larger size: chunky
+and still combed. Adopted.
+
+Left: the topmost tier floats as a small tuft on a bare stretch of leader.

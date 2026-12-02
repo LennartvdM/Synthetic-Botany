@@ -74,6 +74,7 @@
       inner: 0,             // a clump starts this share of its reach out from the trunk: bare wood inward, needles at the ends
       layers: 1,            // a clump is this many layers, each smaller and a little above the last: a tuft and not a fan
       fronds: 0, frond: 0.18, // a tier is this many separate fronds, each a long narrow strip this wide (of its length), drooping
+      frondLayers: 1,       // each frond this many stacked layers, a little shorter and higher each: a frond with thickness
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
       alt: [1, 1, 1], vary: 0,   // ...and each tree is moved toward `alt` by up to `vary`, at random, so no two are one colour
@@ -100,8 +101,8 @@
     // gone, the bare trunk shows below, and higher up what is left is on the lee side.
     // FRONDS: tiers of separate drooping fronds with a combed sheet laid along each.
     // The skirt cheat again, made of separate parts.
-    fronds: { body: 'skirts', skirts: { n: 19, fronds: 10, frond: 0.27, low: 0.3, top: 1.0, wide: 0.37, shrink: 0.95, drop: 0.55, steep: 1.2, miss: 0.08, lee: 0.25, inner: 0.1, jitter: 0.3 },
-      sheet: { leaf: 0.055, broad: 0.1, lobes: 0, notch: 0, blunt: 0.3, cover: 2.6, comb: 0.75, rim: 1.2 },
+    fronds: { body: 'skirts', skirts: { n: 11, fronds: 7, frond: 0.45, frondLayers: 2, low: 0.28, top: 1.0, wide: 0.42, shrink: 0.95, drop: 0.5, steep: 1.2, miss: 0.06, lee: 0.25, inner: 0.05, jitter: 0.35 },
+      sheet: { leaf: 0.1, broad: 0.11, lobes: 0, notch: 0, blunt: 0.1, cover: 2.6, comb: 0.65, rim: 0.8, tile: 0.9 },
       tone: { tint: [0.68, 0.82, 0.78] } },   // (the skirts' colour; colour is not being worked on yet)
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
       sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
@@ -387,10 +388,11 @@
           const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
           const L = R * (0.75 + 0.5 * r()) * (1 + 0.15 * k.jitter * (2 * r() - 1)), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), wF = k.frond * L * (0.8 + 0.4 * r()), twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
           const at0 = (t) => [c[0] + out1[0] * (rin + L * t) + side[0] * curl * t * t, h - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), c[2] + out1[2] * (rin + L * t) + side[2] * curl * t * t];
+          for (let Lf = 0; Lf < (k.frondLayers || 1); Lf++) { const sh = 1 - 0.18 * Lf, up = 0.12 * dF * Lf;
           out.push([{ kind: 'frond', nu: 7, nv: 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade: 0.9 + 0.2 * r(), rims: [1, 1, 0, 1], plain: false,
             along: (su, sv) => (sv + 1) / 2, ref: () => UP,
-            at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t), w = wF * Math.pow(Math.sin(Math.PI * (0.12 + 0.88 * t)), 0.55) * (1 - 0.25 * t), x = su * w;
-              return [p0[0] + side[0] * x * Math.cos(twist), p0[1] - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); }
+            at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * (0.12 + 0.88 * t)), 0.55) * (1 - 0.25 * t), x = su * w;
+              return [p0[0] + side[0] * x * Math.cos(twist), p0[1] + up - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); } }
         continue; }
       // a whole ring, or BROKEN: a few arcs, each its own reach and droop, the windward side thinning with height
       const full = k.fill >= 1, nA = full ? 1 : Math.max(1, Math.round(k.clumps * (0.6 + 0.8 * r()))), share = full ? 1 : clamp(k.fill * (1 - 0.6 * k.lee * f) * (0.7 + 0.6 * r()), 0.08, 1);

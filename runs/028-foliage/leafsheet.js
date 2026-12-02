@@ -100,6 +100,52 @@
 
   // `S` is the canopy's own `sheet` settings, so the size a leaf is drawn at and the size the geometry
   // assumes are one number, read from one place.
+  // PAINTED BRANCHES. Eight whole branch sprays, each in a cell twice as tall as wide, base at the cell's foot and
+  // tip at its top: a rib, side branchlets alternating off it and shortening toward the tip, and on every one
+  // of them needles in pairs leaning forward, with a terminal tuft. Painted in two passes, a dark one a little
+  // offset underneath (the depth inside a spray) and a lit one over it, each needle dark at its root and light
+  // at its tip. The outline in the alpha is the needles' own, so a card that wears one is shaggy at its edge
+  // whatever its geometry. This is what a painted forest's cards are; it is not tiled and not one world size.
+  function sprays(S) {
+    const W = 512, Hc = 1024, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = 4 * W; c.height = a.height = 2 * Hc;
+    const x = c.getContext('2d'), k = a.getContext('2d');
+    let seed = 777; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    x.fillStyle = 'rgb(70,86,90)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
+    const needle = (px, py, ang, len, wid, lo, hi, dx, dy, bend) => { for (const [cx, alpha] of [[x, false], [k, true]]) {
+      cx.save(); cx.translate(px + dx, py + dy); cx.rotate(ang);
+      if (alpha) cx.fillStyle = '#fff'; else { const g = cx.createLinearGradient(0, 0, len, 0); g.addColorStop(0, 'rgb(' + (lo - 20) + ',' + lo + ',' + (lo + 6) + ')'); g.addColorStop(1, 'rgb(' + (hi - 20) + ',' + hi + ',' + (hi + 6) + ')'); cx.fillStyle = g; }
+      cx.beginPath(); cx.moveTo(0, -wid / 2); cx.quadraticCurveTo(len * 0.55, -wid / 2 + bend * len, len, bend * len * 1.6); cx.quadraticCurveTo(len * 0.55, wid / 2 + bend * len, 0, wid / 2); cx.closePath(); cx.fill(); cx.restore(); } };
+    // a twig: from p0 heading d, `L` long, curving by `cv` over its length; returns its point and heading at t
+    const path = (p0, d, L, cv) => (t) => { const a = d + cv * t; let x0 = p0[0], y0 = p0[1]; const n = 8; for (let i = 0; i < n; i++) { const aa = d + cv * (t * (i + 0.5) / n); x0 += Math.cos(aa) * L * t / n; y0 += Math.sin(aa) * L * t / n; } return [x0, y0, a]; };
+    for (let ci = 0; ci < 8; ci++) {
+      const ox = (ci % 4) * W, oy = Math.floor(ci / 4) * Hc, bx = ox + W / 2, by = oy + Hc - 20, top = oy + 40, sway = (rnd() - 0.5) * 60;
+      const twigs = [{ f: path([bx, by], -Math.PI / 2, by - top, sway / (by - top) * 0.8), L: by - top, o: 0 }];
+      // branchlets off the rib, alternating, shortening toward the tip, curving back toward it; and twigs off each
+      const nB = 14 + Math.floor(rnd() * 5), spread = (S.spread || 0.5) * (ci % 2 ? 1.25 : 0.95);   // (odd cells are wider sprays)
+      for (let b = 0; b < nB; b++) { const sp = 0.05 + 0.88 * (b + 0.35 * rnd()) / nB, sd = b % 2 ? 1 : -1, at = twigs[0].f(sp), L = W * spread * (1 - 0.7 * sp) * (0.8 + 0.4 * rnd());
+        const f = path([at[0], at[1]], at[2] + sd * (0.95 + 0.3 * rnd()), L, -sd * (0.45 + 0.3 * rnd())); twigs.push({ f, L, o: 1 });
+        const nT = 3 + Math.floor(L / 40);
+        for (let q = 0; q < nT; q++) { const tq = 0.2 + 0.7 * (q + 0.4 * rnd()) / nT, sq = q % 2 ? 1 : -1, p1 = f(tq), Lq = L * 0.42 * (1 - 0.5 * tq) * (0.75 + 0.5 * rnd());
+          twigs.push({ f: path([p1[0], p1[1]], p1[2] + sq * (0.7 + 0.3 * rnd()), Lq, -sq * 0.35), L: Lq, o: 2 }); } }
+      // needles along every twig, in three passes: a dark core under everything, the mid tone, and light tips on
+      // the outer parts only, so a spray is dark inside and lit at its edge
+      const NL = S.needle || 64, NW = S.width || 7, step = S.step || 7;
+      for (const pass of [0, 1, 2]) for (const tw of twigs) { const nS = Math.max(3, Math.round(tw.L / step));
+        for (let q = 0; q <= nS; q++) { const t = q / nS, pt = tw.f(t), out = (tw.o === 0 ? 0.2 : 0.35 + 0.65 * t), len = NL * (tw.o === 2 ? 0.75 : 1) * (0.7 + 0.5 * rnd()) * (1 - 0.3 * t);
+          if (pass === 2 && rnd() > 0.65 * out) continue;
+          for (const sd of [-1, 1]) { const ang = pt[2] + sd * (S.sweep || 0.4) * (0.7 + 0.6 * rnd()) + 0.08 * (rnd() - 0.5), bend = 0.1 * sd + 0.04 * (rnd() - 0.5);
+            if (pass === 0) needle(pt[0], pt[1], ang, len * 1.15, NW * 1.5, 22, 48, 4, 7, bend);
+            else if (pass === 1) needle(pt[0], pt[1], ang, len, NW, 55, 110 + 40 * out, 0, 0, bend);
+            else needle(pt[0], pt[1], ang, len * 0.85, NW * 0.75, 105, 185 + 40 * out, -1, -2, bend); } }
+        if (pass > 0) { const e = tw.f(1); for (let q = 0; q < 3; q++) needle(e[0], e[1], e[2] + (q - 1) * 0.22, NL * 0.7 * (0.8 + 0.4 * rnd()), NW, pass === 1 ? 70 : 120, pass === 1 ? 150 : 215, 0, 0, 0.06); } }
+    }
+    // the alpha into the colour canvas's own alpha, so one texture carries both
+    const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;
+    for (let i = 0; i < ci2.data.length; i += 4) ci2.data[i + 3] = ai[i];
+    x.putImageData(ci2, 0, 0);
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.premultiplyAlpha = false; return tex;
+  }
+
   function make(S) {
     const map = sheet(S);
     const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
@@ -108,7 +154,10 @@
     // ...and for what is too fine to wear leaves: no sheet, the middle tone of a leaf, shaded by its vertices
     const plain = wear(new T.MeshStandardMaterial({ vertexColors: true, color: new T.Color(0x7b9197).convertSRGBToLinear(), side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'plain');
     const plainShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }), 'plain-shadow');
-    return { leaf, shadow, plain, plainShadow, map };
+    const sprayMap = sprays(S.cards || {});
+    const card = wear(new T.MeshStandardMaterial({ map: sprayMap, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'card');
+    const cardShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map: sprayMap, alphaTest: 0.5 }), 'card-shadow');
+    return { leaf, shadow, plain, plainShadow, card, cardShadow, map };
   }
 
   window.Leafsheet = { make, reveal,

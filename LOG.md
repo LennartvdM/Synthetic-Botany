@@ -10088,3 +10088,53 @@ Still wrong: the needles are straight and stiff and cross one another, so
 a frond reads as straw or cross-hatching where the references read as soft
 drooping clumps; each frond is still plainly a flat plane with a dark lower
 edge; and two of four trunks still stand on stilts.
+
+---
+
+## Painted branches on cards
+
+Said: mucking about at far too tiny increments to be useful.
+
+True, and the reason is the thing being tuned. A frond was a geometric strip
+with a tiling needle sheet laid over it, and every round adjusted needle
+size, tooth depth, edge droop. No setting of that makes a frond look like
+the references' fronds, because their look is in the PAINTING: each card
+wears a picture of a whole branch, rib, branchlets, needle clumps, a dark
+core and a ragged outline, on very plain geometry.
+
+So that, in one step:
+
+- `leafsheet.js`, `sprays()`: eight whole branch sprays painted into one
+  texture, each in a cell twice as tall as wide. A rib; fourteen to eighteen
+  branchlets alternating off it, longest at the base, curving back toward
+  the tip; second-order twigs off each; needles in pairs along every twig
+  sweeping forward, a terminal tuft at each end. Three passes: a dark core
+  offset underneath, the mid tone, light needles on the outer parts only.
+  The alpha is the needles' own outline.
+- `canopy.js`: `skirts.cards` makes each frond a bent card wearing one of
+  the eight, from base to tip; `skirts.cross` crosses a narrower upright
+  card through it, so it has a body end-on. The card's coordinates are its
+  cell; it is NOT one world size, which is what a painted card is.
+- `painted` is the cut: about a hundred cards a tree on the slim mast.
+
+Three renders:
+
+1. The sprays were skeletons, thin twigs with sparse short needles
+   (`painted-first-weeping.png` is the second, but shows the shape). Cards
+   and geometry worked at once.
+2. Dense sprays: a tree, shaggy, reading as painted conifer for the first
+   time. But each needle station radiated in all directions
+   (`painted-sprays-atlas-bottlebrush.png`): tinsel, a bottle-brush. And
+   every frond one long narrow feather: weeping.
+3. Needles sweep forward along their twig; half the paintings wider; cards
+   of two widths, the wide ones on the wide paintings; the crossed card
+   narrower. Adopted.
+
+What is still wrong:
+
+- each spray is a lance with a dark midrib, so in the upper crown fronds
+  read as large leaves, palm- or fern-like, more than as branches;
+- every frond droops on the same curve;
+- the top fronds splay upward round the leader like a crown of a palm;
+- from near, the crowded lowest tier reads as a smooth mound;
+- the old dense `fronds` cut costs 1,365 pieces for a worse result.

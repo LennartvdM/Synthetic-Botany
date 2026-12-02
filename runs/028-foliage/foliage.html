@@ -102,7 +102,7 @@ function addShape(i) {
       const Z = Canopy.build(gr, o);
       // the sheet is drawn from the canopy's own settings; if they have changed, it is drawn again
       if (JSON.stringify(Z.settings.sheet) !== sheetAs) { SHEET.map.dispose(); SHEET = Leafsheet.make(Z.settings.sheet); sheetAs = JSON.stringify(Z.settings.sheet); }
-      for (const [b2, mat2, dep2] of [[Z.mesh, SHEET.leaf, SHEET.shadow], [Z.plain, SHEET.plain, SHEET.plainShadow]]) { if (!b2.idx.length) continue; const g2 = new T.BufferGeometry();
+      for (const [b2, mat2, dep2] of [[Z.mesh, SHEET.leaf, SHEET.shadow], [Z.plain, SHEET.plain, SHEET.plainShadow], [Z.cards, SHEET.card, SHEET.cardShadow]]) { if (!b2.idx.length) continue; const g2 = new T.BufferGeometry();
         for (const [name, arr, n] of [['position', b2.pos, 3], ['normal', b2.nrm, 3], ['uv', b2.uv, 2], ['color', b2.tin, 3], ['rim', b2.rim, 1], ['birth', b2.bir, 1], ['pivot', b2.piv, 3], ['axis', b2.axs, 3]]) g2.setAttribute(name, new T.BufferAttribute(arr, n));
         g2.setIndex(new T.BufferAttribute(b2.idx, 1));
         const mm = new T.Mesh(g2, mat2); mm.castShadow = true; mm.receiveShadow = !noshadow; mm.customDepthMaterial = dep2; fol.add(mm); }

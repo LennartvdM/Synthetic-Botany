@@ -78,6 +78,7 @@
       reachVar: 0.25,       // how unevenly long fronds are: from 1/(1+this) to (1+this) of the tier's reach
       saw: 0, sawN: 6,      // a frond's edges cut into this many teeth a side, this deep (each tooth its own depth)
       hang: 0.45,           // how far a frond's edges hang below its middle, against their distance from it
+      cards: 0, cross: 0,   // a frond is a card wearing one whole painted branch; and a second card crossed through it, upright
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
@@ -88,6 +89,7 @@
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
+      cards: {},            // settings for the painted branch sprays (see leafsheet.js): spread, step, needle
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
@@ -115,6 +117,9 @@
     // A few dozen pieces where `fronds` has well over a thousand; the trunk carries the tree.
     tiered: { body: 'skirts', skirts: { n: 10, fronds: 5, frond: 0.6, frondLayers: 1, saw: 0.45, sawN: 8, hang: 0.8, reachVar: 0.3, flare: 1.3, uneven: 0.35, low: 0.3, top: 0.98, wide: 0.27, shrink: 0.9, drop: 0.45, steep: 0.8, miss: 0.05, lee: 0.15, inner: 0.02, jitter: 0.25 },
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
+    painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
+      tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
       sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
@@ -353,6 +358,10 @@
       let n = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)])));
       if (dot(n, pc.ref(p)) < 0) n = [-n[0], -n[1], -n[2]];
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
+      if (pc.card !== undefined) { const t = iv / (NV - 1), cu = iu / (NU - 1), col = pc.card % 4, row = Math.floor(pc.card / 4), e = 0.004;
+        const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
       G.pos.push(p[0], p[1], p[2]); G.nrm.push(n[0], n[1], n[2]); G.uv.push((u * ct - v * st) / o.sheet.tile + ou, (u * st + v * ct) / o.sheet.tile + ov);
@@ -398,7 +407,14 @@
       if (k.fronds > 0) { const nF = Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - 0.2 * f))), ph0 = r() * TAU;
         // ONE FROND: a strip from `base` out along `out1`, `L` long and `wF` at its widest, falling `dF` by its end;
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
-        const frond = (base, out1, L, wF, dF, layers, shade) => { const side = [-out1[2], 0, out1[0]], twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L, jp = r() * 100, jag = (n) => { const v = Math.sin(n * 12.9898 + jp) * 43758.5453; return v - Math.floor(v); };
+        // A CARD: the frond's path, a card as wide as the painted branch is (half its length), wearing one of the
+        // eight; and with `cross`, a second through it standing upright, so it has a body seen end-on.
+        const card = (base, out1, L, dF, shade) => { const side = [-out1[2], 0, out1[0]], curl = (r() - 0.5) * 0.25 * L, cell = Math.floor(r() * 8), w = (cell % 2 ? 0.32 : 0.24) * L * (0.85 + 0.3 * r()), tw = (r() - 0.5) * 0.4;
+          const at0 = (t) => [base[0] + out1[0] * L * t + side[0] * curl * t * t, base[1] - dF * Math.pow(t, 1.5) + 0.05 * L * Math.sin(Math.PI * t), base[2] + out1[2] * L * t + side[2] * curl * t * t];
+          for (let m = 0; m < (k.cross ? 2 : 1); m++) { const ax = m ? [0, 1, 0] : [side[0] * Math.cos(tw), Math.sin(tw), side[2] * Math.cos(tw)], cl = m ? (cell + 2) % 8 : cell;
+            out.push([{ kind: 'card', card: cl, nu: 5, nv: 9, soft: k.soft, half: w, anchor: c, lit: true, shade: shade * (m ? 0.92 : 1), rims: [0, 0, 0, 0], plain: false, ref: () => (m ? side : UP),
+              at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t), x = su * w * (m ? 0.45 : 1); return [p0[0] + ax[0] * x, p0[1] + ax[1] * x - (m ? 0 : Math.abs(x) * k.hang), p0[2] + ax[2] * x]; } }, M]); } };
+        const frond = (base, out1, L, wF, dF, layers, shade) => { if (k.cards) { card(base, out1, L, dF, shade); return (t) => base; } const side = [-out1[2], 0, out1[0]], twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L, jp = r() * 100, jag = (n) => { const v = Math.sin(n * 12.9898 + jp) * 43758.5453; return v - Math.floor(v); };
           const at0 = (t) => [base[0] + out1[0] * L * t + side[0] * curl * t * t, base[1] - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), base[2] + out1[2] * L * t + side[2] * curl * t * t];
           for (let Lf = 0; Lf < layers; Lf++) { const sh = 1 - 0.18 * Lf, up = 0.12 * dF * Lf;
             out.push([{ kind: 'frond', nu: 7, nv: k.saw ? Math.max(18, 5 * k.sawN) : 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade, rims: [1, 1, 0, 1], plain: false,
@@ -447,8 +463,8 @@
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
-    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), halves = []; let masses = [], seats = [];
-    if (!o.leafless && o.body === 'skirts') for (const [pc, M] of skirts(tree, W, o, r)) { halves.push(pc.half); emit(G, pc, M, W, o, r); }
+    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = fresh(), halves = []; let masses = [], seats = [];
+    if (!o.leafless && o.body === 'skirts') for (const [pc, M] of skirts(tree, W, o, r)) { halves.push(pc.half); emit(pc.card !== undefined ? Gc : G, pc, M, W, o, r); }
     else if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
       for (const M of masses) for (const pc of pieces(M, W, o, r, draw)) { halves.push(pc.half); pc.plain = !!pc.along && pc.half < o.sheet.fine * o.sheet.leaf; emit(pc.plain ? Gp : G, pc, M, W, o, r); } }
     const ms = masses.filter((m) => m.step === 0).map((m) => m.size).sort((a, b) => a - b); halves.sort((a, b) => a - b);
@@ -458,7 +474,7 @@
       lie[kind] = [+at(0, 0.5).toFixed(2), +at(0, 0.9).toFixed(2), +at(1, 0.5).toFixed(2)]; }
     const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),
       bir: new Float32Array(g.bir), piv: new Float32Array(g.piv), axs: new Float32Array(g.axs), idx: new Uint32Array(g.idx) });
-    return { settings: o, mesh: typed(G), plain: typed(Gp),
+    return { settings: o, mesh: typed(G), plain: typed(Gp), cards: typed(Gc),
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
       stat: { sheet: lie, seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],

@@ -1,0 +1,4 @@
+stout 92 habit=mast&foot=0.11&g_flare=0.3 v_sh2.json
+slim 91 habit=mast v_sh2.json
+stout 96 habit=mast&foot=0.11&g_flare=0.3 v_sh2.json
+stout 97 habit=mast&foot=0.11&g_flare=0.3 v_sh2.json

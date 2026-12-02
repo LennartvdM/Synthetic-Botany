@@ -76,7 +76,8 @@
       fronds: 0, frond: 0.18, // a tier is this many separate fronds, each a long narrow strip this wide (of its length), drooping
       frondLayers: 1,       // each frond this many stacked layers, a little shorter and higher each: a frond with thickness
       reachVar: 0.25,       // how unevenly long fronds are: from 1/(1+this) to (1+this) of the tier's reach
-      saw: 0, sawN: 6,      // a frond's edges cut into this many teeth a side, this deep
+      saw: 0, sawN: 6,      // a frond's edges cut into this many teeth a side, this deep (each tooth its own depth)
+      hang: 0.45,           // how far a frond's edges hang below its middle, against their distance from it
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
@@ -89,6 +90,8 @@
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
+      tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
+      bend: 0, root: 0,     // ...each needle curved this much, and this much darker at its root than at its tip
       fine: 0 }             // a piece narrower than this many leaf-lengths wears no leaves: it is toned as one thing, root to tip
   };
   // A CUT is a kind of tree: what it changes from the above. Three differ in what breaks the bulbs; one is cups
@@ -110,8 +113,8 @@
       tone: { tint: [0.68, 0.82, 0.78] } },   // (the skirts' colour; colour is not being worked on yet)
     // TIERED: few big broad fronds with sawtooth edges, in clear tiers with the trunk showing between them.
     // A few dozen pieces where `fronds` has well over a thousand; the trunk carries the tree.
-    tiered: { body: 'skirts', skirts: { n: 10, fronds: 5, frond: 0.55, frondLayers: 1, saw: 0.35, sawN: 5, reachVar: 0.3, flare: 1.3, uneven: 0.35, low: 0.3, top: 0.98, wide: 0.27, shrink: 0.9, drop: 0.45, steep: 0.8, miss: 0.05, lee: 0.15, inner: 0.02, jitter: 0.25 },
-      sheet: { leaf: 0.07, broad: 0.08, lobes: 0, notch: 0, blunt: 0.05, cover: 3.0, comb: 0.6, rim: 0.7, tile: 0.7 }, tone: { tint: [0.68, 0.82, 0.78] } },
+    tiered: { body: 'skirts', skirts: { n: 10, fronds: 5, frond: 0.6, frondLayers: 1, saw: 0.45, sawN: 8, hang: 0.8, reachVar: 0.3, flare: 1.3, uneven: 0.35, low: 0.3, top: 0.98, wide: 0.27, shrink: 0.9, drop: 0.45, steep: 0.8, miss: 0.05, lee: 0.15, inner: 0.02, jitter: 0.25 },
+      sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
       sheet: { leaf: 0.05, broad: 0.07, lobes: 0, notch: 0, blunt: 0.25, cover: 3.2 }, tone: { tint: [0.6, 0.74, 0.7] } },
     shelves: { body: 'cups', company: 0, seat: { low: 0.06, gap: 0.075, proud: 0.03 }, size: { room: 1.4, most: 0.42, least: 0.14, central: 1, convex: 0.5 },
@@ -395,13 +398,13 @@
       if (k.fronds > 0) { const nF = Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - 0.2 * f))), ph0 = r() * TAU;
         // ONE FROND: a strip from `base` out along `out1`, `L` long and `wF` at its widest, falling `dF` by its end;
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
-        const frond = (base, out1, L, wF, dF, layers, shade) => { const side = [-out1[2], 0, out1[0]], twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L;
+        const frond = (base, out1, L, wF, dF, layers, shade) => { const side = [-out1[2], 0, out1[0]], twist = (r() - 0.5) * 0.5, curl = (r() - 0.5) * 0.25 * L, jp = r() * 100, jag = (n) => { const v = Math.sin(n * 12.9898 + jp) * 43758.5453; return v - Math.floor(v); };
           const at0 = (t) => [base[0] + out1[0] * L * t + side[0] * curl * t * t, base[1] - dF * Math.pow(t, 1.5) + 0.06 * L * Math.sin(Math.PI * t), base[2] + out1[2] * L * t + side[2] * curl * t * t];
           for (let Lf = 0; Lf < layers; Lf++) { const sh = 1 - 0.18 * Lf, up = 0.12 * dF * Lf;
             out.push([{ kind: 'frond', nu: 7, nv: k.saw ? Math.max(18, 5 * k.sawN) : 18, soft: k.soft, half: wF, anchor: c, lit: true, align: true, tip: true, shade, rims: [1, 1, 0, 1], plain: false,
               along: (su, sv) => (sv + 1) / 2, ref: () => UP,
-              at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * Math.min(0.97, 0.12 + 0.88 * Math.pow(t, k.flare))), 0.55) * (1 - 0.25 * t) * (1 - k.saw * ((k.sawN * t + (su > 0 ? 0.5 : 0)) % 1) * Math.min(1, 2 * t)), x = su * w;   // (`saw`: the edge cut back in teeth, `sawN` to a side)
-                return [p0[0] + side[0] * x * Math.cos(twist), p0[1] + up - Math.abs(x) * 0.45 + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); }
+              at: (su, sv) => { const t = (sv + 1) / 2, p0 = at0(t * sh), w = sh * wF * Math.pow(Math.sin(Math.PI * Math.min(0.97, 0.12 + 0.88 * Math.pow(t, k.flare))), 0.55) * (1 - 0.25 * t) * (1 - k.saw * ((k.sawN * t + (su > 0 ? 0.5 : 0)) % 1) * (0.35 + 0.65 * jag(Math.floor(k.sawN * t + (su > 0 ? 0.5 : 0)) + (su > 0 ? 50 : 0))) * Math.min(1, 2 * t)), x = su * w;   // (`saw`: the edge cut back in teeth, `sawN` to a side)
+                return [p0[0] + side[0] * x * Math.cos(twist), p0[1] + up - Math.abs(x) * k.hang + x * Math.sin(twist), p0[2] + side[2] * x * Math.cos(twist)]; } }, M]); }
           return at0; };
         for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;
           const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];

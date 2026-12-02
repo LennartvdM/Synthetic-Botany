@@ -10062,3 +10062,29 @@ solved; the wood decides it.
 
 Also wrong: the top two or three tiers are scraps, a few small fronds on a
 long bare leader; the reference keeps a full small tier near the top.
+
+**Not shaggy.** Said: the textures are bad and the frond shapes too; they
+need to look shaggy, as in the examples. In those, a frond is clumps of long
+thin drooping needles and its edge dissolves into tufts. Ours were short
+crisp leaflets in ranks, cut into clean teeth.
+
+- `sheet.tuft`, `fan`: each place on the sheet a clump of long needles
+  fanned out, not one leaf. First try: the needles were too wide and too
+  many per clump, and fused into solid flat wedges, like cut paper or
+  feathers (`tiered-wedges-close-before.png`), one flat tone.
+- `sheet.bend`, `root`: needles thinner, fewer to a clump with a wider fan
+  so there are gaps, each curved a little and shaded from dark at its root
+  to light at its tip (value within the sheet; colour untouched). Now they
+  read as needles.
+- Found on the way: a clump's needles were drawn afresh for each copy across
+  the sheet's edges, so the copies differed and the sheet did not tile.
+  Chosen once now.
+- Frond edges: teeth of uneven depth, edges hanging further
+  (`skirts.hang`), and the rim dissolved over more than twice the width.
+- A brace too many in the sheet code broke a render; caught by the syntax
+  check, not the picture.
+
+Still wrong: the needles are straight and stiff and cross one another, so
+a frond reads as straw or cross-hatching where the references read as soft
+drooping clumps; each frond is still plainly a flat plane with a dark lower
+edge; and two of four trunks still stand on stilts.

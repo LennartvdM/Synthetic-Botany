@@ -19,23 +19,31 @@
     const col = mk(), rank = mk(), x = col.getContext('2d'), k = rank.getContext('2d');
     let seed = 4242; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
     // a lobed leaf from the origin along +x: `lobes` a side, cut `notch` of the way to the rib
-    const leaf = (c, ll, lw) => { const n = 34, prof = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.45 + 0.85 * (1 - S.blunt));
+    const leaf = (c, ll, lw, bend) => { const n = 34, bb = (bend || 0) * ll, prof = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.45 + 0.85 * (1 - S.blunt));
       const half = (t) => lw * prof(t) * (1 - S.notch * (1 - Math.abs(((S.lobes * t) % 1) * 2 - 1)));
       c.beginPath(); c.moveTo(0, 0);
-      for (let i = 1; i <= n; i++) c.lineTo(ll * i / n, -half(i / n));
-      for (let i = n - 1; i >= 0; i--) c.lineTo(ll * i / n, half(i / n));
+      for (let i = 1; i <= n; i++) c.lineTo(ll * i / n, -half(i / n) + bb * (i / n) * (i / n));
+      for (let i = n - 1; i >= 0; i--) c.lineTo(ll * i / n, half(i / n) + bb * (i / n) * (i / n));
       c.closePath(); c.fill(); };
     x.fillStyle = 'rgb(118,140,146)'; x.fillRect(0, 0, N, N);   // what shows between texels at a leaf's edge
-    const ll0 = S.leaf / S.tile * N, count = Math.round(S.cover * N * N / (1.04 * ll0 * ll0 * S.broad));
+    // `tuft`: each place carries a clump of this many long thin needles fanned over `fan`, not one leaf; that is
+    // what makes foliage shaggy, and why fewer places are needed for the same cover
+    const tuft = Math.max(1, S.tuft || 1), ll0 = S.leaf / S.tile * N, count = Math.round(S.cover * N * N / (1.04 * ll0 * ll0 * S.broad) / (tuft > 1 ? 0.45 * tuft : 1));
     for (let i = 0; i < count; i++) {
       // `comb`: leaves set along one axis of the sheet, each half of it pointing its own way off the middle, like
       // the two ranks off a frond's rib; the angle off the axis is `comb`. (0: any way at all.)
       const px = rnd() * N, py = rnd() * N, side = px < N / 2 ? -1 : 1, an = S.comb ? -Math.PI / 2 + side * (Math.PI / 2 - S.comb) + 0.25 * (rnd() - 0.5) : rnd() * Math.PI * 2, ll = ll0 * (0.8 + 0.4 * rnd()), lw = ll * S.broad * (0.82 + 0.36 * rnd());
       const t = Math.round(104 + 50 * i / count + 36 * rnd()), rk = Math.round(255 * (0.46 + 0.54 * rnd()));   // those drawn first lie under, and are darker
       x.fillStyle = 'rgb(' + (t - 22) + ',' + t + ',' + (t + 6) + ')'; k.fillStyle = 'rgb(' + rk + ',' + rk + ',' + rk + ')';
+      // a tuft's needles are chosen once, before the copies across the sheet's edges, or the copies differ and it
+      // does not tile. Each needle darkest at its root and lightest at its tip, and curved a little.
+      const nd = tuft > 1 ? Array.from({ length: tuft }, (_, q) => ({ a: an + (S.fan || 0.6) * ((q + 0.5) / tuft - 0.5) * 2 + 0.2 * (rnd() - 0.5), l: ll * (0.55 + 0.7 * rnd()), w: lw * (0.75 + 0.5 * rnd()), b: (S.bend || 0) * (2 * rnd() - 0.6), d: Math.round(30 * rnd()) })) : null;
       for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) {   // drawn across the sheet's edges, so it tiles
         if (px + ox < -ll || px + ox > N + ll || py + oy < -ll || py + oy > N + ll) continue;
-        for (const c of [x, k]) { c.save(); c.translate(px + ox, py + oy); c.rotate(an); leaf(c, ll, lw); c.restore(); }
+        if (nd) for (const q of nd) { x.save(); x.translate(px + ox, py + oy); x.rotate(q.a); const g = x.createLinearGradient(0, 0, q.l, 0), lo = t - (S.root || 0) - q.d, hi = t + 0.4 * (S.root || 0);
+            g.addColorStop(0, 'rgb(' + (lo - 22) + ',' + lo + ',' + (lo + 6) + ')'); g.addColorStop(1, 'rgb(' + (hi - 22) + ',' + hi + ',' + (hi + 6) + ')'); x.fillStyle = g; leaf(x, q.l, q.w, q.b); x.restore();
+            k.save(); k.translate(px + ox, py + oy); k.rotate(q.a); leaf(k, q.l, q.w, q.b); k.restore(); }
+        else for (const c of [x, k]) { c.save(); c.translate(px + ox, py + oy); c.rotate(an); leaf(c, ll, lw); c.restore(); }
       }
     }
     const a = x.getImageData(0, 0, N, N).data, b = k.getImageData(0, 0, N, N).data, d = new Uint8Array(N * N * 4);

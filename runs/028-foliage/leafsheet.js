@@ -146,6 +146,51 @@
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.premultiplyAlpha = false; return tex;
   }
 
+  // SHINGLES. Sixteen square paintings of a hanging spray seen flat: from one point at the top, a fan of serrated,
+  // finger-like points hangs down and out, the middle ones longest, each dark at its root and lighter to its
+  // point, the outer ones drawn first so the middle lies over them. No midrib: the fan IS the shape. A card that
+  // wears one hangs from the trunk like a scale, and many overlap tier over tier.
+  function shingles(S) {
+    const C = 512, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = c.height = a.height = 4 * C;
+    const x = c.getContext('2d'), k = a.getContext('2d');
+    let seed = 991; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    x.fillStyle = 'rgb(60,74,78)'; x.fillRect(0, 0, c.width, c.height); k.fillStyle = '#000'; k.fillRect(0, 0, a.width, a.height);
+    // one finger: from (0,0) straight down `len`, `w0` wide at its root, cut into teeth along both edges
+    const finger = (cx, ang, len, w0, lo, hi, teeth, dx, dy) => { const n = 4 * teeth, pts = [];
+      for (let i = 0; i <= n; i++) { const t = i / n, tooth = (i % 4 === 1 ? 1 : i % 4 === 3 ? 0.35 : 0.65); pts.push([-w0 * (1 - t) * (0.55 + 0.45 * tooth), len * t + (i % 4 === 1 ? 0.02 * len : 0)]); }
+      const back = pts.map((p, i) => [-p[0] * (0.95 + 0.1 * ((i * 7) % 3) / 2), p[1] + (i % 4 === 3 ? 0.015 * len : 0)]).reverse();
+      for (const [ctx, alpha] of [[x, false], [k, true]]) { ctx.save(); ctx.translate(cx[0] + dx, cx[1] + dy); ctx.rotate(ang);
+        if (alpha) ctx.fillStyle = '#fff'; else { const g = ctx.createLinearGradient(0, 0, 0, len); g.addColorStop(0, 'rgb(' + (lo - 20) + ',' + lo + ',' + (lo + 6) + ')'); g.addColorStop(1, 'rgb(' + (hi - 20) + ',' + hi + ',' + (hi + 6) + ')'); ctx.fillStyle = g; }
+        ctx.beginPath(); ctx.moveTo(0, 0); for (const p of pts) ctx.lineTo(p[0], p[1]); for (const p of back) ctx.lineTo(p[0], p[1]); ctx.closePath(); ctx.fill(); ctx.restore(); } };
+    // COARSE, NOT SMOOTH. A finger is not one shape but a run of small lobed leaflets down both its sides and one at
+    // its tip, each its own value, over a dark under-layer: so a shingle is rough inside and ragged at every edge.
+    const lobed = (ctx, px, py, ang, ll, lw, fill) => { const n = 22, L = 3, N = 0.5;
+      const half = (t) => lw * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.7) * (1 - N * (1 - Math.abs(((L * t) % 1) * 2 - 1)));
+      ctx.save(); ctx.translate(px, py); ctx.rotate(ang); ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(0, 0);
+      for (let i = 1; i <= n; i++) ctx.lineTo(ll * i / n, -half(i / n)); for (let i = n - 1; i >= 0; i--) ctx.lineTo(ll * i / n, half(i / n));
+      ctx.closePath(); ctx.fill(); ctx.restore(); };
+    const leafAt = (px, py, ang, ll, lw, v) => { lobed(x, px, py, ang, ll, lw, 'rgb(' + (v - 20) + ',' + v + ',' + (v + 6) + ')'); lobed(k, px, py, ang, ll, lw, '#fff'); };
+    for (let ci = 0; ci < 16; ci++) {
+      const ox = (ci % 4) * C, oy = Math.floor(ci / 4) * C, top = [ox + C / 2 + (rnd() - 0.5) * 30, oy + 16], nF = 7 + Math.floor(rnd() * 4), span = (S.span || 1.0) * (0.85 + 0.3 * rnd());
+      const fs = [];
+      for (let f = 0; f < nF; f++) { const u = (f + 0.5) / nF * 2 - 1; fs.push({ ang: Math.PI / 2 - u * span + 0.15 * (rnd() - 0.5), len: (C - 60) * (1 - 0.35 * u * u) * (0.7 + 0.4 * rnd()), d: Math.abs(u) }); }
+      fs.sort((p, q) => q.d - p.d);
+      for (const pass of [0, 1]) for (const f of fs) {
+        const st = S.leafStep || 15, nS = Math.round(f.len / st), dx = Math.cos(f.ang), dy = Math.sin(f.ang);
+        for (let q = 1; q <= nS; q++) { const t = q / nS, px = top[0] + dx * f.len * t + (rnd() - 0.5) * 6, py = top[1] + dy * f.len * t, ll = (S.leaflet || 62) * (0.55 + 0.6 * rnd()) * (1 - 0.35 * t), lw = ll * (0.38 + 0.15 * rnd());
+          for (const sd of [-1, 1]) { const ang = f.ang + sd * (0.55 + 0.45 * rnd());
+            if (pass === 0) leafAt(px + 3, py + 6, ang, ll * 1.12, lw * 1.25, 30 + Math.floor(18 * rnd()));
+            else if (rnd() < 0.9) leafAt(px, py, ang, ll, lw, Math.floor(55 + 70 * t + 40 * (1 - f.d) + 70 * rnd())); } }
+        const ex = top[0] + dx * f.len, ey = top[1] + dy * f.len, tl = (S.leaflet || 62) * (0.8 + 0.4 * rnd());
+        if (pass === 0) leafAt(ex + 3, ey + 6, f.ang, tl * 1.1, tl * 0.5, 34); else leafAt(ex, ey, f.ang + 0.2 * (rnd() - 0.5), tl, tl * 0.45, Math.floor(130 + 70 * rnd()));
+      }
+    }
+    const ci2 = x.getImageData(0, 0, c.width, c.height), ai = k.getImageData(0, 0, a.width, a.height).data;
+    for (let i = 0; i < ci2.data.length; i += 4) ci2.data[i + 3] = ai[i];
+    x.putImageData(ci2, 0, 0);
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; return tex;
+  }
+
   function make(S) {
     const map = sheet(S);
     const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
@@ -154,7 +199,7 @@
     // ...and for what is too fine to wear leaves: no sheet, the middle tone of a leaf, shaded by its vertices
     const plain = wear(new T.MeshStandardMaterial({ vertexColors: true, color: new T.Color(0x7b9197).convertSRGBToLinear(), side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'plain');
     const plainShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }), 'plain-shadow');
-    const sprayMap = sprays(S.cards || {});
+    const sprayMap = S.cards && S.cards.kind === 'shingle' ? shingles(S.cards) : sprays(S.cards || {});
     const card = wear(new T.MeshStandardMaterial({ map: sprayMap, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'card');
     const cardShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map: sprayMap, alphaTest: 0.5 }), 'card-shadow');
     return { leaf, shadow, plain, plainShadow, card, cardShadow, map };

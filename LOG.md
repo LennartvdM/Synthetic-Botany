@@ -10138,3 +10138,40 @@ What is still wrong:
 - the top fronds splay upward round the leader like a crown of a palm;
 - from near, the crowded lowest tier reads as a smooth mound;
 - the old dense `fronds` cut costs 1,365 pieces for a worse result.
+
+---
+
+## Shingles, coarse
+
+Said of the painted sprays: they look like palm leaves. With three more
+references (two single conifers and a stand of them): the cards are not
+sprays but SHINGLES. Broad, wider than long, hanging steeply down from the
+trunk, no midrib, a ragged pointed lower edge, overlapping tier over tier
+like scales, so a tree is layered drapery in a tight cone. And, mid-way:
+the shingles are coarse, rough, bushy, shaggy; that is what makes them work.
+
+- `leafsheet.js`, `shingles()`: sixteen square paintings, each a fan of
+  fingers hanging from one point at the top, middle ones longest.
+- `skirts.shingle`: a card hangs from the trunk steeply down and out
+  (`steepS`), widening downward, cupped round the trunk (`cup`), wearing
+  one of the sixteen with its top at the trunk.
+- `shingled`, the cut: seventeen tiers of about seven, a hundred cards.
+
+First render (`shingled-smooth-before.png`): the arrangement was right at
+once (a tight layered cone, nothing like a palm) but each finger was one
+smooth gradient shape: spiky and slick, the opposite of shaggy.
+
+Second: a finger is a run of small lobed leaflets down both sides and one
+at its tip, each its own value, over a dark under-layer offset beneath.
+Coarse and broken at every edge. Adopted.
+
+Measured against the references, what is still wrong:
+
+- the dark under-layer shows between the leaflets as black cracks, so the
+  surface reads as crackle or camouflage more than as leaves;
+- the trunk is almost entirely hidden. The references show a third of it
+  bare in a stand and some even in the single trees;
+- the top two tiers float clear of the rest on a bare stretch of leader;
+- one value range throughout: no lit outer tips against a dark interior at
+  the scale of the whole tree, which the references have even before
+  colour.

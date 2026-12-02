@@ -79,6 +79,7 @@
       saw: 0, sawN: 6,      // a frond's edges cut into this many teeth a side, this deep (each tooth its own depth)
       hang: 0.45,           // how far a frond's edges hang below its middle, against their distance from it
       cards: 0, cross: 0,   // a frond is a card wearing one whole painted branch; and a second card crossed through it, upright
+      shingle: 0, steepS: 1.0, cup: 0.25,   // ...or a card hanging steeply from the trunk like a scale, this steep, cupped round it
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
@@ -89,7 +90,7 @@
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
-      cards: {},            // settings for the painted branch sprays (see leafsheet.js): spread, step, needle
+      cards: { kind: 'spray' }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
@@ -118,6 +119,9 @@
     tiered: { body: 'skirts', skirts: { n: 10, fronds: 5, frond: 0.6, frondLayers: 1, saw: 0.45, sawN: 8, hang: 0.8, reachVar: 0.3, flare: 1.3, uneven: 0.35, low: 0.3, top: 0.98, wide: 0.27, shrink: 0.9, drop: 0.45, steep: 0.8, miss: 0.05, lee: 0.15, inner: 0.02, jitter: 0.25 },
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
+    // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
+    shingled: { body: 'skirts', skirts: { n: 17, fronds: 7, cards: 1, shingle: 1, steepS: 1.0, cup: 0.3, reachVar: 0.25, uneven: 0.5, low: 0.24, top: 1.0, wide: 0.3, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+      sheet: { cards: { kind: 'shingle' } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
@@ -360,7 +364,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = iu / (NU - 1), col = pc.card % 4, row = Math.floor(pc.card / 4), e = 0.004;
         const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
-        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.grid === 4) G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (Math.floor(pc.card / 4) + e + t * (1 - 2 * e)) / 4); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
@@ -409,7 +413,13 @@
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
         // A CARD: the frond's path, a card as wide as the painted branch is (half its length), wearing one of the
         // eight; and with `cross`, a second through it standing upright, so it has a body seen end-on.
-        const card = (base, out1, L, dF, shade) => { const side = [-out1[2], 0, out1[0]], curl = (r() - 0.5) * 0.25 * L, cell = Math.floor(r() * 8), w = (cell % 2 ? 0.32 : 0.24) * L * (0.85 + 0.3 * r()), tw = (r() - 0.5) * 0.4;
+        // A SHINGLE: a broad card hanging from the trunk, steeply down and out, cupped a little round it, wearing
+        // one of sixteen hanging fans with its top at the trunk.
+        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = k.steepS * (0.85 + 0.3 * r()), dirv = [out1[0] * Math.cos(st), -Math.sin(st), out1[2] * Math.cos(st)], w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 16), tw = (r() - 0.5) * 0.25;
+          out.push([{ kind: 'card', card: cell, grid: 4, nu: 7, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,
+            at: (su, sv) => { const t = (sv + 1) / 2, x = su * w * (0.35 + 0.65 * t), bow = k.cup * L * (su * su) * t, sag = 0.08 * L * Math.sin(Math.PI * t);
+              return [base[0] + dirv[0] * L * t + side[0] * x * Math.cos(tw) - out1[0] * bow, base[1] + dirv[1] * L * t + x * Math.sin(tw) - sag, base[2] + dirv[2] * L * t + side[2] * x * Math.cos(tw) - out1[2] * bow]; } }, M]); };
+        const card = (base, out1, L, dF, shade) => { if (k.shingle) return shingle(base, out1, L, shade); const side = [-out1[2], 0, out1[0]], curl = (r() - 0.5) * 0.25 * L, cell = Math.floor(r() * 8), w = (cell % 2 ? 0.32 : 0.24) * L * (0.85 + 0.3 * r()), tw = (r() - 0.5) * 0.4;
           const at0 = (t) => [base[0] + out1[0] * L * t + side[0] * curl * t * t, base[1] - dF * Math.pow(t, 1.5) + 0.05 * L * Math.sin(Math.PI * t), base[2] + out1[2] * L * t + side[2] * curl * t * t];
           for (let m = 0; m < (k.cross ? 2 : 1); m++) { const ax = m ? [0, 1, 0] : [side[0] * Math.cos(tw), Math.sin(tw), side[2] * Math.cos(tw)], cl = m ? (cell + 2) % 8 : cell;
             out.push([{ kind: 'card', card: cl, nu: 5, nv: 9, soft: k.soft, half: w, anchor: c, lit: true, shade: shade * (m ? 0.92 : 1), rims: [0, 0, 0, 0], plain: false, ref: () => (m ? side : UP),

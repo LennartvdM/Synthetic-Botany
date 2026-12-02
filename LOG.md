@@ -10437,3 +10437,41 @@ atlas painted against 26% before, and the trees came out visibly thinner.
 Near, the shingles now read as separate ragged hanging lobes of
 different shapes. Still there: cards seen nearly edge-on smear into long
 thin streaks, worst at the top along the leader.
+
+## Pines: a pass by eye
+
+Asked: "use your taste." What looked worst, in order, and what was done:
+
+**Streaks at the top.** A top shingle was long for how little it reaches,
+so it hung nearly plumb and was seen edge-on. Shingle length now falls to
+a quarter by the top (was 45%), steepness is held to 66° (was 77°), and a
+shingle may be turned about its own length by up to 30° either way (was
+11°), cupped a little more (0.4).
+
+**One value everywhere.** `grade`: a shingle runs from 0.58 at its root to
+1.14 at its tip. The root is what the tier above covers; the tip hangs
+into the open. Value only, the hue untouched. Tiers now read light over
+dark, each with a lit hanging edge.
+
+**Bald tops.** The top fifth of the crown is never thinned or hollowed.
+`bud`: five short shingles held steeply against the leader close the tip.
+
+Those showed two more faults. The crown left the stem near the top (the
+skirts followed the middle of all strands, limbs included; the tube
+follows the leader): the tube's line is now kept on the tree and the
+skirts hang on it. And each painted shingle began with a bare stem,
+which at the top showed as a broom of dark lines: the stem is no longer
+painted. The tube's tip, thinner than the mesh could hold, had broken
+into specks: its least radius is now 0.012.
+
+**Bone-white stem.** Under dark needles the pale clay read as bone. Two
+barks tried (`taste-bark.png`): a warm dark brown and a cool dark grey.
+The brown is kept, as the pines' default only (`habit=mast`; `bark=` in
+the query still overrides). This is a colour change, the first here; the
+needles' colour is as it was.
+
+`taste-pass.png`, `taste-pass-near.png`: before and now.
+
+Still not right: the stem's ridges remain faint; where a hollow opens, the
+shaded roots of the shingles behind show as dark hatching; and the lower
+hem of the lowest tier is fairly even from tree to tree.

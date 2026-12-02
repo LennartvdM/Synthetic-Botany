@@ -85,6 +85,11 @@
                             // cone (more shingles, and longer, in a swelling; few or none in a hollow), the gaps between
                             // tiers drawn uneven, and each tier's shingles drawn together toward two or three places on its
                             // ring. Nought: spread evenly, as before.
+      grade: [0.58, 1.14],  // a shingle's value from its root to its tip: dark where it is tucked under the tier above, light
+                            // where it hangs out into the open. Value only; the hue is the tree's. [1, 1]: one value, as before.
+      bud: 0,               // with `grain`: close the tip with a few short shingles held steeply against the leader
+      turn: 0.4,            // how far a shingle may be turned about its own length (radians either way, half this): turned
+                            // cards are seldom all edge-on at the outline, where flat ones smear into streaks
       longest: 0.42,        // with `grain`: no shingle longer than this share of the tree's height. Its painting grows with it,
                             // so a big one wears big leaves, and that is what looks wrong, not the count.
       grain: 0, cover: 2,   // with shingles: `grain` is how long a shingle is, a share of the tree's height at the foot of the
@@ -132,7 +137,7 @@
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
     // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
-    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 7.5, clump: 1.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, cup: 0.3, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.99, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 7.5, clump: 1.3, turn: 1.1, cup: 0.4, bud: 1, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.99, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'shingle' } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -375,7 +380,7 @@
       if (dot(n, pc.ref(p)) < 0) n = [-n[0], -n[1], -n[2]];
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = pc.flip ? 1 - iu / (NU - 1) : iu / (NU - 1), g = pc.grid || 4, col = pc.card % g, row = Math.floor(pc.card / g), e = 0.004;
-        const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
+        const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = pc.grade ? shade * (pc.grade[0] + (pc.grade[1] - pc.grade[0]) * Math.pow(t, 1.2)) : shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
         G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
@@ -411,38 +416,42 @@
   function skirts(tree, W, o, r) {
     const S = tree.strands.filter((s) => !s.loop), k = o.skirts, out = [];
     const centre = (h) => { let w = 0, x = 0, z = 0;
+      // (where the stem was drawn as a tube, its own line, so the crown stays on the stem all the way up)
+      if (tree.axis) { const A = tree.axis; let i = 0; while (i < A.length - 2 && A[i + 1][1] < h) i++; const a = A[i], b = A[i + 1], u = clamp((h - a[1]) / ((b[1] - a[1]) || 1), 0, 1); return [a[0] + (b[0] - a[0]) * u, h, a[2] + (b[2] - a[2]) * u]; }
       for (const s of S) for (let i = s.root; i < s.K; i++) { if (Math.abs(s.X[i * 3 + 1] - h) > 0.05) continue; const m = s.rho[i] * s.rho[i]; w += m; x += s.X[i * 3] * m; z += s.X[i * 3 + 2] * m; }
       return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
     const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top, lee = r() * TAU;
     // (with `grain`: the tiers are walked up from the lowest, each a shingle's hang over `cover` above the last)
-    const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.55 * f), k.longest * W.height, 0.8 * (y0 + (y1 - y0) * f - W.foot[1]));   // (never hanging to the ground)
+    const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.75 * f), k.longest * W.height, 0.8 * (y0 + (y1 - y0) * f - W.foot[1]));   // (never hanging to the ground)
     const hangOf = (f) => { const L = lenAt(f), R = reachAt(f); return L * Math.sin(Math.max(k.steepS, Math.acos(clamp(R / L, 0, 1)))); };
     const fs = []; if (k.grain) for (let f = 0; f <= 1 && fs.length < 200; f += Math.max(0.01, hangOf(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.7 * k.clump * (2 * r() - 1)) : 1)) fs.push(f);
     // (the swellings and hollows: broad blobs over height and the way round, each raising or lowering the vigour there)
     const blobs = []; if (k.grain && k.clump) for (let b = 0; b < 8; b++) blobs.push([r(), r() * TAU, b % 2 ? -1 : 1, 0.1 + 0.15 * r(), 0.5 + 0.7 * r()]);
     const vig = (f, az) => { let v = 0; for (const [bf, ba, sg, wf, wa] of blobs) { const da = Math.atan2(Math.sin(az - ba), Math.cos(az - ba)); v += sg * Math.exp(-((f - bf) * (f - bf)) / (wf * wf) - (da * da) / (wa * wa)); } return v; };
+    if (k.grain && k.bud) fs.push(1);
     out.tiers = k.grain ? fs.length : k.n;
     for (let i = 0; i < out.tiers; i++) {
       const f = k.grain ? fs[i] : clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), h = y0 + (y1 - y0) * f;
-      if (r() < k.miss) continue;
-      const R = k.wide * W.height * Math.pow(1 - k.point * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
+      const bud = !!(k.grain && k.bud && i === out.tiers - 1);
+      if (r() < k.miss && !bud) continue;
+      const R = (bud ? 0.45 : 1) * k.wide * W.height * Math.pow(1 - k.point * f, k.shrink) * (1 + k.jitter * (2 * r() - 1)), drop = R * k.drop * (1 + k.steep * f * f);   // (steeper toward the top, so it comes to a point and not to a stack of discs)
       const c = centre(h), M = { dim: 0.82 + 0.18 * f, mid: [c[0], h - 0.5 * drop, c[2]], tall: drop + 0.05, org: [c[0], h - 1.5 * R, c[2]] };
       // FRONDS: the tier as separate drooping fronds round the trunk, each its own strip, with sky between.
-      const Lg = k.grain ? lenAt(f) : 0;   // (with `grain`, as many to the tier as fill a ring at six tenths of its reach `cover` times; a shingle is as wide as it is long)
+      const Lg = k.grain ? lenAt(f) * (bud ? 0.7 : 1) : 0;   // (with `grain`, as many to the tier as fill a ring at six tenths of its reach `cover` times; a shingle is as wide as it is long)
       const spots = k.grain && k.clump ? [0, 1, 2].slice(0, 2 + (r() < 0.5 ? 1 : 0)).map(() => r() * TAU) : null;   // (where on this tier's ring its shingles gather)
       // (and how strong this tier is, drawn for each: some full and long, some thin and short; a gap through the whole tree reads where a ring's gap would be hidden behind the far side)
-      const tv = spots ? clamp(Math.exp(0.6 * k.clump * (r() + r() + r() - 1.5) * 2), 0.3, 2.2) : 1;
-      if (k.fronds > 0) { const nF = k.grain ? Math.max(3, Math.round(k.cover * (1 + 0.3 * k.clump) * tv * TAU * 0.6 * R / Lg * (0.8 + 0.4 * r()))) : Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
+      const tv = spots ? clamp(Math.exp(0.6 * k.clump * (r() + r() + r() - 1.5) * 2), f > 0.8 ? 1 : 0.3, 2.2) : 1;   // (the top is never thinned: a tree keeps its tip)
+      if (k.fronds > 0) { const nF = k.grain ? bud ? 5 : Math.max(3, Math.round(k.cover * (1 + 0.3 * k.clump) * tv * TAU * 0.6 * R / Lg * (0.8 + 0.4 * r()))) : Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
         // ONE FROND: a strip from `base` out along `out1`, `L` long and `wF` at its widest, falling `dF` by its end;
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
         // A CARD: the frond's path, a card as wide as the painted branch is (half its length), wearing one of the
         // eight; and with `cross`, a second through it standing upright, so it has a body seen end-on.
         // A SHINGLE: a broad card hanging from the trunk, steeply down and out, cupped a little round it, wearing
         // one of sixteen hanging fans with its top at the trunk.
-        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = Math.min(1.35, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r())), yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 25), tw = (r() - 0.5) * 0.4, flip = r() < 0.5;
+        const shingle = (base, out1, L, shade) => { const side = [-out1[2], 0, out1[0]], st = Math.min(bud ? 1.38 : 1.15, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r())), yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 25), tw = (r() - 0.5) * k.turn, flip = r() < 0.5;
           // (and not a smooth shell: ruffled across its width in one to two and a half waves, deeper toward its foot, and hanging lower on one side)
           const nrm = unit([side[1] * dirv[2] - side[2] * dirv[1], side[2] * dirv[0] - side[0] * dirv[2], side[0] * dirv[1] - side[1] * dirv[0]]), fq = 1 + 1.5 * r(), rph = r() * TAU, ramp = L * (0.05 + 0.07 * r()), skew = L * 0.14 * (2 * r() - 1);   // (a little play in how steep, which way, and how turned)
-          out.push([{ kind: 'card', card: cell, grid: 5, flip, nu: 9, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,
+          out.push([{ kind: 'card', card: cell, grid: 5, flip, grade: k.grade, nu: 9, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,
             at: (su, sv) => { const t = (sv + 1) / 2, x = su * w * (0.35 + 0.65 * t), bow = k.cup * L * (su * su) * t, sag = 0.08 * L * Math.sin(Math.PI * t) + skew * su * t, ru = ramp * t * Math.sin(TAU * fq * su * 0.5 + rph);
               return [base[0] + dirv[0] * L * t + side[0] * x * Math.cos(tw) - out1[0] * bow + nrm[0] * ru, base[1] + dirv[1] * L * t + x * Math.sin(tw) - sag + nrm[1] * ru, base[2] + dirv[2] * L * t + side[2] * x * Math.cos(tw) - out1[2] * bow + nrm[2] * ru]; } }, M]); };
         const card = (base, out1, L, dF, shade) => { if (k.shingle) return shingle(base, out1, L, shade); const side = [-out1[2], 0, out1[0]], curl = (r() - 0.5) * 0.25 * L, cell = Math.floor(r() * 8), w = (cell % 2 ? 0.32 : 0.24) * L * (0.85 + 0.3 * r()), tw = (r() - 0.5) * 0.4;
@@ -461,7 +470,7 @@
         for (let a = 0; a < nF; a++) { if (r() < k.miss * 0.6 || (k.lee && r() < k.lee * f * 0.6 * (1 + Math.cos(ph0 + a * TAU / nF - lee)))) continue;
           let az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF;
           if (spots) { let near = 9; for (const sp of spots) { const da = Math.atan2(Math.sin(sp - az), Math.cos(sp - az)); if (Math.abs(da) < Math.abs(near)) near = da; } az += Math.min(0.8, 0.5 * k.clump) * near; }
-          const vv = spots ? vig(f, az) : 0; if (spots && vv < 0 && r() < Math.min(0.98, -vv * k.clump * 2)) continue;
+          const vv = spots ? vig(f, az) : 0; if (spots && vv < 0 && f <= 0.8 && r() < Math.min(0.98, -vv * k.clump * 2)) continue;
           const out1 = [Math.cos(az), 0, Math.sin(az)], side = [-out1[2], 0, out1[0]];
           const L = Math.min(k.grain ? Math.min(0.85 * (h - W.foot[1]), k.longest * W.height) : 9, (k.grain ? Lg : R) * (spots ? Math.pow(tv, 0.2) * Math.exp(0.15 * k.clump * vv) : 1) * Math.exp((2 * r() - 1) * Math.log(1 + k.reachVar)) * (1 + 0.15 * k.jitter * (2 * r() - 1))), rin = 0.03 + k.inner * L * 0.4, dF = drop * (0.7 + 0.6 * r()), sh0 = 0.9 + 0.2 * r();
           // SPRAYS: a frond is a rib carrying smaller drooping sprays off both sides, which is what gives it a

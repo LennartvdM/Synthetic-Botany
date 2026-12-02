@@ -190,7 +190,7 @@
           const q2 = [q[0] + Math.cos(a) * st, q[1] + Math.sin(a) * st]; segs.push({ a: q, b: q2, ang: a, depth, t: (i + 1) / n, limb }); q = q2;
           if (depth < depthMax && i === Math.floor(n * (0.35 + 0.4 * rnd())) && rnd() < 0.7) grow(q, a + (rnd() < 0.5 ? -1 : 1) * (0.4 + 0.5 * rnd()), L * (0.45 + 0.25 * rnd()), depth + 1, limb); }
         if (depth < depthMax) for (const sd of [-1, 1]) if (rnd() < 0.75) grow(q, a + sd * (0.3 + 0.45 * rnd()), L * (0.4 + 0.3 * rnd()), depth + 1, limb); };
-      const top = [ox + C / 2, oy + 14], rib = [top[0], top[1] + C * (0.06 + 0.08 * rnd())];
+      const top = [ox + C / 2, oy + 14], rib = [top[0], top[1] + C * 0.02 * (1 + rnd())];   // (no bare stem: where shingles' tops show, a stem is a dark line, and many of them a broom)
       segs.push({ a: top, b: rib, ang: Math.PI / 2, depth: 0, t: 1, limb: 0 });
       const nLimb = 2 + Math.floor(rnd() * 4), spread = (S.limb || 1.0) * (0.6 + 0.7 * rnd());
       for (let j = 0; j < nLimb; j++) { const u = nLimb === 1 ? 0 : j / (nLimb - 1) * 2 - 1, side = u < 0 ? lean : 1 / lean;
@@ -203,7 +203,7 @@
       const lf = (S.leaflet || 40) * grain * C / 512 * Math.max(0.8, fit);
       for (const ctx of [x, k]) { ctx.save(); ctx.beginPath(); ctx.rect(ox + 2, oy + 2, C - 4, C - 4); ctx.clip(); }
       // the twigs
-      for (const sg of segs) { const wd = Math.max(1.2, (7 - 1.6 * sg.depth) * C / 512);
+      for (const sg of segs) { if (sg.depth === 0) continue; const wd = Math.max(1.2, (7 - 1.6 * sg.depth) * C / 512);
         for (const [ctx, col] of [[x, 'rgb(46,56,58)'], [k, '#fff']]) { ctx.strokeStyle = col; ctx.lineWidth = wd; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sg.a[0], sg.a[1]); ctx.lineTo(sg.b[0], sg.b[1]); ctx.stroke(); } }
       // the foliage: an under-layer inside the leaflets, then the leaflets; mostly down, longest and slimmest at the twigs' ends
       for (const pass of [0, 1]) for (const sg of segs) { if (sg.depth === 0) continue;

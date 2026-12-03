@@ -1,0 +1,163 @@
+[
+ {
+  "n": "a-fine",
+  "o": {
+   "seed": 3,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 1.3,
+      "tilt": 0,
+      "rise": 0.35,
+      "ang": 85
+     },
+     {
+      "run": 0.8,
+      "tilt": 4,
+      "rise": 0.8,
+      "ang": 75
+     },
+     {
+      "run": 0.9,
+      "tilt": -3,
+      "rise": 1.4,
+      "ang": 88
+     },
+     {
+      "run": 1.1,
+      "tilt": 7,
+      "rise": 0.5,
+      "ang": 60
+     },
+     {
+      "run": 2.0,
+      "tilt": 0
+     }
+    ]
+   },
+   "cliff": {
+    "bed": 0.28,
+    "thick": [
+     0.6,
+     1.2
+    ],
+    "jointA": 0.6,
+    "round": 0.04,
+    "rough": 0.01,
+    "groove": 0.01,
+    "retreat": 0.12
+   }
+  }
+ },
+ {
+  "n": "b-beefy",
+  "o": {
+   "seed": 3,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 1.3,
+      "tilt": 0,
+      "rise": 0.35,
+      "ang": 85
+     },
+     {
+      "run": 0.8,
+      "tilt": 4,
+      "rise": 0.8,
+      "ang": 75
+     },
+     {
+      "run": 0.9,
+      "tilt": -3,
+      "rise": 1.4,
+      "ang": 88
+     },
+     {
+      "run": 1.1,
+      "tilt": 7,
+      "rise": 0.5,
+      "ang": 60
+     },
+     {
+      "run": 2.0,
+      "tilt": 0
+     }
+    ]
+   },
+   "cliff": {
+    "bed": 0.5,
+    "thick": [
+     0.45,
+     1.3
+    ],
+    "jointA": 1.6,
+    "jointVar": 0.6,
+    "round": 0.09,
+    "rough": 0.012,
+    "groove": 0.012,
+    "retreat": 0.2,
+    "proud": 0.08,
+    "jointB": 0.5,
+    "fall": 0.5
+   }
+  }
+ },
+ {
+  "n": "c-massive",
+  "o": {
+   "seed": 3,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 1.3,
+      "tilt": 0,
+      "rise": 0.35,
+      "ang": 85
+     },
+     {
+      "run": 0.8,
+      "tilt": 4,
+      "rise": 0.8,
+      "ang": 75
+     },
+     {
+      "run": 0.9,
+      "tilt": -3,
+      "rise": 1.4,
+      "ang": 88
+     },
+     {
+      "run": 1.1,
+      "tilt": 7,
+      "rise": 0.5,
+      "ang": 60
+     },
+     {
+      "run": 2.0,
+      "tilt": 0
+     }
+    ]
+   },
+   "cliff": {
+    "bed": 0.8,
+    "thick": [
+     0.35,
+     1.4
+    ],
+    "jointA": 2.6,
+    "jointVar": 0.6,
+    "round": 0.13,
+    "rough": 0.014,
+    "groove": 0.014,
+    "retreat": 0.26,
+    "proud": 0.1,
+    "jointB": 0.55,
+    "fall": 0.45
+   }
+  }
+ }
+]

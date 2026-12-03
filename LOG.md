@@ -11782,3 +11782,91 @@ the roots arch.
 **Checks:** merged; matches its branch pixel for pixel on seed 92.
 Every other tree, the old proto and the new `rooted` proto included, is
 unchanged.
+
+## rocks: a bench of risers, and the first cliff rules (`runs/029-rocks`)
+
+A new run, apart from the trees: rock formations to stand with the pines.
+`geology.js` grows them. `rocks.html` and `tools/shots.cjs` render them,
+and `tools/section.cjs` cuts them in (z, y).
+
+**The stage** is a profile along u, run in from the front. It is a row of
+treads, each at its own tilt, with risers between them at their own
+height and angle. The risers' lines wander, and the whole is rolled a
+little. That gives slopes, terraces and sloped terraces, and each
+riser's height is the canvas a cliff grows on.
+
+**The cliff** is these rules, applied in order on every riser:
+
+1. **Beds.** Hard beds are thin straps; soft beds are thick. Each bed
+   pinches and swells along x.
+2. **Joints.** Each bed has its own joint spacing, wider in hard beds.
+   Each joint leans and wiggles.
+3. **Weathering.** Soft beds retreat behind the face and hard ones stand
+   proud. Edges round and rough; bed planes groove.
+4. **Fall.** A cell between two joints falls when the bed under it has
+   worn back, when what held it fell, or at a base rate. It leaves a
+   socket.
+5. **Settle.** A fallen cell becomes a boulder that is the piece cut
+   from the wall, not a box. It tumbles by how far it fell, runs out,
+   wears, and sinks. Boulders that overlap by more than 27% push each
+   other apart.
+
+**Seen so far, one rule at a time** (sheets are in
+`runs/029-rocks/exp/`):
+
+- **Bed scale** (fine, beefy, massive; `e1-sheet`). Massive reads best:
+  the volume reads without the noise. The faces were flat veneers,
+  though, and the joints hairlines.
+- **Swell** (`e2`). It is barely visible at the sizes tried.
+- **Mouth opening** (`widen`; `e3y`). A joint is widest where it is open
+  to the air. It shows, faintly, at the face and the top.
+- **Fall.** No blocks fell in thick beds. This was not a bug: a fall
+  needed the bed's base inside the face, and thick beds rarely have one.
+  A new rule, **snap**, lets a slab whose bed plane is underground break
+  where it leaves the ground. Fine beds now drop 45 blocks, beefy 12,
+  massive 3: few big blocks from massive rock, as wanted.
+- **Flat pink puddles on the treads.** These came from two faults:
+  - Under its foot, a face followed the tread out, so it ran forward
+    under the tread. Now a face goes straight down below its foot.
+  - A hard bed under a retreated soft one jutted a few cm out of the
+    ground.
+
+  The second called for a new rule, **apron** (`e4`). Soil banks up
+  against every face's foot: higher under a taller face, lumpy along it.
+  At 0.1 to 0.12 it roots the cliffs. At 0.2 its ripples show as
+  stripes across the treads behind.
+- **Boulder seating.** Boulders were seated on the true ground, not the
+  drawn one, so one floated in section. They now sit on the drawn
+  ground.
+- **Fade** (`e5b`). Cliffs were cut off square at the stage's ends. A
+  riser's height now swells along its length and dies into the slope
+  before the ends, each riser at its own place. At 0.45 the bench
+  becomes a spur whose rock shows only where it is steep. At 0.9 it is a
+  ridge with an outcrop on its nose. With it come two further rules:
+  - A face too low to stand goes under the soil rather than standing
+    proud as a skin.
+  - A block whose cell is less than 40% rock crumbles and does not
+    become a boulder. This removes a flat pale veneer "boulder".
+- **Meshing at the soil line** (`end4`). Rock is cut 3 cm under the drawn
+  ground inside its own distance, so its edge where it meets the soil is
+  closed. Faces that are only crossed by the ground are no longer
+  dropped one by one.
+- **Wafers.** Behind a fading crest, where the drawn soil is within 6 cm
+  of the rock's top, the rock stays under. Otherwise it showed as thin
+  fins.
+  - A first try put this rule on every column. That cut the faces
+    themselves, which stand where the two grounds agree, and streaked
+    them. Retracted the same hour; the rule now lives in the top cap,
+    behind the crest only.
+
+**Weak:**
+
+- At the end walls of a fading cliff, the beds' different retreats leave
+  thin horizontal fins (combs) where the face runs along x.
+- The cap rock exposed behind each crest is flat, and its edge where the
+  soil takes over reads as cut paper.
+- The faces are still smooth slabs between joints.
+- Scenes take 12 to 33 s each.
+
+**Next:** boulder clusters and tors on flat and rolling ground, sunk at
+angles. Those carry no risers, so they test the rules without the bench.

@@ -103,7 +103,7 @@
     // top into a few short limbs the spire hides. Its strands are gathered at the foot into a few families (`feet`), each one
     // root, of much one size (`rank` low) and going out each its own way (`clumps` as many as the roots). Its line is read
     // off the wood (`axes`, as ancient's), for the skirts.
-    proto: { w: { foot: 0.2, perch: 0.9, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 32, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.05, roots: 0.45, feet: 5, taper: 0.85, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 0 }, g: { twist: 0.8, clumps: 5, cling: 0.35, rank: 0.6, grip: 0.8, collar: 1.6, flare: 0.16 }, axes: 1, pine: 1 } };   // (`pine`: a pine whose wood is drawn as it grew, no tube, still wears the pines' dark bark)
+    proto: { w: { foot: 0.2, perch: 0.9, tall: 1.9, first: 1, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 14, every: 0.12, reach: 0.4, twig: 0.3, range: 0, lengths: 0.3, kink: 0, wander: 0.05, roots: 0.45, feet: 5, taper: 1, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 0 }, g: { twist: 0.8, clumps: 5, cling: 0.35, rank: 0.6, grip: 0.8, collar: 1.6, flare: 0.16, bark: 0 }, axes: 1, pine: 1 } };   // (`pine`: a pine whose wood is drawn as it grew, no tube, still wears the pines' dark bark)
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
     for (const k in HABITS[habit].w) if (w[k] === undefined) w[k] = HABITS[habit].w[k]; for (const k in HABITS[habit].g) if (g[k] === undefined) g[k] = HABITS[habit].g[k]; }

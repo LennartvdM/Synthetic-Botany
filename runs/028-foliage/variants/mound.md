@@ -205,3 +205,73 @@ sides by `eye`. The old cameras are unchanged. `foliage.html` gives
 `proto` on seeds 92 and 91, `DPR=1`, `eye` and `near`, before and after:
 `ImageChops.difference(...).getbbox()` is `None` for all four. Pieces
 are 386 and 462, as before.
+
+## Round 3 — the grown wood, drawn as it grew
+
+**Asked (the user's rule, passed on):** no trunk built from scratch, and
+no new textures. The wood must be the proto's own trunk system, whose
+topology may change, because that is also how the roots are handled.
+The cushion, and the stems navigating each other, must survive.
+
+**Retracted, and why:**
+- **The stems' tubes:** `stems()` as a drawer, with its own girth,
+  ridges, cell hash and smooth joins, and the options `t_stems`, `t_fat`
+  and `t_sub`. It was a second way of drawing wood, beside the mast's
+  tube. All of it is removed. The tube's option list is the proto's again.
+- **`slide` and `cull`:** retracted in round 2 but left at defaults of 0.
+  Removed.
+- **`tipFree`:** a stem's own outline overriding the skin near its tip.
+  It is superseded below. Removed.
+
+**Route:** the ancient worker's. The `mound` habit is drawn as the grown
+wood it grew: strands, stump and roots. A habit field
+`stems: { sub }` (not the tube's `t_`) runs `stems()`, which now only
+reads lines. These are the leader, each ring stem, and, `sub` levels
+deep, the shoots off those, each read off the grown strands as before,
+and handed on as `t.axes` with `t.axis` the leader. Nothing is drawn
+from them. Its key differs from the ancient worker's `axes`, so the two
+readers cannot both run on one habit at merge. Mine also reads the
+shoots of one to three strands, which ancient's 8% threshold skips. Those
+shoots are what lift this cushion.
+
+**Prediction:** the cushion keeps its form, since the read lines are the
+same lines. Under the skirt, the stump becomes a writhing rooted base,
+with roots snaking out over the ground. Where the tube stopped short of
+each tip and the grown wood cannot be cut, the shoots' ends will show.
+
+**What came out** (`mound-round3.png`, seeds 92 and 91, left to right:
+the tubes of round 2, then the grown wood, then deeper shoots read, then
+the skin carried to the tips; `mound-wood.png`, the bare grown wood):
+- **Grown wood:** a squat, twisted stump on splayed roots, under a
+  bristle of tapered shoots, stems low and side shoots upright
+  (`mound-wood.png`). In the near views the roots snake out from under
+  the skirt over the ground, and the stems show as thick curving wood
+  inside it. That is what the brief asked of the base, and the tubes
+  never gave it.
+- **Broke:** the grown shoots end in tapered brown horns, and dozens
+  pierced the skin.
+  - Clothing each line right to its tip did not cover them, and pushed
+    pieces to 876–1036. Reverted.
+  - Reading the shoots three levels deep (`sub` 3) changed little: the
+    horns are the last 10–20 cm of the grown shoots, past where the read
+    lines stop, since the read loses the strands as they thin.
+  - What worked was letting the skin carry right to each stem's end and
+    stand further off the wood: `pad` 0.15 → 0.35, `len` 0.6 → 0.7, and
+    stations further apart, `step` 0.22 with `n` 4, to hold the count.
+- **Pieces:** 668–788.
+- **Navigation:** stems still give way. Pairs from different stems
+  overlapping by more than the share fall from 892–1552 to 38–60 after
+  10 rounds (`mound-navigate.png`).
+
+**Still weak:**
+- **Horns:** some still show. One or two long stem ends on 91 and 12
+  come out through the sides of the cushion as curved brown horns, and
+  short points show here and there on top.
+- **Spires:** the stems' spires still do not show through the skin.
+- **Busy:** close up, the carpet is as busy as before.
+
+**Proto check:** `proto` on seeds 92 and 91, `DPR=1`, `eye` and `near`:
+`getbbox()` is `None` for all four. Pieces are 386 and 462.
+
+**Render:** `Q="habit=mound"`, cut `mound`, cameras `eyew,abovew,nearw`,
+as above.

@@ -11752,3 +11752,33 @@ grown leader's thicker top.
 - seed 12's roots grip two ways only;
 - the skirt whorls are still placed by height, not on limbs the wood
   grew. tiers now shows that they can be.
+
+## round 4b: chubby's surface, merged
+
+Chubby's round 4b (`variants/chubby.md`, "round 4b: surface"):
+- foot 0.24 → 0.18
+- perch 0.8 → 1.4
+- strands 24 → 12
+
+**What came out** (`variants/chubby-roots.png`, `chubby-surface.png`):
+- **Trunk:** a twisted column of a few round cords, thinner than round
+  4's but still heavy.
+- **Roots:** four to six. Each leaves the foot about a third of the
+  trunk's width above the ground, arches out and down, and runs along
+  the ground to a point. The tree stands up on its roots.
+
+**Surprise:** the tearing came from the very wide foot, not from strand
+thickness alone; round 4's strands were already about three mesh cells
+thick. A wide foot pulls its outer strands apart where they leave for
+the roots. A narrower foot closed the surface, and a higher perch made
+the roots arch.
+
+**Weak:**
+- small torn knots where roots leave the foot on 91 and 5;
+- a perforated patch on 12's trunk;
+- less fat than round 4, because a wider foot brings the tearing back;
+- the leader shows in the spire on 91, and as a streak on 12.
+
+**Checks:** merged; matches its branch pixel for pixel on seed 92.
+Every other tree, the old proto and the new `rooted` proto included, is
+unchanged.

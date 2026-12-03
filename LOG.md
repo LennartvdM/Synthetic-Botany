@@ -11338,3 +11338,27 @@ full list):
 - parasol's sprays are placed by rule and look alike from seed to seed;
 - mound's stem tips do not show through its skin;
 - ancient's limb ends stand through the table on seeds 12 and 91.
+
+## 028 — fork, round 3 merged; a merge bug in brushes found and fixed
+
+**Fork, round 3** (the trunk rule): `forkTube()` and `t_fork`, `t_crotch`
+and `t_leadcut` are retracted. The mast's own tube now takes `t_grown`
+(1 in `habit=fork`): each limb of the grown wood carrying a fifth of the
+strands or more gets a line read off its own strands, and is drawn with
+the stem's own tube, at the stem's girth by height times the square root
+of its share, wearing the same ridges and spiral; foot, flare, roots and
+knots are the stem's. Renders pixel-identical to `pines/fork`. Seed 92's
+branch is still hidden from `eye`: the wood picks the direction, and
+turning it would be placing it.
+
+**Retracted from the entry above:** "brushes leaves a ball floating
+clear of any wood on seed 92". That was my merge, not the variation.
+Since parasol's round 3 was merged, the wood used when a tree has no
+parasol spray fell back past brushes' limbs (`t_forks`), so on the
+merged branch brushes stood without them, and its balls hung in the
+air. My check compared it with its branch, saw a difference, and put it
+down to the bark colour without looking; on seed 91, which I checked,
+there are hardly any limbs to miss. The wood now composes in order
+(stem, pads' limbs, brushes' limbs, fork's grown limb, parasol's spray),
+and brushes matches its branch in shape on seeds 91 and 92, differing
+only in bark colour. The overview sheet is re-rendered.

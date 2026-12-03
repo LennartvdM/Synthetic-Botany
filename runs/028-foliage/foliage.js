@@ -97,7 +97,13 @@
     // `domeH`), and `wide` keeps the wood inside the mesher's box. The wood is drawn as it grew; the stems and their shoots
     // are only read off it as lines (`stems`, below) for the canopy.
     mound: { w: { foot: 0.2, tall: 0.35, first: 0.1, whorl: 5, tier: 3, take: 0.17, share: 0.3, kink: 0, up: 1.2, spread: 1.6, strands: 40, every: 0.16, range: 0, reach: 1.6, fall: 0.3, wander: 0.5, domeR: 1.25, domeH: 0.85, wide: 0.95, perch: 0.6, roots: 0.3, feet: 5 }, g: { twist: 1.2 },
-      stems: { sub: 3 }, pine: 1 } };   // (`pine`: a pine whose wood is drawn as it grew, no tube, still wears the pines' dark bark)
+      stems: { sub: 3 }, pine: 1 },
+    // PROTO (round 4, pines/proto): the proto pine's own wood, grown and drawn as it grew, roots and all; no tube. One straight
+    // leader the whole height (`helix` 0, no corners), thick at the foot and slow to thin (`foot`, `taper`), parting only near the
+    // top into a few short limbs the spire hides. Its strands are gathered at the foot into a few families (`feet`), each one
+    // root, of much one size (`rank` low) and going out each its own way (`clumps` as many as the roots). Its line is read
+    // off the wood (`axes`, as ancient's), for the skirts.
+    proto: { w: { foot: 0.2, perch: 0.9, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 32, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.05, roots: 0.45, feet: 5, taper: 0.85, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 0 }, g: { twist: 0.8, clumps: 5, cling: 0.35, rank: 0.6, grip: 0.8, collar: 1.6, flare: 0.16 }, axes: 1, pine: 1 } };   // (`pine`: a pine whose wood is drawn as it grew, no tube, still wears the pines' dark bark)
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
     for (const k in HABITS[habit].w) if (w[k] === undefined) w[k] = HABITS[habit].w[k]; for (const k in HABITS[habit].g) if (g[k] === undefined) g[k] = HABITS[habit].g[k]; }

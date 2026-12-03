@@ -250,6 +250,14 @@
     x.fillStyle = 'rgb(64,84,90)'; x.fillRect(0, 0, Wd, Hc); k.fillStyle = '#000'; k.fillRect(0, 0, Wd, Hc);
     const sliver = (ctx, px, py, ang, ll, lw, fill) => { ctx.save(); ctx.translate(px, py); ctx.rotate(ang); ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(-0.1 * ll, -lw); ctx.lineTo(ll, 0); ctx.lineTo(-0.1 * ll, lw); ctx.closePath(); ctx.fill(); ctx.restore(); };
     const col = (v) => 'rgb(' + Math.max(0, v - 20) + ',' + v + ',' + (v + 6) + ')';
+    // (`solid`: the top share of the painting is filled, dark, under its needles, with a wavering lower edge, so a piece that
+    // wears it deep in from its rim is closed there and only its rim is ragged)
+    if (S.solid) { for (const [ctx, cl] of [[x, 'rgb(36,52,58)'], [k, '#fff']]) { ctx.fillStyle = cl; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Wd, 0);
+        for (let i = 64; i >= 0; i--) { const px = i / 64 * Wd; ctx.lineTo(px, S.solid * Hc * (0.85 + 0.15 * Math.sin(i * 0.9) * Math.sin(i * 0.37))); } ctx.closePath(); ctx.fill(); } }
+    // (and over the filled part, a close mat of needles all lying the same way, toward the rim, at many values: a filled part is
+    // needles too, not a flat panel)
+    if (S.solid) for (let q = 0; q < 2600; q++) { const px = rnd() * Wd, py = rnd() * S.solid * Hc * 1.05, ll = 30 + 34 * rnd(), ang = Math.PI / 2 + 0.9 * (rnd() - 0.5), v = 46 + Math.floor(50 * rnd() * rnd() + 22 * py / (S.solid * Hc));
+      for (const dx of [-Wd, 0, Wd]) { sliver(x, px + dx, py, ang, ll, Math.max(2.6, ll * 0.13), col(v)); sliver(k, px + dx, py, ang, ll, Math.max(2.6, ll * 0.13), '#fff'); } }
     const ranks = [[-0.08, 0.06, 0.5, 0.66, 62, 7], [0.14, 0.26, 0.46, 0.62, 78, 7], [0.32, 0.46, 0.34, 0.6, 92, 8]];   // (root from, to; length from, to; value; how many)
     for (const [ya, yb, la, lb, v0, n] of ranks) for (let j = 0; j < n; j++) {
       const grain = 0.8 + 0.5 * rnd(), nl0 = 46 * grain, deep = rnd() < 0.55 ? 2 : 3, lean = 0.75 + 0.5 * rnd(), droop = 0.03 + 0.05 * rnd(), vS = v0 + Math.floor(14 * (rnd() - 0.5)), segs = [], ops = [];

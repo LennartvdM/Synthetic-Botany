@@ -10810,3 +10810,51 @@ from its tier nearly to the ground (seed 91), its painting drawn into
 long streaks near the stem; the crowns have lost most of their air: the
 stem shows only at the foot; a few dark wedges remain at the outline
 (seeds 12, 5, left side); with the extra layers the cone is wider again.
+
+### 028 — one flute, alone: a folded wedge
+
+Lennart: "Design a 3D flute first which should look like a folded wedge
+like coarse and natural pagoda corner roof." So no tree this time: one
+flute, looked at from four sides (cut `pagoda1`, `skirts.solo`;
+`flute-bench.cjs` puts the camera round it).
+
+**Predicted:** a ridge leaving the stem, two roof planes falling from it
+to eaves that close to a point at its end, and a lining under them,
+would read as a body from every side, where the aprons read as sheets
+seen edge-on.
+
+**What it is** (`flute` in skirts; settings `skirts.fl`).
+- A ridge leaves the stem along its heading, runs down nearly straight
+  (`sag` 0.35 of its length by its end), and over its last 45% flicks up
+  (`up`), as a roof's corner does.
+- Two planes fall from it, one each side, at a slope (`fold` 1.1), dished:
+  steep off the ridge, flatter toward the eave. Each eave is `wide` 0.3 of
+  the length out at the stem and closes to the tip, so from above it is a
+  wedge; near the tip the eaves curl up too (`curl`).
+- A lining under the planes, darker (0.6) and lit as an underside
+  (`lin`), so from below it is a dark hollow.
+- Coarse (`coarse`, `scallop`): the ridge wanders, one side is wider than
+  the other, the eaves are cut back in a few broad bays.
+- Each plane wears the fringe painted by distance in from its eave
+  (`paint`, a new `eave` way of laying it), so the eave is ragged needles.
+  The painting's upper half is now filled (`sheet.cards.solid`) and
+  covered in a mat of needles all lying toward the rim, so a plane is
+  closed near its ridge but not a flat panel.
+
+**Tries:** the first was a broad flat triangle; near the ridge the
+painting was its flat dark fill, a smooth grey panel. The second was
+narrower and steeper, but the ridge sagged in its middle: from the side a
+hammock, not a roof, and its last third pinched to a hair.
+
+**What came out** (`flute-views.png`: seed 92 from the side, from beyond
+its tip, from above, from below; `flute-range.png`: three seeds side-on
+and from above): from the side a thick root running down from the stem
+and turning up to a point; from beyond the tip a pitched fold with ragged
+eaves; from below a dark hollow.
+
+**Not right yet:** on seeds 91 and 12 the eave dips to a V in the
+middle, so side-on it still half-reads as a hammock; the lining shows
+below the near eave as a flat dark triangle (seed 91); the tip is a
+single fine point, where the corner of a coarse roof would be blunter;
+it has not yet been put on a tree, many to a tier, which is where it has
+to work.

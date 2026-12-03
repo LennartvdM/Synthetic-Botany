@@ -323,3 +323,114 @@ bottom grown `foot` 0.12, `flare` 0.8, kept):
 `eye` and `near`, DPR 1: `getbbox()` is `None` for all four.
 
 **How to render:** unchanged: `Q="habit=chubby"`, cut `chubby`.
+
+## chubby, round 4: rooted
+
+**Asked:** `ROOTS.md`. A trunk without roots is disqualified. Grow a new
+rooted trunk from the grown wood's topology, kneaded for this species,
+with no tube.
+
+**Retracted:** the trunk of rounds 1–3. All of them stood on the tube: the
+drawn spurs of rounds 1–2, and the proto's tube with a thicker grown foot
+of round 3. The old tube trunk is the bottom row of `chubby-roots.png`: a
+smooth ridged bell on every seed.
+
+**The species' roots, decided:**
+- A fat, short-looking trunk needs a broad foot and a few heavy roots,
+  not many fine ones.
+- So: five root families (`feet` 5), each the gathered strands of a fifth
+  of the trunk, running about half the crown's reach (`roots` 0.45).
+- The foot stands low on them (`perch` 0.8), so it swells straight into
+  them rather than standing up on stilts.
+
+**Rounds** (`chubby-round4.png`. The first two rows are `footw` with
+`bare=1`; the last two are `eye` with `bare=1`, round 3's row on the
+whole tree):
+1. The mast's single-leader settings, kneaded: `foot` 0.07 → 0.24,
+   `strands` 18 → 40, `perch` 0.8, `roots` 0.06 → 0.45, `feet` 4 → 5,
+   `taper` 0.75, `twist` 1.5. No tube; `axes: 1` reads the line, `pine: 1`
+   gives the bark.
+   - **Prediction:** a broad trunk on five heavy roots.
+   - **Came out:** roots on all four seeds. Four to six run out over the
+     ground from a broad foot and thin to points. The trunk is wide, but
+     its surface is a heap of flat slabs with torn edges and perforated
+     patches where strands only just touch.
+2. `g.hug` 0.15 → 0.4, `g.fill` 0.75 → 0.9, to pull the strands into one
+   body.
+   - **Prediction:** fewer seams.
+   - **Came out:** almost no change. That surprised me: the seams are not
+     looseness.
+3. `strands` 40 → 24, `twist` 1.5 → 2.5. Fewer, fatter strands, wound
+   harder.
+   - **Prediction:** a few thick cords instead of many slabs.
+   - **Came out:** the trunk winds as a few thick cords, the spiral plain
+     on seeds 12 and 5. The roots are broader and flatter, more like
+     buttresses.
+   - **Broke**, seen with the crown on:
+     - The grown wood's top, still thick and forking into horns, stuck
+       up out of the spire on seeds 92 and 12. The tube had hidden its
+       top with `cut`; grown wood cannot.
+     - The trunk showed as a dark column between the upper tiers.
+4. `taper` 0.75 → 0.95, `first` 0.85 → 0.95, `every` 0.12 → 6: the trunk
+   narrows almost to nothing, parts only at its very top and never forks
+   again.
+   - **Prediction:** a cone of wood ending in a thin point inside the
+     spire.
+   - **Came out:** yes. The bare wood is a twisted cone, its tip bending
+     with the grown line. Nothing pokes through the crown but a thin
+     streak of leader inside the spire on 92 and 91.
+
+**What came out** (`chubby-roots.png` top row, `footw`, `bare=1`, DPR 2;
+`chubby.png` whole):
+- **The foot:** about as wide as half the crown, made of a few thick
+  cords wound round each other.
+- **Roots:** at the ground it splits into four to six roots that run out
+  flat and broad, then narrow to points.
+  - 92: five roots spread all round.
+  - 91: the longest runs forward and bends, with two more to the sides.
+  - 12: the foot leans and two broad blades run out on the low side.
+  - 5: three to four roots run forward and to the sides, one forked
+    near its end.
+- **The trunk above:** a twisted cone narrowing to a point at the spire.
+- **Under the crown:** it reads as a squat, splayed foot under the lowest
+  tier.
+- **Pieces:** 486–522.
+
+**What changed:**
+- `foliage.js`: habit `chubby` replaced. The `mast` habit's leader
+  settings, kneaded:
+  - `foot` 0.24, `perch` 0.8, `first` 0.95, `strands` 24, `every` 6,
+    `roots` 0.45, `feet` 5, `taper` 0.95;
+  - `g.twist` 2.5, `g.hug` 0.4, `g.fill` 0.9;
+  - `axes: 1` (the shared line-reading block hands on `t.axis` and
+    `t.axes`), `pine: 1`. No `t`.
+- No new code.
+- Canopy cut `chubby` unchanged; it lands on the read trunk line.
+
+**Query:** `habit=chubby`, cut `chubby`. Gate:
+`SEED=<s> Q="habit=chubby&bare=1" CAM=footw,foot`.
+
+**Gate:** roots visible at `footw` on 92, 91, 12 and 5. On 12 the roots
+show on one side only, where the foot leans; the far side is hidden by
+the trunk.
+
+**Still not right:**
+- The trunk's surface is torn slabs and seams, the grown wood's own
+  material, as on `ancient`. Small perforated patches show on 92.
+- A thin streak of leader shows inside the spire on 92 and 91.
+- With `every` 6 the wood has no limbs at all; the crown hangs on the
+  trunk line alone.
+- The roots are flat on the ground, with no rise where they leave the
+  foot.
+
+**Proto check, round 4:** `proto` on `habit=mast`, seeds 92 and 91,
+`eye` and `near`, DPR 1: `getbbox()` is `None` for all four.
+
+**Tube code this variation added earlier, retractable at merge:**
+- the round 3 `chubby` habit's `t` block (`tube`, `ridges` 5, `ridge`
+  0.6, `flare` 0.8, `slim` 1.6, `cut` 0.3);
+- the early-out widening `mR` in the tube's `wood` distance
+  (`Math.max(0.35, mR + 0.1)`). It does nothing for any tube thinner than
+  that, but it is the only change from round 3 left in the tube code.
+- Rounds 1–2's `fat`, `flareH` and `spur` were already removed in
+  round 3.

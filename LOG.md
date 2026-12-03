@@ -10972,3 +10972,38 @@ noise. The tiers lose their stacked shelving in the dense version. The
 stem still shows under the spire on seed 5. The next thing to try is
 fewer, larger flutes (3 or 4 to a whorl, each much wider), so each
 tooth is big enough to read as a corner at tree scale.
+
+## 028 — the whorls follow the stem
+
+**Observed (by the asker):** the flutes no longer follow the trunk's line.
+
+**Why:** each flute sat on the stem, but its frame was the world's: the
+ridge ran out level and the planes fell straight down, whatever way the
+stem was going there. Where the stem leaned or bent, every whorl still
+lay flat, so the crown stood as an upright cone that ignored the stem,
+and the dense whorls hid the stem's bends altogether.
+
+**Prediction:** if each whorl is set square to the stem's own direction
+where it leaves it, the crown will lean where the stem leans and its
+outline will carry the stem's S-bends up through the canopy.
+
+**What changed** (`canopy.js`, `flute` and the `flutes` whorls): a
+flute takes an up of its own (`U`). Its ridge runs out square to it, its
+planes fall away against it, and its lighting reference turns with it.
+The whorls take `U` from the stem's direction over a short span around
+their height (`fl.follow`: 1 wholly the stem's way, 0 level as before).
+The tip's flutes take the stem's last direction.
+
+**What came out** (`pagodas-follow.png`: seeds 92, 91, 12, 5. Top row
+level, as before; middle row following, now the default; bottom row
+following with the sparser whorls): the crowns lean with their stems.
+Seed 5's head swings back over its base along the stem's curve, seed
+92's upper crown shifts with the stem's bend, seed 12 tilts. The outline
+is no longer one upright cone per tree. In the sparse row each tier is
+plainly tilted to the stem, and the stem's S reads through the whole
+tree.
+
+**Not right yet:** the stems of these seeds bend only gently, so the
+effect is moderate; on seed 5 the stem shows beside the spire where the
+top whorls tilt away from it; the piece count and close-up busyness from
+the last entry are unchanged.

@@ -11007,3 +11007,56 @@ tree.
 effect is moderate; on seed 5 the stem shows beside the spire where the
 top whorls tilt away from it; the piece count and close-up busyness from
 the last entry are unchanged.
+
+## 028 — the crown closes fast at the top
+
+**Observed (by the asker, against two photographs of single conifers in a
+field):** the tops taper at an even rate and are too broad. In the photos
+the outline starts closing faster near the top. The asker's guess: the
+flutes take their length from their place in the run of tiers, so they
+shorten too late.
+
+**Why, found in the code:** yes. Length came from a tier's place on a
+ladder that ran only to 92% of the height (`top`), along a straight
+taper that still gave flutes a fifth of full length at its last rung.
+Over that sat a ring of fixed-length flutes (0.11 and 0.15 of the
+height) at the stem's tip. The outline never closed. Measured off the
+photos, a crown's width as a share of its widest is about 0.1 at a tenth
+of the way down from the tip, 0.37 at a quarter, 0.79 at half: nearly
+straight sides low down and a fast pinch at the top. The photos' crowns
+are also about 0.6 as wide as they are tall; ours were about 1.0.
+
+**Prediction:** reading each flute's length off an outline measured from
+the stem's real tip, with that profile, will give a spire, and the crown
+will need narrowing overall to match the photos' proportions.
+
+**What changed** (`canopy.js`, `fl.shape` 1, on by default for
+`pagodas`): a flute's length is the outline's width at its root's depth
+below the stem's tip, `1 - (1 - d)^belly`, narrowed again in the top
+`spire` share. Tiers now run to just under the tip. Smaller whorls near
+the top get fewer flutes. The crown's overall reach is narrowed (`wide`
+0.28 → 0.19). Over the top fifth the flutes turn from hanging off the
+leader to rising along it, get wider for their length and a fuller root,
+and start on the stem rather than beside it. The cap over the tip is
+short (0.055 of the height).
+
+**Tries:** with the profile alone, at the old width, the crowns came out
+round and squat and the top fifth was bare stem (`spire-range.png` is
+the next try; the very first is not kept). Up-pointing flutes at the
+very tip read as horns, so they went back to a short hanging cap. Tiny
+spire whorls at full count doubled the pieces (to 800–1100), so they were
+thinned. Rising flutes made the guard on length divide by a negative
+number, and seed 91 rendered blank. That is fixed.
+
+**What came out** (`spire-range.png`: straight taper at the old width,
+the closing outline at 0.19, and at 0.16 with `belly` 1.6;
+`spire-final.png`: the default now, whole and close up): the crowns are
+widest low, nearly straight-sided up their lower half, and pinch fast
+into a narrow spire. Their proportions are close to the photos'. They
+still lean with their stems.
+
+**Not right yet:** close up, the top fifth of the stem still shows
+through the spire flutes, worst on seed 12. The stem there is already
+as thin as the mesh holds, so the spire needs more cover, not a thinner
+stem. Pieces are 580–670 a tree, up from about 500. The busyness close up
+is unchanged.

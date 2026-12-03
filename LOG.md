@@ -11399,3 +11399,32 @@ has no roots to keep. The wood that does is the grown wood.
 
 **Open:** the merge of pads', brushes' and dome's trunk-rule rounds is
 held until this is decided.
+
+## mound, round 3 merged: grown wood, with roots
+
+mound's third round (worker on `pines/mound`) dropped its own stems
+function, which drew stems up from a smooth blob, and grows its wood
+the way ancient does, from the sprout, with no tube. Merged into
+`pines/all`.
+
+**What came out** (`roots/s92_mound3-footw`, seed 92, wood only): a low
+spread of many stems that lean out and taper to points, on a mass of
+roots that runs out over the ground on every side. Mound and ancient
+are now the two pines with roots.
+
+**Merge casualties, restored:** taking mound's side of the second
+conflict dropped ancient's axes reader (ancient lost its canopy) and
+windswept's line that hands the wood's wind to the canopy (windswept
+changed). The full regression caught both. Both lines are back, and
+both trees match HEAD pixel for pixel again.
+
+**Bark:** dark pine bark used to come from `T.tube`, and mound no longer
+has a tube, so it rendered pale. Its habit now carries `pine: 1`, and
+the page reads that flag as well as the tube. With it, mound matches
+its branch pixel for pixel.
+
+**Checks:** the proto and all eleven other variants are unchanged
+against HEAD. Mound and ancient match their branches.
+
+**Still open:** the roots decision from the entry above. pads, brushes
+and dome stay held.

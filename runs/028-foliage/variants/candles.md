@@ -234,3 +234,74 @@ enough to see one by one.
 **Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, DPR=1,
 against the renders kept from before any edit: `getbbox()` is `None` for
 all four, after the final change.
+
+## 028 — pines: candles, round 3: tufts in bunches
+
+**Observed (by the asker):** "the flutes feel detached, it's neither a flow
+nor their own thing, more like a large chain link."
+
+**Why, as seen in the round-2 sheet:** every tuft was the same club, the
+same lean, rooted on its own, and the best-candidate placement set each one
+the same distance from its neighbours. So the surface was a regular lattice
+of near-identical ovals, interlocked tip over foot like links of mail.
+Nothing joined one tuft to the next: no flow. And no tuft or group stood out
+as a mass: not their own thing either.
+
+**Prediction:** if the tufts grow in bunches, several leaving one foot and
+fanned round the stem's way, then within a bunch they flow from a shared
+root, and each bunch is its own fan-shaped mass. The gaps then fall between
+bunches, not between every tuft, and the lattice breaks because bunches
+differ in size and count.
+
+**What changed** (`canopy.js`, `skirts.cd`; `group` 0 gives round 2's
+tree back exactly):
+- `group`: the column's surface gets about `n`/`group` seats (still spread
+  by `pick`). At each seat the first tuft is set as a lone one was, its tip
+  on the outline. Then 0 to 2·`group`−2 more tufts leave the same foot,
+  each fanned alternately left and right by `fan` (more for each further
+  pair), leaning further out by `lean`, 55–85% as long, and shorter again
+  per pair outward. A seat that drew a big tuft makes a big bunch.
+- New defaults: `group` 3.5, `fan` 0.6, `lean` 0.1, `n` 130, `core` 60,
+  `coreR` 0.5, `coreS` 0.5. Pieces 657–717 a tree.
+
+**Rounds:**
+10. *Out* (`candles-r10-bunches.png`; rows: round 2 as it was, `group`
+    2.5, `group` 3.5 with `fan` 0.6, the last near): the bunches read as
+    masses at once, each a fan of flames from one foot, and the lattice is
+    gone. But at the old count the column opened up and the stem showed
+    between bunches. Side tufts leaning 0.12–0.37 further out faced up and
+    caught light as pale glints.
+11. *Prediction:* more seats (130 tufts in all), a fuller core set further
+    out (60 at half the radius), and less extra lean (0.05–0.15) close the
+    column without losing the bunches, and remove the glints.
+    *Out* (`candles-r11-bunches-denser.png`; rows: core at 0.3 of the
+    radius, core at 0.5, eye then near): with the core at half the radius
+    the column closes. It reads as a stack of fused fans, each bunch one
+    shape with its tufts' points making its rim, and bunches of clearly
+    different sizes. Adopted.
+
+**What came out** (`candles.png`, re-rendered): a narrow column, about 3.5
+times as tall as wide, built of about 37 bunches. Each is two to six upright
+flames fanned from one foot, the middle one longest, so a bunch is a
+tulip-like or cupped-hand mass, closed at the root and open at its
+toothed rim. Bunches overlap up the column with dark between them. Their
+sizes vary a lot: seed 12 has one huge bunch at two-thirds height, seed 92
+a broad one low down. The head is one large bunch.
+
+**Surprised:** the same tufts, only regrouped, change the reading from a
+surface (mail) to a stack of objects. And grouping needed a deeper core
+than lone tufts did: fanned bunches leave wider holes between them than an
+even lattice does.
+
+**Not right yet:**
+- The head bunch is darker than the body: it is lit from a point above
+  the leader's tip, so its faces turn down. Seed 92's and 91's crowns read
+  as dark tulips.
+- A few one-tuft "bunches" float alone at the edge (seed 5 left, seed 12
+  near left), reading as stray pods.
+- The stem still shows low on seed 12 and in a slot on seed 92.
+- The column follows the mast's S-bends, so seed 12 reads as a twisted
+  stack.
+
+**Proto check:** unchanged: `proto` seeds 92 and 91, `eye` and `near`,
+DPR=1, `getbbox()` `None` for all four, after the final change.

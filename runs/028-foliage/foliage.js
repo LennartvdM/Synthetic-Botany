@@ -42,7 +42,7 @@
     // sees it). The wind pushes the growing leader over, harder the higher it is, so the stem leans and bows downwind; where
     // it leans too far its top dies and the bud below stands up again (`windDie`), so the stem has a dog-leg. The canopy is told
     // the same wind (`tree.wind`), so a single direction makes the whole tree's asymmetry.
-    windswept: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 1.2, domeH: 2.1, high: 2.0, helix: 0.6, helixF: 0.9, wind: 2.2, windAz: -0.6, windH: 0.6, windDie: 0.6, plumb: 1.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16 } },
+    windswept: { w: { foot: 0.12, perch: 0.6, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, spread: 0.9, strands: 30, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.35, feet: 3, taper: 0.8, domeR: 1.2, domeH: 2.1, high: 2.0, helix: 0.6, helixF: 0.9, wind: 2.2, windAz: -0.6, windH: 0.6, windDie: 0.6, windRoot: 0.6, plumb: 1.0 }, g: { twist: 0.8 }, axes: 1, pine: 1 },
     // PADS: a tall clean stem that parts, from a little under half its height up, into a handful of long limbs running out
     // nearly level, one at a time (no rings, no spurs), each going off toward the side most open. Its stem is drawn as the
     // mast's is, and its limbs as tubes too (`t_limbs`), read off the grown wood; see `limbs` below.

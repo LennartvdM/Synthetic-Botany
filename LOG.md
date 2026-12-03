@@ -11428,3 +11428,30 @@ against HEAD. Mound and ancient match their branches.
 
 **Still open:** the roots decision from the entry above. pads, brushes
 and dome stay held.
+
+## the ruling on roots: every tube trunk is disqualified
+
+The user, on the feet sheet: "A trunk without roots is no trunk at all.
+So any trunk that didn't have roots is disqualified and has to start
+again. That doesn't mean we get to copy the proto trunk from the
+originals 1 on 1, I expect the trunk topology to be used to knead the
+trunks for the intended species."
+
+**Retracted:** the tube trunk (`T.tube`) as an allowed cheat for pines
+(`variants/BRIEF.md`, and every entry since "028 — toothed flutes on
+whole trees" that treats it as the pines' trunk). With it go:
+- the proto's trunk (the pin stays as a record of the canopy);
+- the trunks of windswept, pads, tiers, brushes, parasol, chubby, dome,
+  candles and fork.
+
+The held trunk-rule rounds of pads, brushes and dome are retired
+unmerged, because they were tube rounds.
+
+**Still standing:** ancient and mound, whose wood is drawn as it grew,
+roots included.
+
+**Next:** round 4 (`variants/ROOTS.md`). Each disqualified variation
+kneads its own trunk out of the grown wood's topology: roots, foot,
+trunk, partings. The proto is remade the same way on a new habit
+`proto`. The gate is roots visible at the foot on all four seeds,
+wood alone.

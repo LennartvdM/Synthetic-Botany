@@ -559,10 +559,10 @@
       // outer edge, so its edge is that same mess. Every height is centred on the stem, so the sheets bend with it.
       const crossed = () => { const U = upAt(ht0), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), A = tree.axis[tree.axis.length - 1];
         const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 1.1 * Rb * prof(ht0 + footDn), ph = r() * TAU;
-        const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(footDn - Hx) };
+        const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(top - 0.6 * Hx) };   // (lit from a centre inside the spire: its sheets face out sideways as the crown's flanks do, not up into the light, which washed them pale)
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
           for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot)
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 1, rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(onStem(top - t * Hx), d, sd * sx * hw(t)); } }, M]); } } };
       if (Hp && tree.axis) { if (k.fl.cross) crossed(); else pinnacle(); }

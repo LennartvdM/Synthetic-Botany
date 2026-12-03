@@ -11199,3 +11199,30 @@ two-faced lighting), which reads as fresh growth, but that is not
 chosen. On seeds 91 and 5 the drawn stem's end shows through the
 spire's lower part. Its edges are the fringe's raggedness only, not
 toothed by the tree's hand as the flutes' eaves are.
+
+## 028 — no discolouration at the top
+
+**Asked:** no discolouration: the spire was paler and greyer than the
+crown.
+
+**Why:** not its colour but its light. The sheets' normals were bent
+toward the direction from a point well below the spire, so they faced up
+into the key light and caught its glare, while the crown's visible
+faces are steep flanks, partly shaded by the tiers above. Lowering the
+sheets' value by a fifth changed almost nothing, which is how this
+showed itself. A brightness measure taken off the renders was also
+wrong: it read the same number on every seed, before and after, so it
+was catching something fixed in the frame, not the spire. It was
+dropped, and the result judged by eye.
+
+**What changed** (`canopy.js`, `crossed`): the sheets are lit from a
+centre inside the spire, six tenths of the way down it, so their normals
+face out sideways as the crown's flanks do; value back to 0.9.
+
+**What came out** (`pinnacle-matched.png`): the spire is the crown's
+colour, lit on one flank and shaded on the other like the tiers under
+it. Nothing at the top stands out by colour.
+
+**Not right yet:** as before, the drawn stem's end shows through the
+spire's foot on seeds 91 and 5, and the spire's edges are the fringe's
+raggedness only.

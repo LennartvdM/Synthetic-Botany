@@ -500,6 +500,22 @@
         const pu = [0, 1, 2].map((j) => (e1[j] * d2[1] - e2[j] * d1[1]) / det), pv = [0, 1, 2].map((j) => (e2[j] * d1[0] - e1[j] * d2[0]) / det);
         const A = dot(pu, pu), B = dot(pu, pv), C = dot(pv, pv), m = (A + C) / 2, dd = Math.sqrt(Math.max(0, (A - C) * (A - C) / 4 + B * B)), hi = Math.sqrt(m + dd), lo = Math.sqrt(Math.max(1e-18, m - dd));
         T.push([hi / lo, Math.sqrt(hi * lo) / o.sheet.tile, area]); } }
+    // HOW A CARD'S PAINTING LIES (read only; `uvstat` in what is returned, the page's `__uvstat`). The same, for a piece that
+    // wears a painting, in the painting's own pixels (the fringe is 2048 across and 1024 up, so a square there is a square of
+    // needles): per facet, the ratio of the two singular values of the painting-to-surface map (1: not pulled out of shape),
+    // the shear (how far the painting's across and up stand off square on the surface, in degrees), the painting's pixels per
+    // unit of the world (the geometric mean, and along each of across and up), and whether the facet lies wholly at the
+    // painting's clamped top or foot (one row of it drawn out: streaks). Kept by `uvk`, the kind of piece.
+    if (pc.card !== undefined && G.uvm) { const T = (G.uvm[pc.uvk || 'card'] = G.uvm[pc.uvk || 'card'] || []), PW = 2048, PH = 1024;
+      for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) for (const [a, b, c] of [[base + iu * NV + iv, base + (iu + 1) * NV + iv + 1, base + (iu + 1) * NV + iv], [base + iu * NV + iv, base + iu * NV + iv + 1, base + (iu + 1) * NV + iv + 1]]) {
+        const e1 = [0, 1, 2].map((j) => G.pos[b * 3 + j] - G.pos[a * 3 + j]), e2 = [0, 1, 2].map((j) => G.pos[c * 3 + j] - G.pos[a * 3 + j]);
+        const d1 = [(G.uv[b * 2] - G.uv[a * 2]) * PW, (G.uv[b * 2 + 1] - G.uv[a * 2 + 1]) * PH], d2 = [(G.uv[c * 2] - G.uv[a * 2]) * PW, (G.uv[c * 2 + 1] - G.uv[a * 2 + 1]) * PH], det = d1[0] * d2[1] - d1[1] * d2[0];
+        const area = H(...cross(e1, e2)) / 2; if (area < 1e-10) continue;
+        const vs = [a, b, c].map((q) => G.uv[q * 2 + 1]), clampd = vs.every((v) => v > 0.996) || vs.every((v) => v < 0.004) ? 1 : 0;
+        if (Math.abs(det) < 1e-9) { T.push([99, 90, 0, 0, 0, area, clampd]); continue; }   // (the painting collapsed to a line or a point over the facet)
+        const pu = [0, 1, 2].map((j) => (e1[j] * d2[1] - e2[j] * d1[1]) / det), pv = [0, 1, 2].map((j) => (e2[j] * d1[0] - e1[j] * d2[0]) / det);
+        const A = dot(pu, pu), B = dot(pu, pv), C = dot(pv, pv), m = (A + C) / 2, dd = Math.sqrt(Math.max(0, (A - C) * (A - C) / 4 + B * B)), hi = Math.sqrt(m + dd), lo = Math.sqrt(Math.max(1e-18, m - dd));
+        T.push([Math.min(99, hi / lo), Math.abs(90 - Math.acos(clamp(B / Math.sqrt(A * C), -1, 1)) * 180 / Math.PI), 1 / Math.sqrt(hi * lo), 1 / Math.sqrt(A), 1 / Math.sqrt(C), area, clampd]); } }
   }
 
   // SKIRTS: A CHEAT, ON PURPOSE. Everything above grows foliage out of where the wood is. A tree for the cold
@@ -596,7 +612,7 @@
             return { tri: u < p ? Math.pow(u / p, 1.4) : Math.pow((1 - u) / (1 - p), 1.4), dep: u < p ? nb[j] : nb[j + 1] }; } }; };
       const TT = { '-1': lay(-1), '1': lay(1) };
       for (const sd of [-1, 1]) for (const lining of [0, 1]) { if (lining && (!F.lin || (q && q.nolin))) continue; const T = lining ? null : TT[sd], u0 = r(), lcut = TT[sd] ? 1 - 0.85 * HAND.notch : 1;   // (the lining has no teeth: it lies inside the notches, smooth)
-        out.push([{ kind: 'card', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
+        out.push([{ kind: 'card', uvk: lining ? 'lining' : T ? 'flute' : 'flute-plain', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
           // (with teeth, the painting is laid straight: along by the length, in by the share of the way from the row's own eave, so its ragged edge follows every tooth and notch and is not dragged in and out with them)
           uvAt: T ? (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, ce = 1 - T.at(t).dep * (1 - T.at(t).tri); return [u0 + t * L / k.strip[0], clamp((1 - sx) * widthAt(t, sd) * ce / F.paint, 0.003, 0.997)]; } : null, soft: q && q.soft !== undefined ? q.soft : q && q.ball && !lining ? 0.85 : 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
           // (`q.ball`: a flute that is a scale on a ball is lit as the ball's skin, from its middle, so the ball has a lit top and a shaded side)
@@ -636,10 +652,10 @@
           // straight from the neck, untoothed. The fringe is painted down its length from that toothed top, so the sprays run root
           // to tip and end in the points, and a tuft reads as one bunch combed upward, not as rings round its outline.)
           if (C.form) { const TA = teethOf(), top = (su) => (1 - C.dome * su * su) * (1 - C.tdeep * (1 - TA(0.08 + 0.92 * (0.5 + 0.5 * su))) / Math.max(0.1, HAND ? HAND.notch : 0.5)), wd = (t) => Wt * (C.neck + (1 - C.neck) * Math.min(1, Math.pow(t / tm, 0.8)));
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'tuft', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const T = top(su), t = (sv + 1) / 2 * T; return [u0 + su * wd(t) / k.strip[0], clamp((T - t) * L / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2 * top(su); return add(ax(t), sd, su * wd(t)); } }, M]); continue; }
-          out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+          out.push([{ kind: 'card', uvk: 'tuft-edged', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
             uvAt: (su, sv) => { const t = (sv + 1) / 2; return [u0 + t * L / k.strip[0], clamp((1 - Math.abs(su)) * wAt(su, t) / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
             at: (su, sv) => { const t = (sv + 1) / 2; return add(ax(t), sd, su * wAt(su, t)); } }, M]); } };
       // (`core`: as many again, shorter and darker, their tips only `coreR` of the way out: the inside of the column, so its gaps show shade and not the stem)
@@ -738,7 +754,7 @@
         const top = 0.03 * Hh, Wf = P.tipw * Hh, ph = r() * TAU, M = { dim: 1, mid: onArc(Ls + top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onArc(Ls + top - 0.6 * Hx) };
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, dAt = (sa) => { const m = unit(cross(tan(Math.min(Ls, sa)), nb)); return [0, 1, 2].map((j) => Math.cos(a) * nb[j] + Math.sin(a) * m[j]); };
           for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onArc(Ls + top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'spire-weep', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onArc(Ls + top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, sa = Ls + top - t * Hx; return add(onArc(sa), dAt(sa), sd * sx * hw(t)); } }, M]); } } }
       out.tiers = tiers + 1; return out; }
@@ -801,7 +817,7 @@
         const M = { dim: 1, mid: add(foot, U, 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: add(foot, U, 0.4 * Hx) };
         for (let i = 0; i < k.fl.cross; i++) { const g = ph + i * Math.PI / k.fl.cross, d = add(e1.map((v) => v * Math.cos(g)), e2, Math.sin(g));
           for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 12, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: add(foot, U, Hx), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'spire-mound', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 12, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: add(foot, U, Hx), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(add(foot, U, Hx * (1 - t)), d, sd * sx * hw(t)); } }, M]); } } });
       if (typeof window !== 'undefined') window.__mound = { flutes: F.length, byPass, stems: AX.length };
@@ -898,7 +914,7 @@
             const at = (su, sv) => { const a = Math.PI * (su + 1), p = 0.04 + 0.92 * Math.PI * (sv + 1) / 2, k = 1 + B.lumps * Math.sin(3 * a + lp[0]) * Math.sin(2.5 * p + lp[1]) + 0.6 * B.lumps * Math.sin(5 * a + 3 * p + lp[2]);
               if (B.lobes) { const w = place([Math.sin(p) * Math.cos(a), Math.cos(p), Math.sin(p) * Math.sin(a)], Rc * k); return [cc[0] + w[0], cc[1] + B.flat * w[1], cc[2] + w[2]]; }
               return [cc[0] + Rc * k * Math.sin(p) * Math.cos(a), cc[1] + B.flat * Rc * k * Math.cos(p), cc[2] + Rc * k * Math.sin(p) * Math.sin(a)]; };
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 16, nv: 10, soft: 0.9, both: 1, half: Rc, anchor: cc, lit: true, shade: B.coreShade, rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'core', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 16, nv: 10, soft: 0.9, both: 1, half: Rc, anchor: cc, lit: true, shade: B.coreShade, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => [u0 + (su + 1) * Math.PI * Rc / k.strip[0], 0.72 + 0.25 * (sv + 1) / 2], ref: (pt) => sub(pt, org), at }, M]); }   // (painted across as well as round, so the mat is not drawn out into stripes)
           for (let j = 0; j < nF; j++) { const sy = B.cap - (B.cap - B.low) * Math.pow((j + 0.5) / nF, 0.85) + 0.06 * (r() - 0.5), rad = Math.sqrt(Math.max(0, 1 - sy * sy)), az = ph + j * 2.39996;
             const nn = unit([rad * Math.cos(az) + 0.15 * ho[0], sy, rad * Math.sin(az) + 0.15 * ho[2]]), t0 = [nn[1] * nn[0], nn[1] * nn[1] - 1, nn[1] * nn[2]], tl = Math.hypot(t0[0], t0[1], t0[2]);
@@ -1007,7 +1023,7 @@
             const Rv = 0.5 * (RJ[j] + RJ[nb]) * (1 - k.fl.valley), Hv = 0.5 * (HJ[j] + HJ[nb]), u0 = r(), arc = 0.7 * RJ[j] * Math.abs(pv - PH[j]), pm = 0.5 * (PH[j] + pv);
             const geo = (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, te = 1 - nc * Math.pow(sx, 1.5), tt = t * te, Hs = HJ[j] + (Hv - HJ[j]) * sx, ag = PH[j] + (pv - PH[j]) * sx, kk = Math.pow(1 - sx, 3) * Math.pow(Math.max(0, (tt - 0.7) / 0.3), 2);
               return { t, sx, te, tt, Hs, ag, rr: (RJ[j] + (Rv - RJ[j]) * sx) * Math.pow(tt, 0.7) * (1 + 0.5 * fk * kk), lift: 0.15 * fk * Hs * kk }; };
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 10, nv: 20, soft: 0.1, half: 0.5 * hs, anchor: apex, lit: true, shade: (0.95 + 0.1 * r()) * (1 - 0.06 * i), rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'pinnacle', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 10, nv: 20, soft: 0.1, half: 0.5 * hs, anchor: apex, lit: true, shade: (0.95 + 0.1 * r()) * (1 - 0.06 * i), rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const g = geo(su, sv); return [u0 + g.sx * arc / k.strip[0], clamp(0.85 * (1 - g.t), 0.003, 0.997)]; },   // (painted up from its toothed foot: open fringe at the foot, closing to the needle mat near its top, which the shell above covers)
               ref: () => [Math.cos(pm) * e1[0] + Math.sin(pm) * e2[0] + 0.3 * U[0], Math.cos(pm) * e1[1] + Math.sin(pm) * e2[1] + 0.3 * U[1], Math.cos(pm) * e1[2] + Math.sin(pm) * e2[2] + 0.3 * U[2]],
               at: (su, sv) => { const g = geo(su, sv), c = Math.cos(g.ag) * g.rr, sn = Math.sin(g.ag) * g.rr, o = onStem(top - g.Hs * g.tt + g.lift);
@@ -1021,7 +1037,7 @@
         const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(top - 0.6 * Hx) };   // (lit from a centre inside the spire: its sheets face out sideways as the crown's flanks do, not up into the light, which washed them pale)
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
           for (const sd of [-1, 1]) { const u0 = r(), cw = WN ? sd * dot(d, WN.d) : 0, ww = WN ? (1 + k.wind.lee * WN.s * Math.max(0, cw)) * Math.max(0.15, 1 + k.wind.starve * WN.s * Math.min(0, cw)) : 1, wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)) * ww, hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot; with wind, a half is longer to the lee and shorter to the wind)
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+            out.push([{ kind: 'card', uvk: 'spire', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, p = add(onStem(top - t * Hx), d, sd * sx * hw(t));
                 if (!WN) return p; const b = (1 - t) * (1 - t) * Hx * WN.s; return [p[0] + WN.d[0] * k.wind.shear * b, p[1] - k.wind.flat * b, p[2] + WN.d[2] * k.wind.shear * b]; } }, M]); } } };   // (with wind: the spire bent over downwind and pressed down, the more toward its tip)
@@ -1042,7 +1058,7 @@
         // hangs steep; it is thickest at the middle of its length and its width and thins toward the stem, its ends and its rim.
         const NL = ring || f >= 1 ? 1 : Math.max(1, k.layers || 1),   /* (the tip's lobes hang nearly plumb from the stem's end: set in, they would pass through it) */ T0 = (k.thick || 0) * Hh * Math.min(1, L / (0.2 * Hh));
         for (let ly = 0; ly < NL; ly++) { const lay = NL > 1 ? ly / (NL - 1) : 0, under = lay > 0.99;
-          out.push([{ kind: 'card', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade: shade * (1 - 0.38 * lay), rims: [0, 0, 0, 0], plain: false,
+          out.push([{ kind: 'card', uvk: 'apron', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade: shade * (1 - 0.38 * lay), rims: [0, 0, 0, 0], plain: false,
             ref: (pt) => [pt[0] - cb[0], under ? -0.5 : 0.35 - 0.3 * lay, pt[2] - cb[2]],
             at: (su, sv) => { const t = (sv + 1) / 2, th = az + su * wA / 2, lobe = ring ? 1 : 1 - 0.96 * Math.pow(Math.abs(su), 2.6),   /* (down to almost nothing at its two ends: no straight cut edge, all of its free edge is rim) */ Lc = L * lobe * (1 + 0.16 * Math.sin(n1 * th + q1) + 0.08 * Math.sin(n2 * th + q2)) * (1 - 0.07 * lay);
               const ph = p0 + dp * t, a = Math.abs(dp) < 1e-3 ? Lc * t * Math.cos(p0) : Lc * (Math.sin(ph) - Math.sin(p0)) / dp, d = Math.abs(dp) < 1e-3 ? -Lc * t * Math.sin(p0) : Lc * (Math.cos(ph) - Math.cos(p0)) / dp;
@@ -1171,7 +1187,7 @@
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
-    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = fresh(), halves = []; let masses = [], seats = [];
+    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = Object.assign(fresh(), { uvm: {} }), halves = []; let masses = [], seats = [];
     let tiersMade = 0;
     if (!o.leafless && o.body === 'skirts') { const sk = skirts(tree, W, o, r); tiersMade = sk.tiers; for (const [pc, M] of sk) { if (!pc.wood) halves.push(pc.half); emit(pc.card !== undefined ? Gc : pc.plain ? Gp : G, pc, M, W, o, r); } }
     else if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
@@ -1181,9 +1197,14 @@
     // by kind of piece, weighed by area: [a leaf's pull out of shape at the middle, at the ninetieth part; its size at the middle]
     const lie = {}; for (const kind of Object.keys(G.lie)) { const T = G.lie[kind], all = T.reduce((a, t) => a + t[2], 0), at = (col, f) => { const srt = T.slice().sort((x, y) => x[col] - y[col]); let acc = 0; for (const t of srt) { acc += t[2]; if (acc >= f * all) return t[col]; } return 0; };
       lie[kind] = [+at(0, 0.5).toFixed(2), +at(0, 0.9).toFixed(2), +at(1, 0.5).toFixed(2)]; }
+    // (the painting's lie on the cards, by kind of piece, weighed by area: stretch and shear at the middle and the ninetieth part,
+    // pixels per world unit at the tenth part, middle and ninetieth, along across and up at the middle, and the share of area clamped)
+    const uvstat = {}; for (const kind of Object.keys(Gc.uvm)) { const T = Gc.uvm[kind], all = T.reduce((a, t) => a + t[5], 0) || 1, at = (col, f) => { const srt = T.slice().sort((x, y) => x[col] - y[col]); let acc = 0; for (const t of srt) { acc += t[5]; if (acc >= f * all) return t[col]; } return 0; };
+      const r2 = (v) => +v.toFixed(2), r0 = (v) => Math.round(v);
+      uvstat[kind] = { n: T.length, stretch: [r2(at(0, 0.5)), r2(at(0, 0.9))], shear: [r0(at(1, 0.5)), r0(at(1, 0.9))], px: [r0(at(2, 0.1)), r0(at(2, 0.5)), r0(at(2, 0.9))], pxU: r0(at(3, 0.5)), pxV: r0(at(4, 0.5)), clamped: r2(T.reduce((a, t) => a + t[5] * t[6], 0) / all) }; }
     const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),
       bir: new Float32Array(g.bir), piv: new Float32Array(g.piv), axs: new Float32Array(g.axs), idx: new Uint32Array(g.idx) });
-    return { settings: o, mesh: typed(G), plain: typed(Gp), cards: typed(Gc),
+    return { settings: o, mesh: typed(G), plain: typed(Gp), cards: typed(Gc), uvstat,
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
       stat: { sheet: lie, seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],

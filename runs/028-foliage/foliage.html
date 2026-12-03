@@ -74,7 +74,10 @@ function paint(sh) { const col = sh.mesh.geometry.attributes.color.array, on = $
   sh.mesh.geometry.attributes.color.needsUpdate = true; }
 
 // one sheet of leaves for every canopy on the page, drawn at the size the canopy's geometry assumes
-let SHEET = Leafsheet.make(Canopy.DEFAULTS.sheet), sheetAs = JSON.stringify(Canopy.DEFAULTS.sheet);
+// (`uvcheck=1`: every painting swapped for a checker of square cells with a direction mark, to see how it lies; see leafsheet.js.
+// A build may also ask for it, or not, with `uvcheck` in its settings, as it does `sun`)
+const UVC0 = !!+(QS0.get('uvcheck') || 0); let UVC = UVC0;
+let SHEET = Leafsheet.make(Canopy.DEFAULTS.sheet, UVC), sheetAs = JSON.stringify(Canopy.DEFAULTS.sheet) + UVC;
 function addShape(i) {
   const s = Fantastic.build(i), g = new T.BufferGeometry(), col = new Float32Array(s.tone.length * 3);
   g.setAttribute('position', new T.BufferAttribute(s.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(s.nrm, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(new T.BufferAttribute(s.idx, 1));
@@ -105,18 +108,18 @@ function addShape(i) {
     const build = (over) => {
       while (fol.children.length) fol.remove(fol.children[0]);
       const o = Object.assign({ R0: (window.__R0 || [0.2])[i], seed: 23 + i + 97 * (+qs.get('seed') || 1) }, over || {}), sv = o.sun || [4, 9, 6, 0.62, 0.62], noshadow = !!o.noshadow;
-      delete o.sun; delete o.noshadow;
+      UVC = o.uvcheck === undefined ? UVC0 : !!o.uvcheck; delete o.sun; delete o.noshadow; delete o.uvcheck;
       if (qs.get('cut') && o.cut === undefined) o.cut = qs.get('cut');
       if (qs.get('company') !== null && o.company === undefined) o.company = +qs.get('company');
       sun.position.set(sv[0], sv[1], sv[2]); sun.intensity = sv[3] === undefined ? 0.62 : sv[3]; hemi.intensity = sv[4] === undefined ? 0.62 : sv[4];
       const Z = Canopy.build(gr, o);
       // the sheet is drawn from the canopy's own settings; if they have changed, it is drawn again
-      if (JSON.stringify(Z.settings.sheet) !== sheetAs) { SHEET.map.dispose(); SHEET = Leafsheet.make(Z.settings.sheet); sheetAs = JSON.stringify(Z.settings.sheet); }
+      if (JSON.stringify(Z.settings.sheet) + UVC !== sheetAs) { SHEET.map.dispose(); SHEET = Leafsheet.make(Z.settings.sheet, UVC); sheetAs = JSON.stringify(Z.settings.sheet) + UVC; }
       for (const [b2, mat2, dep2] of [[Z.mesh, SHEET.leaf, SHEET.shadow], [Z.plain, SHEET.plain, SHEET.plainShadow], [Z.cards, SHEET.card, SHEET.cardShadow]]) { if (!b2.idx.length) continue; const g2 = new T.BufferGeometry();
         for (const [name, arr, n] of [['position', b2.pos, 3], ['normal', b2.nrm, 3], ['uv', b2.uv, 2], ['color', b2.tin, 3], ['rim', b2.rim, 1], ['birth', b2.bir, 1], ['pivot', b2.piv, 3], ['axis', b2.axs, 3]]) g2.setAttribute(name, new T.BufferAttribute(arr, n));
         g2.setIndex(new T.BufferAttribute(b2.idx, 1));
         const mm = new T.Mesh(g2, mat2); mm.castShadow = true; mm.receiveShadow = !noshadow; mm.customDepthMaterial = dep2; fol.add(mm); }
-      window.__stat = Z.stat;
+      window.__stat = Z.stat; window.__uvstat = Z.uvstat;
       // a rebuilt canopy that is never drawn is the old canopy: the screenshot would be the frame before it
       if (window.__ready) place();
     };

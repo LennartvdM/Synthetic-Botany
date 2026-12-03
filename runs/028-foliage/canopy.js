@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, mound: 0, md: { hull: 1, pad: 0.15, tipFree: 0.3, allSpires: 0, ring: 0.6, out: 0.35, skin: 0.25, face: 0.8, step: 0.2, len: 0.6, n: 5, belly: 1.6, fwd: 0.4, lift: -0.5, low: -0.1, sag: 0.08, flick: 1.6, wide: 1.25, root: 0.45, from: 0.35, spire: 0.24, sw: 0.55, pass: 10, slide: 0, cull: 0, share: 0.27, push: 0.5, give: 0.15 }, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -160,6 +160,11 @@
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // MOUND: no one trunk. Several stems from one foot sprawl out and up (habit=mound), each clothed along its length in short,
+    // upturned flutes, longest along its middle, so the stems' coats run together into one low cushion; each stem's end stands
+    // up as a small spire of crossed sheets. Flutes of two stems that grow into each other push each other aside (`md`).
+    mound: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, mound: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -508,6 +513,72 @@
       const mid = flute([c[0] + out1[0] * 0.03, h, c[2] + out1[2] * 0.03], out1, L, 1, 0.45, M);
       if (typeof window !== 'undefined') window.__flute = { mid, L, base: [c[0], h, c[2]], out: out1 };
       out.tiers = 1; return out; }
+    // A MOUND OF STEMS (`mound`, with `tree.axes`): the flutes are walked along every stem, not up one leader. Along a stem,
+    // stations every `md.step` of its length; at each a ring of `md.n` short flutes round the stem, leaning toward its tip (`fwd`)
+    // and up (`lift`), never further down than `low`, so a stem lying low is clothed on its top and sides. A flute's length is
+    // read off the stem's own outline, as a pine's is off its crown's: longest a little behind the middle, closing toward the
+    // tip (`belly`), and kept clear of the ground. Each is short and fat (`wide`, `root`), barely sagging and flicked up at the
+    // end (`sag`, `flick`), so it is upturned. THE STEMS NAVIGATE EACH OTHER: all flutes are laid out first, each as a body round
+    // its ridge; then over `pass` rounds every pair from two different stems that overlap by more than `share` of their reach is
+    // pushed apart, BOTH moved, turned away from each other (`push`) and shortened a little (`give`). Then they are made.
+    // Each stem's tip stands as a short spire (`spire`, of the stem's length) of the same crossed sheets as the proto's top.
+    if (k.mound && tree.axes) { const md = k.md, AX = tree.axes, Up = UP, F = [];
+      const lenOf = (A) => { const s = [0]; for (let i = 1; i < A.length; i++) s.push(s[i - 1] + H(A[i][0] - A[i - 1][0], A[i][1] - A[i - 1][1], A[i][2] - A[i - 1][2])); return s; };
+      const along = (A, S, x) => { let i = 0; while (i < A.length - 2 && S[i + 1] < x) i++; const u = clamp((x - S[i]) / ((S[i + 1] - S[i]) || 1), 0, 1); return [add(A[i], sub(A[i + 1], A[i]), u), unit(sub(A[i + 1], A[i]))]; };
+      // (the mound's middle, low: every piece is lit as the skin of one round body about it)
+      let cx = 0, cz = 0, cn = 0, top = W.foot[1], far = 0; for (const a of AX) for (const p of a.line) { cx += p[0]; cz += p[2]; cn++; top = Math.max(top, p[1]); }
+      cx /= cn; cz /= cn; for (const a of AX) for (const p of a.line) far = Math.max(far, H(p[0] - cx, p[2] - cz));
+      const gy = W.foot[1], org = [cx, gy - 0.4 * far, cz], Hm = top - gy;
+      // THE SKIN (\`hull\`): how far the wood reaches from the mound's middle, way by way. Over a fan of ways, the farthest point of
+      // any stem within a cone of each, then eased among neighbours, so it is one rounded, slightly lumpy outline read off the
+      // stems themselves. A flute's length is then what carries its tip to that outline, and a little past (\`pad\`).
+      const WAYS = []; for (let i = 0; i < 160; i++) { const y = 1 - (i + 0.5) / 160, rr = Math.sqrt(1 - y * y), a = i * GOLD; WAYS.push([rr * Math.cos(a), y, rr * Math.sin(a)]); }
+      const reachE = WAYS.map((w) => { let m = 0; for (const a of AX) for (const p of a.line) { const v = sub(p, org), l = H(v[0], v[1], v[2]); if (dot(v, w) > 0.9 * l) m = Math.max(m, l); } return m; });
+      for (let ps = 0; ps < 3; ps++) { const c2 = reachE.slice(); WAYS.forEach((w, i) => { let sw = 0, sv = 0; WAYS.forEach((u, j) => { const d = dot(w, u); if (d > 0.8) { const g = (d - 0.8) / 0.2; sw += g; sv += g * c2[j]; } }); reachE[i] = sw ? sv / sw : c2[i]; }); }
+      const skin = (dir) => { let sw = 0, sv = 0; WAYS.forEach((u, j) => { const d = dot(dir, u); if (d > 0.85) { const g = (d - 0.85) / 0.15; sw += g * g; sv += g * g * reachE[j]; } }); return sw ? sv / sw : 0; };
+      // (a body is a stem from the foot with all that grew from it: a shoot gives way to other stems, not to its own)
+      const stemOf = (i) => { while (AX[i].parent > 0) i = AX[i].parent; return i; };
+      AX.forEach((a, ai) => { const A = a.line, S = lenOf(A), Ls = S[S.length - 1], sp = md.spire * Ls, end = Ls - 0.45 * sp;
+        // (a shoot is clothed from `from` of its own length; the leader from where the first shoot leaves it)
+        const s0 = ai === 0 ? S[Math.min(S.length - 1, Math.max(0, ...AX.filter((b) => b.parent === 0).map((b) => b.at)))] : a.parent > 0 ? 0.3 * md.step * Hm : md.from * Ls;
+        for (let x = s0; x < end; x += md.step * Hm * (0.8 + 0.4 * r())) { const [c, tg] = along(A, S, x), d = clamp((Ls - x) / Ls, 0, 1);
+          const pr = (1 - Math.pow(1 - d, md.belly)) * Math.sqrt(Math.min(1, d / 0.3)), e1 = unit(cross(tg, Math.abs(tg[1]) < 0.9 ? Up : [1, 0, 0])), e2 = cross(tg, e1), ph = r() * TAU, nF = Math.max(3, Math.round(md.n * (0.8 + 0.4 * r())));
+          const nm = unit(sub(c, org));   // (the mound's outward way here)
+          for (let j = 0; j < nF; j++) { const az = ph + (j + 0.6 * (r() - 0.5)) * TAU / nF, rd = add(e1.map((v) => v * Math.cos(az)), e2, Math.sin(az));
+            if (md.skin && dot(rd, nm) < -md.skin) continue;   // (\`skin\`: a flute that would point into the mound is not grown)
+            const v = add(add(rd.map((w) => w * md.ring), tg, md.fwd), Up, md.lift), vt = add(v, nm, -dot(v, nm)), lt = H(vt[0], vt[1], vt[2]);
+            // (\`ring\`: how much the flutes splay round the stem. The flute is laid along the mound's skin, \`out\` tilting it off it, so the flutes lie as one carpet and their flicked ends stand up from it)
+            let o = unit(add(vt, nm, md.out * lt + 1e-3)); if (o[1] < md.low) o = unit([o[0], md.low, o[2]]);
+            let L = md.len * Hm * Math.max(0.35, pr) * (1 + 0.25 * (2 * r() - 1));
+            if (md.hull) { const v0 = sub(c, org), d0 = H(v0[0], v0[1], v0[2]), want = skin(unit(v0)) + md.pad * Hm - d0, Lh = want / Math.max(0.35, dot(o, nm)); L = clamp(L + md.hull * Math.min(1, d / md.tipFree) * (Lh - L), 0.4 * L, 1.4 * L); }   // (`tipFree`: over its last share a stem's own outline wins, so its tip stands out of the skin) if (o[1] < 0) L = Math.min(L, 0.9 * (c[1] - gy) / -o[1] + 0.02);
+            if (L < 0.03 * Hm) continue;
+            F.push({ ai, body: stemOf(ai), c, o, L, nm, f: clamp((c[1] - gy) / (Hm || 1), 0, 1) }); } } });
+      // (navigation: the flutes of different stems give way to each other)
+      // (a flute's body, taken at two places along it: its half-width there, the eave drawing in toward the tip as the flute's does, and as much again for the fall of its planes)
+      const body = (q) => [0.45, 0.85].map((t) => [add(q.c, q.o, t * q.L), 1.6 * md.wide * k.fl.wide * q.L * Math.pow(1 - t, 0.55) * Math.min(1, md.root + 3.2 * t)]);
+      let moved = 0; const byPass = []; for (let ps = 0; ps <= md.pass; ps++) { const m0 = moved; for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) { const a = F[i], b = F[j]; if (a.body === b.body || a.dead || b.dead) continue;
+        let best = 9, va = null, reach = 0;
+        for (const [p, rp] of body(a)) for (const [q, rq] of body(b)) { const dd = H(p[0] - q[0], p[1] - q[1], p[2] - q[2]), rr = (rp + rq) * (1 - md.share); if (dd - rr < best - reach) { best = dd; reach = rr; va = sub(p, q); } }
+        if (best >= reach) continue; if (ps === md.pass) { moved++; if (md.cull) (a.L < b.L ? a : b).dead = true; continue; }   /* (the last round counts what still overlaps; with `cull`, of each such pair the shorter is crowded out and not grown) */ const n = unit(best > 1e-6 ? va : cross(a.o, Up)), dp = md.push * (reach - best) / reach;
+        const na = md.slide ? add(n, a.nm, -md.slide * dot(n, a.nm)) : n, nb = md.slide ? add(n, b.nm, -md.slide * dot(n, b.nm)) : n;   // (\`slide\`: the push kept along the skin, so a flute gives way sideways within the carpet and is not lifted out of it)
+        a.o = unit(add(a.o, na, dp)); b.o = unit(add(b.o, nb, -dp)); a.L *= 1 - md.give * dp; b.L *= 1 - md.give * dp; moved++; } byPass.push(moved - m0); }
+      out.moved = moved;
+      // (a flute's own up is the mound's outward way, \`face\` 1, or the sky's, 0: its planes fall away toward the mound, so they shingle a skin)
+      const kept = F.filter((q) => !q.dead), culled = F.length - kept.length;
+      for (const q of kept) { const uw = unit(add(Up.map((v) => v * (1 - md.face)), q.nm, md.face)), U0 = sub(uw, q.o.map((v) => v * dot(uw, q.o))), U = H(U0[0], U0[1], U0[2]) > 0.2 ? unit(U0) : unit(cross(q.o, cross(Up, q.o).some((v) => Math.abs(v) > 0.1) ? cross(Up, q.o) : [1, 0, 0]));
+        const M = { dim: 0.8 + 0.2 * q.f, mid: add(q.c, Up, -0.1 * q.L), tall: 0.5 * q.L + 0.05, org };
+        flute(q.c, q.o, q.L, 0.9 + 0.2 * r(), q.f, M, { sag: md.sag / Math.max(0.05, k.fl.sag), up: md.flick, U, wide: md.wide, root: md.root }); }
+      // (the spires: crossed sheets standing on each stem's end, along the stem's last direction turned toward the sky)
+      AX.forEach((a) => { if (a.parent > 0 && !md.allSpires) return; const A = a.line, S = lenOf(A), Ls = S[S.length - 1], Hx = md.spire * Ls * (0.85 + 0.3 * r()), tip = A[A.length - 1], tg = unit(sub(tip, A[Math.max(0, A.length - 4)]));
+        const U = unit(add(tg, Up, 1.2)), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), foot = add(tip, U, -0.55 * Hx), Wf = md.sw * Hx, ph = r() * TAU;
+        const M = { dim: 1, mid: add(foot, U, 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: add(foot, U, 0.4 * Hx) };
+        for (let i = 0; i < k.fl.cross; i++) { const g = ph + i * Math.PI / k.fl.cross, d = add(e1.map((v) => v * Math.cos(g)), e2, Math.sin(g));
+          for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 12, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: add(foot, U, Hx), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+              at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(add(foot, U, Hx * (1 - t)), d, sd * sx * hw(t)); } }, M]); } } });
+      if (typeof window !== 'undefined') window.__mound = { flutes: F.length, culled, byPass, stems: AX.length };
+      out.tiers = F.length; return out; }
     // FLUTES ON A TREE (`flutes`): tiers walked up the stem as the aprons are, each a whorl of about `flutes` folded wedges
     // round the stem, longest at the foot and drawing in to the top so the outline is a cone. The low ones droop, the high ones
     // run nearly level and flick up; a whorl leaves gaps the next one down shows through. Every flute's teeth come from the one

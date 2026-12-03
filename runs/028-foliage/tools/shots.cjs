@@ -21,7 +21,9 @@ const three = fs.readFileSync(threePath, 'utf8');
   await p.goto('http://local/?x=1&seed=' + (process.env.SEED || 1) + (process.env.Q ? '&' + process.env.Q : ''), { timeout: 500000 });
   await p.waitForFunction(() => window.__ready, null, { timeout: 500000 });
   // [azimuth, polar, distance, look-at height, fit margin]
-  const CAM = { eye: [0.6, 1.53, 7.4, 1.05, 0.9], low: [0.6, 1.68, 7.4, 1.05, 0.85], turn: [2.7, 1.45, 7.4, 1.05, 0.9], near: [0.78, 1.22, 2.9, 1.62, 0], trunk: [0.9, 1.25, 1.9, 0.92, 0], above: [0.6, 0.35, 7.4, 1.05, 0.9] };
+  const CAM = { eye: [0.6, 1.53, 7.4, 1.05, 0.9], low: [0.6, 1.68, 7.4, 1.05, 0.85], turn: [2.7, 1.45, 7.4, 1.05, 0.9], near: [0.78, 1.22, 2.9, 1.62, 0], trunk: [0.9, 1.25, 1.9, 0.92, 0], above: [0.6, 0.35, 7.4, 1.05, 0.9],
+    // (the same views fitted looser, for a body much wider than tall, which the tall portrait frame would crop at the sides)
+    eyew: [0.6, 1.53, 7.4, 1.05, 1.12], loww: [0.6, 1.68, 7.4, 1.05, 1.12], turnw: [2.7, 1.45, 7.4, 1.05, 1.12], abovew: [0.6, 0.35, 7.4, 1.05, 1.0], nearw: [0.78, 1.3, 3.8, 0.4, 0] };
   for (const v of JSON.parse(variants)) {
     await p.evaluate((o) => window.__foliage(o), v.o);
     for (const cm of (process.env.CAM || 'eye').split(',')) { const c = CAM[cm];

@@ -240,6 +240,36 @@
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; return tex;
   }
 
+  // A FRINGE. One painting, twice as wide as tall, that meets itself at its sides: sprays of needles (as on the shingles) growing
+  // down it in three ranks, the hindmost from the top and darkest, the foremost lowest and lightest, their ends at different
+  // depths so the lower edge is all points and notches. A broad piece wears it by distance from its own rim.
+  function fringe(S) {
+    const Wd = 2048, Hc = 1024, c = document.createElement('canvas'), a = document.createElement('canvas'); c.width = a.width = Wd; c.height = a.height = Hc;
+    const x = c.getContext('2d'), k = a.getContext('2d');
+    let seed = 4471; const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    x.fillStyle = 'rgb(64,84,90)'; x.fillRect(0, 0, Wd, Hc); k.fillStyle = '#000'; k.fillRect(0, 0, Wd, Hc);
+    const sliver = (ctx, px, py, ang, ll, lw, fill) => { ctx.save(); ctx.translate(px, py); ctx.rotate(ang); ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(-0.1 * ll, -lw); ctx.lineTo(ll, 0); ctx.lineTo(-0.1 * ll, lw); ctx.closePath(); ctx.fill(); ctx.restore(); };
+    const col = (v) => 'rgb(' + Math.max(0, v - 20) + ',' + v + ',' + (v + 6) + ')';
+    const ranks = [[-0.08, 0.06, 0.5, 0.66, 62, 7], [0.14, 0.26, 0.46, 0.62, 78, 7], [0.32, 0.46, 0.34, 0.6, 92, 8]];   // (root from, to; length from, to; value; how many)
+    for (const [ya, yb, la, lb, v0, n] of ranks) for (let j = 0; j < n; j++) {
+      const grain = 0.8 + 0.5 * rnd(), nl0 = 46 * grain, deep = rnd() < 0.55 ? 2 : 3, lean = 0.75 + 0.5 * rnd(), droop = 0.03 + 0.05 * rnd(), vS = v0 + Math.floor(14 * (rnd() - 0.5)), segs = [], ops = [];
+      const rx = (j + 0.15 + 0.7 * rnd()) / n * Wd, ry = (ya + (yb - ya) * rnd()) * Hc, len = Math.min((la + (lb - la) * rnd()) * Hc, 0.985 * Hc - ry - 1.3 * nl0);
+      const shoot = (p, ang, L, depth, flipS) => { const nn = depth === 1 ? 10 : 7, st = L / nn; let an = ang, q = p.slice();
+        for (let i = 0; i < nn; i++) { an += (Math.PI / 2 - an) * droop + 0.13 * (rnd() - 0.5); const q2 = [q[0] + Math.cos(an) * st, q[1] + Math.sin(an) * st]; segs.push({ a: q, b: q2, ang: an, depth, t: (i + 1) / nn }); q = q2;
+          if (depth < deep && i < nn - 1 && rnd() < (depth === 1 ? 0.8 : 0.55)) { const sd = (i % 2 ? 1 : -1) * flipS; shoot(q, an + sd * (0.6 + 0.35 * rnd()), L * (depth === 1 ? 0.6 : 0.42) * (1 - 0.6 * i / nn) * (0.75 + 0.5 * rnd()) * (sd < 0 ? lean : 1 / lean), depth + 1, flipS); } } };
+      shoot([rx, ry], Math.PI / 2 + 0.3 * (rnd() - 0.5), len, 1, rnd() < 0.5 ? 1 : -1);
+      for (const pass of [0, 1]) for (const sg of segs) { const end = sg.depth >= deep ? 0.5 + 0.5 * sg.t : 0.3 * sg.t;
+        for (const sd of [-1, 1]) for (let q = 0; q < 3; q++) { const f = rnd(); ops.push([sg.a[0] + (sg.b[0] - sg.a[0]) * f, sg.a[1] + (sg.b[1] - sg.a[1]) * f, sg.ang + sd * (0.4 + 0.55 * rnd()), nl0 * (0.7 + 0.5 * rnd()) * (pass ? 1 : 1.12), pass ? Math.floor(vS + 26 * rnd() + 14 * end) : vS - 26 + Math.floor(10 * rnd())]); }
+        if (sg.t === 1) for (let q = 0; q < 5; q++) ops.push([sg.b[0], sg.b[1], sg.ang + (q - 2) * 0.3 + 0.2 * (rnd() - 0.5), nl0 * (1.0 + 0.4 * rnd()) * (pass ? 1 : 1.12), pass ? Math.floor(vS + 14 + 26 * rnd()) : vS - 22]); }
+      // (three times, a width apart, so what runs off one side comes in at the other)
+      for (const dx of [-Wd, 0, Wd]) { for (const sg of segs) for (const [ctx, cl] of [[x, col(vS - 34)], [k, '#fff']]) { ctx.strokeStyle = cl; ctx.lineWidth = nl0 * 0.42; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sg.a[0] + dx, sg.a[1]); ctx.lineTo(sg.b[0] + dx, sg.b[1]); ctx.stroke(); }
+        for (const [px, py, ang, ll, v] of ops) { const lw = Math.max(2.6, ll * 0.14); sliver(x, px + dx, py, ang, ll, lw, col(v)); sliver(k, px + dx, py, ang, ll, lw, '#fff'); } } }
+    const ci2 = x.getImageData(0, 0, Wd, Hc), ai = k.getImageData(0, 0, Wd, Hc).data;
+    for (let i = 0; i < ci2.data.length; i += 4) ci2.data[i + 3] = ai[i];
+    x.putImageData(ci2, 0, 0);
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; return tex;
+  }
+
   function make(S) {
     const map = sheet(S);
     const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
@@ -248,7 +278,7 @@
     // ...and for what is too fine to wear leaves: no sheet, the middle tone of a leaf, shaded by its vertices
     const plain = wear(new T.MeshStandardMaterial({ vertexColors: true, color: new T.Color(0x7b9197).convertSRGBToLinear(), side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'plain');
     const plainShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }), 'plain-shadow');
-    const sprayMap = S.cards && S.cards.kind === 'shingle' ? shingles(S.cards) : sprays(S.cards || {});
+    const sprayMap = S.cards && S.cards.kind === 'fringe' ? fringe(S.cards) : S.cards && S.cards.kind === 'shingle' ? shingles(S.cards) : sprays(S.cards || {});
     const card = wear(new T.MeshStandardMaterial({ map: sprayMap, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'card');
     const cardShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map: sprayMap, alphaTest: 0.5 }), 'card-shadow');
     return { leaf, shadow, plain, plainShadow, card, cardShadow, map };

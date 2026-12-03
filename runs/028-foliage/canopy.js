@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -150,6 +150,9 @@
     // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
     shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 1.8, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.23, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'shingle', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // APRONS: the same tree in few pieces. A tier is two to four broad lobes of one surface each, wearing a painted fringe of sprays.
+    aprons: { body: 'skirts', skirts: { grain: 0.6, cover: 1.9, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, aprons: 3, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.28, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+      sheet: { cards: { kind: 'fringe', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
@@ -392,7 +395,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = pc.flip ? 1 - iu / (NU - 1) : iu / (NU - 1), g = pc.grid || 4, col = pc.card % g, row = Math.floor(pc.card / g), e = 0.004;
         const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = pc.grade ? shade * (pc.grade[0] + (pc.grade[1] - pc.grade[0]) * Math.pow(t, 1.2)) : shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
-        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
@@ -442,6 +445,33 @@
     const vig = (f, az) => { let v = 0; for (const [bf, ba, sg, wf, wa] of blobs) { const da = Math.atan2(Math.sin(az - ba), Math.cos(az - ba)); v += sg * Math.exp(-((f - bf) * (f - bf)) / (wf * wf) - (da * da) / (wa * wa)); } return v; };
     if (k.grain && k.bud) fs.push(1);
     out.tiers = k.grain ? fs.length : k.n;
+    // APRONS (`aprons`): FEW PIECES, EACH A WHOLE SIDE OF A TIER. Not a bough of many shingles: one surface that leaves the
+    // stem all along a third or so of the way round, runs out and down (`sag`: how far below level at the foot of the crown, its
+    // middle, its top), lifts toward its rim (`lift`), is longest at its middle and draws back to the stem at its two ends, so
+    // it is a lobe; its rim wanders in and out and up and down in a few slow waves. It wears a strip: a fringe of sprays painted
+    // once, laid on by distance from the rim, so needles are one size on a long apron and a short one. The vigour that was in
+    // the number of pieces is in the painting and in the rim's line.
+    if (k.aprons) { const Hh = W.height, [Uref, Lref] = k.strip, sagAt = (f) => (f < 0.5 ? k.sag[0] + (k.sag[1] - k.sag[0]) * f * 2 : k.sag[1] + (k.sag[2] - k.sag[1]) * (f * 2 - 1));
+      const LA = (f) => clamp(1.1 * reachAt(f) / Math.cos(Math.max(0, sagAt(f) - 0.3 * k.lift * (1 - f))), 0.1 * Hh, Lref), tf = [];
+      for (let f = 0; f < 1 && tf.length < 60; f += Math.max(0.03, 0.5 * LA(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
+      const apron = (f, hb, az, wA, L, p0, dp, ring, shade, rin0) => { const cb = centre(hb), n1 = 2 + Math.floor(3 * r()), q1 = r() * TAU, n2 = 5 + Math.floor(4 * r()), q2 = r() * TAU, q3 = r() * TAU, wv = 0.07 * Hh * (ring ? 0.4 : 1) * Math.min(1, L / (0.25 * Hh)), rin = rin0 === undefined ? 0.03 : rin0, Rr = reachAt(f), drop = 0.5 * Rr;
+        const M = { dim: 0.82 + 0.18 * f, mid: [cb[0], hb - 0.5 * drop, cb[2]], tall: drop + 0.05, org: [cb[0], hb - 1.5 * Rr, cb[2]] };
+        out.push([{ kind: 'card', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: (pt) => [pt[0] - cb[0], 0.35, pt[2] - cb[2]],
+          at: (su, sv) => { const t = (sv + 1) / 2, th = az + su * wA / 2, lobe = ring ? 1 : 1 - 0.96 * Math.pow(Math.abs(su), 2.6),   /* (down to almost nothing at its two ends: no straight cut edge, all of its free edge is rim) */ Lc = L * lobe * (1 + 0.16 * Math.sin(n1 * th + q1) + 0.08 * Math.sin(n2 * th + q2));
+            const ph = p0 + dp * t, a = Math.abs(dp) < 1e-3 ? Lc * t * Math.cos(p0) : Lc * (Math.sin(ph) - Math.sin(p0)) / dp, d = Math.abs(dp) < 1e-3 ? -Lc * t * Math.sin(p0) : Lc * (Math.cos(ph) - Math.cos(p0)) / dp;
+            return [cb[0] + Math.cos(th) * (rin + a), hb + d - wv * t * Math.sin(n1 * th + q3) - (ring ? 0 : 0.25 * k.cup * Lc * su * su * t), cb[2] + Math.sin(th) * (rin + a)]; } }, M]); };
+      for (const f of tf) { const h = y0 + (y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
+        const nA = Math.max(2, Math.round(k.aprons * tv * (0.8 + 0.4 * r())) - (f > 0.75 ? 1 : 0)), ph0 = r() * TAU;
+        for (let a = 0; a < nA; a++) { const az = ph0 + (a + 0.5 * (r() - 0.5)) * TAU / nA, vv = k.clump ? vig(f, az) : 0;
+          if (vv < 0 && f <= 0.8 && r() < Math.min(0.6, -vv * k.clump * 1.2) * clamp(f / 0.2, 0.25, 1)) continue;
+          const hb = h + (r() - 0.5) * 0.06 * Hh * (1 - 0.5 * f), p0 = sagAt(f) + 0.2 * (r() - 0.5), dp = -k.lift * (1 - f) * (0.6 + 0.8 * r());
+          const L = Math.min(Lref, 0.85 * (hb - W.foot[1]) / Math.max(0.3, Math.sin(Math.max(0.05, p0))), LA(f) * (1 + k.flag * Math.cos(az - lee)) * Math.exp(0.15 * k.clump * vv) * (1 + k.reachVar * (2 * r() - 1)));
+          apron(f, hb, az, TAU / nA * (1.2 + 0.5 * r()), L, p0, dp, false, 0.9 + 0.2 * r());
+          // (`under`: and beneath it, turned part of the way to its neighbour, a shorter one hanging steeper and darker: the tier has a body, not an edge)
+          if (k.under) apron(f, hb - 0.035 * Hh, az + (0.35 + 0.3 * r()) * TAU / nA, TAU / nA * (0.9 + 0.4 * r()), 0.8 * L, p0 + 0.3, 0.5 * dp, false, 0.78 + 0.1 * r()); } }
+      // (the tip: one closed apron hanging steeply from just over the stem's end)
+      if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU; for (let a = 0; a < 5; a++) apron(1, ht + (a < 3 ? 0.03 : -0.03) * Hh, a0 + a * TAU / 3 + (a < 3 ? 0 : 1), TAU / 3 * (1.2 + 0.4 * r()), (a < 3 ? 0.17 : 0.2) * Hh, 1.3 - (a < 3 ? 0 : 0.15), 0, false, 1, a < 3 ? 0 : 0.015); }   // (the tip: three narrow lobes hanging steeply from just over the stem's end, and two longer under them)
+      out.tiers = tf.length + 1; return out; }
     for (let i = 0; i < out.tiers; i++) {
       const f = k.grain ? fs[i] : clamp((i + k.uneven * (r() - 0.5)) / Math.max(1, k.n - 1), 0, 1), budAt = k.grain && k.bud && i === out.tiers - 1, h = budAt && tree.axis ? tree.axis[tree.axis.length - 1][1] + 0.02 : y0 + (y1 - y0) * f;   // (the bud sits on the very tip of the stem, over it)
       const bud = !!budAt;

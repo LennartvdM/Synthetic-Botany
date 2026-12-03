@@ -10723,3 +10723,55 @@ crown of spikes on it, not a leader; low tiers on seeds 92 and 33 stand
 out as single long shelves to one side; near, the top third is a pelt of
 overlapping sprays with no boughs to be told apart; the stem's tip shows
 bare between the topmost shingles.
+
+### 028 — pines: few pieces (`aprons`)
+
+Lennart, of the needled boughs above: "What works with WoW is that they
+consolidate the flutes into simpler but still vibrant meshes. You're not
+doing that, you're relying on quantity of branches to get it done." True:
+430–620 small cards, and every fault so far had been answered with more
+of them.
+
+**Predicted:** a tier made of two to four broad surfaces would read as
+boughs if the liveliness that was in the count went into two other
+places: what is painted on the surface, and the line of its rim.
+
+**What it is** (cut `aprons`; `shingled` is kept as it was).
+- An apron is one surface that leaves the stem along a third or so of
+  the way round, runs out and down (`sag`: 0.9 below level at the foot of
+  the crown, 0.75 at its middle, 1.1 at its top), lifts a little toward
+  its rim (`lift`), and is longest at its middle, drawing back to nothing
+  at its two ends, so all of its free edge is rim and none is a straight
+  cut. Its rim runs in and out and up and down in a few slow waves.
+- Under each, turned part of the way to its neighbour, a shorter, steeper,
+  darker one (`under`), so a tier has a body.
+- The tip is three narrow aprons from a point just over the stem's end
+  and two longer beneath them.
+- It wears a strip (`sheet.cards.kind: 'fringe'`): one painting twice as
+  wide as tall that meets itself at its sides, needle sprays in three
+  ranks, the hindmost darkest, their ends at different depths. It is laid
+  on by distance in from the rim and distance round it, both in the
+  world's units (`strip`), so needles are one size on a long apron and a
+  short one, and the painting's ragged lower edge is the apron's edge.
+
+**Try 1** (`aprons-try1-plates.png`): 25–29 pieces. Already tiers of
+boughs, but level plates seen edge-on, far apart on a bare stem, under a
+closed cone for a tip that read as a paper hat.
+
+**What came out** (`aprons-a.png`, `aprons-b.png`, six seeds;
+`aprons-near.png`; `aprons-fringe.png`, the painting): 45–75 pieces in
+9–11 tiers, where the needled boughs took 430–620. Tall narrow spires,
+about half as wide as tall; tiers lap each other with dark between; the
+outline is hanging points; the stem shows at the foot and here and there
+through the crown; the tip is a point.
+
+**Surprised:** the first three-piece tiers, wrong as they were, read as
+boughs at once, which no number of cards had done.
+
+**Not right yet:** where an apron is seen edge-on at the outline it is a
+straight dark sliver (seeds 91, 12); near the stem the painting is drawn
+together to a point and reads as smooth streaks, not needles; a few pale
+flat patches with a straight side show at the ends of low aprons (seeds
+33, 92); every apron is the same kind of lobe, so tiers differ in size
+and turn but not in character; the stem's tip still shows between the
+topmost three.

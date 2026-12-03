@@ -72,7 +72,7 @@ if (window.__bark && window.__bark.plates) { const TL = makeBarkTile(), tex = ne
   mat.customProgramCacheKey = () => 'reveal-bark'; }
 // (a wood that asks for the plated bark, `t_plates`, is a warm red under it: `ancient`)
 // (PINE: any wood drawn as the pines' tube, whatever its habit is called; foliage.js says so in `__tube`)
-const QS0 = new URLSearchParams(location.search), PLATES = !!(window.__bark && window.__bark.plates), PINE = !!window.__tube, clay = new T.Color(QS0.get('bark') ? parseInt(QS0.get('bark'), 16) : PLATES ? 0x8e4f3a : PINE ? 0x6a5a50 : 0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(QS0.get('barkDeep') ? parseInt(QS0.get('barkDeep'), 16) : PINE ? 0x302a28 : 0x9a7f78).convertSRGBToLinear();
+const QS0 = new URLSearchParams(location.search), PLATES = !!(window.__bark && window.__bark.plates), PINE = !!window.__tube, clay = new T.Color(QS0.get('bark') ? parseInt(QS0.get('bark'), 16) : PLATES ? 0x8e4f3a : PINE ? 0x6a5a50 : 0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(QS0.get('barkDeep') ? parseInt(QS0.get('barkDeep'), 16) : PLATES ? 0x2c1612 : PINE ? 0x302a28 : 0x9a7f78).convertSRGBToLinear();
 // PLATED BARK (`t_plates`): the wood wears a tile of broad plates parted by dark furrows, laid on by where a point is in the world
 // (seen from the side it faces most), so a plate is one size on any tree, however big. The tile wraps at its edges. Wood only.
 function makeBarkTile() {

@@ -219,3 +219,120 @@ SEED=92 Q="habit=mast&first=0.48&share=0.2&up=0.05&spread=1.45&strands=28&every=
 **Proto check, round 3:** `proto` on `habit=mast`, seeds 92 and 91, eye and
 near at DPR=1, against the renders made before any edit. `getbbox()` is
 `None` for all four, with 386 and 462 pieces.
+
+### Round 4: rooted
+
+**Asked** (`ROOTS.md`): a trunk without roots is no trunk. The tube draws
+a smooth bell at the foot, so pads' trunk was disqualified. Grow a new
+rooted trunk by changing the grown wood's topology for this tree. Do not
+copy the mast's wood, and use no tube.
+
+**Retracted:**
+- Round 3's `t_read` was held on this branch and is retired unmerged. The
+  merge of `pines/all` took `pines/all`'s side wherever it conflicted.
+- The round-1/2 habit `pads` (mast tube with `t_limbs`) is replaced by the
+  new habit of the same name.
+- Tube code this variation added earlier, which can be retracted at merge:
+  - in `foliage.js`'s tube block, the options `limbs`, `limbR`, `limbTip`
+    and `limbMin`;
+  - the limb reading `LB` with its distance function `limbD`, and the
+    `wood0`/`wood` fillet;
+  - the `top` field on `t.axes[0]`.
+
+  No habit uses any of these now. In `canopy.js`, the pads cut reads
+  `axes[0].top` only when it is present.
+- The "How to render" lines of rounds 1–3.
+
+**The species' trunk, as decided:**
+- a tall pole on a wide grip: a broad foot swelling into five or six long
+  surface roots running out over the ground;
+- a stem bare to a little under half its height, then one long limb at a
+  time, each running out nearly level to the side most open;
+- each limb carrying almost nothing but its own end, which is where a pad
+  sits.
+
+**Rounds** (`pads-round4.png`: seed 92 top row, seed 5 bottom row):
+
+1. *The round-2 sprout grown and drawn as grown*, with a broader foot
+   (`foot` 0.16), 40 strands, `roots` 0.3 and `feet` 6.
+   - Prediction: a pole on five or six roots, possibly fraying where thin.
+   - Came out: the roots were there on all four seeds at the first try.
+     They splay out from a swollen, buttressed foot, two to four of them
+     long, some arching over the ground.
+   - But above the foot it was no pad tree. The trunk was a thick, shaggy
+     column, and the crown was a broom of thirty-odd rising twigs.
+   - Surprised: the tube had been hiding this. Every limb forks again and
+     again, and the sub-shoots rise toward open space. With the tube, only
+     the leader and first limbs were ever drawn.
+2. *A side shoot forks less* (`sideEvery`, a new sprout rule in
+   `trees.js`, guarded: unset is as before; 4 here). A side shoot's spacing
+   between forks is four times the leader's.
+   - Prediction: 5–6 long first-order limbs with a twig or none each. A node
+     probe of the sprout gave 7–11 shoots in all, against 24–30.
+   - Came out: the broom was gone. The limbs left in a steep V, though, and
+     the trunk was fat for its height.
+3. *The limbs' gesture:* `sag` 0.6 (a side shoot is borne down by what it
+   carries) and `reach` 1.0. Rendered alone and with a slimmer `foot` 0.12.
+   - Prediction: limbs running out level and further, and a taller-reading
+     pole with the slimmer foot.
+   - Came out: yes. The limbs reach out and bow a little, with pads at
+     their ends. The slimmer foot reads as a pole and still grips with
+     roots. Both are kept.
+   - Some limb ends were bare: the line reader that ancient uses keeps only
+     limbs carrying 8% of the strands, so those limbs got no pad.
+4. *Every limb read:* `axes: { least: 2 }`, a habit field guarded in the
+   shared reader (ancient's `axes: 1` reads as before). Limbs of two or
+   more strands are read off.
+   - Prediction: a pad on every limb end, more pads, less daylight.
+   - Came out: as predicted. Most limb ends now carry a pad. On seeds 5 and
+     12 the pads crowd into one canopy.
+
+**What came out** (`pads.png`: eye and low; `pads-roots.png`: the wood
+alone at `footw`, top row, against the old tube trunk at the same camera,
+bottom row):
+- **Trunk:** a grown, S-bent, gnarled pole, its bark torn into slabs and
+  ridges where its strands part. It is about a fifth as thick as the tree
+  is tall at its foot and thins upward.
+- **Foot and roots:**
+  - Seed 92: four roots, one forking.
+  - Seed 91: three long roots fanned to one side, with a short stub under
+    the foot.
+  - Seed 12: one heavy root running far out, with two thin ones beside it.
+  - Seed 5: six roots, the most even grip.
+- **Limbs:** from about half height, four to six long limbs leave one at a
+  time, bowing out nearly level. Two or three shorter ones lean up near the
+  top.
+- **Pads:** the round-2 pads sit at the limb ends. A smaller pad caps the
+  leader.
+- 448–596 pieces a tree.
+
+**Gate:** roots visible running out from the foot at `footw`, `bare=1`, on
+92, 91, 12 and 5: pass on all four. Seed 12 is the weakest, one big root
+and thin ones.
+
+**Changed:**
+- `foliage.js`:
+  - habit `pads`, replaced. It now sets no `t` at all, `axes: { least: 2 }`
+    and `pine: 1`.
+  - `axes.least` in the shared reader, guarded.
+- `trees.js`: `sideEvery` in `sprout()`. Unset gives the same numbers as
+  before, since the gap is multiplied by exactly 1.
+- `canopy.js`: unchanged. The `pads` cut reads `t.axes` as before.
+
+**Query:** `SEED=92 Q="habit=pads" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"pads","o":{"cut":"pads"}}]'`
+(the gate: `Q="habit=pads&bare=1" CAM=footw,foot`).
+
+**Still weak:**
+- **Bark:** the trunk's surface is torn into slabs and pocked where strands
+  part. It reads gritty, but on seeds 91 and 12 there are holes through the
+  upper stem.
+- **Shape:** it is a gnarled pole more than a tall clean one, and the bare
+  stem is shorter-looking than the tube's because the trunk is fatter.
+- **Crowding:** on seeds 5 and 12 the pads crowd into one canopy (`least` 3
+  would thin them). Some single-strand twigs still poke out bare near the
+  top.
+- **Crown:** the leader's tip frays into slivers under the crown pad.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, eye and near at
+DPR=1, against the renders from before any edit: `getbbox()` is `None` for
+all four.

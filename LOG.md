@@ -11255,3 +11255,203 @@ renders the same. Results are gathered here as they are reviewed.
 **Known in the proto, not fixed:** the drawn stem's end shows through
 the spire's foot on seeds 91 and 5; the spire's edges are the fringe's
 raggedness only; close up, the crown is busy.
+
+## 028 — the pine manifold, gathered: twelve variations on one branch
+
+**Asked:** the variations of the proto pine, merged so that every one of
+them can be grown from one checkout, with the proto unchanged.
+
+**Where:** branch `pines/all`. Each variation's own notes, rounds and
+sheets are in `runs/028-foliage/variants/<name>.md` and `.png`, and on
+its own branch `pines/<name>`. `variants/overview.png` shows all of them
+on seed 92.
+
+**How it was checked:** after each merge, the proto on seeds 92 and 91
+against the pinned renders (pixel-identical every time), and the
+variation against a fresh checkout of its own branch (pixel-identical
+for all but brushes, which now wears the pines' dark bark instead of
+the pale clay its branch showed it in). At the end all of them were
+checked again together.
+
+**How to grow each** (cut = the name, unless said):
+
+| variation | query | what it is, in geometry |
+|---|---|---|
+| windswept | `habit=windswept` | stem leaning and bowed one way, dog-legged where its top died back; whorls long to the lee, starved to the wind, the spire sheared flat |
+| pads | `habit=pads` | tall clean stem parting above half its height into a few long, nearly level limbs, each ending in one flat rosette |
+| tiers | `habit=tiers` | a few flat storeys of shelves stacked close, bare stem between, the stretches growing longer with height |
+| brushes | `habit=brushes` | crooked trunk parting low into zig-zag limbs, a ball of short flutes at every limb's end, no spire |
+| parasol | `habit=mast&t_spray=4&t_taper=0.85&helix=0` | tall bare pole; at two thirds of its height its own line forks into 8 to 12 rising limbs under one wide, flat-bottomed, low-domed canopy |
+| ancient | `habit=ancient&bark=8e4f3a&barkDeep=2c1612` (camera `wide`) | short, wound, leaning grown wood dividing at once into four heavy limbs; flat pads stacked at their ends meet as one table |
+| chubby | `habit=chubby` | the proto's tube grown from a thicker foot; few fat whorls, each a stack of eaves going darker underneath |
+| dome | `habit=dome` | short trunk parting low into a fan of limbs; at each end a lobed clump of scales over a painted core |
+| candles | `habit=mast` | a narrow column of upright, toothed-tipped tufts set in bunches from shared feet |
+| fork | `habit=fork` | the proto with one thinner leader leaving the stem halfway and carrying its own smaller crown; the two crowns give way to each other |
+| mound | `habit=mound` (cameras `eyew`, `abovew`, `nearw`) | no trunk: stems sprawl from one foot and turn up; their coats of upturned flutes run together into one low cushion, flutes of two stems pushing each other aside |
+| weeping | `habit=weeping` | **rejected** after round 2 (see `variants/weeping.md`); its code stays, off by default |
+
+**Round 3, asked of some workers directly:** no new trunks built from
+scratch and no new textures; a trunk has to be the proto's own trunk
+system, its topology changed if need be, because that system is also
+how the roots are handled. On that:
+- **Retracted** (marked in the variants' notes): ancient's limb tubes
+  (`t_boughs`/`t_limbs`, `t_girth`) and its plated bark (`t_plates`, the
+  bark tile and shader in `foliage.html`); its wood is now drawn as it
+  grew, and its lines are only read off it for the canopy. Chubby's
+  `t_flareH` and `t_spur`, and `t_fat` on the mast's tube. Parasol's
+  own habit and its limbs snapped to strands.
+- **Added:** parasol's fork of the mast's own line. On its branch this
+  is `t_fork`; here it is **`t_spray`** (with `sprayAt`, `sprayOpen`,
+  `sprayLift`, `spraySplit`, `sprayDepth`, `sprayR`), because the fork
+  variation already owns `t_fork`.
+- **Not yet asked of:** pads (`t_limbs`), brushes (`t_forks`), dome
+  (`t_axes`), fork (`t_fork`) and mound (`t_stems`) still draw their
+  limbs or stems with trunk code of their own. By the round-3 rule
+  these would go the same way.
+
+**Merge renames, for anyone reading a branch's notes against this one:**
+brushes' `t_limbs` is `t_forks`; parasol's first `t_limbs`/`t_depth`
+became `t_spray`/`t_depth`, both since retracted; ancient's `t_limbs` and
+skirts `pads` were `t_boughs` and skirts `table`, the first since
+retracted. The pines' dark bark is now given to any wood drawn as a tube
+(`window.__tube`, set by `foliage.js`), not to a list of habit names.
+
+**Surprised:** the twelve workers reached for the same thing about a
+dozen times: a second way to draw wood. Five separate limb-tube systems
+arrived, each sound alone, two of them under the same name. That is
+what the round-3 rule cut back.
+
+**Broke in merging, and fixed:** a resolver dropped other branches' new
+defaults from the one shared defaults line; a block landed inside
+another's function; a shared closing line of one cut went missing at a
+conflict's edge, three times; a colour was missed and found only by
+pixel difference.
+
+**Still not right, across the set** (each variation's notes have the
+full list):
+- fork's second leader leaves in the plane of the first, so from some
+  sides there is only one crown (seed 92 from `eye`);
+- brushes leaves a ball floating clear of any wood on seed 92;
+- candles fills the `eye` frame top to bottom, and its head bunch is
+  darker than the body;
+- dome's clumps run back into one mass on seed 92;
+- parasol's sprays are placed by rule and look alike from seed to seed;
+- mound's stem tips do not show through its skin;
+- ancient's limb ends stand through the table on seeds 12 and 91.
+
+## 028 — fork, round 3 merged; a merge bug in brushes found and fixed
+
+**Fork, round 3** (the trunk rule): `forkTube()` and `t_fork`, `t_crotch`
+and `t_leadcut` are retracted. The mast's own tube now takes `t_grown`
+(1 in `habit=fork`): each limb of the grown wood carrying a fifth of the
+strands or more gets a line read off its own strands, and is drawn with
+the stem's own tube, at the stem's girth by height times the square root
+of its share, wearing the same ridges and spiral; foot, flare, roots and
+knots are the stem's. Renders pixel-identical to `pines/fork`. Seed 92's
+branch is still hidden from `eye`: the wood picks the direction, and
+turning it would be placing it.
+
+**Retracted from the entry above:** "brushes leaves a ball floating
+clear of any wood on seed 92". That was my merge, not the variation.
+Since parasol's round 3 was merged, the wood used when a tree has no
+parasol spray fell back past brushes' limbs (`t_forks`), so on the
+merged branch brushes stood without them, and its balls hung in the
+air. My check compared it with its branch, saw a difference, and put it
+down to the bark colour without looking; on seed 91, which I checked,
+there are hardly any limbs to miss. The wood now composes in order
+(stem, pads' limbs, brushes' limbs, fork's grown limb, parasol's spray),
+and brushes matches its branch in shape on seeds 91 and 92, differing
+only in bark colour. The overview sheet is re-rendered.
+
+## 028 — do the pines' trunks have roots? Only the one that is not a tube
+
+**Asked:** are these trunks really the proto's trunk? Show their roots;
+if they have none, that is the answer.
+
+**Prediction:** the mast's tube reads its line "off the wood above its
+roots" and carries it straight down into the ground, then replaces the
+grown wood with itself. So the proto has no roots, and nothing that
+borrows its tube has any either, whatever the notes say about "the
+stem's roots, untouched".
+
+**What changed** (looking tools only, no tree changes): `bare=1` in the
+page query hides the foliage; cameras `foot` and `footw` in
+`tools/shots.cjs` look low and close at the base.
+
+**What came out** (`variants/feet.png`, seed 92, `footw`, wood only):
+- The mast's grown wood under the proto (`t_tube=0`) has a root: one
+  spur running out over the ground from a ragged foot.
+- The proto's drawn tube has none. Its foot is a smooth, round bell
+  whose rim sinks into the ground. The grown root is gone.
+- chubby, fork, tiers, windswept, parasol, pads, brushes and dome (the
+  last three as on their trunk-rule branches) all stand on that same
+  bell: no roots. chubby's bell is wider and ridged; the rest are the
+  proto's.
+- mound's stems rise from a smooth blob: no roots.
+- ancient, the one tree whose wood is drawn as it grew, has roots:
+  several, thick, running out and down into the ground, its foot
+  buttressed between them.
+
+**So:** the tube trunk, the proto's included, is the cheat it was
+declared to be, and it throws the roots away. "The proto's trunk system"
+in the trunk rule was read by every worker as the tube, and the tube
+has no roots to keep. The wood that does is the grown wood.
+
+**Open:** the merge of pads', brushes' and dome's trunk-rule rounds is
+held until this is decided.
+
+## mound, round 3 merged: grown wood, with roots
+
+mound's third round (worker on `pines/mound`) dropped its own stems
+function, which drew stems up from a smooth blob, and grows its wood
+the way ancient does, from the sprout, with no tube. Merged into
+`pines/all`.
+
+**What came out** (`roots/s92_mound3-footw`, seed 92, wood only): a low
+spread of many stems that lean out and taper to points, on a mass of
+roots that runs out over the ground on every side. Mound and ancient
+are now the two pines with roots.
+
+**Merge casualties, restored:** taking mound's side of the second
+conflict dropped ancient's axes reader (ancient lost its canopy) and
+windswept's line that hands the wood's wind to the canopy (windswept
+changed). The full regression caught both. Both lines are back, and
+both trees match HEAD pixel for pixel again.
+
+**Bark:** dark pine bark used to come from `T.tube`, and mound no longer
+has a tube, so it rendered pale. Its habit now carries `pine: 1`, and
+the page reads that flag as well as the tube. With it, mound matches
+its branch pixel for pixel.
+
+**Checks:** the proto and all eleven other variants are unchanged
+against HEAD. Mound and ancient match their branches.
+
+**Still open:** the roots decision from the entry above. pads, brushes
+and dome stay held.
+
+## the ruling on roots: every tube trunk is disqualified
+
+The user, on the feet sheet: "A trunk without roots is no trunk at all.
+So any trunk that didn't have roots is disqualified and has to start
+again. That doesn't mean we get to copy the proto trunk from the
+originals 1 on 1, I expect the trunk topology to be used to knead the
+trunks for the intended species."
+
+**Retracted:** the tube trunk (`T.tube`) as an allowed cheat for pines
+(`variants/BRIEF.md`, and every entry since "028 — toothed flutes on
+whole trees" that treats it as the pines' trunk). With it go:
+- the proto's trunk (the pin stays as a record of the canopy);
+- the trunks of windswept, pads, tiers, brushes, parasol, chubby, dome,
+  candles and fork.
+
+The held trunk-rule rounds of pads, brushes and dome are retired
+unmerged, because they were tube rounds.
+
+**Still standing:** ancient and mound, whose wood is drawn as it grew,
+roots included.
+
+**Next:** round 4 (`variants/ROOTS.md`). Each disqualified variation
+kneads its own trunk out of the grown wood's topology: roots, foot,
+trunk, partings. The proto is remade the same way on a new habit
+`proto`. The gate is roots visible at the foot on all four seeds,
+wood alone.

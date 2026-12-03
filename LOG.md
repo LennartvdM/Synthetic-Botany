@@ -10858,3 +10858,61 @@ below the near eave as a flat dark triangle (seed 91); the tip is a
 single fine point, where the corner of a coarse roof would be blunter;
 it has not yet been put on a tree, many to a tier, which is where it has
 to work.
+
+## 028 — the eave made of corners, and a hand per tree
+
+**Asked:** ragged borders that stay jagged. Noise along the rim makes it
+blurry and soft, not jagged. The jaggedness has to come from how the
+folds are built, so the edges they make between them give each tree its
+own look.
+
+**Prediction:** if each stretch of eave is its own small fold (a tooth
+that comes to a point and is cut back to a notch before the next one
+starts), the outline will be a sawtooth of hard corners whatever the
+painting does. If each tree draws one set of numbers for its teeth and
+every flute uses it, two trees will differ in kind (few deep teeth
+against many shallow ones) and not only by chance.
+
+**What changed** (`canopy.js`, cut `pagoda1`, `fl.teeth` > 0):
+- A per-tree `HAND`, drawn once from the seed: how many teeth to a side
+  (`teeth`), how deep the notches go (`notch`), how far a tooth's crease
+  leans back toward the stem (`rake`), how far its point is flicked
+  upward (`flick`), how much tooth sizes vary (`vary`), where on the tooth
+  the point sits (`skew`), and how much each tooth is folded on its own
+  crease (`pleat`). Each side of each flute lays out its teeth from it:
+  sizes shrink toward the tip, notch depth follows the size of the teeth
+  next to it.
+- The plane is cut in toward the ridge at every notch, the cut taken
+  along the raked crease so a tooth's point trails outward and back.
+  Each tooth is folded down on itself (`pleat`) and its point lifted
+  (`flick`), so the teeth are small roof corners and not flat
+  serrations.
+- The painting is now laid straight on a toothed plane (`uvAt`): along
+  by length, inward by distance from that row's eave. On the first try
+  it followed the zigzag grid and the needles came out marbled and
+  swirled.
+- The lining has no teeth. It sits inside the notches, narrowed by the
+  notch depth. Toothed, it showed from below as loose dark slivers.
+- The root of the flute is narrower (0.28 of full width at the stem, not
+  0.6). It stood up from above as a squared flat end.
+
+**What came out** (`flute-teeth-views.png`: seed 92 from the side, from
+beyond the tip, from above, from below; `flute-teeth-range.png`: seeds
+92, 91, 12, 5 from the side and from above): from above the eaves are
+a run of hard points and notches. Seed 92 (about 4 teeth to a side, deep
+notches) has a few big hooked corners. Seed 5 (about 7, shallower) has a
+comb of narrow fingers, more broken up. From the side the lower edge
+hangs in tufts, not in one curve. The painting stays sharp at every tooth
+edge.
+
+**Surprised:** the outline from above is far more jagged than from the
+side. Side-on, the teeth overlap in depth and partly close the notches
+again, so the side silhouette is only slightly more ragged than before.
+
+**Not right yet:** from below the toothed upper planes show through
+the notches as dark fragments, which is busier than the plain dark
+hollow was; at the root a small squared end still stands up
+from above (smaller than before); seed 5's fingers are thin enough to
+read as loose strands rather than corners of one fold; and it is still
+one flute on a bare stem. Whether each tree's hand shows only becomes
+clear once the toothed flutes are on whole trees.

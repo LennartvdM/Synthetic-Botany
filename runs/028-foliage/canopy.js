@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -154,7 +154,7 @@
     aprons: { body: 'skirts', skirts: { grain: 0.6, cover: 1.9, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, aprons: 3, thick: 0.13, layers: 4, under: 0, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.28, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'fringe', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // ONE FLUTE, alone, to be looked at: a folded wedge (see `flute` in skirts)
-    pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14] }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
@@ -397,7 +397,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = pc.flip ? 1 - iu / (NU - 1) : iu / (NU - 1), g = pc.grid || 4, col = pc.card % g, row = Math.floor(pc.card / g), e = 0.004;
         const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = pc.grade ? shade * (pc.grade[0] + (pc.grade[1] - pc.grade[0]) * Math.pow(t, 1.2)) : shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
-        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.eave) G.uv.push(pc.eave[0] + va[k] / pc.eave[1], clamp((ul[iv] - ua[k]) / pc.eave[2], 0.003, 0.997));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.uvAt) { const q = pc.uvAt(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1); G.uv.push(q[0], q[1]); } else if (pc.eave) G.uv.push(pc.eave[0] + va[k] / pc.eave[1], clamp((ul[iv] - ua[k]) / pc.eave[2], 0.003, 0.997));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
@@ -461,18 +461,40 @@
     // the width there), so it has a body and from below shows a dark hollow. Each plane wears the fringe by distance in from its
     // eave (`paint`: how deep the painting reaches, in the world's units), so its eave is ragged needles; and nothing is quite
     // straight (`coarse`): the ridge wanders, the eaves run in and out, one side is wider than the other.
+    // TEETH: THE EAVE MADE OF CORNERS (`fl.teeth`). An eave cut by noise goes soft; this one is cut by the same fold the flute is
+    // made of. Along each side the eave is a run of teeth, and each tooth is a small roof's corner: a crease runs out from near
+    // the ridge, raked toward the flute's tip (`rake`), to a point that flicks up (`flick`), and between one tooth and the next a
+    // notch is cut back toward the ridge (`notch`, as a share of the width there). The surface rises along each crease and sinks
+    // between (`pleat`), so the teeth are folds and not a sawn edge. Teeth differ in size (`vary`), biggest near the stem, and a
+    // big tooth has a deep notch beside it. A TREE'S HAND: all of this is drawn once for the whole tree, and each flute draws its
+    // teeth within it, so the flutes of one tree are of one family and two trees differ.
+    const HAND = k.fl.teeth ? { teeth: k.fl.teeth * Math.exp(0.35 * (2 * r() - 1)), notch: clamp(k.fl.notch * (0.7 + 0.6 * r()), 0.1, 0.9), rake: k.fl.rake * (0.5 + r()), flick: k.fl.flick * (0.5 + r()), vary: k.fl.vary * (0.5 + r()), skew: 0.5 + 0.35 * r(), pleat: k.fl.pleat * (0.6 + 0.8 * r()) } : null;
+    if (HAND && typeof window !== 'undefined') window.__hand = HAND;
     const flute = (base, out1, L, shade, f, M, q) => { const F = k.fl, side = [-out1[2], 0, out1[0]], C = F.coarse, lean = Math.exp(0.25 * C * (2 * r() - 1)), yaw = 0.15 * C * (r() - 0.5);
       const o1 = unit([out1[0] + side[0] * yaw, 0, out1[2] + side[2] * yaw]), s1 = [-o1[2], 0, o1[0]], wob = [r() * TAU, r() * TAU, r() * TAU, r() * TAU], sag = F.sag * (0.8 + 0.4 * r()), up = F.up * (0.7 + 0.6 * r());
       const ridge = (t) => { const kick = Math.max(0, (t - 0.55) / 0.45), d = L * (-sag * t + 0.4 * up * kick * kick) +   /* (down from the stem nearly straight, then flicked up over its last part, as a roof's corner is) */ 0.02 * C * L * Math.sin(2.5 * TAU * t + wob[0]), sw = 0.04 * C * L * Math.sin(1.5 * TAU * t + wob[1]) * t;
         return [base[0] + o1[0] * L * t + s1[0] * sw, base[1] + d, base[2] + o1[2] * L * t + s1[2] * sw]; };
-      const widthAt = (t, sd) => F.wide * L * Math.pow(1 - t, 0.55) * Math.min(1, 0.6 + 2.5 * t) * (sd > 0 ? lean : 1 / lean) * (1 + 0.14 * C * Math.sin((3 + sd) * TAU * t / 2 + wob[2 + (sd > 0 ? 1 : 0)])) * (1 - F.scallop * C * Math.pow(Math.abs(Math.sin((5.5 + sd) * Math.PI * t + wob[2])), 0.6));   // (`scallop`: the eave cut back in a few broad bays, so it is a run of tufts, not a line)
-      for (const sd of [-1, 1]) for (const lining of [0, 1]) { if (lining && !F.lin) continue;
-        out.push([{ kind: 'card', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: 7, nv: 15, soft: 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
+      const widthAt = (t, sd) => F.wide * L * Math.pow(1 - t, 0.55) * Math.min(1, 0.28 + 3.2 * t) * (sd > 0 ? lean : 1 / lean) * (1 + 0.14 * C * Math.sin((3 + sd) * TAU * t / 2 + wob[2 + (sd > 0 ? 1 : 0)])) * (1 - F.scallop * C * Math.pow(Math.abs(Math.sin((5.5 + sd) * Math.PI * t + wob[2])), 0.6));   // (`scallop`: the eave cut back in a few broad bays, so it is a run of tufts, not a line)
+      const lay = (sd) => { if (!HAND) return null; const n = Math.max(2, Math.round(HAND.teeth * (0.8 + 0.4 * r()))), sz = [];
+        for (let j = 0; j < n; j++) sz.push(Math.exp(HAND.vary * (2 * r() - 1)) * (1 - 0.4 * j / n));
+        const tot = sz.reduce((a, b) => a + b, 0), b0 = 0.05 + 0.04 * r(), B = [b0]; for (const z of sz) B.push(B[B.length - 1] + (1 - b0) * z / tot);
+        const mean = tot / n, nb = B.map((_, j) => j === 0 ? 0.3 * HAND.notch : clamp(HAND.notch * (0.6 + 0.8 * r()) * Math.sqrt(Math.max(sz[j - 1], sz[Math.min(j, n - 1)]) / mean), 0.1, 0.92));
+        const up = sz.map(() => clamp(HAND.skew + 0.15 * (r() - 0.5), 0.3, 0.9));
+        return { n, B, nb, up, sp: (1 - b0) / n,
+          at: (t) => { if (t < B[0]) return { tri: 1, dep: 0 }; let j = 0; while (j < n - 1 && t >= B[j + 1]) j++; const u = clamp((t - B[j]) / (B[j + 1] - B[j]), 0, 1), p = up[j];
+            return { tri: u < p ? Math.pow(u / p, 1.4) : Math.pow((1 - u) / (1 - p), 1.4), dep: u < p ? nb[j] : nb[j + 1] }; } }; };
+      const TT = { '-1': lay(-1), '1': lay(1) };
+      for (const sd of [-1, 1]) for (const lining of [0, 1]) { if (lining && !F.lin) continue; const T = lining ? null : TT[sd], u0 = r(), lcut = TT[sd] ? 1 - 0.85 * HAND.notch : 1;   // (the lining has no teeth: it lies inside the notches, smooth)
+        out.push([{ kind: 'card', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
+          // (with teeth, the painting is laid straight: along by the length, in by the share of the way from the row's own eave, so its ragged edge follows every tooth and notch and is not dragged in and out with them)
+          uvAt: T ? (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, ce = 1 - T.at(t).dep * (1 - T.at(t).tri); return [u0 + t * L / k.strip[0], clamp((1 - sx) * widthAt(t, sd) * ce / F.paint, 0.003, 0.997)]; } : null, soft: 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
           ref: lining ? () => [0, -1, 0] : () => [s1[0] * sd * 0.6, 1, s1[2] * sd * 0.6],
-          at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, w = widthAt(t, sd) * (lining ? 0.8 : 1), R0 = ridge(t), x = sx * w;   // (su runs from the ridge to the eave)
-            let drop = F.fold * w * Math.pow(sx, 0.8) * (lining ? 0.75 : 1) - F.curl * F.fold * w * sx * sx * Math.max(0, (t - 0.55) / 0.45) ** 2;
+          at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, w = widthAt(t, sd) * (lining ? 0.8 * lcut : 1), R0 = ridge(t), x = sx * w;   // (su runs from the ridge to the eave)
+            let drop = F.fold * w * Math.pow(sx, 0.8) * (lining ? 0.75 : 1) - F.curl * F.fold * w * sx * sx * Math.max(0, (t - 0.55) / 0.45) ** 2, xx = x;
+            if (T) { const tq = T.at(Math.min(1, t + HAND.rake * T.sp * (1 - sx))), cut = 1 - tq.dep * (1 - tq.tri);   // (the tooth pattern raked: a crease meets the eave at its point and the ridge a little nearer the stem)
+              xx = x * cut; drop = drop * cut - HAND.pleat * F.fold * w * sx * (tq.tri - 0.5) * (lining ? 0.5 : 1) - (lining ? 0 : HAND.flick * w * Math.pow(tq.tri, 3) * Math.pow(sx, 3)); }
             if (lining) drop += F.lin * widthAt(t, sd) * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, t + 0.2)));
-            return [R0[0] + s1[0] * sd * x, R0[1] - drop, R0[2] + s1[2] * sd * x]; } }, M]); }
+            return [R0[0] + s1[0] * sd * xx, R0[1] - drop, R0[2] + s1[2] * sd * xx]; } }, M]); }
       return ridge(0.5); };
     if (k.solo) { const h = y0 + (y1 - y0) * 0.45, c = centre(h), az = -0.6, out1 = [Math.cos(az), 0, Math.sin(az)], L = k.fl.len * W.height, Rr = reachAt(0.45);
       const M = { dim: 1, mid: [c[0], h - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], h - 1.5 * Rr, c[2]] };

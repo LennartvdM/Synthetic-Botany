@@ -11238,7 +11238,7 @@ in a flat pad; a dense column of upright tufts; an old, leaning,
 many-limbed trunk under a flat-topped canopy of pads).
 
 **What changed:** `canopy.js` has a `proto` cut, a frozen copy of
-`pagodas`, grown on `habit=mast`, tagged `proto-pine` in git. It renders
+`pagodas`, grown on `habit=mast`, kept on the branch `proto-pine`. It renders
 pixel-identical to `pagodas` on seeds 92 and 91 (386 and 462 pieces).
 `proto-pine.png` is its reference sheet, seeds 92, 91, 12 and 5, whole
 and near the top. The render rig used all through 028 is now in the

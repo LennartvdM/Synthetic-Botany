@@ -203,6 +203,9 @@ will float.
   mast's wood forks less. Every brush sits on a twig.
 - The floating brush is gone: twigs are drawn no thinner than 0.016, above
   the mesh step.
+  - *Correction:* the floating brush the review reported came from a merge
+    that had dropped this branch's limbs. It was never on this branch. The
+    0.016 floor is kept, but it fixed nothing that was broken here.
 - The bark is dark without query colours, since the habit is `mast`.
 
 **How to render:**

@@ -10,7 +10,7 @@ splayed flat in a rosette round the limb's end, overlapping like roof
 tiles, their toothed rims making its ragged edge. The limbs are real tubes,
 handed on as `t.axes` and read off the grown wood.
 
-**What changed:**
+**What changed:** *(the `pads` habit, `t_limbs` and the `foliage.html` edit are retracted in Round 3, below)*
 - `foliage.js`, habit `pads`. The mast's sprout, changed so the wood itself
   parts: it first forks at 0.48 of the leader (mast: 0.85) and the forks are
   closer (`every` 0.05). There are no corners or spurs (`kink` 0, `range`
@@ -54,7 +54,7 @@ handed on as `t.axes` and read off the grown wood.
 - `canopy.js`, cut `pads`: a copy of `proto` with `skirts.pads: 1`.
 - `foliage.html`: `habit=pads` gets the pines' dark bark, as `mast` does.
 
-**How to render:** `Q="habit=pads"`, cut `pads`:
+**How to render:** *(retracted in Round 3; use the command there)* `Q="habit=pads"`, cut `pads`:
 `SEED=92 Q="habit=pads" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"pads","o":{"cut":"pads"}}]'`
 
 **Rounds** (`pads-rounds.png`, seed 92 unless marked):
@@ -139,3 +139,83 @@ handed on as `t.axes` and read off the grown wood.
 **Proto check:** `proto` on `habit=mast`, seeds 92 and 91, eye and near at
 DPR=1, before and after. `ImageChops.difference(...).getbbox()` is `None`
 for all four images, with 386 and 462 pieces as before.
+
+### Round 3: the mast's own trunk system; limbs wear the stem's skin
+
+**Asked** (the user's rule, passed on): no new trunks built from scratch and
+no new textures. The trunk is the proto's trunk system, whose topology may
+be changed, since that system also handles the roots.
+
+**Retracted:**
+- The `pads` habit: a second set of sprout settings of its own.
+- `t_limbs` (with `limbR`, `limbTip`, `limbMin`): a second way of drawing
+  wood, plain tapered tubes filleted onto the stem.
+- The `foliage.html` edit that gave `habit=pads` the pines' bark. The file
+  is back to `main`'s.
+
+All three are removed from the code, not left at a default.
+
+**Prediction:**
+- The same wood can be grown on `habit=mast` by changing only the sprout's
+  own dials in the query, which changes the mast's topology. It should come
+  out the same, since the habit only laid those numbers under the query.
+- Drawn with the stem's own tube formula, the limbs will look like the same
+  wood as the stem, with no seam of material.
+- The two weak points stay, because they are in the wood.
+
+**What changed** (`foliage.js`, tube option `t_read`, 0 by default):
+- Each limb is read off the grown strands as before: the sprout line, pulled
+  to the strands' middle slice by slice. It is drawn by the stem's own tube:
+  - girth from the stem's `rad()`, taken at the limb's foot height plus the
+    distance out along it, times `readR` (0.95);
+  - the stem's ridges, spiral and wobble, turned round the limb's own line;
+  - a smooth join to the stem.
+- The stem's `wood()`, its foot, flare, knots and roots are untouched.
+- `t.axes` is as before: `[0]` is the leader, with `top`, the drawn
+  stem's end, then each limb with `parent` and `at`.
+- `readOut` (0.15): a limb whose end is under this distance sideways from
+  the stem's line is not drawn.
+- `readDrop` (0.25): a limb whose end hangs more than this below where it
+  left is not drawn.
+
+**What came out:**
+- At `readDrop` off, the wood is identical to round 2, with the same piece
+  counts (`pads-round3.png`, top left pair). The limbs now carry the stem's
+  bark ridges and run into it without a seam.
+- Two tries at the weak points changed nothing at all:
+  - moving a limb's foot to where its strands clear the stem (by 4 stem
+    radii instead of 2.5);
+  - capping a pad's reach at its limb's length.
+- Looking at the sprout again showed why. Both faults are steeply hanging
+  limbs: on seed 91 one drops 0.35 over 0.30 of reach, beside the stem; on
+  seed 5 one drops 0.36 over 0.23, so its pad sits on the trunk.
+- `readDrop` removes both:
+  - At 0.15 too many go, leaving 2–3 pads and the crown.
+  - At 0.25 (now the default) the trees keep 3–4 pads and the crown. Seed 5
+    keeps 2 and the crown (`pads-round3.png`).
+- `pads.png` is re-rendered:
+  - seed 92 has three pads and a crown;
+  - seed 91 has three to one side and one to the other;
+  - seed 12 has four stacked up an S-stem;
+  - seed 5 has two pads on long limbs either side and a crown.
+- 252–320 pieces a tree.
+
+**How to render:**
+
+```bash
+SEED=92 Q="habit=mast&first=0.48&share=0.2&up=0.05&spread=1.45&strands=28&every=0.05&reach=0.75&range=0&kink=0&domeR=0.9&foot=0.08&t_slim=1&t_cut=0.06&t_read=1" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"pads","o":{"cut":"pads"}}]'
+```
+
+**Still weak:**
+- Fewer limbs than asked on some seeds: 2–4 pads plus the crown, not 4–7.
+  Hanging limbs are now dropped rather than drawn, and more forks in the
+  sprout would be the next thing to try.
+- The wood's settings live in the query, not the cut.
+- On seed 12 one limb hooks back on itself near the lower pad, as the grown
+  strands do.
+- The pads are all exactly level, and close up they are as busy as the
+  proto's crown.
+
+**Proto check, round 3:** `proto` on `habit=mast`, seeds 92 and 91, eye and
+near at DPR=1, against the renders made before any edit. `getbbox()` is
+`None` for all four, with 386 and 462 pieces.

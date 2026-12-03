@@ -214,3 +214,17 @@ height is taken from the cloak.
 **Proto check:** rendered again after round 2, seeds 92 and 91, `eye` and
 `near`, DPR 1, against the images kept before any edit.
 `ImageChops.difference(...).getbbox()` is `None` for all four.
+
+## 028 variation — weeping: rejected
+
+**Rejected (by the asker), after round 2:** it does not work, and it is a
+dead end even pushed to its limits. Both rounds above stand as a record of
+what was tried, not as a starting point. The `weeping` habit, the `weeping`
+cut and the `wp` settings stay on this branch only, all off by default.
+
+What the two rounds showed, for whoever comes back to drooping forms:
+- The crook and the cloak fought over the same height. A crook big enough
+  to read took the tall bell's height, and a cloak dense enough to read
+  buried the crook. Every gain on one cost the other.
+- The crook only read once foliage was taken away from it, so the head was
+  bare wood rather than foliage.

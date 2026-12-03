@@ -33,7 +33,7 @@ top three segments of both lines to 0–7° from upright, with the tops 0.44–0
 halves are not quite symmetric: the one that went on rights itself sooner than the one that
 left, so one leader is straighter and the other more bowed.
 
-### Reading two lines off the wood (`t_fork`)
+### Reading two lines off the wood (`t_fork`) — retracted in review round 3, see the end
 
 The strands are sorted by the limb they end on (−1, the leader, and the one fork limb). One line
 is read off each sort height by height, as the proto reads its one line. The trunk ends where the
@@ -237,3 +237,79 @@ read as having pushed it aside.
 
 **Proto check, again after this round:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and
 `near`: `getbbox()` is `None` for all four; 386 and 462 pieces.
+
+## Round 3 (review): the proto's trunk, forked; no second tube builder
+
+**Rule passed on from the asker:** no new trunks built from scratch, and no new textures. The
+trunk must be the proto's own trunk system; its topology may change, because that system is also
+how the roots are handled. A trunk that does not follow the proto's, varied to match, reads as
+an asset flip.
+
+**Retracted, and its code removed:** `forkTube()` and its settings `t_fork`, `t_crotch` and
+`t_leadcut`. It was a second tube builder: its own line reading by strand sort, its own girth rule
+(trunk taper plus pipe shares along each leader's length), its own knots and its own wide smooth
+crotch. The sheets made with it stay as records: `fork-even*.png`, and the round 5
+`fork-main-rounds.png`.
+
+**Prediction:** the proto's tube block can carry the fork if only its line graph gains the limb the
+wood grew.
+- The stem's line is read exactly as the proto reads it. The branch's strands leave the stem's
+  reading radius once they part, so the line should follow the main stem, with a small jog toward
+  the branch where its strands leave.
+- The branch's line is read off its own strands, from where it stands clear of the stem's tube,
+  and drawn with the stem's own skin: girth by height, ridges, spiral and wobble, times its share
+  of the strands.
+- Trunk, foot, flare, roots and knots should come out identical to the proto's tube.
+- The main stem above the fork no longer gives up girth to the branch, so it should be thicker
+  than before, and the main stem should read more as the main stem.
+- The crotch should be tighter than the old wide blend.
+
+**What changed** (`foliage.js`):
+- In the mast's tube block, a guarded `t_grown` (0 by default; 1 in habit `fork`). Each limb of
+  the grown wood that carries a fifth of the strands or more gets a line read off its strands.
+  The line starts on the stem's line where the limb clears the stem's tube.
+- It is drawn with the stem's tube formula, girth √share × the stem's at that height, to `cut`
+  below its top, and joined to the stem by the same smooth blend parasol uses (0.02).
+- `t.axes` is handed on as before: axes[0] is the stem's line, axes[1] the limb's, with `at` on
+  the stem.
+- Habit `fork` keeps its sprout settings (`share` 0.3, `fall` 0.7 and so on). Only its tube
+  settings changed: `grown` 1 replaces `fork` and `leadcut`.
+- `canopy.js` is unchanged.
+
+**What came out** (`fork-trunk-before-after.png`: the retracted tube above, this one below,
+seeds 92, 91, 12 and 5, bare; `fork-wood.png`; `fork.png`):
+- **The trunk is the proto's.** Same flare and foot, same spiral ridging, same knots in the same
+  places, the main stem going straight on to its top as the proto's does.
+- **The branch wears the same ridged skin.** It is thinner and joins in a tight, smooth crotch.
+  It reads as wood that grew from the stem, not as a separate tube.
+- **The main stem is now clearly the main one.** It is thick above the fork, where before it
+  thinned to its pipe share.
+- **The jog is there but small,** a slight lean of the stem toward the branch just below the
+  crotch (most visible on 5).
+- **The crowns are unchanged in character:** 784–900 pieces.
+- **The spire rods did not come back.** The limb's girth is read by height, so it is already at
+  the mesh's least girth near its top.
+
+**Surprised:** the stem's own reading needed nothing. The rule of following the strands nearest
+the last centre already lets the departing third of the strands go, which is what makes the
+crotch a fork and not a bend.
+
+**Not fixed, on purpose: seed 92's branch is hidden from `eye`.** The reviewer suggested a branch
+leaving toward the camera side, or a slight twist. Which way the branch leaves is the wood's
+choice: the most open of six directions round the stem at the fork, and for seed 92 that happens
+to lie along the eye camera's line. Turning it toward a camera would be placing it. A twist in the
+wood (the mast's `helix`) steers only the leader, so it would not move the branch out of its
+plane. As a game asset the tree can be turned in the scene, and seed 92 shows its fork plainly
+from `turn`.
+
+**Still weak:**
+- The fork is planar, as before.
+- The branch crown is thin on 12.
+- The main crown's flank is cut back where it faces the branch, leaving a niche above the crotch.
+- The jog in the main stem at the crotch is barely visible; a heavier branch (higher `share`)
+  would make it stronger and the split more even again.
+
+**How to render:** `Q="habit=fork"`, cut `{"cut":"fork"}`.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and `near`: `getbbox()` is
+`None` for all four; 386 and 462 pieces.

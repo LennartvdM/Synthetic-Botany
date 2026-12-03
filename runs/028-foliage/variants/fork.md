@@ -313,3 +313,130 @@ from `turn`.
 
 **Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and `near`: `getbbox()` is
 `None` for all four; 386 and 462 pieces.
+
+## round 4: rooted
+
+**Ruling** (`variants/ROOTS.md`): a trunk without roots is no trunk. The tube stood every tree on
+a smooth bell with no roots, so fork's trunk was disqualified. Start again from `pines/all`, and
+draw the species' own grown wood as it grew, roots included, with no tube.
+
+**Retracted:**
+- **Round 3 (review):** the trunk drawn as the mast's tube plus a `t_grown` limb.
+- **The tube trunk of every earlier round.** `fork-roots.png`, bottom row, shows it at `footw`:
+  a flared bell, no roots.
+
+The crowns (cut `fork`, `forkCrowns()`) are kept. They now hang on lines read off the grown wood.
+
+### 4a: the fork grown, roots and all
+
+**Prediction:** the fork's sprout dials, unchanged (`first` 0.45, `share` 0.3, `fall` 0.7,
+`kink` 0, `up` 2.6, `plumb` 2.2, `spread` 1.6, `every` 6), drawn as grown with
+`roots` 0.45, `feet` 5 and a thick foot (`foot` 0.17, 40 strands), should give:
+- a fat trunk standing on five buttress roots;
+- the same main stem with a smaller branch halfway.
+
+The risk was the thin top fraying into ribbons, as the log says wound slim stems do.
+
+**What came out** (`fork-round4.png`, row a):
+- **Roots on every seed:** four to six, forking, lying along the ground.
+- **The fork grew as before.**
+- **But the trunk was a heavy, slab-faced mass.** Flat facets, torn honeycomb patches on 12, and
+  a loose chip floating beside 5.
+
+### 4b: thinner (`foot` 0.12)
+
+**Prediction:** a slimmer trunk with fewer slabs.
+
+**What came out** (row b): slimmer, but just as shredded, with peeling sheets and loose slivers
+near the fork. Winding the bundle less (`g_twist` 0.8, tried beside it) made the strands stand
+apart as columns, so that was dropped.
+
+### 4c: fewer, thicker strands (`foot` 0.15, `strands` 14)
+
+**Prediction:** the shredding is strand girth against the mesh. Each strand is about
+`foot` × √(0.75 / `strands`). At 0.12 with 40 strands that is about 0.016, roughly 1.5 mesh
+cells, and strands one cell across fray. Ancient, which is clean, has about 0.041. So 14
+strands at 0.15 (about 0.035) should close the surface into cords, keep the roots (`feet` is
+unchanged), and still let the branch take about a third (4–5 strands).
+
+**What came out** (row c):
+- **A beefy corded trunk.** Long shallow grooves, a buttressed foot, three to five thick roots,
+  and almost no slivers.
+- **The fork is clean wood to two sharp points.**
+- 18 strands at 0.12, tried beside it, was cleaner than 40 but thinner and still flaky; not kept.
+
+**Broke:** with crowns on, the leader tips stood up through the spires as thick brown spikes. The
+tube had hidden them by drawing the wood short of its line (`cut`). Grown wood ends where it ends.
+
+### 4d: a faster taper (`taper` 0.6 → 0.95)
+
+**Prediction:** the stem and branch thin much faster upward, their tips becoming slim points
+that the spire sheets cover. The foot and roots stay, since those come from `foot` and the root
+families.
+
+**What came out** (row d, `near`):
+- **The tips are thin slivers.** Hidden on 92 and 12, a hairline on 91 and 5.
+- **The foot is unchanged,** and the trunk still swells out of its roots.
+
+Now the habit's value.
+
+### The tree now
+
+The trunk is short and fat, about a third of the tree's height before the crown. Its surface
+is corded, with long shallow grooves winding up it at about a turn per height. It swells at the
+ground into three to five buttress roots, each about a quarter to a third of the trunk's girth.
+They run out one to two trunk-widths over the ground in no set directions, and some fork once.
+
+The main stem goes on straight up, thinning fast to a point inside its spire. About halfway, the
+smaller branch leaves it at 40–60°, thinner by its third of the strands, and bends up beside it.
+The two crowns hang on lines read off this wood:
+- the main crown, foot to spire, on the trunk-and-stem line;
+- the branch crown on the branch's line.
+
+`fork.png`: `eye` over `turn`. Pieces: 688, 848, 844, 576 (seeds 92, 91, 12, 5). Surprised: a
+fat grown trunk under a crown reads as made of wood, not as a pole. The crowns look lighter on it
+than on the tube, though nothing in them changed.
+
+### What changed
+
+- **`foliage.js`, habit `fork`, replaced:**
+  `{ foot: 0.15, perch: 1.0, tall: 1.9, first: 0.45, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 14, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.45, feet: 5, taper: 0.95, dome: 0, wide: 0.95, high: 2.0 }`,
+  `g: { twist: 1.5 }`, `axes: 1`, `pine: 1`.
+  - No `t`: no tube.
+  - Lines are read off the grown wood by the shared `axes` block (ancient's): axes[0] the trunk
+    and stem, axes[1] the branch, `at` on the stem.
+- **`canopy.js`:** unchanged. Cut `fork` and `forkCrowns()` read `t.axes` as they did.
+
+### Query
+
+```bash
+SEED=91 Q="habit=fork" CAM=eye,turn node runs/028-foliage/tools/shots.cjs OUT '[{"n":"fork","o":{"cut":"fork"}}]'
+SEED=91 Q="habit=fork&bare=1" CAM=footw,foot node runs/028-foliage/tools/shots.cjs OUT '[{"n":"fork","o":{"cut":"fork"}}]'
+```
+
+### Gate
+
+`fork-roots.png`, top row: roots running out over the ground from the foot on all four seeds
+(92, 91, 12, 5). Nothing at the foot is a bell, blob or cone.
+
+### Proto check
+
+`proto` on `habit=mast`, seeds 92 and 91, `eye` and `near`: pixel-identical to the renders made
+from `pines/all` before any change (`getbbox()` `None`, all four).
+
+### Tube code this variation added, which can be retracted at merge
+
+- **`foliage.js`:** the `t_grown` option (`T.grown`) and its block in the tube: the limb reading
+  by strand sort, `limbAt`, `woodT`, the `centreOn` helper, and the `axes`/`t.axes` hand-on inside
+  the tube. On `pines/all` this is merged as the `glimbs`/`gaxes` names. No habit uses it any more.
+- **Already removed in round 3:** `forkTube()`, `t_fork`, `t_crotch`, `t_leadcut`.
+
+### Still weak
+
+- **Torn patches remain.** A ragged dark patch where the trunk meets a root on 91 and 12 (the
+  grower's torn layer), and a few small slabs on the trunk.
+- **The fork is planar,** as before: 92's branch is hidden from `eye`, and 5's from `turn`.
+- **Hairline leader tips still show in the spires** on 91 and 5.
+- **The roots' directions and lengths are the grower's draw.** One seed may have a long root on
+  one side and stubs on the other. Not tuned per species beyond count, length and the foot's
+  girth.

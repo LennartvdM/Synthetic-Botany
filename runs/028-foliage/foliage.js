@@ -67,12 +67,12 @@
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
     // wood is drawn as branching tubes, one round every line the sprout grew (`t_axes`).
     dome: { w: { foot: 0.075, tall: 0.55, first: 0.18, whorl: 6, take: 0.15, tier: 3, share: 0.45, up: 0.35, spread: 0.85, strands: 40, every: 0.1, range: 0, lengths: 0, fall: 0.6, twig: 0.3, reach: 1.15, kink: 0.35, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.92, domeH: 0.95, wide: 0.98, plumb: 1 }, g: { twist: 1.5 }, t: { tube: 1, axes: 1, ridges: 4, ridge: 0.22, flare: 0.35, wob: 0.04 } },
-    // FORK: a mast that gives off one smaller leader about halfway. A third of what the trunk carries leaves at its first
-    // fork (`share` 0.3, no ranks), and runs shorter for being lighter (`fall` 0.7); nothing forks again (`every` far longer
-    // than the tree). With no corners
-    // (`kink` 0) both halves are steered only by being drawn upright, the one that left by `up`, the one that went on by
-    // `plumb` and a little of `up`: they lean apart at the fork and come back upward, standing a little apart.
-    fork: { w: { foot: 0.085, tall: 1.9, first: 0.42, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 24, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.06, feet: 4, taper: 0.8, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16, grown: 1 } },
+    // FORK (round 4: rooted): one stem giving off a smaller leader about halfway, grown and drawn as it grew, roots and all. No
+    // tube. A third of what the trunk carries leaves at its first fork (`share` 0.3, no ranks), and runs shorter for being lighter
+    // (`fall` 0.7); nothing forks again (`every` far longer than the tree). With no corners (`kink` 0) both are steered only by
+    // being drawn upright, the one that left by `up`, the one that went on by `plumb`: they lean apart at the fork and come back
+    // up. Its lines are read off the grown wood (`axes`, as ancient's) for the two crowns.
+    fork: { w: { foot: 0.15, perch: 1.0, tall: 1.9, first: 0.45, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 14, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.45, feet: 5, taper: 0.95, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 1.5 }, axes: 1, pine: 1 },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } },
     // MOUND: no one trunk. A short foot gives off a single ring of stems low down (`whorl` with a `tier` too long for a second
     // ring), each taking about a sixth of the strands; the leader goes on as one more, short stem. `kink` 0 lets `up` act all

@@ -40,7 +40,7 @@ function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) /
 window.__scene = (o) => { if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = Geology.scene(o);
   if (!o.noGround) group.add(ground(s.stage));
   let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), rockMat); mm.castShadow = true; mm.receiveShadow = true; group.add(mm); tris += m.idx.length / 3; }
-  scene.add(group); look = [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
+  scene.add(group); look = s.look ? [s.look[0], (s.ymin + s.ymax) / 2, s.look[2]] : [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
   window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes };
   return window.__stat; };

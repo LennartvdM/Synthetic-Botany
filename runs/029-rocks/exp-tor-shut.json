@@ -1,0 +1,44 @@
+[
+ {
+  "n": "a-shut0",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5,
+    "strip": 0.4,
+    "shut": 0
+   }
+  }
+ },
+ {
+  "n": "b-shut1",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5,
+    "strip": 0.4,
+    "shut": 1
+   }
+  }
+ }
+]

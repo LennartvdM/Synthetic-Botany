@@ -234,8 +234,88 @@
   }
 
   // a whole scene: the stage, its cliffs, their boulders; meshes ready for a viewer
+  // TORS. A body of rock cut into cells by three joint sets (two upright, crossing at `strike`; one of sheets, near flat,
+  // thickening with depth), and a weathering front that has sunk through it: a rolling surface, the rock above it rotted
+  // to grit and stripped down to the ground. What is left: every cell whose middle is under the front, eaten from its
+  // joints inward, the more the nearer the front it lay (`round`, dying with depth by `lam`), and more from above than
+  // below (`aniso`). A core left with a gap under it drops onto whatever is under it and tilts towards its lower side.
+  function Tor(st, spec, seed) {
+    const T = Object.assign({ relief: 1.3, g0: 0, sp: [0.62, 0.5], spVar: 0.35, sheet: 0.3, grow: 0.25, sheetVar: 0.3, strike: null, dip: 5,
+      round: 0.35, aniso: 0.45, lam: 0.5, jw: 0.03, rough: 0.016, R: 2.4, sink: 0.12, tilt: 0.45, drift: 0.6, rd: 0.9, strip: 0, curve: 0.5, stagger: 0.6, shut: 1, oblique: 0 }, spec), r = rng(seed * 53 + 7);
+    const strike = T.strike === null ? r() * PI : T.strike * PI / 180, ca = Math.cos(strike), sa = Math.sin(strike), td = Math.tan(T.dip * PI / 180);
+    // the joints, in the strike frame (a along strike, b across it). Spacing drifts along each axis (massive stretches and
+    // shattered ones); the cross joints (set b) are each strip's own, so they stop at the strike joints, staggered
+    const joints = (sp, s0, lo, hi) => { const xs = []; let v = lo - sp * r(); while (v < hi) { xs.push(v); v += sp * Math.exp(T.drift * fbm(v * 0.35, s0, 0.5, seed + 61)) * (1 + T.spVar * (2 * r() - 1)); } return xs; };
+    const A = joints(T.sp[0], 1.1, -T.R - 3, T.R + 3), Bs = A.map((_, i) => joints(T.sp[1], 2.3 + i * 0.37, -T.R - 3, T.R + 3));
+    // OBLIQUE: each strip's cross joints run at that strip's own slant off the square (`oblique`, degrees at most)
+    const shear = A.map(() => Math.tan(T.oblique * PI / 180 * (2 * r() - 1)));
+    // the front sinks deepest where the joints are closest (water gets in by them): its height is read off how many joints
+    // lie near, against how many would at the mean spacing
+    const search = (X, v) => { let lo = 0, hi = X.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (X[m] <= v) lo = m; else hi = m - 1; } return lo; };
+    const near = (xs, v, rd) => { let n = 0; for (const q of xs) { const t = Math.abs(q - v) / rd; if (t < 1) n += 1 - t * t * (3 - 2 * t); } return n / rd; };
+    const toF = (x, z) => [(x - cx) * ca + (z - cz) * sa, -(x - cx) * sa + (z - cz) * ca];
+    let cx = 0, cz = 0;
+    const F = (x, z) => { const [a, b] = toF(x, z), i = Math.max(0, Math.min(A.length - 2, search(A, a))), rd = T.rd;
+      const da = near(A, a, rd) * T.sp[0], db = near(Bs[i], b, rd) * T.sp[1], dens = Math.max(0.15, da * db);
+      return T.g0 - T.strip + T.relief * Math.max(-1, -Math.log(dens)) * 0.9 + T.relief * 0.12 + 0.18 * fbm(x * 0.5, 7.7, z * 0.5, seed + 43); };
+    // the tor is where the front stands highest in the stage: look there
+    let best = -9, bx = 0, bz = 0; for (let x = st.xmin + T.R * 0.8; x <= st.xmax - T.R * 0.8; x += 0.15) for (let z = st.zmin + T.R + 1; z <= st.zmax - T.R; z += 0.15) { const f = F(x, z); if (f > best) { best = f; bx = x; bz = z; } }
+    cx = 0; cz = 0; // the joints are laid about the stage's origin; the look is moved, not the rock
+    const top = best + 0.2, sheets = [top]; for (let k = 0; sheets[k] > T.g0 - T.strip - T.relief - 1.6; k++) sheets.push(sheets[k] - T.sheet * (1 + T.grow * k) * (1 + T.sheetVar * (2 * r() - 1)));
+    const toW = (a, b) => [cx + a * ca - b * sa, cz + a * sa + b * ca];
+    const L = [];
+    for (let i = 0; i < A.length - 1; i++) for (let j = 0; j < Bs[i].length - 1; j++) {
+      const a0 = A[i], a1 = A[i + 1], b0 = Bs[i][j], b1 = Bs[i][j + 1], am = (a0 + a1) / 2, bm = (b0 + b1) / 2;
+      const [x, z] = toW(am, bm); if (Math.hypot(x - bx, z - bz) > T.R + 0.4) continue;
+      // the sheets of a column follow the front over it (`curve`: onion skins under a dome) and are set a little off their
+      // neighbours' (`stagger`), so no two stacks are layered alike
+      const f = F(x, z), g = st.G(x, z), tilt = td * am + T.curve * (f - best) + T.stagger * T.sheet * (r() - 0.5);
+      for (let k = 0; k < sheets.length - 1; k++) { const y1 = sheets[k] + tilt, y0 = sheets[k + 1] + tilt, ym = (y0 + y1) / 2;
+        if (ym > f || y1 < g - 0.05) continue;
+        // deep under the front the joints are shut and the cell barely eaten (it binds to its neighbours); near it they gape
+        const fresh = Math.exp(-Math.max(0, f - y1) / T.lam), jw = T.jw * (T.shut ? fresh : 1) - (T.shut ? 0.012 * (1 - fresh) : 0);
+        const h = [(a1 - a0) / 2 - jw / 2, (y1 - y0) / 2 - jw / 2, (b1 - b0) / 2 - jw / 2], mh = Math.min(...h);
+        const w = T.round * mh * fresh + 0.012;
+        L.push({ i: L.length, cell: [i, j, k], sh: shear[i], h, w, wt: w * (1 + T.aniso), wb: w * (1 - T.aniso), c: [x, ym, z], M: rot3y(strike), s: seed * 7 + L.length * 13, hue: r(), ground: g }); } }
+    // each core's shape, in its own frame: the cell, eaten from every joint, from above more than from below
+    const local = (o, q0) => { const q = [q0[0], q0[1], q0[2] - o.sh * q0[0]], wt = Math.min(o.wt, o.h[1] * 0.95), wb = Math.min(o.wb, o.h[1] * 0.95), hy = o.h[1] - (wt + wb) / 2, oy = (wb - wt) / 2, y = q[1] - oy;
+      const rr = Math.min(y > 0 ? wt : wb, o.h[0] * 0.95, o.h[2] * 0.95, hy * 0.98 + 0.001), rs = Math.min(o.w, o.h[0] * 0.95, o.h[2] * 0.95);
+      const qx = Math.abs(q[0]) - (o.h[0] - rs), qy = Math.abs(y) - (hy - rr), qz = Math.abs(q[2]) - (o.h[2] - rs);
+      const rad = Math.max(rr, rs), ex = Math.max(qx + rs - rad, 0), ey = Math.max(qy + rr - rad, 0), ez = Math.max(qz + rs - rad, 0);
+      return Math.hypot(ex, ey, ez) + Math.min(Math.max(qx + rs - rad, qy + rr - rad, qz + rs - rad), 0) - rad + T.rough * fbm(q[0] * 6, q[1] * 6, q[2] * 6, o.s); };
+    const appT = (M, v) => [M[0] * v[0] + M[3] * v[1] + M[6] * v[2], M[1] * v[0] + M[4] * v[1] + M[7] * v[2], M[2] * v[0] + M[5] * v[1] + M[8] * v[2]];
+    const app = (M, v) => [M[0] * v[0] + M[1] * v[1] + M[2] * v[2], M[3] * v[0] + M[4] * v[1] + M[5] * v[2], M[6] * v[0] + M[7] * v[1] + M[8] * v[2]];
+    const sd = (o, p) => local(o, appT(o.M, [p[0] - o.c[0], p[1] - o.c[1], p[2] - o.c[2]]));
+    // SETTLE, bottom up: probe straight down under four points of each core's underside for the nearest surface below
+    // (another core, or the ground); drop it onto the highest, and tilt it towards the lowest
+    const probe = (x, z, yFrom, self) => { let best = st.G(x, z) - T.sink * 0.5;
+      for (const o of L) { if (o === self || o.dead || Math.abs(o.c[0] - x) > 1 || Math.abs(o.c[2] - z) > 1 || o.c[1] > yFrom + 0.2) continue;
+        let y = yFrom; for (let n = 0; n < 40 && y > best; n++) { const d = sd(o, [x, y, z]); if (d < 0.004) { if (y > best) best = y; break; } y -= Math.max(d, 0.006); } }
+      return best; };
+    L.sort((A, B2) => A.c[1] - A.h[1] - (B2.c[1] - B2.h[1]));
+    let moved = 0;
+    for (const o of L) {
+      const yb = o.c[1] - o.h[1] + o.wb * 0.3, pts = [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, v]) => { const pw = app(o.M, [u * (o.h[0] - o.w), 0, v * (o.h[2] - o.w)]); return [o.c[0] + pw[0], o.c[2] + pw[2]]; });
+      const sup = pts.map(([x, z]) => probe(x, z, yb - 0.004, o)), hi = Math.max(...sup), lo = Math.min(...sup), gap = yb - hi;
+      if (gap > 0.02) { o.c[1] -= gap - 0.01; moved++;
+        // the side over the lowest support goes down: a turn about the horizontal line across that side
+        const k = sup.indexOf(lo), d = [pts[k][0] - o.c[0], pts[k][1] - o.c[2]], dl = Math.hypot(...d) || 1, ang = Math.min(T.tilt, Math.atan2(hi - lo, 2 * dl) * 0.9);
+        if (ang > 0.02) { o.M = mul3(rot3([-d[1] / dl, 0, d[0] / dl], -ang), o.M); o.c[1] -= Math.sin(ang) * Math.min(o.h[0], o.h[2]) * 0.4; } }
+      if (o.c[1] + o.h[1] < st.G(o.c[0], o.c[2]) - 0.03) o.dead = true; }
+    const live = L.filter((o) => !o.dead);
+    const color = (o, p) => { const v = 0.9 + 0.2 * o.hue, q = appT(o.M, [p[0] - o.c[0], p[1] - o.c[1], p[2] - o.c[2]]), up = sstep(-o.h[1], o.h[1], q[1]);
+      return [0.8 * v * (0.93 + 0.07 * up), 0.75 * v * (0.93 + 0.07 * up), 0.66 * v]; };
+    const bbox = (o) => { const e = Math.hypot(...o.h) + 0.05; return [o.c[0] - e, o.c[1] - e, o.c[2] - e, o.c[0] + e, o.c[1] + e, o.c[2] + e]; };
+    return { T, L: live, sd, color, bbox, centre: [bx, best, bz], moved, F };
+  }
+  function rot3(ax, ang) { const [x, y, z] = ax, c = Math.cos(ang), s = Math.sin(ang), t = 1 - c; return [t * x * x + c, t * x * y - s * z, t * x * z + s * y, t * x * y + s * z, t * y * y + c, t * y * z - s * x, t * x * z - s * y, t * y * z + s * x, t * z * z + c]; }
+  const rot3y = (ang) => rot3([0, 1, 0], -ang);
+  function mul3(A, B2) { const M = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) M.push(A[i * 3] * B2[j] + A[i * 3 + 1] * B2[3 + j] + A[i * 3 + 2] * B2[6 + j]); return M; }
+
   function scene(o) {
-    const seed = o.seed || 1, st = Stage(o.stage, seed), cl = Cliff(st, o.cliff || {}, seed), bo = Boulders(st, cl, o.boulders || {}, seed), h = o.h || 0.025;
+    const seed = o.seed || 1, st = Stage(o.stage, seed), h = o.h || 0.025;
+    if (o.tor) return torScene(o, st, seed, h);
+    const cl = Cliff(st, o.cliff || {}, seed), bo = Boulders(st, cl, o.boulders || {}, seed);
     // rock is cut off a little under the drawn ground, inside its own distance, so where it meets the soil its edge is closed
     // and hidden; the flat cut itself, wholly under the ground, is then dropped
     const under = (f, wafer) => (x, y, z) => { const s = st.Show(x, z), d = Math.max(f(x, y, z), s - 0.03 - y); return d; }, buried = (x, y, z) => y > st.Show(x, z) - 0.02;
@@ -247,6 +327,14 @@
     out.ymin = ymin; out.ymax = ymax; return out;
   }
 
-  const api = { Stage, Cliff, Boulders, mesh, scene, rng, fbm, sstep, smin, smax };
+  function torScene(o, st, seed, h) {
+    const tr = Tor(st, o.tor, seed), under = (f) => (x, y, z) => Math.max(f(x, y, z), st.Show(x, z) - 0.03 - y), buried = (x, y, z) => y > st.Show(x, z) - 0.02;
+    const out = { stage: st, tor: tr, meshes: [], boulders: { L: tr.L, worst: () => 0, passes: tr.moved } };
+    for (const c of tr.L) out.meshes.push(Object.assign({ name: 'core' + c.i }, mesh(under((x, y, z) => tr.sd(c, [x, y, z])), tr.bbox(c), h, (x, y, z) => tr.color(c, [x, y, z]), buried)));
+    let ymin = 9, ymax = -9; for (const c of tr.L) { ymin = Math.min(ymin, c.c[1] - c.h[1]); ymax = Math.max(ymax, c.c[1] + c.h[1]); }
+    out.ymin = Math.max(ymin, tr.centre[1] - 2); out.ymax = ymax; out.look = tr.centre; return out;
+  }
+
+  const api = { Stage, Cliff, Boulders, Tor, mesh, scene, rng, fbm, sstep, smin, smax };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Geology = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

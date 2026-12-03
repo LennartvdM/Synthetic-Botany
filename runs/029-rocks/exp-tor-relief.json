@@ -1,0 +1,59 @@
+[
+ {
+  "n": "a-relief0.8",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 0.8,
+    "round": 0.5
+   }
+  }
+ },
+ {
+  "n": "b-relief1.6",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 1.6,
+    "round": 0.5
+   }
+  }
+ },
+ {
+  "n": "c-relief2.4",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5
+   }
+  }
+ }
+]

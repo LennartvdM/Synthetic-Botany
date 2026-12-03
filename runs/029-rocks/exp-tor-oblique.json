@@ -1,0 +1,65 @@
+[
+ {
+  "n": "a-obl0",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5,
+    "strip": 0.4,
+    "oblique": 0
+   }
+  }
+ },
+ {
+  "n": "b-obl20",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5,
+    "strip": 0.4,
+    "oblique": 20
+   }
+  }
+ },
+ {
+  "n": "c-obl40",
+  "o": {
+   "seed": 4,
+   "stage": {
+    "steps": [
+     {
+      "run": 8
+     }
+    ],
+    "roll": 0.12,
+    "W": 4
+   },
+   "tor": {
+    "relief": 2.4,
+    "round": 0.5,
+    "strip": 0.4,
+    "oblique": 40
+   }
+  }
+ }
+]

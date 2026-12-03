@@ -11900,3 +11900,55 @@ Checks:
 - No other habit is touched.
 
 The tube's old options can now be retracted. That pass is still to do.
+
+## rocks: tors from a sinking weathering front (`Tor` in `geology.js`)
+
+Boulder clusters on flat ground, with no riser under them. A body of rock
+is cut into cells by three joint sets:
+- strike joints, upright;
+- cross joints, upright, each strip's own, so they stop at the strike
+  joints, staggered;
+- sheets, near flat, thickening with depth.
+
+A weathering front, a rolling surface, has sunk through it:
+- A cell whose middle is above the front has rotted to grit and is gone.
+- The rest are eaten from their joints inward, more near the front and
+  more from above than below.
+- What has a gap under it drops onto what is below and tilts toward its
+  lower support.
+
+Rules, one at a time (sheets are in `runs/029-rocks/exp/`):
+
+- **Rounding** (`t1`: 0.12, 0.35, 0.7).
+  - Predicted: crates, then pads, then balls.
+  - Got: crates, then pads, then loaves. The anisotropy kept the high end
+    from becoming balls.
+  - But the whole formation was a one-to-two-layer pavement on a grid,
+    with crisp, even gaps.
+- **The front sinks deepest where joints are densest** (`t2`, relief
+  0.8, 1.6, 2.4). The front's height is now read off local joint density;
+  spacing drifts along each axis, and the cross joints are staggered.
+  - At 2.4, stacks of two to four pillowed blocks stand where the joints
+    are sparse. Beefy, faintly comical.
+  - Still a field: single loaves pave the ground all round.
+- **Stripping depth, plus sheets that follow the front and are staggered
+  per column** (`t3`, strip 0.1, 0.4, 0.7).
+  - At 0.4 the cluster gets an edge: a few stacks on bare ground, stray
+    loaves round them.
+  - At 0.7 only low remnants are left.
+- **Joints shut with depth** (`t4`). Almost no visible change: everything
+  visible lies within about 0.8 of the front, where joints gape anyway.
+  Kept on, since it is the true rule.
+- **Oblique cross joints** (`t5`, 0, 20°, 40°). In plan the cells become
+  lozenges, and the stacks lose their crate corners. From the side they
+  are still layered pillows.
+
+**Weak:**
+- The stacks read as stacked cushions: every layer is the same kind of
+  pillow, with a thin dark lip under each one.
+- No core is perched or balanced. The drop-and-tilt rule moved 22–59
+  cores, but almost none tilt visibly: their supports are the same
+  footprint as themselves.
+- The surface mottling is fine-grained and blotchy, nearer noise than
+  grit.
+- No flared or undercut base at the ground line yet.

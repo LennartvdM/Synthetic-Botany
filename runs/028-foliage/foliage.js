@@ -62,9 +62,10 @@
     // a ring of four heavy limbs and what is left of the leader; they wind out and up until the room's ceiling (`high`) stops them,
     // so their ends come to lie at much one height. The grown wood is drawn as it grew; its lines are read off it (`axes`).
     ancient: { w: { foot: 0.3, perch: 0.8, tall: 1.5, first: 0.2, lean: 0.3, whorl: 4, tier: 9, take: 0.2, age: 0, up: 1.0, spread: 1.2, strands: 40, every: 0.35, range: 0, lengths: 0, reach: 1.4, twig: 0.4, fall: 0.5, kink: 0, wander: 0.5, wide: 0.95, high: 1.35, domeR: 1.4, domeH: 2.0, taper: 0.5, roots: 0.2, feet: 6 }, g: { twist: 3 }, axes: 1 },
-    // CHUBBY (pines/chubby): the mast's wood grown with a thicker foot (`foot`), read and drawn as the proto's tube with the
-    // proto's own dials only: wider flare, more and stronger ridges, a faster taper.
-    chubby: { w: { foot: 0.12, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 5, ridge: 0.6, wob: 0.2, flare: 0.8, slim: 1.6, cut: 0.3 } },
+    // CHUBBY (pines/chubby, round 4): a fat trunk grown, not drawn. One leader the whole height, as the mast has, but from a broad
+    // foot on many strands, tapering hard, standing low on its roots (`perch`), and gathered into a few heavy root families
+    // (`feet`) that run out a good way (`roots`). Drawn as it grew; its line read off it (`axes`).
+    chubby: { w: { foot: 0.24, perch: 0.8, tall: 1.9, first: 0.95, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 24, every: 6, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.45, feet: 5, taper: 0.95, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 2.5, hug: 0.4, fill: 0.9 }, axes: 1, pine: 1 },
     // DOME: a short trunk that parts low, all at once, into a ring of limbs (`whorl` 6, each taking `take` of the strands)
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
     // wood is drawn as it grew, roots and all; its lines are read off it (`stems`) for the bunches.

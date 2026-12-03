@@ -65,7 +65,7 @@
     // CHUBBY (pines/chubby, round 4): a fat trunk grown, not drawn. One leader the whole height, as the mast has, but from a broad
     // foot on many strands, tapering hard, standing low on its roots (`perch`), and gathered into a few heavy root families
     // (`feet`) that run out a good way (`roots`). Drawn as it grew; its line read off it (`axes`).
-    chubby: { w: { foot: 0.24, perch: 0.8, tall: 1.9, first: 0.95, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 24, every: 6, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.45, feet: 5, taper: 0.95, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 2.5, hug: 0.4, fill: 0.9 }, axes: 1, pine: 1 },
+    chubby: { w: { foot: 0.18, perch: 1.4, tall: 1.9, first: 0.95, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 12, every: 6, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.45, feet: 5, taper: 0.95, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 2.5, hug: 0.4, fill: 0.9 }, axes: 1, pine: 1 },
     // DOME: a short trunk that parts low, all at once, into a ring of limbs (`whorl` 6, each taking `take` of the strands)
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
     // wood is drawn as it grew, roots and all; its lines are read off it (`stems`) for the bunches.

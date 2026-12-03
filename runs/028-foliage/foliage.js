@@ -66,10 +66,9 @@
     // so their ends come to lie at much one height. Drawn as tubes round lines read off the grown wood (`t_boughs`), wound hard.
     ancient: { w: { foot: 0.3, perch: 0.8, tall: 1.5, first: 0.2, lean: 0.3, whorl: 4, tier: 9, take: 0.2, age: 0, up: 1.0, spread: 1.2, strands: 40, every: 0.14, range: 0, lengths: 0, reach: 1.4, twig: 0.4, fall: 0.5, kink: 0, wander: 0.5, wide: 0.95, high: 1.35, domeR: 1.4, domeH: 2.0, taper: 0.5, roots: 0.2, feet: 6 }, g: { twist: 3 },
       t: { tube: 1, boughs: 1, ridges: 6, spin: 2.0, ridge: 0.6, flare: 0.7, knots: 12, wob: 0.25, slim: 1, cut: 0.12, girth: 0.75, plates: 1 } },
-    // CHUBBY: the mast's wood, read as a short, very thick tube with a big flared, buttressed foot (pines/chubby). The tube is
-    // the cheat it is for every pine; `fat` swells its radius, `flareH` carries the flare further up, `spur` stands the ridges
-    // out at the foot as buttresses running onto the ground.
-    chubby: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 5, ridge: 0.5, wob: 0.2, flare: 0.4, flareH: 0.15, fat: 2.2, slim: 1.6, taper: 0.97, spur: 1.6, cut: 0.3 } },
+    // CHUBBY (pines/chubby): the mast's wood grown with a thicker foot (`foot`), read and drawn as the proto's tube with the
+    // proto's own dials only: wider flare, more and stronger ridges, a faster taper.
+    chubby: { w: { foot: 0.12, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 5, ridge: 0.6, wob: 0.2, flare: 0.8, slim: 1.6, cut: 0.3 } },
     // DOME: a short trunk that parts low, all at once, into a ring of limbs (`whorl` 6, each taking `take` of the strands)
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
     // wood is drawn as branching tubes, one round every line the sprout grew (`t_axes`).
@@ -144,8 +143,8 @@
   // (three ways to draw limbs as tubes, one per habit that wanted them: `limbs` 0/1, pads' limbs read off the wood beside the
   // leader; `forks` n, every limb to n forks deep on the sprout's own lines (brushes); `spray` 0/1, the limbs a parasol's top parts
   // into, snapped to the strands, to `depth` forks)
-  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, fat: 1, flareH: 0.12, spur: 0, stems: 0, sub: 0, axes: 0, blend: 0.035, fork: 0, crotch: 0.6, leadcut: 0, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4, nod: 0, load: 3, stiff: 0.08, soft: 0.3, hard: 400, nudge: 0.25, boughs: 0, girth: 1, plates: 0 }, (habit && HABITS[habit].t) || {});
-  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'fat', 'flareH', 'spur', 'stems', 'sub', 'axes', 'blend', 'fork', 'crotch', 'leadcut', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth', 'nod', 'load', 'stiff', 'soft', 'hard', 'nudge', 'boughs', 'girth', 'plates']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
+  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, fat: 1, stems: 0, sub: 0, axes: 0, blend: 0.035, fork: 0, crotch: 0.6, leadcut: 0, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4, nod: 0, load: 3, stiff: 0.08, soft: 0.3, hard: 400, nudge: 0.25, boughs: 0, girth: 1, plates: 0 }, (habit && HABITS[habit].t) || {});
+  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'fat', 'stems', 'sub', 'axes', 'blend', 'fork', 'crotch', 'leadcut', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth', 'nod', 'load', 'stiff', 'soft', 'hard', 'nudge', 'boughs', 'girth', 'plates']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
   // (`t_plates`: the page wears the plated bark on the wood; see foliage.html)
   window.__bark = T.plates ? { plates: T.plates } : null;
   if (typeof window !== 'undefined') window.__tube = !!T.tube;   // (the page draws a tube's wood in the pines' dark bark)
@@ -261,7 +260,7 @@
     foot = gy;
     for (let pass = 0; pass < 3; pass++) for (let i = 1; i < line.length - 1; i++) for (const k of [0, 2]) line[i][k] = (line[i - 1][k] + 2 * line[i][k] + line[i + 1][k]) / 4;
     const top = line[line.length - 1][1], span = top - foot || 1, ph = TAU * rt(), ph2 = TAU * rt();
-    const rad = (h) => { const u = Math.max(0, (h - foot) / span); return Math.max(0.012, T.fat * R0 * Math.pow(Math.max(0, 1 - T.taper * u), T.slim))   /* (never thinner than the mesh can hold) */ * (1 + T.wob * Math.sin(7 * u + ph2) * Math.sin(3.1 * u + ph)) * (1 + T.flare * Math.exp(-Math.max(0, h - foot) / T.flareH)); };
+    const rad = (h) => { const u = Math.max(0, (h - foot) / span); return Math.max(0.012, R0 * Math.pow(Math.max(0, 1 - T.taper * u), T.slim))   /* (never thinner than the mesh can hold) */ * (1 + T.wob * Math.sin(7 * u + ph2) * Math.sin(3.1 * u + ph)) * (1 + T.flare * Math.exp(-Math.max(0, h - foot) / 0.12)); };
     // (`cut`: the wood is drawn only to this far below the line's top: a leader is hidden in its foliage, and where the foliage
     // is painted, a drawn leader would show through it. The crown still hangs on the whole line.)
     // THE LEADER NODS (`nod`): the line as read is taken as a pliant rod fixed at its foot, and bent under what it carries.
@@ -312,7 +311,7 @@
     for (const b of LB) for (const p of b.line) { lo[0] = Math.min(lo[0], p[0] - 0.05); lo[1] = Math.min(lo[1], p[2] - 0.05); hi[0] = Math.max(hi[0], p[0] + 0.05); hi[1] = Math.max(hi[1], p[2] + 0.05); }
     const limbD = (x, y, z) => { let dd = 9; for (const b of LB) { const n = b.line.length; for (let i = 0; i < n - 1; i++) { const a = b.line[i], c = b.line[i + 1], d = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]], dl = d[0] * d[0] + d[1] * d[1] + d[2] * d[2], s = Math.max(0, Math.min(1, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / dl));
           const R = Math.max(0.011, b.r0 * (1 - (1 - T.limbTip) * (i + s) / (n - 1))); dd = Math.min(dd, Hy(v[0] - d[0] * s, v[1] - d[1] * s, v[2] - d[2] * s) - R); } } return dd; };
-    let mR = 0; for (const p of line) mR = Math.max(mR, 2 * rad(p[1]) * (1 + T.spur));   // (the widest the tube gets, ridges and spurs and all: further out than this, the box is near enough)
+    let mR = 0; for (const p of line) mR = Math.max(mR, 2 * rad(p[1]));   // (the widest the tube gets, ridges and all: the box below is a fair distance only further out than this. 0.35 for every thinner trunk)
     const wood0 = (x, y, z) => {
       const out = Math.max(lo[0] - x, x - hi[0], lo[1] - z, z - hi[1], foot - 0.1 - y, y - wtop - 0.05); if (out > Math.max(0.35, mR + 0.1)) return out;
       let best = 9, bq = null, bh = 0; for (let i = 0; i < wl.length - 1; i++) { const a = wl[i], b = wl[i + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]], s = Math.max(0, Math.min(1, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
@@ -321,10 +320,6 @@
       const u = Math.max(0, (hb - foot) / span), th = Math.atan2(z - bq[2], x - bq[0]), R = rad(hb);
       const amp = (T.ridge + 0.6 * T.flare * Math.exp(-Math.max(0, hb - foot) / 0.15)) * (0.75 + 0.25 * Math.sin(2 * th + 4 * u + ph));
       let d = best - R * (1 + amp * (Math.pow(0.5 + 0.5 * Math.cos(T.ridges * th + TAU * T.spin * u + ph), 1.5) - 0.35));
-      // (`spur`: BUTTRESSES. Near the ground the ridges stand out as sharp spurs running out over the ground and sinking into it,
-      // longest at the very foot. The rings are the ridges' own, so a spur carries on up the trunk as a ridge.)
-      if (T.spur) { const hf = Math.max(0, y - foot), ring = Math.pow(0.5 + 0.5 * Math.cos(T.ridges * th + TAU * T.spin * u + ph), 8), sv = 0.7 + 0.3 * Math.sin(3 * th + ph2);
-        d -= R * T.spur * ring * sv * Math.exp(-hf / (0.35 * T.flareH)); }
       for (const k of knots) { const kd = Hy(x - k[0], (y - k[1]) * 0.6, z - k[2]) - k[3], hh = Math.max(0, Math.min(1, 0.5 + 0.5 * (kd - d) / 0.02)); d = d * hh + kd * (1 - hh) - 0.02 * hh * (1 - hh); }
       return d; };
     // (the stem's own distance, as before, when there are no limbs; with them, the nearer of the two, filleted where they meet)

@@ -255,3 +255,71 @@ final):
 `getbbox()` is `None` for all four. Pieces 386 and 462.
 
 **How to render:** unchanged: `Q="habit=chubby"`, cut `chubby`.
+
+## chubby, round 3: the trunk back on the proto's topology
+
+**Asked (by the user):** the trunks are not trusted. If they don't use the
+original trunk's topology, with a matching variation, they look like an
+asset flip from another game.
+
+**Retracted:**
+- The tube options `fat` (radius multiplier) and `flareH` (flare height
+  scale).
+- `spur`, the buttresses drawn into the tube's distance function as
+  sharp lobes running out over the ground.
+- The trunk settings built on those three.
+
+They put the girth and the root foot in by hand, on top of what the wood
+had grown. Seen next to the proto they read as a different asset, a stock
+cartoon stump, not the proto's trunk grown heavier. They are removed from
+`foliage.js`, not left in at a default.
+
+**Prediction:**
+- Draw the stem with the proto's own tube code and dials only. Get the
+  girth from the grown wood: the sprout's `foot`, the trunk's foot radius
+  as grown, which the tube reads as its base radius.
+- The trunk will then be the proto's: the same line read off the strands,
+  the same ridges, knots and flare, thicker because the wood is thicker.
+- The foot's ridges stand out by the proto's own rule (`ridge`, plus a
+  share of `flare` near the ground), so the root foot comes from the same
+  ridges that run up the stem, not from a separate placed shape.
+
+**What came out** (`chubby-trunk.png`, `eye` on seeds 92, 91, 12, 5: top
+row the drawn spurs of round 2; middle grown `foot` 0.16, `flare` 1.2;
+bottom grown `foot` 0.12, `flare` 0.8, kept):
+- **`foot` 0.16:** the trunk is the proto's in kind: a flared tube whose
+  five ridges stand out into rounded lobes at the ground and run up the
+  stem in a slow spiral. But it is overgrown. The foot is nearly as wide
+  as the lowest tier, so the tree reads as a crown on a mound.
+- **`foot` 0.12, `flare` 0.8:**
+  - The foot is about half the crown's width.
+  - The ridges are lobed at the ground and fade into the stem's spiral
+    ridging above.
+  - Seed 12's stem leans and bends with its grown line, and its ridges
+    twist with it. That came from the wood, not from any setting here.
+- **Surprised:** the lobes at the foot are softer than the drawn spurs
+  and do not run out across the ground, yet they read more convincingly.
+  They are plainly the same ridges as the rest of the stem.
+
+**What changed:**
+- `foliage.js` is back to the proto's tube code, with two exceptions:
+  - the `chubby` habit: the `mast` wood with `foot` 0.12; tube `ridges`
+    5, `ridge` 0.6, `flare` 0.8, `slim` 1.6, `cut` 0.3, all existing
+    dials;
+  - the early-out box in the tube's distance. It now steps back to the
+    tube's widest reach when that is over 0.35, since a thick flared
+    foot can stand further out than that. For the proto it stays 0.35.
+- The foliage is unchanged from round 2.
+- 498–630 pieces.
+
+**Still not right:**
+- The foot has no roots running out over the ground. A rooted foot would
+  have to come from the grown wood's own roots (`roots`, `feet` in the
+  sprout), which the tube hides. Showing them means drawing the grown
+  roots under the tube, which has not been tried.
+- The rest is as in round 2.
+
+**Proto check, round 3:** `proto` on `habit=mast`, seeds 92 and 91,
+`eye` and `near`, DPR 1: `getbbox()` is `None` for all four.
+
+**How to render:** unchanged: `Q="habit=chubby"`, cut `chubby`.

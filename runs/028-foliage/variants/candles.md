@@ -117,6 +117,8 @@ club seen from the side is a star, at 23° it is a flame.
   area, so a taller or wider column would be sparser.
 - The mast trunk is unchanged. A shorter, stouter trunk was not tried.
 
+**Retracted (by round 2 below):** the defaults and `candles.png` described above. The round-1 tree is still reachable with `skirts.cd` set back to `{form: 0, n: 170, core: 100, len: 0.075, fat: 0.55, neck: 0.25, tm: 0.7, teeth: 0.4, grade: [0.35, 1.2], orgDn: -1, pick: 0}`; its sheet is `candles-r5-core.png`, last row.
+
 **Render:**
 ```bash
 SEED=92 Q="habit=mast" CAM=eye,near DPR=2 node runs/028-foliage/tools/shots.cjs OUT/s92 '[{"n":"candles","o":{"cut":"candles"}}]'
@@ -126,3 +128,109 @@ SEED=92 Q="habit=mast" CAM=eye,near DPR=2 node runs/028-foliage/tools/shots.cjs 
 rendered before any edit and again after all of them:
 `ImageChops.difference(...).getbbox()` is `None` for all four images (386 and
 462 pieces, as before).
+
+## 028 — pines: candles, round 2
+
+**Asked (review of round 1):** the column is right; the tufts are not.
+Each reads as a crumpled rosette, with scratchy concentric lines: the
+fringe is painted round in rings, not from base to tip. Pale grey-white
+patches are scattered over the column. From far off, the many small tufts
+blur into noise. Wanted: fewer, bigger, clearer tufts, each a readable
+rounded flame or bunch pointing up and out; the fringe running along its
+length to the tip, with the toothed tips making its outline; no pale
+patches; a few big tufts standing out from small ones.
+
+**Why, found in the code:** the rings came from the painting's coordinate.
+It was distance in from the *nearest edge*, and every edge was toothed, so
+the fringe's bands followed every tooth and stacked up as contours. The
+pale patches were not back faces: these sheets already carry `both: 1`
+(rim 2). They were the soft normals. Each tuft was lit from a centre on the
+stem 0.1 of the height below its tip, so its upper part faced up into the
+key light. That is the spire's old glare again.
+
+**Rounds:**
+6. *Prediction:* a tuft whose top is a dome cut across into the hand's
+   teeth, with plain straight sides, painted by distance *down from that
+   top*, will read as one bunch combed upward. Its sprays will run root to
+   tip and end in its points, and the rings will go. Separately, lighting
+   from the stem at the tip's own height (`orgDn` 0) will remove the pale
+   patches. Fewer, bigger tufts (85 and 45 core, length 0.13) will stop the
+   blur.
+   *Out* (`candles-r6-tipped.png`; rows: new form only, then lit at the
+   tip's height, then fewer and bigger; the last row near): the form does
+   it. The rings are gone, and every tuft is an upright bunch of combed
+   fringe ending in points. Lighting at the tip's height removes the pale
+   patches but darkens everything. Fewer, bigger tufts read clearly, but as
+   spiky crowns, not rounded ones, and too dark.
+7. *Prediction:* a rounder dome (0.5) with shallower notches (0.15), and
+   a club fattest higher up (`tm` 0.85, `fat` 0.4), gives rounded flame
+   tips. A lighter grade lifts the darkness.
+   *Out* (`candles-r7-dome.png`): rounded bunches, each like a flame or a
+   bud, with a fringe of small points round its top. **Broke:** a diagonal
+   spiral now runs round every column. The golden-angle azimuths with
+   evenly stepped heights make visible spirals (parastichies), and with
+   big tufts they dominate. Jitter of ±1 rad did not break them.
+8. *Prediction:* fully random azimuths break the spiral.
+   *Out* (`candles-r8-random.png`): they do, but random clumps leave
+   notches and holes (seed 92 mid-column, seed 5's foot) and one stray
+   tuft beside seed 5's head.
+9. *Prediction:* best-of-10 random placement on the column's surface (the
+   try farthest from tufts already placed, measured round and up: `pick`)
+   spreads tufts evenly, with neither spiral nor holes. Lighting from 0.08
+   of the height below the tip, not level with it, brings the faces back
+   to the proto's value without the glare.
+   *Out* (`candles-r9-pick.png`): both as predicted. The column is evenly
+   covered by distinct bunches and the stem is hidden. A small pale spot
+   remained at the crown on seeds 12 and 5, from the straight-up top tuft.
+   Raising its lighting centre to 0.6 of its length above the leader's tip
+   cleared it but turned the crown nearly black. Settled at 0.3.
+
+**What changed** (`canopy.js`, `skirts.cd`; round 1's code is all still
+there behind `form: 0`, `orgDn: -1`, `pick: 0`):
+- `form` 1: the tipped tuft above, with `dome` and `tdeep`. The teeth
+  across the top come from the same `HAND`, and `teeth` 1 gives about the
+  hand's count across.
+- `orgDn`: how far below the tip, as a share of the height, a surface
+  tuft's lighting centre on the stem sits.
+- `topS` and `topUp`: the top cluster's value, and how far above the
+  leader's tip (as a share of a tuft's length) its lighting centre sits.
+- `pick`: best-candidate placement. `azj`: the old golden-angle jitter,
+  kept for `pick` 0.
+- New defaults: `n` 85, `core` 45, `len` 0.13, `fat` 0.4, `neck` 0.3, `tm`
+  0.85, `big` 0.15, `bigK` 1.6, `proud` 0.3, `dome` 0.5, `tdeep` 0.15,
+  `grade` [0.55, 1.2], `orgDn` 0.08, `pick` 10, `form` 1, `topS` 1, `topUp`
+  0.3.
+
+**What came out** (`candles.png`, re-rendered: seeds 92, 91, 12, 5; eye,
+then near): a column about 3.5 times as tall as wide, made of about 85
+upright bunches with 45 darker ones inside. Each bunch is a straight-sided
+club, narrow at its foot and fullest near its top. The top is a low dome
+fringed with five or six short upward points. Its fringe runs in streaks
+from the foot to those points, dark at the root and light toward the tip.
+Tufts overlap like scales, each one's foot tucked behind the tips of those
+below. The outline is lumpy all over, with one bulge per tuft. A few big
+tufts (about 1 in 7, 1.6×) stand out as fat bulges: low on seeds 92 and 5,
+mid-height on 12. The head is a crown of five upright bunches. The stem
+shows only as a sliver here and there and at the flared foot. 405 pieces a
+tree: about the proto's count, half of round 1's.
+
+**Surprised:** the rings were never in the texture. They came from
+measuring the painting from a toothed edge. And the golden angle, which
+makes evenly spread points, makes an obvious spiral once the tufts are big
+enough to see one by one.
+
+**Not right yet:**
+- The column follows the mast's S-bends, so seeds 12 and 5 read as
+  twisting or leaning columns. That is the mast's line, not the tufts.
+- Close up, the fringe on a big tuft shows fine horizontal chevron streaks
+  where the painting is stretched across the width.
+- A faint glint remains at seed 5's crown.
+- The foot of the column comes nearly to the ground on seed 92, so the
+  "short trunk" is barely there.
+
+**Render:** unchanged:
+`SEED=92 Q="habit=mast" CAM=eye,near DPR=2 node runs/028-foliage/tools/shots.cjs OUT/s92 '[{"n":"candles","o":{"cut":"candles"}}]'`
+
+**Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, DPR=1,
+against the renders kept from before any edit: `getbbox()` is `None` for
+all four, after the final change.

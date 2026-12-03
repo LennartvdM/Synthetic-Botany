@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, candles: 0, cd: { n: 170, core: 100, coreR: 0.3, coreS: 0.55, low: 0.1, wide: 0.13, cap: 0.2, base: 0.1, over: 0.02, taper: 0.15, rise: 1, len: 0.075, fat: 0.55, neck: 0.25, tm: 0.7, vary: 0.35, big: 0.1, bigK: 1.5, proud: 0.25, tilt: 0.4, bend: 0.25, sheets: 3, teeth: 0.4, paint: 0.15, soft: 0.75, back: 0.6, org: 1, grade: [0.35, 1.2], top: 5, topK: 1.4 }, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, candles: 0, cd: { n: 85, core: 45, coreR: 0.3, coreS: 0.55, low: 0.1, wide: 0.13, cap: 0.2, base: 0.1, over: 0.02, taper: 0.15, rise: 1, len: 0.13, fat: 0.4, neck: 0.3, tm: 0.85, vary: 0.35, big: 0.15, bigK: 1.6, proud: 0.3, tilt: 0.4, bend: 0.25, sheets: 3, teeth: 1, paint: 0.15, soft: 0.75, back: 0.6, org: 1, orgDn: 0.08, azj: 0.5, pick: 10, form: 1, dome: 0.5, tdeep: 0.15, grade: [0.55, 1.2], top: 5, topK: 1.4, topS: 1, topUp: 0.3 }, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -529,20 +529,33 @@
         const org = ax(0.15), M = { dim: 1, mid: ax(0.6), tall: 0.5 * L + 0.05, org: C.org && stem ? add(add(org, sub(org, ax(0.8)), C.back), sub(stem, add(org, sub(org, ax(0.8)), C.back)), C.org) : add(org, sub(org, ax(0.8)), C.back) };   // (lit from a centre behind its root: it reads as one round bunch facing out and up)
         for (let i = 0; i < C.sheets; i++) { const a = ph + i * Math.PI / C.sheets, sd = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]], TL = teethOf(), TR = teethOf(), u0 = r();
           const wAt = (su, t) => hw(t) * (su < 0 ? TL(t) : TR(t));
+          // (`form` 1: A TUFT TIPPED, NOT EDGED. Its top is a dome (`dome`: how far its corners fall short of its middle) cut across into
+          // the hand's teeth (`tdeep`: how deep a notch, as a share of the length), so the points stand up at its end; its sides run
+          // straight from the neck, untoothed. The fringe is painted down its length from that toothed top, so the sprays run root
+          // to tip and end in the points, and a tuft reads as one bunch combed upward, not as rings round its outline.)
+          if (C.form) { const TA = teethOf(), top = (su) => (1 - C.dome * su * su) * (1 - C.tdeep * (1 - TA(0.08 + 0.92 * (0.5 + 0.5 * su))) / Math.max(0.1, HAND ? HAND.notch : 0.5)), wd = (t) => Wt * (C.neck + (1 - C.neck) * Math.min(1, Math.pow(t / tm, 0.8)));
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const T = top(su), t = (sv + 1) / 2 * T; return [u0 + su * wd(t) / k.strip[0], clamp((T - t) * L / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+              at: (su, sv) => { const t = (sv + 1) / 2 * top(su); return add(ax(t), sd, su * wd(t)); } }, M]); continue; }
           out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
             uvAt: (su, sv) => { const t = (sv + 1) / 2; return [u0 + t * L / k.strip[0], clamp((1 - Math.abs(su)) * wAt(su, t) / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
             at: (su, sv) => { const t = (sv + 1) / 2; return add(ax(t), sd, su * wAt(su, t)); } }, M]); } };
       // (`core`: as many again, shorter and darker, their tips only `coreR` of the way out: the inside of the column, so its gaps show shade and not the stem)
       const N = Math.round(C.n), NC = Math.round(C.core), sizes = [];
-      for (let i = 0; i < N + NC; i++) { const inner = i >= N, ii = inner ? i - N : i, NN = inner ? NC : N; const u = (ii + 0.5 + 0.8 * (r() - 0.5)) / NN, h = ya + (hz - ya) * Math.pow(u, C.rise), az = ii * GOLD + (inner ? 1.3 : 0) + 0.5 * (r() - 0.5), c = centre(Math.min(h, ht0)), U = upAt(h), R = col(h) * (inner ? C.coreR : 1);
+      // (`pick` above 1: each tuft's place on the column is the best of `pick` random tries, the one farthest from those already set
+      // (on the column's surface, around and up), so tufts spread evenly without lying on any spiral or ring)
+      const placed = [[], []], pickAt = (inner) => { let best = null, bd = -1; for (let c = 0; c < C.pick; c++) { const u = r(), az = r() * TAU, hh = ya + (hz - ya) * u, Rr = Math.max(0.3 * Rc, col(hh));
+          let d = 9; for (const q of placed[inner ? 1 : 0]) { const da = Math.atan2(Math.sin(az - q[1]), Math.cos(az - q[1])) * Rr, dh = hh - q[0]; d = Math.min(d, da * da + dh * dh); }
+          if (d > bd) { bd = d; best = [hh, az, u]; } } placed[inner ? 1 : 0].push(best); return best; };
+      for (let i = 0; i < N + NC; i++) { const inner = i >= N, ii = inner ? i - N : i, NN = inner ? NC : N; const pk = C.pick > 1 ? pickAt(inner) : null, u = pk ? pk[2] : (ii + 0.5 + 0.8 * (r() - 0.5)) / NN, h = pk ? pk[0] : ya + (hz - ya) * Math.pow(u, C.rise), az = pk ? pk[1] : C.azj > 6 ? r() * TAU : ii * GOLD + (inner ? 1.3 : 0) + C.azj * (r() - 0.5), c = centre(Math.min(h, ht0)), U = upAt(h), R = col(h) * (inner ? C.coreR : 1);
         let s = Math.exp(C.vary * (r() + r() + r() - 1.5) * 1.4); if (inner) s *= 0.8; else if (r() < C.big) s *= C.bigK * (0.85 + 0.3 * r());
         const top = clamp(1 - (hz - h) / (C.cap * Hh), 0, 1), tl = C.tilt * (1 - 0.6 * top) * (0.8 + 0.4 * r()), h0 = [Math.cos(az), 0, Math.sin(az)], rad = unit(add(h0, U, -dot(h0, U)));
         const D = unit(add(U, rad, Math.tan(tl))), L = C.len * Hh * s * (1 - 0.35 * top), tipR = R * (1 + C.proud * Math.max(0, s - 1)) * (0.9 + 0.15 * r());
         const tip = add(add(c, rad, tipR), U, 0), B0 = add(tip, D, -L), rb = dot(sub(B0, c), rad), base = rb < 0 ? add(B0, rad, -rb) : B0;   // (a root may not cross the stem: it is moved out onto it)
-        if (!inner) sizes.push(s); tuft(base, D, L, inner ? C.coreS : 1, U, centre(Math.min(h, ht0) - 0.5 * C.cap * Hh * C.org)); }
+        if (!inner) sizes.push(s); tuft(base, D, L, inner ? C.coreS : 1, U, centre(Math.min(h, ht0) - (C.orgDn < 0 ? 0.5 * C.cap * Hh * C.org : C.orgDn * Hh))); }
       if (tree.axis) { const A = tree.axis[tree.axis.length - 1], U = upAt(ht0), a0 = r() * TAU;
         for (let j = 0; j < C.top; j++) { const az = a0 + (j + 0.4 * (r() - 0.5)) * TAU / C.top, h0 = [Math.cos(az), 0, Math.sin(az)], rad = unit(add(h0, U, -dot(h0, U))), tl = (j === 0 ? 0.05 : 0.25 + 0.3 * r());
-          const D = unit(add(U, rad, Math.tan(tl))), L = C.len * Hh * C.topK * (0.8 + 0.4 * r()) * (j === 0 ? 1.15 : 1); tuft(add(add(A, U, -0.45 * L), rad, j === 0 ? 0 : 0.01 * Hh), D, L, 1.02, U, C.org ? centre(ht0 - 0.5 * C.cap * Hh * C.org) : null); } }
+          const D = unit(add(U, rad, Math.tan(tl))), L = C.len * Hh * C.topK * (0.8 + 0.4 * r()) * (j === 0 ? 1.15 : 1); tuft(add(add(A, U, -0.45 * L), rad, j === 0 ? 0 : 0.01 * Hh), D, L, C.topS, U, C.org ? (C.orgDn < 0 ? centre(ht0 - 0.5 * C.cap * Hh * C.org) : add(A, U, C.topUp * L)) : null); } }
       if (typeof window !== 'undefined') window.__candles = { n: N, sizes };
       out.tiers = N; return out; }
     if (k.solo) { const h = y0 + (y1 - y0) * 0.45, c = centre(h), az = -0.6, out1 = [Math.cos(az), 0, Math.sin(az)], L = k.fl.len * W.height, Rr = reachAt(0.45);

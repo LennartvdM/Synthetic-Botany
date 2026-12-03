@@ -92,9 +92,12 @@
       sweep: [0.6, -0.35],  // ...and how far it turns back toward level by its tip, lowest and highest: the low boughs sag and lift
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
-      limbs: 5,             // with `pitch`: about this many limbs to a tier
-      every: 0.065,         // ...and a shingle hung every so far along a limb, a share of the tree's height
-      wood: [0.5, 0.25, 0.18],   // ...and the limbs' tone, against the leaves' own: a dark bark
+      boughs: 5,            // with `pitch`: about this many boughs to a tier
+      every: 0.03,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+                            // overlap and the bough is one fringed mass
+      wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
+                            // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
+                            // as sticks with washing on them.)
       bud: 0,               // with `grain`: close the tip with a few short shingles held steeply against the leader
       turn: 0.4,            // how far a shingle may be turned about its own length (radians either way, half this): turned
                             // cards are seldom all edge-on at the outline, where flat ones smear into streaks
@@ -145,7 +148,7 @@
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
     // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
-    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 2.2, clump: 1.0, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.7, -0.6], flag: 0.2, limbs: 7, every: 0.045, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.88, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 2.2, clump: 1.0, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.7, -0.2], flag: 0.2, boughs: 6, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.25, uneven: 0.25, low: 0.34, top: 0.88, point: 0.78, thin: 0, wide: 0.35, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'shingle' } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -450,7 +453,7 @@
       const spots = k.grain && k.clump ? [0, 1, 2].slice(0, 2 + (r() < 0.5 ? 1 : 0)).map(() => r() * TAU) : null;   // (where on this tier's ring its shingles gather)
       // (and how strong this tier is, drawn for each: some full and long, some thin and short; a gap through the whole tree reads where a ring's gap would be hidden behind the far side)
       const tv = spots ? clamp(Math.exp(0.6 * k.clump * (r() + r() + r() - 1.5) * 2), f > 0.8 ? 1 : 0.3, 2.2) : 1;   // (the top is never thinned: a tree keeps its tip)
-      if (k.fronds > 0) { const nF = k.grain ? bud ? 5 : k.pitch ? Math.max(3, Math.round(k.limbs * tv * (0.75 + 0.5 * r()))) : Math.max(3, Math.round(k.cover * (1 + 0.3 * k.clump) * tv * TAU * 0.6 * R / Lg * (0.8 + 0.4 * r()))) : Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
+      if (k.fronds > 0) { const nF = k.grain ? bud ? 7 : k.pitch ? Math.max(3, Math.round(k.boughs * tv * (0.75 + 0.5 * r()))) : Math.max(3, Math.round(k.cover * (1 + 0.3 * k.clump) * tv * TAU * 0.6 * R / Lg * (0.8 + 0.4 * r()))) : Math.max(k.fronds < 4 ? 1 : 4, Math.round(k.fronds * (0.75 + 0.5 * r()) * (1 - k.thin * f))), ph0 = r() * TAU;
         // ONE FROND: a strip from `base` out along `out1`, `L` long and `wF` at its widest, falling `dF` by its end;
         // returns where its rib is a share `t` of the way along, so sprays can be hung off it.
         // A CARD: the frond's path, a card as wide as the painted branch is (half its length), wearing one of the
@@ -468,17 +471,20 @@
             return [base[0] + o1[0] * a + s1[0] * bend * t * t, base[1] + d, base[2] + o1[2] * a + s1[2] * bend * t * t]; };
           const spine = []; for (let q = 0; q <= 8; q++) spine.push(along(q / 8));
           const r0 = 0.007 + 0.022 * L, nearest = (pt) => { let b = spine[0], bd = 9; for (const q of spine) { const d = dist(q, pt); if (d < bd) { bd = d; b = q; } } return b; };
-          out.push([{ kind: 'limb', wood: k.wood, plain: true, nu: 6, nv: 9, soft: 0, half: r0, anchor: c, lit: false, shade: 1, rims: [0, 0, 0, 0], along: () => 0.5, ref: (pt) => { const q = nearest(pt); return [pt[0] - q[0], pt[1] - q[1] + 1e-4, pt[2] - q[2]]; },
+          if (k.wood) out.push([{ kind: 'limb', wood: k.wood, plain: true, nu: 6, nv: 9, soft: 0, half: r0, anchor: c, lit: false, shade: 1, rims: [0, 0, 0, 0], along: () => 0.5, ref: (pt) => { const q = nearest(pt); return [pt[0] - q[0], pt[1] - q[1] + 1e-4, pt[2] - q[2]]; },
             at: (su, sv) => { const t = (sv + 1) / 2, q = along(t), ph = p0 + dp * t, an = Math.PI * su, rr = r0 * (1 - 0.8 * t), up = [o1[0] * Math.sin(ph), Math.cos(ph), o1[2] * Math.sin(ph)];
               return [q[0] + (s1[0] * Math.cos(an) + up[0] * Math.sin(an)) * rr, q[1] + up[1] * Math.sin(an) * rr, q[2] + (s1[2] * Math.cos(an) + up[2] * Math.sin(an)) * rr]; } }, M]);
           // the hangers: more on a long limb than a short one, alternately to either side and at last off the tip,
           // all much of a size (their leaves are painted on them, so a small one would wear small leaves)
           const nH = bud ? 1 : Math.max(1, Math.round(L / (k.every * W.height) * (0.8 + 0.4 * r())));
-          for (let q = 0; q <= nH; q++) { const tip = q === nH, t = tip ? 1 : 0.3 + 0.65 * (q + 0.3 + 0.4 * r()) / nH, at = along(t), sd = q % 2 ? 1 : -1;
-            const dir = tip ? o1 : unit([o1[0] + s1[0] * sd * (0.5 + 0.6 * r()), 0, o1[2] + s1[2] * sd * (0.5 + 0.6 * r())]);
-            const Ls = Math.min(0.85 * (at[1] - W.foot[1]), clamp(L * (0.6 + 0.3 * r()), 0.2 * W.height, k.longest * 0.85 * W.height) * (bud ? 0.6 : 1));
-            hang(at, dir, Ls, shade * (tip ? 1.04 : 0.9 + 0.12 * t), (tip ? 0.7 : 1.0) + 0.3 * r()); } };
-        const shingle = (base, out1, L, shade) => (k.pitch && bud ? hang(base, out1, Math.max(L, 0.16 * W.height), shade, 1.2 + 0.15 * r()) : k.pitch ? bough(base, out1, L, shade) : hang(base, out1, L, shade, Math.min(bud ? 1.38 : 1.15, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r()))));
+          // (from close by the stem to the tip; every third lies forward along the line and is the bough's back, the others fall
+          // to either side of it and are its flanks; each droops at least a little, even where the line itself climbs)
+          for (let q = 0; q <= nH; q++) { const tip = q === nH, t = tip ? 1 : 0.1 + 0.85 * (q + 0.3 + 0.4 * r()) / nH, at = along(t), fwd = tip || q % 3 === 1, sd = fwd ? 0 : q % 3 ? 1 : -1;
+            const dir = fwd ? unit([o1[0] + s1[0] * 0.3 * (r() - 0.5), 0, o1[2] + s1[2] * 0.3 * (r() - 0.5)]) : unit([o1[0] + s1[0] * sd * (0.6 + 0.7 * r()), 0, o1[2] + s1[2] * sd * (0.6 + 0.7 * r())]);
+            const Ls = Math.min(0.85 * (at[1] - W.foot[1]), clamp(L * (0.6 + 0.3 * r()), 0.22 * W.height, k.longest * 0.9 * W.height) * (bud ? 0.6 : 1) * (0.75 + 0.25 * (1 - t)));
+            if (Ls < 0.1 * W.height) continue;   // (no room under it: a bough that has sagged nearly to the ground carries nothing there)
+            hang(at, dir, Ls, shade * (0.86 + 0.2 * t), fwd ? Math.max(0.45, p0 + dp * t + 0.3) + 0.2 * r() : 0.95 + 0.3 * r()); } };
+        const shingle = (base, out1, L, shade) => (k.pitch && bud ? hang(base, out1, Math.max(L, 0.21 * W.height), shade, 1.15 + 0.2 * r()) : k.pitch ? bough(base, out1, L, shade) : hang(base, out1, L, shade, Math.min(bud ? 1.38 : 1.15, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r()))));
         const hang = (base, out1, L, shade, st) => { const side = [-out1[2], 0, out1[0]], yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 25), tw = (r() - 0.5) * k.turn, flip = r() < 0.5;
           // (and not a smooth shell: ruffled across its width in one to two and a half waves, deeper toward its foot, and hanging lower on one side)
           const nrm = unit([side[1] * dirv[2] - side[2] * dirv[1], side[2] * dirv[0] - side[0] * dirv[2], side[0] * dirv[1] - side[1] * dirv[0]]), fq = 1 + 1.5 * r(), rph = r() * TAU, ramp = L * (0.05 + 0.07 * r()), skew = L * 0.14 * (2 * r() - 1);   // (a little play in how steep, which way, and how turned)

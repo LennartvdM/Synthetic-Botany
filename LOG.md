@@ -10529,3 +10529,57 @@ shingle size is back down (middle half-width ~0.25) because a hanger is
 sized to its limb.
 
 The limbs and their pitch are put in, like everything in the skirts.
+
+### 028 — pines: no limbs; the bough is the shingle
+
+**The limbs of the entry above are retracted.** Lennart: "Pines don't
+have limbs, at least not limbs that aren't already considered flutes.
+The corsican pine and similar do have trunks that split and fork and
+such but the pines with a single trunk shouldn't have limbs." A single
+stem carries its foliage directly. Wood that leaves the stem, with
+foliage hung from it, is a second kind of part, and the tree then has
+three kinds (stem, limb, foliage) where it should have two. Forking
+belongs to the stem itself and to another kind of pine, not tried here.
+
+**Predicted:** with the wood taken out and the same arcs kept, each arc
+would read as one long fringed mass leaving the stem, if its shingles
+overlap along it from the stem outward; the pitch-by-height and the sweep
+would then show as the lie of the foliage itself.
+
+**What changed.** `wood` is off (the tube is emitted only if a colour is
+given for it); `limbs` is now `boughs`. A bough is an arc that is not
+drawn. Shingles are set along it from 0.1 of its length, `every` 0.03 of
+the height apart, so each overlaps the next; every third one and the last
+lie forward along the arc, the others fall to either side. Pitch runs
+from 0.7 below level at the foot of the crown to 0.2 below at the top
+(was 0.6 above: the top boughs rose past the tip and cut a notch into
+it). The stem's tip carries seven hanging shingles, each at least 0.21 of
+the height long.
+
+**What came out** (`boughs-seeds-a.png`, `boughs-seeds-b.png`: the limbed
+version beside six seeds; `boughs-near.png`): 280–620 shingles in 8–13
+tiers, middle half-width 0.21–0.24. Each tier reads as a few broad
+fringed masses that leave the stem sagging and lift at their ends. No
+wood shows but the stem. The outline is a ragged cone, wider and fuller
+low, different on each seed; where a tier is weak the stem's sway shows
+through bare (seeds 12, 5, 97).
+
+**Surprised:** taking the wood out lost nothing of the gesture. The rods
+were carrying none of it; the overlap of the shingles along the arc was.
+
+**Broke, and fixed:** a thin dark line ran from the foot of seed 92 to
+the edge of the frame. It was not the tree: no piece reached there. The
+floor is a disc of 64 wedges, and at double resolution the software
+renderer left a hairline open along one spoke that passes the camera, so
+the dark behind showed through. A second disc lies under the first with
+its spokes between the first one's. A guard was also added so that a
+bough sagged nearly to the ground carries no shingle there; it was added
+while looking for the line and did not cause or cure it.
+
+**Not right yet:** the tip is a bare spike of stem with a few shingles
+hung close against it, a narrower and stiffer thing than the tiers below;
+on seeds 12 and 5 a weak tier leaves the crown as two separate masses on
+a bare stem, which is more gap than was meant; at the rims of the upper
+tiers some shingles are seen edge-on as pale streaks; shingle size is
+still below what the earlier ring-hung version carried; the stem's ridges
+stay faint.

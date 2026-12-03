@@ -50,6 +50,9 @@ Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, n
 const fill = new T.DirectionalLight(0xcfe3ee, 0.2); fill.position.set(-5, 3, -4); scene.add(fill);
 const floor = new T.Group(); floor.rotation.x = -Math.PI / 2;
 floor.add(new T.Mesh(new T.CircleGeometry(40, 64), new T.MeshBasicMaterial({ color: new T.Color(0x41565f).convertSRGBToLinear() })));
+// a second disc just under the first, its spokes turned to fall between the first one's: the renderer can leave a hairline open along a
+// spoke that runs past the camera, and the dark behind shows through it as a line from the tree's foot
+{ const under = new T.Mesh(new T.CircleGeometry(40, 64, 0.049), new T.MeshBasicMaterial({ color: new T.Color(0x41565f).convertSRGBToLinear() })); under.position.z = -0.004; floor.add(under); }
 const shade = new T.Mesh(new T.CircleGeometry(40, 64), new T.ShadowMaterial({ opacity: 0.3 })); shade.position.z = 0.002; shade.receiveShadow = true; floor.add(shade); scene.add(floor);
 const mat = Leafsheet.reveal(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: T.DoubleSide, shadowSide: T.DoubleSide }));
 // the wood's colour: clay by default, or `bark=8a5a3c` (and `barkDeep=`) from the query

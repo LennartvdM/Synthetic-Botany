@@ -59,6 +59,8 @@
     // about one height: a fan of upward-forking limbs with their tips in a broad, nearly level spread. With `t.limbs` the tube
     // draws those limbs too, read off the grown wood, and hands them on as `t.axes`.
     parasol: { w: { foot: 0.05, tall: 2.4, first: 0.48, share: 0.45, up: 0.3, sag: -3, plumb: 2.5, spread: 1.3, strands: 30, every: 0.09, reach: 1.4, twig: 0.3, fall: 0.5, range: 0, lengths: 0.3, kink: 0, wander: 0.12, roots: 0.06, feet: 4, taper: 0.8, domeR: 1.2, domeH: 2.05, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.5, wob: 0.15, flare: 0.6, slim: 1.0, taper: 0.6, cut: 0, spray: 1 } },
+    // WEEPING: the mast's wood, but its drawn leader is pliant (`t.nod`): it bends under what it carries, see the tube below.
+    weeping: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.2, nod: 220, load: 3, stiff: 0.03, soft: 0.24, hard: 400, nudge: 0.25 } },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
@@ -116,8 +118,8 @@
   // (three ways to draw limbs as tubes, one per habit that wanted them: `limbs` 0/1, pads' limbs read off the wood beside the
   // leader; `forks` n, every limb to n forks deep on the sprout's own lines (brushes); `spray` 0/1, the limbs a parasol's top parts
   // into, snapped to the strands, to `depth` forks)
-  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4 }, (habit && HABITS[habit].t) || {});
-  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
+  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4, nod: 0, load: 3, stiff: 0.08, soft: 0.3, hard: 400, nudge: 0.25 }, (habit && HABITS[habit].t) || {});
+  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth', 'nod', 'load', 'stiff', 'soft', 'hard', 'nudge']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
   if (typeof window !== 'undefined') window.__tube = !!T.tube;   // (the page draws a tube's wood in the pines' dark bark)
   if (T.tube) {
     const f0 = S[0][1], t = f0.tree, R0 = f0.recipe ? f0.recipe.trunk[0][3] : 0.08, gr = GR[0].level ? null : GR[0], TAU = 2 * Math.PI, rt = rngG(seed * 31 + 7);
@@ -136,8 +138,30 @@
     const rad = (h) => { const u = Math.max(0, (h - foot) / span); return Math.max(0.012, R0 * Math.pow(Math.max(0, 1 - T.taper * u), T.slim))   /* (never thinner than the mesh can hold) */ * (1 + T.wob * Math.sin(7 * u + ph2) * Math.sin(3.1 * u + ph)) * (1 + T.flare * Math.exp(-Math.max(0, h - foot) / 0.12)); };
     // (`cut`: the wood is drawn only to this far below the line's top: a leader is hidden in its foliage, and where the foliage
     // is painted, a drawn leader would show through it. The crown still hangs on the whole line.)
-    const wl = T.cut ? line.filter((p) => p[1] <= top - T.cut) : line, wtop = wl[wl.length - 1][1];
-    const knots = []; for (let i = 0; i < T.knots; i++) { const u = 0.22 + 0.65 * rt(), j = Math.min(line.length - 1, Math.round(u * (line.length - 1))), a = TAU * rt(), R = rad(line[j][1]); knots.push([line[j][0] + Math.cos(a) * R * 0.9, line[j][1], line[j][2] + Math.sin(a) * R * 0.9, R * (0.22 + 0.18 * rt())]); }
+    // THE LEADER NODS (`nod`): the line as read is taken as a pliant rod fixed at its foot, and bent under what it carries.
+    // Each point's weight is its wood (radius squared) and, over the crown, the foliage it bears (`load`); its stiffness is its
+    // radius to the fourth, never less than `stiff` of the foot's. The bend at each point is the moment of the weight above it
+    // about that point, over its stiffness, times `nod`, in the plane the line already leans in; found by relaxing, since the
+    // bending moves the weight out. Where the leader is thin the bend gathers, so its top hooks over; once a part hangs, it
+    // adds no more moment, so it hangs and does not curl. `HQ`: each point's height before bending, by which the wood is still
+    // tapered. (The rod is a rule; that the bend is drawn and not grown is the tube's cheat carried on.)
+    let HQ = null, L0 = null;
+    if (T.nod) { const n = line.length; HQ = line.map((p) => p[1]); L0 = line.map((p) => p.slice());
+      const lean = [line[n - 1][0] - line[Math.floor(0.4 * n)][0], line[n - 1][2] - line[Math.floor(0.4 * n)][2]], ll = Math.hypot(lean[0], lean[1]), az = ll > 0.01 ? Math.atan2(lean[1], lean[0]) : TAU * rt();
+      const bd = [Math.cos(az), 0, Math.sin(az)], ax = un([bd[2], 0, -bd[0]]);   // (rotating about `ax` by a positive angle carries up toward bd and on down)
+      const D0 = [], len = [], wt = [], EI = [];
+      for (let i = 0; i < n - 1; i++) { const d = [line[i + 1][0] - line[i][0], line[i + 1][1] - line[i][1], line[i + 1][2] - line[i][2]], l = Hy(d[0], d[1], d[2]) || 1e-6; D0.push([d[0] / l, d[1] / l, d[2] / l]); len.push(l);
+        const u = Math.max(0, (HQ[i] - foot) / span), rr = Math.pow(Math.max(0, 1 - T.taper * u), T.slim); wt.push(l * (rr * rr + (u > 0.3 ? T.load * 0.05 : 0))); const xs = Math.max(0, Math.min(1, (u - 1 + 2 * T.soft) / (1.5 * T.soft))); EI.push(Math.max(T.stiff, Math.pow(rr, 4)) * Math.pow(T.hard, 1 - xs * xs * (3 - 2 * xs))); }   // (older wood `hard` times stiffer, easing into the fresh top's softness, so the bend gathers smoothly and does not hinge)
+      const rot = (v, a) => { const c = Math.cos(a), s = Math.sin(a), k = ax, kv = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], kx = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+        return [0, 1, 2].map((j) => v[j] * c + kx[j] * s + k[j] * kv * (1 - c)); };
+      let phi = new Array(n - 1).fill(0), X = line.map((p) => p.slice());
+      for (let it = 0; it < 80; it++) { X = [line[0].slice()]; for (let i = 0; i < n - 1; i++) { const d = rot(D0[i], phi[i]); X.push([X[i][0] + d[0] * len[i], X[i][1] + d[1] * len[i], X[i][2] + d[2] * len[i]]); }
+        const hx = X.map((p) => p[0] * bd[0] + p[2] * bd[2]), tgt = []; let acc = 0;
+        for (let i = 0; i < n - 1; i++) { let m = 0; for (let j = i; j < n - 1; j++) m += wt[j] * (0.5 * (hx[j] + hx[j + 1]) - hx[i]); const uq = Math.max(0, (HQ[i] - foot) / span); acc += (T.nod * Math.max(0, m) / EI[i] + (uq > 1 - T.soft ? T.nudge / (T.soft * span) : 0)) * len[i]; tgt.push(Math.min(2.7, acc)); }
+        phi = phi.map((p, i) => 0.7 * p + 0.3 * tgt[i]); }
+      for (let i = 0; i < n; i++) line[i] = X[i]; }
+    const wl = T.cut ? (HQ ? line.filter((p, i) => HQ[i] <= top - T.cut) : line.filter((p) => p[1] <= top - T.cut)) : line, wtop = HQ ? Math.max(...wl.map((p) => p[1])) : wl[wl.length - 1][1];
+    const knots = []; for (let i = 0; i < T.knots; i++) { const u = 0.22 + 0.65 * rt(), j = Math.min(line.length - 1, Math.round(u * (line.length - 1))), a = TAU * rt(), R = rad(HQ ? HQ[j] : line[j][1]); knots.push([line[j][0] + Math.cos(a) * R * 0.9, line[j][1], line[j][2] + Math.sin(a) * R * 0.9, R * (0.22 + 0.18 * rt())]); }
     const lo = [9, 9], hi = [-9, -9]; for (const p of line) { lo[0] = Math.min(lo[0], p[0]); lo[1] = Math.min(lo[1], p[2]); hi[0] = Math.max(hi[0], p[0]); hi[1] = Math.max(hi[1], p[2]); }
     // `limbs`: THE LIMBS AS TUBES TOO, READ OFF THE GROWN WOOD. Each limb that leaves the leader is followed out along the
     // line it was sprouted on, but its middle is read off the strands: at each step, the middle of the strands' points that lie
@@ -164,10 +188,11 @@
           const R = Math.max(0.011, b.r0 * (1 - (1 - T.limbTip) * (i + s) / (n - 1))); dd = Math.min(dd, Hy(v[0] - d[0] * s, v[1] - d[1] * s, v[2] - d[2] * s) - R); } } return dd; };
     const wood0 = (x, y, z) => {
       const out = Math.max(lo[0] - x, x - hi[0], lo[1] - z, z - hi[1], foot - 0.1 - y, y - wtop - 0.05); if (out > 0.35) return out;
-      let best = 9, bq = null; for (let i = 0; i < wl.length - 1; i++) { const a = wl[i], b = wl[i + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]], s = Math.max(0, Math.min(1, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
-        const e = Hy(v[0] - d[0] * s, v[1] - d[1] * s, v[2] - d[2] * s); if (e < best) { best = e; bq = [a[0] + d[0] * s, a[1] + d[1] * s, a[2] + d[2] * s]; } }
-      const u = Math.max(0, (bq[1] - foot) / span), th = Math.atan2(z - bq[2], x - bq[0]), R = rad(bq[1]);
-      const amp = (T.ridge + 0.6 * T.flare * Math.exp(-Math.max(0, bq[1] - foot) / 0.15)) * (0.75 + 0.25 * Math.sin(2 * th + 4 * u + ph));
+      let best = 9, bq = null, bh = 0; for (let i = 0; i < wl.length - 1; i++) { const a = wl[i], b = wl[i + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]], s = Math.max(0, Math.min(1, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
+        const e = Hy(v[0] - d[0] * s, v[1] - d[1] * s, v[2] - d[2] * s); if (e < best) { best = e; bq = [a[0] + d[0] * s, a[1] + d[1] * s, a[2] + d[2] * s]; if (HQ) bh = HQ[i] + (HQ[i + 1] - HQ[i]) * s; } }
+      const hb = HQ ? bh : bq[1];   // (with a nodding leader, the height the wood had before it bent)
+      const u = Math.max(0, (hb - foot) / span), th = Math.atan2(z - bq[2], x - bq[0]), R = rad(hb);
+      const amp = (T.ridge + 0.6 * T.flare * Math.exp(-Math.max(0, hb - foot) / 0.15)) * (0.75 + 0.25 * Math.sin(2 * th + 4 * u + ph));
       let d = best - R * (1 + amp * (Math.pow(0.5 + 0.5 * Math.cos(T.ridges * th + TAU * T.spin * u + ph), 1.5) - 0.35));
       for (const k of knots) { const kd = Hy(x - k[0], (y - k[1]) * 0.6, z - k[2]) - k[3], hh = Math.max(0, Math.min(1, 0.5 + 0.5 * (kd - d) / 0.02)); d = d * hh + kd * (1 - hh) - 0.02 * hh * (1 - hh); }
       return d; };
@@ -213,13 +238,14 @@
         const dd = Hy(v[0] - e[0] * s, v[1] - e[1] * s, v[2] - e[2] * s) - (ra + (rb - ra) * s); if (dd < d) d = dd; } return d; };
     const woodS = wood2, woodL = segs.length ? (x, y, z) => { const a = woodS(x, y, z), b = limbsAt(x, y, z), k = 0.012, hh = Math.max(0, Math.min(1, 0.5 + 0.5 * (b - a) / k)); return b * (1 - hh) + a * hh - k * hh * (1 - hh); } : woodS;
     const F = gr ? (x, y, z) => Math.min(woodL(x, y, z), gr(x, y, z)) : woodL;
-    const mid = line[Math.floor(line.length / 2)], L = f0.layerAt(mid[0], mid[1], mid[2]);   // (the bark's own layer, read off the grown stem)
+    const mid = (L0 || line)[Math.floor(line.length / 2)], L = f0.layerAt(mid[0], mid[1], mid[2]);   // (the bark's own layer, read off the grown stem)
     Object.assign(F, f0, { layerAt: (x, y, z) => (gr && gr(x, y, z) < woodL(x, y, z) ? 5 : L) });
     t.axis = line.map((p) => p.slice());   // (the skirts are hung on this same line, so crown and stem cannot part)
     // (`t.axes`, with limbs: the leader first, then each limb, foot to tip, with where on the leader it leaves)
     if (LB.length) t.axes = [{ line: t.axis.map((p) => p.slice()), r0: rad(line[0][1]), parent: -1, at: 0, top: wtop }].concat(LB.map((b) => ({ line: b.line.map((p) => p.slice()), r0: b.r0, parent: b.parent, at: b.at, count: b.count })));
     if (axes) t.axes = axes.map((a) => ({ line: a.line, r0: a.r0, parent: a.parent, at: a.at }));   // (axes[0] is the leader, the same line as t.axis)
     if (segs.length) t.axes = paxes;
+    if (HQ && !t.axes) t.axes = [{ line: t.axis, r0: R0, parent: -1, at: 0 }];   // (one stem: the leader alone, in the names the variations share)
     S[0][1] = F; }
   // (the wind the wood grew in, handed on to the canopy, so leaves and wood answer the one direction)
   if (w.wind) S[0][1].tree.wind = { az: w.windAz || 0, s: w.wind };

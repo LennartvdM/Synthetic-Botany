@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { fork: 0, forkWide: 0.6, forkLow: 0, forkFlutes: 0, forkCover: 0, forkFlute: 0, trunkWide: 1, trunkOver: 0, share: 0.27, len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -160,6 +160,9 @@
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // FORK: the proto on wood that parts once, halfway, into two leaders (habit=fork), a crown on each. See forkCrowns().
+    fork: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3, fork: 1, forkWide: 0.6, forkLow: 0.02, forkFlutes: 5, forkCover: 1.7, forkFlute: 0.5, trunkWide: 1, trunkOver: 0 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -436,7 +439,28 @@
   // lowest widest and the rest narrowing to the top. All this reads of the tree is how tall it is and where its
   // leader stands at each height. It breaks the rule this run started from (no shape is put in) and is meant to.
   const Z0 = { tint: [1, 1, 1] };   // what is chosen once for a whole tree
+  // A FORKED TREE'S CROWNS (`fl.fork`, on a tree whose wood hands on `axes`: see `t_fork` in foliage.js). The whorls are walked
+  // once per crown, by the same rules as for one stem. Below the fork they belong to the trunk: the tree's whole outline, cut
+  // off where the trunk ends. Above it each leader carries a crown of its own, from `forkLow` of the height under the fork to its
+  // own tip and spire, on an outline `forkWide` wide. Where the two crowns meet they navigate each other: a flute running toward
+  // the other leader is cut short at the plane halfway between them, overshooting it by at most `share` of its length, and one
+  // with less than a quarter of its length left is not grown.
+  function forkCrowns(tree, W, o, r) {
+    const k = o.skirts, A = tree.axes, iF = A[1].at, Fy = A[0].line[iF][1], H = W.height, hand = {}, out = []; out.tiers = 0;
+    const lines = [A[0].line].concat(A.slice(1).map((a) => A[0].line.slice(0, a.at + 1).concat(a.line.slice(1))));
+    const at = (L, h) => { let i = 0; while (i < L.length - 2 && L[i + 1][1] < h) i++; const a = L[i], b = L[i + 1], u = clamp((h - a[1]) / ((b[1] - a[1]) || 1), 0, 1); return [a[0] + (b[0] - a[0]) * u, h, a[2] + (b[2] - a[2]) * u]; };
+    const pass = (axis, ko, extra) => { const sub = Object.assign(Object.create(tree), { axis, axes: null }, extra), so = Object.assign({}, o, { skirts: Object.assign({}, k, ko, { fl: Object.assign({}, k.fl, ko.fl || {}, { fork: 0, hand: hand.h, handOut: hand }) }) });
+      const got = skirts(sub, W, so, r); for (const pc of got) out.push(pc); out.tiers += got.tiers || 0; };
+    pass(A[0].line, { wide: k.wide * (k.fl.trunkWide || 1) }, { __below: Fy + (k.fl.trunkOver || 0) * H });
+    lines.forEach((L, j) => { const others = lines.filter((_, q) => q !== j);
+      const avoid = (c, d, len) => { let lim = len; for (const O of others) { const q = at(O, c[1]), n = [q[0] - c[0], 0, q[2] - c[2]], g = Math.hypot(n[0], n[2]); if (g < 1e-3) continue;
+          const cs = (d[0] * n[0] + d[2] * n[2]) / g; if (cs <= 0.05) continue; lim = Math.min(lim, 0.5 * g / cs + (k.fl.share || 0.27) * len); }
+        return lim < 0.25 * len ? 0 : lim; };
+      pass(L, { low: (Fy - W.foot[1]) / H - (k.fl.forkLow || 0), wide: k.wide * (k.fl.forkWide || 0.6), flutes: k.fl.forkFlutes || k.flutes, cover: k.fl.forkCover || k.cover, fl: k.fl.forkFlute ? { wide: k.fl.forkFlute } : {} }, { __avoid: avoid }); });
+    return out; }
+
   function skirts(tree, W, o, r) {
+    if (o.skirts.fl && o.skirts.fl.fork && tree.axes && tree.axes.length > 1) return forkCrowns(tree, W, o, r);
     const S = tree.strands.filter((s) => !s.loop), k = o.skirts, out = [];
     const centre = (h) => { let w = 0, x = 0, z = 0;
       // (where the stem was drawn as a tube, its own line, so the crown stays on the stem all the way up)
@@ -475,8 +499,9 @@
     // between (`pleat`), so the teeth are folds and not a sawn edge. Teeth differ in size (`vary`), biggest near the stem, and a
     // big tooth has a deep notch beside it. A TREE'S HAND: all of this is drawn once for the whole tree, and each flute draws its
     // teeth within it, so the flutes of one tree are of one family and two trees differ.
-    const HAND = k.fl.teeth ? { teeth: k.fl.teeth * Math.exp(0.35 * (2 * r() - 1)), notch: clamp(k.fl.notch * (0.7 + 0.6 * r()), 0.1, 0.9), rake: k.fl.rake * (0.5 + r()), flick: k.fl.flick * (0.5 + r()), vary: k.fl.vary * (0.5 + r()), skew: 0.5 + 0.35 * r(), pleat: k.fl.pleat * (0.6 + 0.8 * r()) } : null;
+    const HAND = k.fl.hand ? k.fl.hand : k.fl.teeth ? { teeth: k.fl.teeth * Math.exp(0.35 * (2 * r() - 1)), notch: clamp(k.fl.notch * (0.7 + 0.6 * r()), 0.1, 0.9), rake: k.fl.rake * (0.5 + r()), flick: k.fl.flick * (0.5 + r()), vary: k.fl.vary * (0.5 + r()), skew: 0.5 + 0.35 * r(), pleat: k.fl.pleat * (0.6 + 0.8 * r()) } : null;
     if (HAND && typeof window !== 'undefined') window.__hand = HAND;
+    if (k.fl.handOut) k.fl.handOut.h = HAND;   // (`fork`: the crowns of one tree share its one hand)
     const flute = (base, out1, L, shade, f, M, q) => { const F = k.fl, U = q && q.U || [0, 1, 0], wq = F.wide * (q && q.wide || 1), rq = q && q.root || 0.28, side = unit(cross(out1, U)), C = F.coarse, lean = Math.exp(0.25 * C * (2 * r() - 1)), yaw = 0.15 * C * (r() - 0.5);
       const o1 = unit([out1[0] + side[0] * yaw, out1[1] + side[1] * yaw, out1[2] + side[2] * yaw]), s1 = unit(cross(o1, U)), wob = [r() * TAU, r() * TAU, r() * TAU, r() * TAU], sag = F.sag * (0.8 + 0.4 * r()) * (q && q.sag || 1), up = F.up * (0.7 + 0.6 * r()) * (q && q.up !== undefined ? q.up : 1);
       const ridge = (t) => { const kick = Math.max(0, (t - 0.55) / 0.45), d = L * (-sag * t + 0.4 * up * kick * kick) +   /* (down from the stem nearly straight, then flicked up over its last part, as a roof's corner is) */ 0.02 * C * L * Math.sin(2.5 * TAU * t + wob[0]), sw = 0.04 * C * L * Math.sin(1.5 * TAU * t + wob[1]) * t;
@@ -524,10 +549,11 @@
       // (each whorl is set square to the stem where it leaves it, not to the world: `fl.follow` 1 is wholly the stem's way, 0 level)
       const upAt = (h) => { const a = Math.min(h, ht0 - 2 * dH) - dH, tg = unit(sub(centre(a + 2 * dH), centre(a))), fw = k.fl.follow; return unit([tg[0] * fw, 1 - fw + tg[1] * fw, tg[2] * fw]); };
       const one = (f, hb, az, L, sg, upq, shade, wd, rt) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));
+        if (tree.__avoid) { L = tree.__avoid(c, out1, L); if (!L) return; }   // (`fork`: a flute does not pass through the other crown)
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
         flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt }); };
-      for (const f of tf) { const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
+      for (const f of tf) { if (tree.__below && y0 + (Y1 - y0) * f > tree.__below) continue; const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
         const nF = Math.max(3, Math.round(k.flutes * tv * (0.8 + 0.4 * r()) * (1 - k.fl.thin * f) * (sp ? clamp(Math.sqrt(LF(f) / (0.6 * Rb)), 0.65, 1) : 1))),   /* (with `shape`, a small whorl near the top has fewer flutes: as many as it needs to close round the stem) */ ph0 = r() * TAU, sg = 1.5 - 0.9 * f;
         for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, vv = k.clump ? vig(f, az) : 0;
           if (vv < 0 && f <= 0.8 && r() < Math.min(0.5, -vv * k.clump) * clamp(f / 0.2, 0.25, 1)) continue;
@@ -569,7 +595,7 @@
             out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(onStem(top - t * Hx), d, sd * sx * hw(t)); } }, M]); } } };
-      if (Hp && tree.axis) { if (k.fl.cross) crossed(); else pinnacle(); }
+      if (Hp && tree.axis && !tree.__below) { if (k.fl.cross) crossed(); else pinnacle(); }
       // (the tip: a few short flutes hanging steeply from just over the stem's end, and a ring of longer ones under them)
       else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;
         for (let a = 0; a < 4; a++) one(1, ht + 0.01 * Hh, a0 + a * TAU / 4 + 0.3 * (r() - 0.5), (sp ? 0.055 : 0.11) * Hh, 3.2, 0.3, 1);

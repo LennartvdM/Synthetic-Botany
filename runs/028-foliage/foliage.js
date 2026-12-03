@@ -70,12 +70,12 @@
     // wood is drawn as it grew, roots and all; its lines are read off it (`stems`) for the bunches.
     dome: { w: { foot: 0.14, perch: 0.6, tall: 0.55, first: 0.18, whorl: 6, take: 0.15, tier: 3, share: 0.45, up: 0.2, spread: 1.1, strands: 24, every: 0.1, range: 0, lengths: 0, fall: 0.6, twig: 0.3, reach: 1.15, kink: 0.35, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.92, domeH: 0.95, wide: 0.98, plumb: 1 }, g: { twist: 1.5 },
       stems: { sub: 3 }, pine: 1 },
-    // FORK: a mast that gives off one smaller leader about halfway. A third of what the trunk carries leaves at its first
-    // fork (`share` 0.3, no ranks), and runs shorter for being lighter (`fall` 0.7); nothing forks again (`every` far longer
-    // than the tree). With no corners
-    // (`kink` 0) both halves are steered only by being drawn upright, the one that left by `up`, the one that went on by
-    // `plumb` and a little of `up`: they lean apart at the fork and come back upward, standing a little apart.
-    fork: { w: { foot: 0.085, tall: 1.9, first: 0.42, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 24, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.06, feet: 4, taper: 0.8, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16, grown: 1 } },
+    // FORK (round 4: rooted): one stem giving off a smaller leader about halfway, grown and drawn as it grew, roots and all. No
+    // tube. A third of what the trunk carries leaves at its first fork (`share` 0.3, no ranks), and runs shorter for being lighter
+    // (`fall` 0.7); nothing forks again (`every` far longer than the tree). With no corners (`kink` 0) both are steered only by
+    // being drawn upright, the one that left by `up`, the one that went on by `plumb`: they lean apart at the fork and come back
+    // up. Its lines are read off the grown wood (`axes`, as ancient's) for the two crowns.
+    fork: { w: { foot: 0.15, perch: 1.0, tall: 1.9, first: 0.45, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 14, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.45, feet: 5, taper: 0.95, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 1.5 }, axes: 1, pine: 1 },
     // PARASOL (pines/parasol, round 4: rooted): the wood itself grows the tree, drawn as it grew, roots and all. A tall pole
     // that parts only near its top (`first`), in near-even forks (`share` 0.45) whose side shoots right themselves hard (`sag`
     // below nought lifts them) under a low ceiling (`high`), so they flare out, turn up and stop at about one height: a fan of

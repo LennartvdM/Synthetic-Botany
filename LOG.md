@@ -11362,3 +11362,40 @@ there are hardly any limbs to miss. The wood now composes in order
 (stem, pads' limbs, brushes' limbs, fork's grown limb, parasol's spray),
 and brushes matches its branch in shape on seeds 91 and 92, differing
 only in bark colour. The overview sheet is re-rendered.
+
+## 028 — do the pines' trunks have roots? Only the one that is not a tube
+
+**Asked:** are these trunks really the proto's trunk? Show their roots;
+if they have none, that is the answer.
+
+**Prediction:** the mast's tube reads its line "off the wood above its
+roots" and carries it straight down into the ground, then replaces the
+grown wood with itself. So the proto has no roots, and nothing that
+borrows its tube has any either, whatever the notes say about "the
+stem's roots, untouched".
+
+**What changed** (looking tools only, no tree changes): `bare=1` in the
+page query hides the foliage; cameras `foot` and `footw` in
+`tools/shots.cjs` look low and close at the base.
+
+**What came out** (`variants/feet.png`, seed 92, `footw`, wood only):
+- The mast's grown wood under the proto (`t_tube=0`) has a root: one
+  spur running out over the ground from a ragged foot.
+- The proto's drawn tube has none. Its foot is a smooth, round bell
+  whose rim sinks into the ground. The grown root is gone.
+- chubby, fork, tiers, windswept, parasol, pads, brushes and dome (the
+  last three as on their trunk-rule branches) all stand on that same
+  bell: no roots. chubby's bell is wider and ridged; the rest are the
+  proto's.
+- mound's stems rise from a smooth blob: no roots.
+- ancient, the one tree whose wood is drawn as it grew, has roots:
+  several, thick, running out and down into the ground, its foot
+  buttressed between them.
+
+**So:** the tube trunk, the proto's included, is the cheat it was
+declared to be, and it throws the roots away. "The proto's trunk system"
+in the trunk rule was read by every worker as the tube, and the tube
+has no roots to keep. The wood that does is the grown wood.
+
+**Open:** the merge of pads', brushes' and dome's trunk-rule rounds is
+held until this is decided.

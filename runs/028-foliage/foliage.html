@@ -98,6 +98,7 @@ function addShape(i) {
   const gr = (window.__grown || [])[i];
   if (gr) {
     const qs = new URLSearchParams(location.search), fol = new T.Group(); m.add(fol);
+    if (qs.get('bare')) fol.visible = false;   // (`bare=1`: the wood alone, no foliage, for looking at the trunk and its foot)
     // `over` is settings for the canopy (see canopy.js), plus two things that are the page's own:
     //   sun: [x, y, z, its strength, the sky's strength]   where the light is, for looking at volume
     //   noshadow: true                                     the foliage takes no shadow

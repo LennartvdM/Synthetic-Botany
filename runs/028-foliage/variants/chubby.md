@@ -434,3 +434,81 @@ the trunk.
   that, but it is the only change from round 3 left in the tube code.
 - Rounds 1–2's `fat`, `flareH` and `spur` were already removed in
   round 3.
+
+## chubby, round 4b: surface
+
+**Asked (review of round 4):** the trunk has torn into big slabs and flaps
+and reads as broken, not as bark. The fork worker closed the same tearing
+with fewer, fatter strands. Keep it fat, keep the roots, and give the
+roots some rise where they leave the foot.
+
+**Rounds** (`chubby-surface.png`, `footw`, `bare=1`, seeds 92, 91, 12, 5;
+rows: round 4, 12 strands, `perch` 1.6, `foot` 0.18 with `perch` 1.4).
+Each tried from the query, one change at a time:
+1. `strands` 24 → 12.
+   - **Prediction:** fewer, fatter strands close the slabs into cords.
+   - **Came out:** partly.
+     - Fewer, larger smooth panels.
+     - The roots became round in section and arched up off the foot on
+       92, 12 and 5.
+     - Flaps remained on 91 and 12.
+     - Seed 5 grew a ring of perforated foam where the roots join the
+       foot.
+2. `g.twist` 2.5 → 1, on 12 strands.
+   - **Came out:** the trunk's sides were smoother, but the torn band at
+     the root join got worse on 5, 91 and 12. Twist kept at 2.5.
+3. `strands` 8.
+   - **Came out:** only three roots on some seeds, with seams and foam as
+     before. No better than 12.
+4. `g.hug` and `g.fill` back to their defaults (0.15, 0.75), on 12
+   strands.
+   - **Came out:** no better, and seed 5 threw off a loose fragment. My
+     round 4 values were kept.
+5. `perch` 0.8 → 1.6, with and without twist 1.
+   - **Prediction:** a foot standing higher on its roots gives them
+     rise, and may ease the join.
+   - **Came out:** the roots arch clearly: out and down from the foot on
+     92 and 12, a pillar root on 91. The tearing at the join stayed.
+6. `foot` 0.24 → 0.18 (and 0.15), with `perch` 1.4 and 12 strands.
+   - **Came out:** at 0.18 the surface closed. The trunk reads as wound
+     cords with only small seams, and the roots arch out cleanly. 0.15
+     is the same, only thinner.
+   - **Surprised:** the cause was not strand thickness alone. At round 4's
+     40 strands on a 0.24 foot each strand was already about three mesh
+     cells across. It was the very wide foot: its outer strands wind
+     round a large circle and are pulled apart where they leave for the
+     roots.
+
+**Kept:** `foot` 0.18, `perch` 1.4, `strands` 12. The rest is as in round 4
+(`g.twist` 2.5, `g.hug` 0.4, `g.fill` 0.9, `feet` 5, `roots` 0.45,
+`taper` 0.95, `first` 0.95, `every` 6, `axes: 1`, `pine: 1`).
+
+**What came out** (`chubby-roots.png` top row, `footw`, `bare=1`, DPR 2;
+`chubby.png` whole):
+- **The trunk:** a twisted column of a few round cords, thinner than
+  round 4's but still heavy.
+- **The roots:** it stands up on four to six of them, each leaving the
+  foot about a third of the trunk's width above the ground, arching out
+  and down, and running along the ground to a point.
+  - 92: three arched roots in front and two behind, one forked.
+  - 91: a near-vertical pillar root in front and a spread of three to
+    the right.
+  - 12: two long roots out to either side and a short arch in front.
+  - 5: four, one running forward to a broad flattened end.
+- **Under the crown:** the tree stands on its roots like a squat thing on
+  bent legs.
+- **Pieces:** 498–522.
+
+**Query:** `habit=chubby`, cut `chubby`. Gate:
+`Q="habit=chubby&bare=1" CAM=footw`. Roots visible on all four seeds.
+
+**Still not right:**
+- Small torn knots remain where roots leave the foot on 91 (left) and 5
+  (left).
+- A perforated patch shows on 12's trunk at mid-height.
+- The trunk is less fat than in round 4; widening the foot again brings
+  the tearing back.
+- A thin streak of leader shows in the spire on 91 and 12.
+
+**Proto check, round 4b:** `proto` on `habit=mast`, seeds 92 and 91, `eye`
+and `near`, DPR 1: `getbbox()` is `None` for all four.

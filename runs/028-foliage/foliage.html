@@ -60,7 +60,7 @@ const shade = new T.Mesh(new T.CircleGeometry(40, 64), new T.ShadowMaterial({ op
 const mat = Leafsheet.reveal(new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: T.DoubleSide, shadowSide: T.DoubleSide }));
 // the wood's colour: clay by default, or `bark=8a5a3c` (and `barkDeep=`) from the query
 // (the pines' stem, `habit=mast`, is a dark warm bark unless told otherwise: pale clay under dark needles read as bone)
-const QS0 = new URLSearchParams(location.search), PINE = QS0.get('habit') === 'mast', clay = new T.Color(QS0.get('bark') ? parseInt(QS0.get('bark'), 16) : PINE ? 0x6a5a50 : 0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(QS0.get('barkDeep') ? parseInt(QS0.get('barkDeep'), 16) : PINE ? 0x302a28 : 0x9a7f78).convertSRGBToLinear();
+const QS0 = new URLSearchParams(location.search), PINE = QS0.get('habit') === 'mast' || QS0.get('habit') === 'pads', clay = new T.Color(QS0.get('bark') ? parseInt(QS0.get('bark'), 16) : PINE ? 0x6a5a50 : 0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(QS0.get('barkDeep') ? parseInt(QS0.get('barkDeep'), 16) : PINE ? 0x302a28 : 0x9a7f78).convertSRGBToLinear();
 
 const shapes = [], orbMat = new T.MeshStandardMaterial({ color: new T.Color(0xfff6e0).convertSRGBToLinear(), emissive: new T.Color(0xffe9b8).convertSRGBToLinear(), emissiveIntensity: 0.85, roughness: 0.6 });
 // each shape takes about a second to mesh, so they are built one at a time and appear as they finish

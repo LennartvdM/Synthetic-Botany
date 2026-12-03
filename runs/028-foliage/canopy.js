@@ -101,8 +101,13 @@
       // downward), how far each falls as a share of its root's height over the ground (`hang`), rising off the stem (`lift`),
       // drifting out as it falls (`drift`), kicked out over its last `kz` (`kick`); width (`wide`, times `fl.wide`), teeth (`tm`,
       // times the hand's), root width (`root`); the drooping terminal: crossed sheets `tip` of the height long, `tipw` wide, or (`tipn`) that many tassels leaving the
-      // leader's end along it; `thin`: how much fewer to a whorl at the top.
-      weep: 0, wp: { n: 7, every: 0.035, reach: 0.2, top: 0.05, bell: 1.4, hang: [0.4, 0.75], htop: 0, lift: 0.4, drift: 0.12, kick: 0.5, kz: 0.25, wide: 0.4, tm: 2, root: 0.5, tip: 0.13, tipw: 0.05, tipn: 0, thin: 0.4 },
+      // leader's end along it; `thin`: how much fewer to a whorl at the top. `cap`: the most a tassel may climb as it leaves the
+      // stem (its first direction's rise), so where the leader lies over, its tassels drape from it and do not stand above it.
+      // CURTAINS (`part`): a whorl's tassels are drawn in toward `parts` partings, the same for the whole tree and turning
+      // `twist` of a turn up it, and those that fall in the `gap` between two curtains are left out, so the cloak hangs in folds; and each curtain
+      // runs out its own way, `fold` (as a log-spread) further or nearer, so the folds stand at different depths. `young`: the share of the
+      // leader's length at its top that is fresh shoot, bearing half as many tassels and half as long, so a crook stands clear.
+      weep: 0, wp: { n: 7, every: 0.035, reach: 0.2, top: 0.05, bell: 1.4, hang: [0.4, 0.75], htop: 0, lift: 0.4, drift: 0.12, kick: 0.5, kz: 0.25, wide: 0.4, tm: 2, root: 0.5, tip: 0.13, tipw: 0.05, tipn: 0, thin: 0.4, cap: 1, part: 0, gap: 0, parts: 5, twist: 0.6, fold: 0, young: 0 },
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
                             // as sticks with washing on them.)
@@ -167,7 +172,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // WEEPING (branch pines/weeping): the proto's hand and painting, but the whorls are long pendant tassels hung along a
     // leader that nods over under its own load (grow on habit=weeping)
-    weeping: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, weep: 1, wp: { n: 9, every: 0.035, wide: 0.32, htop: 0.85, top: 0.03, reach: 0.26, bell: 2, tip: 0.12, tipn: 4, thin: 0.35, hang: [0.55, 0.95] }, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.2, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+    weeping: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, weep: 1, wp: { n: 11, cap: 0.3, part: 0.8, gap: 0.45, parts: 5, fold: 0.45, young: 0.25, every: 0.035, wide: 0.32, htop: 0.85, top: 0.03, reach: 0.26, bell: 2, tip: 0.12, tipn: 4, thin: 0.35, hang: [0.55, 0.95] }, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.2, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
@@ -546,7 +551,7 @@
       let s0 = 0; for (let i = 0; i < A.length && A[i][1] < y0; i++) s0 = SA[i];
       const Hx = P.tip * Hh, sEnd = P.tipn ? Ls - 0.02 * Hh : Ls - 0.75 * Hx, Y = [0, 1, 0];
       const tassel = (base, rho, tau, L, sh) => { const N = 24, pts = [base], tg = [], oh0 = [rho[0], 0, rho[2]], oh = Math.hypot(oh0[0], oh0[2]) > 0.2 ? unit(oh0) : unit(add(oh0, tau, 0.5)), ps = unit(cross(tau, rho));
-        const v0 = unit(add(rho, tau, P.lift)), dn = unit([oh[0] * P.drift, -1, oh[2] * P.drift]);
+        let v0 = unit(add(rho, tau, P.lift)); if (v0[1] > P.cap) v0 = unit([v0[0], P.cap * Math.hypot(v0[0], v0[2]) / Math.sqrt(Math.max(1e-4, 1 - P.cap * P.cap)), v0[2]]); const dn = unit([oh[0] * P.drift, -1, oh[2] * P.drift]);
         for (let i = 0; i < N; i++) { const sg = (i + 0.5) / N, w = 1 - Math.exp(-sg * L / Math.max(0.01, sh)); let v = unit([0, 1, 2].map((j) => v0[j] * (1 - w) + dn[j] * w));
           if (sg > 1 - P.kz) { const m = P.kick * Math.pow((sg - 1 + P.kz) / P.kz, 2); v = unit([0, 1, 2].map((j) => v[j] * (1 - m) + oh[j] * m)); }
           tg.push(v); pts.push(add(pts[i], v, L / N)); }
@@ -554,15 +559,18 @@
         return { pts, low: Math.min(...pts.map((p) => p[1])), at: (t) => { const x = clamp(t, 0, 1) * N, i = Math.min(N - 1, Math.floor(x)), u = x - i; return [0, 1, 2].map((j) => pts[i][j] * (1 - u) + pts[i + 1][j] * u); }, frame,
           ref: (pt, sd, lining) => { let bj = 0, bd = 9; for (let j = 0; j <= N; j++) { const d = dist(pt, pts[j]); if (d < bd) { bd = d; bj = j; } } const fr = frame(bj / N);
             return lining ? [-fr.u[0], -fr.u[1], -fr.u[2]] : add(fr.u, fr.s, sd * 0.6); } }; };
-      let tiers = 0;
+      let tiers = 0; const pPh = r() * TAU, pW = TAU / P.parts, pR = []; for (let j = 0; j < P.parts; j++) pR.push(Math.exp(P.fold * (2 * r() - 1)));
       for (let s = s0; s < sEnd; s += P.every * Hh * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) { tiers++;
         const g = (s - s0) / Math.max(1e-3, sEnd - s0), c = at(s), tau = tan(s), e1 = unit(cross(tau, Math.abs(tau[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(tau, e1);
-        const reach = Hh * (P.top + (P.reach - P.top) * Math.pow(1 - g, P.bell)), nF = Math.max(3, Math.round(P.n * (0.8 + 0.4 * r()) * (1 - P.thin * g))), ph0 = r() * TAU;
+        const yg = P.young && g > 1 - P.young ? 0.5 : 1, reach = Hh * (P.top + (P.reach - P.top) * Math.pow(1 - g, P.bell)), nF = Math.max(3, Math.round(P.n * (0.8 + 0.4 * r()) * (1 - P.thin * g) * yg)), ph0 = r() * TAU;
         const M = { dim: 0.82 + 0.18 * g, mid: [c[0], c[1] - 0.25 * reach, c[2]], tall: 0.5 * reach + 0.05, org: [c[0], c[1] - 1.5 * reach, c[2]] };
-        for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, rho = add(e1, e2, 0).map((_, j) => Math.cos(az) * e1[j] + Math.sin(az) * e2[j]), vv = k.clump ? vig(g, az) : 0;
+        for (let a = 0; a < nF; a++) { let az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF;
+          if (P.part) { const c0 = pPh + P.twist * TAU * g, k0 = Math.round((az - c0) / pW), dl = az - c0 - k0 * pW, x = Math.abs(dl) / (0.5 * pW);   // (x: 0 on a curtain's middle, 1 midway between two)
+            if (x > 1 - P.gap && r() < 0.85) continue; az = c0 + k0 * pW + dl * (1 - 0.5 * P.part); }
+          const kq = P.part ? ((Math.round((az - pPh - P.twist * TAU * g) / pW) % P.parts) + P.parts) % P.parts : 0, rho = add(e1, e2, 0).map((_, j) => Math.cos(az) * e1[j] + Math.sin(az) * e2[j]), vv = k.clump ? vig(g, az) : 0;
           if (vv < 0 && g <= 0.8 && r() < Math.min(0.4, -vv * k.clump)) continue;
-          const base = add(c, rho, 0.015), sh = reach * (0.75 + 0.5 * r()) * Math.exp(0.15 * k.clump * vv), lam = (P.hang[0] + (P.hang[1] - P.hang[0]) * r()) * (1 - P.htop * Math.pow(g, 1.5));
-          let L = Math.max(0.08 * Hh, lam * (base[1] - gy) + 0.8 * sh), pq = tassel(base, rho, tau, L, sh);
+          const base = add(c, rho, 0.015), sh = reach * (P.part ? pR[kq] : 1) * (0.75 + 0.5 * r()) * Math.exp(0.15 * k.clump * vv), lam = (P.hang[0] + (P.hang[1] - P.hang[0]) * r()) * (1 - P.htop * Math.pow(g, 1.5));
+          let L = Math.max(0.06 * Hh, yg * (lam * (base[1] - gy) + 0.8 * sh)), pq = tassel(base, rho, tau, L, sh);
           for (let it = 0; it < 3 && pq.low < gy + 0.03 * Hh; it++) { L *= clamp((base[1] - gy - 0.03 * Hh) / Math.max(0.01, base[1] - pq.low), 0.3, 0.97); pq = tassel(base, rho, tau, L, sh); }
           flute(base, rho, L, 0.9 + 0.2 * r(), g, M, { U: tau, path: pq, wide: P.wide, tm: P.tm * clamp(L / (0.25 * Hh), 0.6, 1.6), root: P.root }); } }
       // the terminal, as tassels (`tipn`): a bunch leaving the leader's very end along its own way, splayed a little, so a leader

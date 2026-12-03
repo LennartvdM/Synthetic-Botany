@@ -145,3 +145,72 @@ lines are placed by hand.
 and `near`, DPR 1, rendered before any edit and again after.
 `ImageChops.difference(...).getbbox()` is `None` for all four. Pieces are
 unchanged (386, 462).
+
+## 028 variation — weeping, round 2
+
+**Asked (review from the coordinating session):**
+1. The nodding top does not read from far off: it looks like a lumpy
+   rounded top. The leader should arc over clearly, its tip pointing
+   sideways or down, with the top foliage draping from the arc.
+2. The mass is uniform. Group the tassels into curtains with a few gaps,
+   so the trunk shows in places and the cloak has folds and depth.
+
+**Predictions, made before changing anything:**
+- **Why the top is lumpy:** tassels on the crook leave the stem pointing
+  up and climb above it before they fall. If a tassel's first direction
+  may rise only so far (`cap`), the arc itself becomes the top of the
+  outline and its tassels hang under it.
+- **A larger soft top:** the crook will open from a hairpin into a round
+  arc.
+- **Curtains (`part`, `gap`, `parts`):** drawing each whorl's tassels in
+  toward a few partings, the same for the whole tree and twisting slowly
+  up it, and dropping the ones that fall between, will leave vertical
+  slots where the trunk shows. The outline will scallop into folds.
+
+**What changed** (`canopy.js`, all in `wp`, all off by default; the
+`weeping` cut sets them):
+- `cap` 0.3: the most a tassel's first direction may rise.
+- `part` 0.8, `gap` 0.45, `parts` 5, `twist` 0.6: the curtains.
+- `fold` 0.45: each curtain draws its own reach, wider or narrower, so
+  the folds stand at different depths.
+- `young` 0.25: over the top quarter of the leader's length (the fresh
+  shoot) a whorl bears half as many tassels, each half as long.
+- `n` 11, raised to make up for the tassels taken out of the gaps.
+- `foliage.js`, habit `weeping`: `soft` 0.24, `nod` 220.
+
+**What came out** (`weeping-round2.png`, eye; rows top to bottom):
+- **Before** (round 1's result).
+- **`cap` and curtains** (`soft` 0.22): the arc shows as a brown hook at
+  the top on seeds 12 and 91, but the head is still mostly clothed. Slots
+  are faint.
+- **Big crook** (`soft` 0.3, `gap` 0.45, `fold`): bare, the leader makes
+  large clean crooks (`weeping-round2-leader.png`, bottom row against
+  0.22 on top). With foliage, every tree turned into a squat dome. The
+  arc takes about a third of the height, so the tall bell is gone.
+- **Young top** (`soft` 0.24, `young` 0.25), now the default
+  (`weeping.png`):
+  - The crook reads on 92, 12 and 5 as a bare brown arc over the top, its
+    tip turned down, with short tufts hanging from it; the head is hooked.
+  - The cloak hangs in curtains, with the trunk showing between them on
+    92 and 5. In the turn view, seed 91 hangs in separate skirts at
+    different depths.
+  - Pieces 464–528, fewer than round 1's 624–776.
+
+**Surprised:** giving the crook *less* foliage is what made it read. Round
+1 kept adding cover to the top and that buried it. Also, the larger soft
+top gives a better crook bare but a worse tree clothed, because the arc's
+height is taken from the cloak.
+
+**Still not right:**
+- Seed 91 from the eye camera hides its crook behind a dark knob (the end
+  tassels bunched against the view).
+- The bare arc of wood on the crook is the drawn tube. It is thick for a
+  fresh shoot, which the tube's least radius sets.
+- The curtains show best from the side the twist opens toward. From some
+  azimuths the cloak is still fairly even.
+- The proto's `near` camera still looks above these trees.
+- `weeping-nod.png` is from round 1's settings.
+
+**Proto check:** rendered again after round 2, seeds 92 and 91, `eye` and
+`near`, DPR 1, against the images kept before any edit.
+`ImageChops.difference(...).getbbox()` is `None` for all four.

@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, bunch: 0, bu: { size: 0.6, pow: 0.45, n: 11, lo: -0.4, out: 0.35, sink: 0.35, wide: 1.25, root: 0.5, sag: 0.4, up: 0.7, under: 0.72, apart: 0.35, most: 230, ball: 0, ballR: 0.55, skin: 0.5, hang: 0.55, cap: 0.97, low: -0.45, core: 0, flat: 0.8, lumps: 0.12, len: 1 }, crossed: 0, table: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8, root: 0.28, crossW: 1.1, cap: 0, riseW: 1.2, crossDn: 0.15, stack: 1, stackDn: 0.12 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, bunch: 0, bu: { size: 0.6, pow: 0.45, n: 11, lo: -0.4, out: 0.35, sink: 0.35, wide: 1.25, root: 0.5, sag: 0.4, up: 0.7, under: 0.72, apart: 0.35, most: 230, ball: 0, ballR: 0.55, skin: 0.5, hang: 0.55, cap: 0.97, low: -0.45, core: 0, flat: 0.8, lumps: 0.12, len: 1 }, crossed: 0, table: 0, aprons: 0, thick: 0, layers: 1, solo: 0, candles: 0, cd: { n: 85, core: 45, coreR: 0.3, coreS: 0.55, low: 0.1, wide: 0.13, cap: 0.2, base: 0.1, over: 0.02, taper: 0.15, rise: 1, len: 0.13, fat: 0.4, neck: 0.3, tm: 0.85, vary: 0.35, big: 0.15, bigK: 1.6, proud: 0.3, tilt: 0.4, bend: 0.25, sheets: 3, teeth: 1, paint: 0.15, soft: 0.75, back: 0.6, org: 1, orgDn: 0.08, azj: 0.5, pick: 10, form: 1, dome: 0.5, tdeep: 0.15, grade: [0.55, 1.2], top: 5, topK: 1.4, topS: 1, topUp: 0.3 }, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8, root: 0.28, crossW: 1.1, cap: 0, riseW: 1.2, crossDn: 0.15, stack: 1, stackDn: 0.12 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
       // WEEPING (`weep`, see skirts): whorls of long pendant tassels hung along the leader by its own length, so a leader that
       // nods over is clothed round its crook. `wp`: tassels to a whorl (`n`), whorls every `every` of the height along the stem,
       // the run out from the stem before falling (`reach` at the lowest whorl, `top` at the highest, `bell`: how the run grows
@@ -216,6 +216,9 @@
     // DOME: the proto's flutes and hand, gathered into rounded bunches, one at the end of every limb of a wood that parts low
     // into a fan of limbs (grow it on habit=dome, which hands the limbs on as `t.axes`)
     dome: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, bunch: 1, bu: { ball: 1, core: 0.85, skin: 0.65, len: 1.15, hang: 0.45, n: 13, apart: 0.45, size: 0.66 }, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // CANDLES (pines/candles): the proto with its whorls of hanging flutes replaced by a column of rising tufts (see `candles` in skirts)
+    candles: { body: 'skirts', skirts: { candles: 1, grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -565,6 +568,58 @@
             if (lining) drop += F.lin * widthAt(t, sd) * (0.6 + 0.4 * Math.sin(Math.PI * Math.min(1, t + 0.2)));
             return [R0[0] + S1[0] * sd * xx - UU[0] * drop, R0[1] + S1[1] * sd * xx - UU[1] * drop, R0[2] + S1[2] * sd * xx - UU[2] * drop]; } }, M]); }
       return ridge(0.5); };
+    // CANDLES (`candles`): a narrow column clothed in rising tufts, not in hanging whorls. A TUFT is a flute turned up: a short
+    // bunch leaving the inside of the column up and out (`cd.tilt` from the stem's way, less toward the top), thin at its foot
+    // (`neck`) and fattest two thirds of the way out (`tm`), rounding off to a blunt tip. It is `sheets` crossed sheets through its
+    // own axis, each wearing the fringe in from both its edges (`paint`, in the world's units), and each edge toothed by the
+    // tree's HAND with the teeth raked toward the tip, so a tuft's sides are a run of small upward points. Tufts are set by
+    // where their TIPS fall: on the column's outline (`wide`, closing round over the top `cap`, rounding in at the foot `base`),
+    // so the outline is the tips, each tuft's root buried in the column. Sizes are drawn unevenly (`vary`), and a few
+    // (`big`) much larger (`bigK`), standing proud of the outline by `proud` of their excess. The top is a cluster of `top`
+    // tufts standing from the leader's end, nearly upright.
+    if (k.candles) { const C = k.cd, Hh = W.height, ht0 = tree.axis ? tree.axis[tree.axis.length - 1][1] : y1, ya = W.foot[1] + Hh * C.low, Rc = C.wide * Hh, hz = ht0 + C.over * Hh, dH = 0.04 * Hh;
+      const col = (h) => { const d = clamp((hz - h) / (C.cap * Hh), 0, 1), b = clamp((h - ya) / (C.base * Hh), 0, 1); return Rc * Math.sqrt(1 - (1 - d) * (1 - d)) * (0.5 + 0.5 * Math.sqrt(b)) * (1 - C.taper * clamp((h - ya) / (hz - ya), 0, 1)); };
+      const upAt = (h) => { const a = Math.min(h, ht0 - 2 * dH) - dH, tg = unit(sub(centre(a + 2 * dH), centre(a))), fw = k.fl.follow; return unit([tg[0] * fw, 1 - fw + tg[1] * fw, tg[2] * fw]); };
+      // (the edge's teeth: as a flute's eave, drawn within the tree's hand, raked toward the tip so the points stand up)
+      const teethOf = () => { if (!HAND) return () => 1; const n = Math.max(2, Math.round(C.teeth * HAND.teeth * (0.8 + 0.4 * r()))), B = [0.12 + 0.1 * r()], sz = [];
+        for (let j = 0; j < n; j++) sz.push(Math.exp(HAND.vary * (2 * r() - 1))); const tot = sz.reduce((a, b) => a + b, 0); for (const z of sz) B.push(B[B.length - 1] + (1 - B[0]) * z / tot);
+        const nb = sz.map(() => clamp(HAND.notch * (0.6 + 0.8 * r()), 0.1, 0.85)), pk = sz.map(() => clamp(0.55 + 0.5 * (HAND.skew - 0.5) + 0.15 * (r() - 0.5), 0.45, 0.9));
+        return (t) => { if (t < B[0]) return 1; let j = 0; while (j < n - 1 && t >= B[j + 1]) j++; const u = clamp((t - B[j]) / (B[j + 1] - B[j]), 0, 1), p = pk[j], tri = u < p ? Math.pow(u / p, 1.2) : Math.pow((1 - u) / (1 - p), 0.8); return 1 - nb[j] * (1 - tri); }; };
+      const tuft = (B0, D, L, shade, U, stem) => { const e1 = unit(cross(D, Math.abs(D[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), e2 = cross(D, e1), ph = r() * TAU, Wt = C.fat * L * Math.exp(0.15 * (2 * r() - 1)), tm = C.tm;
+        const hw = (t) => Wt * (C.neck + (1 - C.neck) * Math.min(1, Math.pow(t / tm, 0.8))) * (t > tm ? Math.sqrt(Math.max(0, 1 - Math.pow((t - tm) / (1 - tm), 2))) : 1);
+        const ax = (t) => [B0[0] + L * (D[0] * t + C.bend * U[0] * t * t), B0[1] + L * (D[1] * t + C.bend * U[1] * t * t), B0[2] + L * (D[2] * t + C.bend * U[2] * t * t)];
+        const org = ax(0.15), M = { dim: 1, mid: ax(0.6), tall: 0.5 * L + 0.05, org: C.org && stem ? add(add(org, sub(org, ax(0.8)), C.back), sub(stem, add(org, sub(org, ax(0.8)), C.back)), C.org) : add(org, sub(org, ax(0.8)), C.back) };   // (lit from a centre behind its root: it reads as one round bunch facing out and up)
+        for (let i = 0; i < C.sheets; i++) { const a = ph + i * Math.PI / C.sheets, sd = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]], TL = teethOf(), TR = teethOf(), u0 = r();
+          const wAt = (su, t) => hw(t) * (su < 0 ? TL(t) : TR(t));
+          // (`form` 1: A TUFT TIPPED, NOT EDGED. Its top is a dome (`dome`: how far its corners fall short of its middle) cut across into
+          // the hand's teeth (`tdeep`: how deep a notch, as a share of the length), so the points stand up at its end; its sides run
+          // straight from the neck, untoothed. The fringe is painted down its length from that toothed top, so the sprays run root
+          // to tip and end in the points, and a tuft reads as one bunch combed upward, not as rings round its outline.)
+          if (C.form) { const TA = teethOf(), top = (su) => (1 - C.dome * su * su) * (1 - C.tdeep * (1 - TA(0.08 + 0.92 * (0.5 + 0.5 * su))) / Math.max(0.1, HAND ? HAND.notch : 0.5)), wd = (t) => Wt * (C.neck + (1 - C.neck) * Math.min(1, Math.pow(t / tm, 0.8)));
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const T = top(su), t = (sv + 1) / 2 * T; return [u0 + su * wd(t) / k.strip[0], clamp((T - t) * L / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+              at: (su, sv) => { const t = (sv + 1) / 2 * top(su); return add(ax(t), sd, su * wd(t)); } }, M]); continue; }
+          out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+            uvAt: (su, sv) => { const t = (sv + 1) / 2; return [u0 + t * L / k.strip[0], clamp((1 - Math.abs(su)) * wAt(su, t) / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+            at: (su, sv) => { const t = (sv + 1) / 2; return add(ax(t), sd, su * wAt(su, t)); } }, M]); } };
+      // (`core`: as many again, shorter and darker, their tips only `coreR` of the way out: the inside of the column, so its gaps show shade and not the stem)
+      const N = Math.round(C.n), NC = Math.round(C.core), sizes = [];
+      // (`pick` above 1: each tuft's place on the column is the best of `pick` random tries, the one farthest from those already set
+      // (on the column's surface, around and up), so tufts spread evenly without lying on any spiral or ring)
+      const placed = [[], []], pickAt = (inner) => { let best = null, bd = -1; for (let c = 0; c < C.pick; c++) { const u = r(), az = r() * TAU, hh = ya + (hz - ya) * u, Rr = Math.max(0.3 * Rc, col(hh));
+          let d = 9; for (const q of placed[inner ? 1 : 0]) { const da = Math.atan2(Math.sin(az - q[1]), Math.cos(az - q[1])) * Rr, dh = hh - q[0]; d = Math.min(d, da * da + dh * dh); }
+          if (d > bd) { bd = d; best = [hh, az, u]; } } placed[inner ? 1 : 0].push(best); return best; };
+      for (let i = 0; i < N + NC; i++) { const inner = i >= N, ii = inner ? i - N : i, NN = inner ? NC : N; const pk = C.pick > 1 ? pickAt(inner) : null, u = pk ? pk[2] : (ii + 0.5 + 0.8 * (r() - 0.5)) / NN, h = pk ? pk[0] : ya + (hz - ya) * Math.pow(u, C.rise), az = pk ? pk[1] : C.azj > 6 ? r() * TAU : ii * GOLD + (inner ? 1.3 : 0) + C.azj * (r() - 0.5), c = centre(Math.min(h, ht0)), U = upAt(h), R = col(h) * (inner ? C.coreR : 1);
+        let s = Math.exp(C.vary * (r() + r() + r() - 1.5) * 1.4); if (inner) s *= 0.8; else if (r() < C.big) s *= C.bigK * (0.85 + 0.3 * r());
+        const top = clamp(1 - (hz - h) / (C.cap * Hh), 0, 1), tl = C.tilt * (1 - 0.6 * top) * (0.8 + 0.4 * r()), h0 = [Math.cos(az), 0, Math.sin(az)], rad = unit(add(h0, U, -dot(h0, U)));
+        const D = unit(add(U, rad, Math.tan(tl))), L = C.len * Hh * s * (1 - 0.35 * top), tipR = R * (1 + C.proud * Math.max(0, s - 1)) * (0.9 + 0.15 * r());
+        const tip = add(add(c, rad, tipR), U, 0), B0 = add(tip, D, -L), rb = dot(sub(B0, c), rad), base = rb < 0 ? add(B0, rad, -rb) : B0;   // (a root may not cross the stem: it is moved out onto it)
+        if (!inner) sizes.push(s); tuft(base, D, L, inner ? C.coreS : 1, U, centre(Math.min(h, ht0) - (C.orgDn < 0 ? 0.5 * C.cap * Hh * C.org : C.orgDn * Hh))); }
+      if (tree.axis) { const A = tree.axis[tree.axis.length - 1], U = upAt(ht0), a0 = r() * TAU;
+        for (let j = 0; j < C.top; j++) { const az = a0 + (j + 0.4 * (r() - 0.5)) * TAU / C.top, h0 = [Math.cos(az), 0, Math.sin(az)], rad = unit(add(h0, U, -dot(h0, U))), tl = (j === 0 ? 0.05 : 0.25 + 0.3 * r());
+          const D = unit(add(U, rad, Math.tan(tl))), L = C.len * Hh * C.topK * (0.8 + 0.4 * r()) * (j === 0 ? 1.15 : 1); tuft(add(add(A, U, -0.45 * L), rad, j === 0 ? 0 : 0.01 * Hh), D, L, C.topS, U, C.org ? (C.orgDn < 0 ? centre(ht0 - 0.5 * C.cap * Hh * C.org) : add(A, U, C.topUp * L)) : null); } }
+      if (typeof window !== 'undefined') window.__candles = { n: N, sizes };
+      out.tiers = N; return out; }
     if (k.solo) { const h = y0 + (y1 - y0) * 0.45, c = centre(h), az = -0.6, out1 = [Math.cos(az), 0, Math.sin(az)], L = k.fl.len * W.height, Rr = reachAt(0.45);
       const M = { dim: 1, mid: [c[0], h - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], h - 1.5 * Rr, c[2]] };
       const mid = flute([c[0] + out1[0] * 0.03, h, c[2] + out1[2] * 0.03], out1, L, 1, 0.45, M);

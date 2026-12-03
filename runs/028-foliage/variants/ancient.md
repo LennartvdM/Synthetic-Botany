@@ -145,3 +145,61 @@ the limbs' layout come from the wood.
 rendered before any edit and again after all of them: identical
 (`ImageChops.difference(...).getbbox()` is `None` on all four), 386 and 462
 pieces.
+
+### Round 2 (after review)
+
+**Asked (by the coordinating session):**
+1. The plates read as black lines drawn on the trunk; make them read as
+   raised.
+2. The table is thin in places; make it thicker and more continuous, still
+   ragged at the rim, with a darker underside from `low`.
+
+**Prediction:** a height drawn with the plate tile, with plates up and
+furrows down, used to tilt the shading normal, will light one edge of each
+plate and shade its furrow, so the plates read as slabs and not as lines.
+More value spread between plates will help. A fourth tier per pad, the
+tiers stacked closer, pads reaching further toward their neighbours, and
+the lower tiers darker will close the gaps in the table and darken it from
+below.
+
+**What changed:**
+- `foliage.html`, plated bark only:
+  - `makeBarkTile` now returns a height tile beside the colour tile: zero
+    in a furrow, rising steeply (fur^0.45) to the plate's face, each face
+    leaning a little one way.
+  - The fragment shader samples it triplanar as it does the colour, and
+    tilts the normal by its screen derivatives (`barkBump`, three's
+    bump-map method written out, strength `uBump` 0.025).
+  - Plates vary more in value (0.72–1.18, was 0.82–1.12).
+  - Furrows are softer-edged and darken over a wider band.
+- `canopy.js`, cut `ancient`, `pads`:
+  - tiers 3 → 4, drop 0.035 → 0.03 H, reach 0.3 → 0.32 H, most 0.45 →
+    0.5 H, meet 1 → 1.25, wide 1.2 → 1.25, sag [0.15, 0.6] → [0.12, 0.7].
+  - A new pad setting, `under` (0.45; the shading fall to the lowest tier,
+    0.22 before): the lowest tier is about half as light as the top.
+
+**Tries:** a bump strength of 0.01 left the plates nearly flat. At 0.025
+they stand as slabs with a lit edge and a shaded furrow.
+
+**What came out** (`ancient-round2.png`: seeds 91 and 5 from `low`, round
+1 against round 2; `ancient.png` re-rendered):
+- **Bark:** the plates read as raised, faceted slabs. Each has a lit edge
+  and a furrow in shade, and their values differ, so the trunk is a
+  patchwork in relief rather than a net of drawn lines.
+- **Table:** a deeper, more continuous band, from above and from the side.
+  From `low`, its underside is a dark mass with the lower tiers' toothed
+  hems hanging out of it.
+- **Pieces:** 830–860 a tree, up from 620–640 and within twice the proto's
+  count.
+
+**Still not right:**
+- A horizontal crease runs across the trunk about a third of the way up,
+  where the line read off the wood meets the straight part carried down to
+  the ground. It was there in round 1 and the relief shows it more.
+- From `low`, seed 91's frame now shows the floor disc's far edge as a
+  pale band at the bottom.
+- The plates' lit edges can read faceted, almost crystalline, close up.
+
+**Proto check:** rendered again after round 2, seeds 92 and 91, eye and
+near: identical to the images taken before any edit (`getbbox()` is
+`None` on all four), 386 and 462 pieces.

@@ -163,7 +163,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // ANCIENT: the proto's flutes, whorled flat into pads on the ends of an old tree's limbs (habit=ancient), meeting as a table.
     ancient: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1,
-      pads: { n: 9, tiers: 3, reach: 0.3, most: 0.45, meet: 1, tilt: 0.25, rise: 0.035, drop: 0.035, grow: 0.3, sag: [0.15, 0.6], up: 0.7, wide: 1.2 } },
+      pads: { n: 9, tiers: 4, reach: 0.32, most: 0.5, meet: 1.25, tilt: 0.25, rise: 0.035, drop: 0.03, grow: 0.3, sag: [0.12, 0.7], up: 0.7, wide: 1.25, under: 0.45 } },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -537,7 +537,7 @@
         const M = { dim: 1, mid: [c[0], c[1] - 0.3 * Rp, c[2]], tall: 0.5 * Rp + 0.05, org: [c[0], c[1] - 1.4 * Rp, c[2]] };
         for (let ti = 0; ti < P.tiers; ti++) { const lo = ti / Math.max(1, P.tiers - 1), nF = Math.max(4, Math.round(P.n * (0.85 + 0.3 * r()) * (1 + 0.3 * lo))), ph0 = r() * TAU, hb = c[1] + P.rise * Hh - P.drop * Hh * ti;
           for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, h0 = [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), L = Rp * (1 + P.grow * lo) * (1 + k.reachVar * (2 * r() - 1));
-            flute([c[0] + out1[0] * 0.02, hb, c[2] + out1[2] * 0.02], out1, L, (0.95 + 0.15 * r()) * (1 - 0.22 * lo), 0.5, M, { sag: P.sag[0] + (P.sag[1] - P.sag[0]) * lo, up: P.up * (1 - 0.6 * lo), U, wide: P.wide, root: 0.5 }); } } }
+            flute([c[0] + out1[0] * 0.02, hb, c[2] + out1[2] * 0.02], out1, L, (0.95 + 0.15 * r()) * (1 - (P.under || 0.22) * lo), 0.5, M, { sag: P.sag[0] + (P.sag[1] - P.sag[0]) * lo, up: P.up * (1 - 0.6 * lo), U, wide: P.wide, root: 0.5 }); } } }
       out.tiers = ends.length * P.tiers; return out; }
     if (k.flutes) { const Hh = W.height, ht0 = tree.axis ? tree.axis[tree.axis.length - 1][1] : y1, dH = 0.04 * Hh, sp = k.fl.shape, Hp = sp && k.fl.crown ? k.fl.crown * Hh : 0, Y1 = sp ? ht0 - (Hp ? (0.33 * (k.fl.shells - 1) + 0.5) * Hp : 0.035 * Hh) : y1, Rb = 1.15 * k.wide * Hh;
       const prof = (h) => { const d = clamp((ht0 - h) / Math.max(0.1 * Hh, ht0 - y0), 0, 1); return (1 - Math.pow(1 - d, k.fl.belly)) * Math.sqrt(Math.min(1, d / k.fl.spire)); };

@@ -53,8 +53,8 @@ graph. The lines are the sprout's grown lines, not re-read off the settled
 strands (those follow them by `hug`). A bunch is placed geometry, as the
 skirts are; only where it sits and how large it is come from the wood.
 
-**Rounds** (`dome-rounds.png`: rows are rounds 1, 2, 3, 4 and 6, eye view;
-`dome-fall-range.png`: round 7):
+**Rounds** (`dome-r1-rounds.png`: rows are rounds 1, 2, 3, 4 and 6, eye view;
+`dome-r1-fall-range.png`: round 7):
 
 1. *Prediction:* a ring of limbs from the sprout's `whorl`, with a bunch at
    every tip, will read as a fan with tufts. *Came out:* seen from above,
@@ -95,7 +95,7 @@ skirts are; only where it sits and how large it is come from the wood.
 before they showed themselves as a blending fault. Also, `fall` does more
 than predicted: it changes how the bunches crowd, not only the outline.
 
-**What came out** (`dome.png`: eye on top, low below; `dome-above.png`):
+**What came out** (round 1's result is now `dome-r1.png`, eye on top and low below; `dome-r1-above.png`):
 - A short, flared, ridged trunk, about a third of the height. It parts
   almost at once into five to seven thick limbs leaning out at 40–60° from
   upright, each forking two or three times.
@@ -131,3 +131,112 @@ than predicted: it changes how the bunches crowd, not only the outline.
 `near` at `DPR=1`, rendered before any edit and after all of them:
 `ImageChops.difference(...).getbbox()` is `None` for all four; pieces 386
 and 462 as before.
+
+## 028 — pine variation: dome, round 2: the bunches as balls
+
+**Asked (review from the coordinating session):** keep the radiating limbs
+and the trunk. The bunches read as scattered, spiky scraps of flute, so the
+canopy has no masses. Wanted:
+- each limb end carries a dense, rounded cluster with a domed, lit top and
+  a shaded underside;
+- clusters of several sizes, with dark gaps between them;
+- from eye level, a cloud of distinct balls on the fan of limbs;
+- toothed rims making each bunch's outline.
+
+**Why round 1 failed, looking at it:** every flute in a bunch left the
+middle and pointed out, so each bunch was a burst. Its outline was the
+flutes' flicked tips, which read as spikes. Nothing in the bunch was a
+closed surface, so it had no body to light. Each flute was lit by its own
+planes, so there was no top-to-bottom shading across the bunch.
+
+**Steps** (`dome-r2-rounds.png`: rows 2a–2e, eye view, seeds 92, 91, 12, 5):
+
+- **2a.** *Prediction:* the flutes laid over a ball like shingles, rooted
+  on it and running out and down along its surface with the ball's normal
+  as their up, will close into a domed bunch with its eaves on the row
+  below (`bu.ball`).
+  *Came out:* less spiky, but each bunch hung like a rag, longer than
+  round. It was lit flat, with no dome of light.
+- **2b.** *Prediction:* lighting the ball flutes from the ball's middle
+  (new guarded option `q.ball` on `flute`, as the crossed sheets are lit)
+  gives a lit top and a shaded side; shorter, more outward flutes give a
+  rounder outline.
+  *Came out:* worse. The flutes went small and pale and the canopy turned
+  to flakes. A flute is a thin ragged wedge, and a few dozen of them do not
+  close into a body however they are laid.
+- **2c.** *Prediction:* a closed core under the scales will make the mass.
+  The core (`bu.core`) is one surface round the bunch's middle, slightly
+  flattened (`flat`) and heaved in broad lumps (`lumps`). It is painted all
+  over with the needle mat and lit as a round body from its middle. This
+  is what the pinnacle entries found: a closed piece wearing the mat.
+  *Came out:* distinct balls at last, of several sizes, with dark gaps and
+  limbs between them. Two things broke:
+  - About a third of the balls were nearly black. This is the same
+    back-face lighting fault the crossed sheets had.
+  - The cores carried meridian stripes, like paper lanterns, because their
+    paint coordinate was constant across them.
+- **2d.** Three fixes:
+  - The cores are lit the same from both faces (`both`).
+  - The mat is painted across as well as round.
+  - The scale flutes are longer and more outward (`len` 1.3, `hang` 0.45),
+    so their toothed eaves stand out past the core and make the rim.
+
+  *Came out:* the wanted read. Every ball is lit on top and shaded beneath,
+  the teeth make the outline, and the limbs show between the balls. Some
+  rim flutes stood out as flat wings (seeds 91, 92).
+- **2e.** `len` 1.0 against 1.3.
+  *Came out:* 1.0 gives clean balls with weaker teeth; 1.3 gives strong
+  teeth and some wings. The default is now 1.15. It was judged in the final
+  render only, not separately.
+
+**Surprised:** the shading carried no weight until there was a closed
+surface under it. With scales alone, the light changes in 2b made the
+canopy worse, not better.
+
+**What changed** (`canopy.js` only; the wood is as in round 1):
+- `skirts.bu` gains `ball` (default 0: round 1's radiating bunch). With
+  `ball`, the flutes are laid as scales:
+  - from `cap` to `low` (sines) over a ball of radius `ballR` of the
+    bunch's size;
+  - rooted at `skin` of its radius;
+  - running out and down (`hang`), at `len` of its radius.
+- `bu.core` (default 0): the closed, mat-painted, lumpy core under the
+  scales, `core` of the ball's radius, `flat`, `lumps`.
+- `flute` takes an optional `q.ball` (a point). When given, its planes are
+  lit as a round body from that point (`soft` 0.85). Nothing else passes
+  it, so every other cut is untouched.
+- The `dome` cut sets: `bu: { ball: 1, core: 0.85, skin: 0.65, len: 1.15,
+  hang: 0.45, n: 13, apart: 0.45, size: 0.66 }`.
+
+**What came out** (`dome.png`: eye on top, low below; `dome-turn.png`):
+- The same short, flared trunk parting into a fan of limbs.
+- On the limbs, 12–20 rounded masses of three or four distinct sizes, the
+  largest about two and a half times the smallest across. Each is a
+  slightly flattened ball with a lit top, a darker side and a dark
+  underside, its outline broken by toothed scale-eaves.
+- Together they make an uneven dome, wider than tall, with dark gaps
+  between the balls. Limbs run through the gaps and under them.
+- 928–947 pieces a tree, within the twice-as-many allowance (the cores add
+  one each).
+
+**How to render:** as before:
+`SEED=92 Q="habit=dome" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"dome","o":{"cut":"dome"}}]'`.
+`skirts.bu.len`, `core`, `hang` and `apart` are the settings to play with.
+`{"bu":{"ball":0,"core":0}}` gives round 1's bunches back.
+
+**Not right yet:**
+- The core is smooth under its scales. Close up it reads as a painted
+  ball with flaps on it, not a dense tuft.
+- A few rim flutes still stand out as flat wings, most on seed 91's top
+  ball.
+- On seed 92 the overlapping balls merge into a busier mass than on the
+  others.
+- The balls are all one kind of round. They do not lean or lengthen with
+  their limb, which may want doing.
+- The piece count is at the cap. The stray long limb on seed 91 is
+  unchanged.
+
+**Proto check (round 2):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
+and `near` at `DPR=1`, against the images rendered before any edit:
+`ImageChops.difference(...).getbbox()` is `None` for all four; pieces 386
+and 462.

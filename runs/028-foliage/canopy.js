@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, bunch: 0, bu: { size: 0.6, pow: 0.45, n: 11, lo: -0.4, out: 0.35, sink: 0.35, wide: 1.25, root: 0.5, sag: 0.4, up: 0.7, under: 0.72, apart: 0.35, most: 230 }, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, bunch: 0, bu: { size: 0.6, pow: 0.45, n: 11, lo: -0.4, out: 0.35, sink: 0.35, wide: 1.25, root: 0.5, sag: 0.4, up: 0.7, under: 0.72, apart: 0.35, most: 230, ball: 0, ballR: 0.55, skin: 0.5, hang: 0.55, cap: 0.97, low: -0.45, core: 0, flat: 0.8, lumps: 0.12, len: 1 }, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -163,7 +163,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // DOME: the proto's flutes and hand, gathered into rounded bunches, one at the end of every limb of a wood that parts low
     // into a fan of limbs (grow it on habit=dome, which hands the limbs on as `t.axes`)
-    dome: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, bunch: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+    dome: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, bunch: 1, bu: { ball: 1, core: 0.85, skin: 0.65, len: 1.15, hang: 0.45, n: 13, apart: 0.45, size: 0.66 }, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -498,8 +498,9 @@
       for (const sd of [-1, 1]) for (const lining of [0, 1]) { if (lining && !F.lin) continue; const T = lining ? null : TT[sd], u0 = r(), lcut = TT[sd] ? 1 - 0.85 * HAND.notch : 1;   // (the lining has no teeth: it lies inside the notches, smooth)
         out.push([{ kind: 'card', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
           // (with teeth, the painting is laid straight: along by the length, in by the share of the way from the row's own eave, so its ragged edge follows every tooth and notch and is not dragged in and out with them)
-          uvAt: T ? (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, ce = 1 - T.at(t).dep * (1 - T.at(t).tri); return [u0 + t * L / k.strip[0], clamp((1 - sx) * widthAt(t, sd) * ce / F.paint, 0.003, 0.997)]; } : null, soft: 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
-          ref: lining ? () => [-U[0], -U[1], -U[2]] : () => [s1[0] * sd * 0.6 + U[0], s1[1] * sd * 0.6 + U[1], s1[2] * sd * 0.6 + U[2]],
+          uvAt: T ? (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, ce = 1 - T.at(t).dep * (1 - T.at(t).tri); return [u0 + t * L / k.strip[0], clamp((1 - sx) * widthAt(t, sd) * ce / F.paint, 0.003, 0.997)]; } : null, soft: q && q.ball && !lining ? 0.85 : 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
+          // (`q.ball`: a flute that is a scale on a ball is lit as the ball's skin, from its middle, so the ball has a lit top and a shaded side)
+          ref: lining ? () => [-U[0], -U[1], -U[2]] : q && q.ball ? (pt) => sub(pt, q.ball) : () => [s1[0] * sd * 0.6 + U[0], s1[1] * sd * 0.6 + U[1], s1[2] * sd * 0.6 + U[2]],
           at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, w = widthAt(t, sd) * (lining ? 0.8 * lcut : 1), R0 = ridge(t), x = sx * w;   // (su runs from the ridge to the eave)
             let drop = F.fold * w * Math.pow(sx, 0.8) * (lining ? 0.75 : 1) - F.curl * F.fold * w * sx * sx * Math.max(0, (t - 0.55) / 0.45) ** 2, xx = x;
             if (T) { const tq = T.at(Math.min(1, t + HAND.rake * T.sp * (1 - sx))), cut = 1 - tq.dep * (1 - tq.tri);   // (the tooth pattern raked: a crease meets the eave at its point and the ridge a little nearer the stem)
@@ -540,6 +541,26 @@
       for (const e of kept) { const nF = Math.max(4, Math.round(thin * clamp(B.n * Math.pow(e.S / (0.2 * Hh), 0.8), 5, 2 * B.n))), lift = (e.c[1] - ylo) / Math.max(1e-3, yhi - ylo);
         const ho = unit([e.d[0], 0, e.d[2]]), ph = r() * TAU;
         const M = { dim: 0.8 + 0.2 * lift, mid: e.c, tall: 0.5 * e.S + 0.05, org: add(e.c, [0, 1, 0], -1.5 * e.S) };
+        // (`ball`: THE BUNCH AS A SHINGLED BALL. Not flutes radiating from a middle, whose tips stand out as spikes, but flutes laid
+        // over a ball of radius `ballR` of the bunch's size like scales on a dome: each rooted on the ball (`skin` of its radius
+        // out), from `cap` (a sine) near the top down to `low`, running out and down along the surface (`hang`: how much down,
+        // against out), its own up the ball's normal there, so its two planes wrap the ball and its toothed eave lies on the
+        // next row down. The ball's top is lit and its underside, the lowest row, is in the lining's shade.)
+        if (B.ball) { const R = B.ballR * e.S;
+          // (`core`: and under the scales a closed body, so the ball is a mass and not a heap of flakes: one surface round the
+          // bunch's middle, `core` of the ball's radius, `flat` as tall as wide, its skin heaved in a few broad lumps (`lumps`),
+          // painted all over with the needle mat and lit as a round body from its middle: the top lit, the underside in shade.)
+          if (B.core) { const Rc = B.core * R, u0 = r(), lp = [r() * TAU, r() * TAU, r() * TAU], cc = add(e.c, [0, 1, 0], -0.1 * R), org = add(cc, [0, 1, 0], -0.25 * Rc);
+            const at = (su, sv) => { const a = Math.PI * (su + 1), p = 0.04 + 0.92 * Math.PI * (sv + 1) / 2, k = 1 + B.lumps * Math.sin(3 * a + lp[0]) * Math.sin(2.5 * p + lp[1]) + 0.6 * B.lumps * Math.sin(5 * a + 3 * p + lp[2]);
+              return [cc[0] + Rc * k * Math.sin(p) * Math.cos(a), cc[1] + B.flat * Rc * k * Math.cos(p), cc[2] + Rc * k * Math.sin(p) * Math.sin(a)]; };
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 16, nv: 10, soft: 0.9, both: 1, half: Rc, anchor: cc, lit: true, shade: 0.95, rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => [u0 + (su + 1) * Math.PI * Rc / k.strip[0], 0.72 + 0.25 * (sv + 1) / 2], ref: (pt) => sub(pt, org), at }, M]); }   // (painted across as well as round, so the mat is not drawn out into stripes)
+          for (let j = 0; j < nF; j++) { const sy = B.cap - (B.cap - B.low) * Math.pow((j + 0.5) / nF, 0.85) + 0.06 * (r() - 0.5), rad = Math.sqrt(Math.max(0, 1 - sy * sy)), az = ph + j * 2.39996;
+            const nn = unit([rad * Math.cos(az) + 0.15 * ho[0], sy, rad * Math.sin(az) + 0.15 * ho[2]]), t0 = [nn[1] * nn[0], nn[1] * nn[1] - 1, nn[1] * nn[2]], tl = Math.hypot(t0[0], t0[1], t0[2]);
+            const tg = tl > 0.12 ? [t0[0] / tl, t0[1] / tl, t0[2] / tl] : unit([Math.cos(az), -0.3, Math.sin(az)]), d0 = unit(add(nn, tg, B.hang / (1 - B.hang + 1e-3)));
+            const U = unit(add(nn, d0, -dot(nn, d0))), L = B.len * R * (0.8 + 0.25 * r()) * (1 - 0.15 * Math.max(0, sy)), base = add(e.c, nn, B.skin * R);
+            flute(base, d0, L, (sy < 0 ? B.under : 0.88 + 0.12 * sy + 0.08 * r()), 0.5, M, { U, sag: B.sag * (0.5 + 0.5 * r()), up: 0.25 * B.up, wide: B.wide, root: B.root, ball: add(e.c, [0, 1, 0], -0.3 * R) }); }
+          continue; }
         for (let j = 0; j < nF; j++) { const sy = 1 - (1 - B.lo) * (j + 0.5) / nF + 0.08 * (r() - 0.5), rad = Math.sqrt(Math.max(0, 1 - sy * sy)), az = ph + j * 2.39996;   // (spread evenly over the bunch, from the top down)
           const d0 = unit([rad * Math.cos(az) + B.out * ho[0], sy, rad * Math.sin(az) + B.out * ho[2]]);
           const U0 = sub([0, 1, 0], [d0[0] * d0[1], d0[1] * d0[1], d0[2] * d0[1]]), U = Math.hypot(U0[0], U0[1], U0[2]) > 0.15 ? unit(U0) : unit([-ho[0], 0.2, -ho[2]]);

@@ -203,3 +203,68 @@ they stand as slabs with a lit edge and a shaded furrow.
 **Proto check:** rendered again after round 2, seeds 92 and 91, eye and
 near: identical to the images taken before any edit (`getbbox()` is
 `None` on all four), 386 and 462 pieces.
+
+### Round 3: the grown wood, no new trunk, no new texture
+
+**Asked (by the asker):** no building new trunks from scratch, and no new
+textures.
+
+**Retracted:**
+- `limbTubes()` and the `t_limbs`, `t_girth` and `t_plates` settings in
+  `foliage.js`. The trunk and limbs were tubes built round lines,
+  whatever was said in their favour above.
+- The plated bark in `foliage.html`: the colour tile, the height tile and
+  the relief, from round 1 and round 2, together with the red default
+  bark it carried. `foliage.html` is back to `main`'s exactly.
+- `ancient-bark.png` and `ancient-round2.png` stay as the record of what
+  was tried; they show the retracted wood.
+
+**Prediction:** the `ancient` habit's own grown wood, drawn as it grew
+(no `tube`), will already be stout, wound (`g_twist` 3) and leaning, with
+a root flare of its own. If its lines are read off it only to tell the
+pads where the limbs end, the crown will sit on that wood unchanged.
+
+**What changed:**
+- `foliage.js`:
+  - the `ancient` habit has no `t`, so the wood is drawn as it grew.
+  - a new habit flag, `axes`, with a guarded block that only reads lines
+    and builds no geometry. It reads the trunk's line and every limb line
+    carrying at least 8% of the strands off the grown strands, as before,
+    and hands them on as `t.axes`, with `t.axis` the trunk's.
+- The red is the page's existing setting, in the query:
+  `bark=8e4f3a&barkDeep=2c1612`.
+- `canopy.js` is unchanged since round 2.
+
+**First try** (`ancient-grown.png`, top-left pair): the grown wood has
+many more side shoots than the heavy limbs the pads sit on. They stood
+out through and past the table as bare horns.
+
+**Varied:** one sprout dial, `every` 0.14 → 0.35, the stretch a shoot
+runs between forks (`ancient-grown.png`: left pair 0.14, right pair 0.35;
+seeds 91 and 12). With fewer side forks, nearly all the wood ends under
+a pad.
+
+**What came out** (`ancient.png`, seeds 92, 91, 12, 5, `wide` and `low`,
+DPR 2):
+- **Trunk:** short, about as wide as it is tall to the divide, its
+  strands wound round it. It leans and splays at the foot into four to six
+  roots that arch over the ground, which the tubes never had.
+- **Divide:** a third to halfway up, into a few heavy limbs that run out
+  and up.
+- **Crown:** the flat table of pads over them, ragged at the rim and dark
+  underneath. It reads more gnarled and less tidy than the tube version.
+- **Pieces:** 676–856 a tree.
+
+**Still not right:**
+- A few limb ends still stand through the table as spikes, on seeds 12
+  and 91.
+- Seed 12's trunk has a torn patch on its side, where the grown surface
+  breaks.
+- There are no plates on the bark: it is the plain wood shading in red.
+
+**To render:**
+`SEED=92 Q="habit=ancient&bark=8e4f3a&barkDeep=2c1612" CAM=wide,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"ancient","o":{"cut":"ancient"}}]'`
+
+**Proto check:** rendered again after round 3, seeds 92 and 91, eye and
+near: identical to the images taken before any edit (`getbbox()` is
+`None` on all four).

@@ -99,6 +99,7 @@
   // skirts hide where they would be. Put in by hand, so it is a cheat, and only the pines use it.
   const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, limbs: 0, depth: 4 }, (habit && HABITS[habit].t) || {});
   for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'limbs', 'depth']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
+  if (typeof window !== 'undefined') window.__tube = !!T.tube;   // (the page reads this to give a tube stem the pines' bark)
   if (T.tube) {
     const f0 = S[0][1], t = f0.tree, R0 = f0.recipe ? f0.recipe.trunk[0][3] : 0.08, gr = GR[0].level ? null : GR[0], TAU = 2 * Math.PI, rt = rngG(seed * 31 + 7);
     const pts = []; for (const s of t.strands) if (!s.loop) for (let i = s.root; i < s.K; i++) pts.push([s.X[i * 3], s.X[i * 3 + 1], s.X[i * 3 + 2], s.rho[i] * s.rho[i]]);

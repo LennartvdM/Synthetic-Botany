@@ -177,3 +177,14 @@ seeds 92 and 5 from `eye` and `low`, before and after this round.
 **Proto check, round 2:** `proto` on seeds 92 and 91, `eye` and `near`,
 DPR=1, against the renders made before any edit. `getbbox()` is `None` for
 all four.
+
+**Bark, amended:** at the coordinating session's request, the habit is no
+longer named in a list in `foliage.html`, which every branch would also be
+editing. Instead, `foliage.js` sets `window.__tube = !!T.tube` before the tube
+block. The page loads `foliage.js` with `document.write` before its viewer
+script, so the flag is set by the time it is read, and
+`PINE = habit === 'mast' || !!window.__tube`. Any habit whose wood is drawn
+as a tube now gets the pines' bark without a merge conflict. The parasol on
+seed 92 (`eye`, DPR=2) renders pixel-identical to round 2's render. The proto
+check is repeated on seeds 92 and 91, `eye` and `near`: `getbbox()` is `None`
+for all four.

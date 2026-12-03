@@ -126,3 +126,54 @@ Pieces: 496–520 a tree, against the proto's 386–462.
 **Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, DPR=1,
 rendered before any edit and after all of them. `ImageChops.difference`
 `getbbox()` is `None` for all four.
+
+### Round 2 (after review)
+
+**Asked (coordinating session's review):** the trunk and limbs rendered near
+white, not the proto's brown bark, and the canopy read almost black from
+every view. Fix both.
+
+**Bark.** The cause was in `foliage.html`, not the wood. The page gives the
+dark, warm pine bark only when `habit` is `mast`. Every other habit gets the
+pale clay. The wood's layers were fine.
+- **Change:** `PINE` is now true for `mast` and `parasol`.
+- **Out:** the pole and limbs are the proto's brown.
+
+**Black canopy: prediction 1.** The tiers are stacked closely, so each one
+lies in the shadow of the tiers above it.
+- **Out:** wrong. With `noshadow` the canopy is just as dark
+  (`parasol-round2.png` was checked against that render, not kept).
+
+**Prediction 2.** The flutes' normals are their own, not the body's. Bending
+them toward the parasol as one round body would light the flanks.
+- **Change:** a new flute option `q.soft`, 0.1 by default and so unchanged
+  for the proto; `para.soft` sets it.
+- **Out:** at 0.6, a little lighter in patches only. Left at 0.1.
+
+**Prediction 3, the real cause.** Level tiers seen from the side or below
+show their dark linings and edges. The proto's hanging flutes show their lit
+tops to a level eye. If the upper tiers slope down outward, as the surface
+of the dome does, their tops face the eye and the sun, while the underside
+tiers stay level and dark.
+- **Change:** `para.upper`, the sag of the tiers above the underside as a
+  multiple of the underside's, raised from 1 to 9 (5 tried as well).
+- **Out:** at 5, a little lighter. At 9, the dome's slopes carry lit teal
+  tops over a darker underside, close to the proto crown's range of values.
+  This is now the default.
+
+**Side effect:** the head is a little more pitched, more a low hat than a
+lens. Some upper-tier flutes run past the hem and hang below the underside,
+so from `low` the lower edge is more ragged than in round 1. This is worst on
+seed 12.
+
+**Files:**
+- `foliage.html`: `PINE` covers `parasol`.
+- `canopy.js`: flute `q.soft`, and `para.soft` (default 0.1).
+- The `parasol` cut sets `para.upper` 9.
+
+`variants/parasol.png` is re-rendered. `variants/parasol-round2.png` shows
+seeds 92 and 5 from `eye` and `low`, before and after this round.
+
+**Proto check, round 2:** `proto` on seeds 92 and 91, `eye` and `near`,
+DPR=1, against the renders made before any edit. `getbbox()` is `None` for
+all four.

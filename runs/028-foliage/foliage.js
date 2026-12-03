@@ -43,10 +43,11 @@
     // it leans too far its top dies and the bud below stands up again (`windDie`), so the stem has a dog-leg. The canopy is told
     // the same wind (`tree.wind`), so a single direction makes the whole tree's asymmetry.
     windswept: { w: { foot: 0.12, perch: 0.6, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, spread: 0.9, strands: 30, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.35, feet: 3, taper: 0.8, domeR: 1.2, domeH: 2.1, high: 2.0, helix: 0.6, helixF: 0.9, wind: 2.2, windAz: -0.6, windH: 0.6, windDie: 0.6, windRoot: 0.6, plumb: 1.0 }, g: { twist: 0.8 }, axes: 1, pine: 1 },
-    // PADS: a tall clean stem that parts, from a little under half its height up, into a handful of long limbs running out
-    // nearly level, one at a time (no rings, no spurs), each going off toward the side most open. Its stem is drawn as the
-    // mast's is, and its limbs as tubes too (`t_limbs`), read off the grown wood; see `limbs` below.
-    pads: { w: { foot: 0.08, tall: 1.9, first: 0.48, share: 0.2, up: 0.05, plumb: 2.5, spread: 1.45, strands: 28, every: 0.05, reach: 0.75, twig: 0.3, range: 0, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.9, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.0, cut: 0.06, limbs: 1 } },
+    // PADS (round 4): a tall pole on a wide grip, from little under half its height parting one at a time into long limbs that
+    // run out nearly level (no rings, no spurs, each to the side most open). No tube: the wood is drawn as it grew, roots and
+    // all, and its lines are read off it (`axes`) for the pads. A tall pole needs a wide grip, so the foot is broad and swells
+    // into several long surface roots.
+    pads: { w: { foot: 0.12, tall: 1.9, first: 0.48, share: 0.2, up: 0.05, plumb: 2.5, spread: 1.45, strands: 40, every: 0.05, sideEvery: 4, reach: 1.0, sag: 0.6, twig: 0.3, range: 0, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.3, feet: 6, taper: 0.8, domeR: 0.9, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, axes: { least: 2 }, pine: 1 },
     // TIERS (pines/tiers, round 4): grown wood, drawn as it grew, roots and all; no tube. A tall straight mast that shows bare between
     // the storeys, so the bole must hold up as grown wood: thicker and on more strands than the mast, wound less, so it does not
     // fray. A pole that tall wants a wide grip: many roots, running well out from a buttressed foot. Its line is read off the wood (`stems`).
@@ -330,7 +331,7 @@
     const read = (P, near) => P.map((p) => { let x = 0, y = 0, z = 0, m = 0; for (const q of pts) if (Math.abs(q[1] - p[1]) < near && Hy(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < near) { x += q[0] * q[3]; y += q[1] * q[3]; z += q[2] * q[3]; m += q[3]; } return m ? [x / m, y / m, z / m] : p.slice(0, 3); });
     const smooth = (L) => { for (let pass = 0; pass < 3; pass++) for (let i = 1; i < L.length - 1; i++) for (const k of [0, 1, 2]) L[i][k] = (L[i - 1][k] + 2 * L[i][k] + L[i + 1][k]) / 4; return L; };
     const axes = [{ line: smooth(read(rec.trunk.map((p) => p.slice(0, 3)), 0.9 * R0)), r0: R0, parent: -1, at: 0 }];
-    const add = (Ls, par) => { for (const l of Ls) { if (l.count < Math.max(3, 0.08 * n)) continue; const P = axes[par].line; let at = 0, bd = 9; P.forEach((p, i) => { const d = Hy(p[0] - l.from[0], p[1] - l.from[1], p[2] - l.from[2]); if (d < bd) { bd = d; at = i; } });
+    const least = HABITS[habit].axes.least, add = (Ls, par) => { for (const l of Ls) { if (least ? l.count < least : l.count < Math.max(3, 0.08 * n)) continue;   /* (`axes.least`, a habit's: the fewest strands a limb read off must carry; unset, 8% as before) */ const P = axes[par].line; let at = 0, bd = 9; P.forEach((p, i) => { const d = Hy(p[0] - l.from[0], p[1] - l.from[1], p[2] - l.from[2]); if (d < bd) { bd = d; at = i; } });
       const line = smooth(read([l.from].concat(l.path), 0.9 * R0 * Math.sqrt(l.count / n))); line[0] = P[at].slice();
       axes.push({ line, r0: R0 * Math.sqrt(l.count / n), parent: par, at }); add(l.limbs, axes.length - 1); } };
     add(rec.limbs, 0);

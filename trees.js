@@ -649,7 +649,7 @@
     const helixPh = Q.helix ? TAU * r() : 0;   // (drawn only when used, so every tree without it grows as before)
     const shoot = (p, d, c, len, depth, lead) => {
       const c0 = c;
-      const pts = [], kids = [], phase = TAU * r(); const gap = () => Q.every * (0.4 + 2.2 * Math.sqrt(c / n)) * (0.7 + 0.6 * r());   // a heavy shoot runs further between forks than a light one
+      const pts = [], kids = [], phase = TAU * r(); const gap = () => Q.every * (0.4 + 2.2 * Math.sqrt(c / n)) * (0.7 + 0.6 * r()) * (lead || !Q.sideEvery ? 1 : Q.sideEvery);   // (`sideEvery`: a side shoot forks this many times less often than the leader; unset, as before)   // a heavy shoot runs further between forks than a light one
       const bout = () => Q.bout * (0.5 + 1.1 * Math.sqrt(c / n)) * (0.6 + 0.8 * r()), bend = () => Q.kink * (0.6 + 0.8 * r()) * (1 - 0.6 * Math.sqrt(c / n));   // a heavy shoot runs further between corners and turns less at each
       const mine = Q.dome > 0 ? (lead ? 1.08 : 0.8 + 0.28 * r()) : 1;
       let died = false;   // (with `windDie`: this leader has lost its top once already)

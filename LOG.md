@@ -10583,3 +10583,50 @@ a bare stem, which is more gap than was meant; at the rims of the upper
 tiers some shingles are seen edge-on as pale streaks; shingle size is
 still below what the earlier ring-hung version carried; the stem's ridges
 stay faint.
+
+### 028 — pines: balance
+
+Lennart, of the boughs above: "it's the right direction but balance wise
+this is still garbage." Read against the sheets, what was out of balance:
+the crown broke into two or three separate masses on a bare stem; the
+stem stayed thick up inside the crown; the tip was a bare spike; a few
+boughs reached far beyond their tier and left shingles hanging alone in
+the air; and the crown was nearly as wide as tall.
+
+**Predicted:** a single ragged cone on every seed, the stem seen at the
+foot and in glimpses, if the unevenness thins tiers instead of removing
+them and nothing reaches far past its tier.
+
+**What changed.**
+- `clump` 1.0 → 0.55. A tier's strength now runs 0.6–1.9 of the usual
+  (was 0.3–2.2), and no less than 0.9 in the lowest fifth of the crown. A
+  hollow drops a bough with a chance of at most 0.75 (was 0.98), and a
+  quarter of that at the crown's foot.
+- No bough longer than 1.25 of its tier's length; `flag` 0.2 → 0.12,
+  `reachVar` 0.25 → 0.15.
+- `wide` 0.35 → 0.29; crown from 0.33 to 0.92 of the height (was 0.34 to
+  0.88).
+- The tip: thirteen hanging shingles in two rings, shorter ones meeting
+  just over the stem's end and longer ones a little below (was seven in
+  one ring, from which the stem stood out bare).
+- Shingles: `least` 0.3 of the height long at the foot of the crown,
+  three quarters of that at its top; `every` 0.048; the ones lying forward
+  along a bough droop at least 0.7 below level (was 0.45, seen edge-on as
+  pale streaks).
+- The stem: `t_slim`, the power of its taper, 1.3 for `mast` (was 0.9),
+  so it is about a fifth thinner at mid height and under half as thick
+  near the top.
+
+**What came out** (`balance-a.png`, `balance-b.png`: seeds 91 and 12 as
+they were, beside six seeds now): 240–410 shingles in 12–16 tiers, middle
+half-width 0.23–0.25. Every seed is one cone, about two thirds as wide as
+tall, widest at its foot, ending in a pointed tuft. The stem shows below
+the crown and in places through it.
+
+**Not right yet:** on seeds 33 and 5 the stem shows through one long gap
+running half the crown's height, more than a glimpse; on seed 12 the
+lowest tier stands out wider than the cone above it, as a separate
+skirt; shingle size is unchanged in effect (the larger `least` was offset
+by fewer, shorter boughs); shingles on the far side, seen from within
+through the lower gaps, are much darker than the rest and read as loose
+dark pieces at the rim.

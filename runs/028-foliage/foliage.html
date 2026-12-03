@@ -62,6 +62,7 @@ const mat = Leafsheet.reveal(new T.MeshStandardMaterial({ vertexColors: true, ro
 // (the pines' stem, `habit=mast`, is a dark warm bark unless told otherwise: pale clay under dark needles read as bone)
 // (PINE: any wood drawn as the pines' tube, whatever its habit is called; foliage.js says so in `__tube`)
 const QS0 = new URLSearchParams(location.search), PINE = !!window.__tube, clay = new T.Color(QS0.get('bark') ? parseInt(QS0.get('bark'), 16) : PINE ? 0x6a5a50 : 0xe7e0d4).convertSRGBToLinear(), deep = new T.Color(QS0.get('barkDeep') ? parseInt(QS0.get('barkDeep'), 16) : PINE ? 0x302a28 : 0x9a7f78).convertSRGBToLinear();
+// (the pines' stem, `habit=mast` or any habit whose wood is drawn as a tube (`window.__tube`, set by foliage.js), is a dark warm bark unless told otherwise: pale clay under dark needles read as bone)
 
 const shapes = [], orbMat = new T.MeshStandardMaterial({ color: new T.Color(0xfff6e0).convertSRGBToLinear(), emissive: new T.Color(0xffe9b8).convertSRGBToLinear(), emissiveIntensity: 0.85, roughness: 0.6 });
 // each shape takes about a second to mesh, so they are built one at a time and appear as they finish

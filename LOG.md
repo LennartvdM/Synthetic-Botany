@@ -10670,3 +10670,56 @@ out sideways at the foot of the crown and a blunt, wide top with no tip
 to it; seed 12 has a lobe at the lower right; the hang is now so even
 that every tree droops alike, and the lift at the ends of the low boughs
 no longer shows.
+
+### 028 — pines: needles, and boughs that lie
+
+Lennart: "Well. Make them look like pines then." On paper the trees of
+the entry above were cones hung with drapes of lobed leaflets. Two things
+kept them from reading as conifers, neither of them balance: what was
+painted on a shingle, and that every shingle hung like a curtain.
+
+**Predicted:** sprays of bristling shoots, laid along boughs that leave
+the stem a little below level, would read as needled tiers with dark
+undersides; and laid flat they would again show edge-on at the outline
+unless each is crossed.
+
+**What changed.**
+- The painting (`sheet.cards.needles`): the leaflets are gone. A shingle
+  is a spray: one leading shoot from the root, or two forking, with side
+  shoots leaving left and right in turn, longer near the root, some
+  carrying side shoots of their own. Every shoot is a dark body with short
+  stiff slivers out of both sides leaning toward its end, a darker set
+  under a lighter, and a fan of them off its tip. The spray is drawn up to
+  fill its cell.
+- `drape` 0.3: the least a shingle hangs below level (was 0.95), rising
+  with the square of height to 1.0 at the top of the tree, so the lower
+  two thirds are layers and the top is a point.
+- `crossed`: a shingle lying along its bough is two, rolled 0.5–0.8
+  either way about its own length, so from the side it is not an edge.
+- Boughs leave the stem 0.55 below level at the foot of the crown (was
+  0.7) and 0.15 above at its top; `wide` 0.29 → 0.23.
+
+**Tries** (`needles-try1.png`): the first sprays kept the hanging-limb
+skeleton and came out as pairs of legs; the top of seed 91 was a flat
+head, level shingles 0.22 of the height long on boughs meant to be a
+tenth of it. (`needles-try2-solid.png`): true sprays, drawn up to fill
+the cell, three orders deep: half of them solid pads of fur, the trees
+mounds as wide as tall with no air in them.
+
+**What came out** (`needles-a.png`, `needles-b.png`, six seeds;
+`needles-near.png`; `needles-sprays.png`, the 25 paintings): 430–620
+shingles in 12–16 tiers. Tiers of sprays lie outward and down, lit above
+and dark beneath, each lapping the next; the edge everywhere is needle
+points; the top third narrows to a point.
+
+**Surprised:** how much of "pine" was the painting. The same boughs
+with leaflets on them were never going to read, however they were
+balanced.
+
+**Not right yet:** the crowns are too full: almost no sky or stem shows
+through them (the stem on seed 92 only), and they are still about four
+fifths as wide as tall; seeds 91 and 33 end in a blunt dome with a small
+crown of spikes on it, not a leader; low tiers on seeds 92 and 33 stand
+out as single long shelves to one side; near, the top third is a pelt of
+overlapping sprays with no boughs to be told apart; the stem's tip shows
+bare between the topmost shingles.

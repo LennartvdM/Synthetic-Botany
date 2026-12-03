@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -118,7 +118,7 @@
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
-      cards: { kind: 'spray' }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
+      cards: { kind: 'spray', needles: 0 }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
@@ -148,8 +148,8 @@
       sheet: { leaf: 0.12, broad: 0.022, lobes: 0, notch: 0, blunt: 0, cover: 2.4, comb: 0.4, tuft: 5, fan: 0.85, bend: 0.18, root: 70, rim: 2.4, tile: 0.8 }, tone: { tint: [0.68, 0.82, 0.78] } },
     // PAINTED: each frond a card wearing a whole painted branch, crossed by a second; tiers on a straight trunk.
     // SHINGLED: broad fans hanging steeply from the trunk, overlapping tier over tier like scales.
-    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 1.8, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.7, -0.2], flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.29, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
-      sheet: { cards: { kind: 'shingle' } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 1.8, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.23, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+      sheet: { cards: { kind: 'shingle', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
     ragged: { body: 'skirts', skirts: { n: 16, fill: 0.45, clumps: 5, miss: 0.12, lee: 0.5, low: 0.25, drop: 0.4, steep: 1.5, inner: 0.45, shrink: 1.0, scallop: 0.3, wave: 0.12, tilt: 0.25, jitter: 0.4, layers: 3 },
@@ -484,9 +484,12 @@
             const dir = fwd ? unit([o1[0] + s1[0] * 0.3 * (r() - 0.5), 0, o1[2] + s1[2] * 0.3 * (r() - 0.5)]) : unit([o1[0] + s1[0] * sd * (0.6 + 0.7 * r()), 0, o1[2] + s1[2] * sd * (0.6 + 0.7 * r())]);
             const Ls = Math.min(0.85 * (at[1] - W.foot[1]), clamp(L * (0.6 + 0.3 * r()), k.least * (1 - 0.25 * f) * W.height, k.longest * 0.9 * W.height) * (bud ? 0.6 : 1) * (0.82 + 0.18 * (1 - t)));   // (a little smaller toward the top of the tree and the end of the bough, never by much: the leaves are painted on)
             if (Ls < 0.1 * W.height) continue;   // (no room under it: a bough that has sagged nearly to the ground carries nothing there)
-            hang(at, dir, Ls, shade * (0.86 + 0.2 * t), fwd ? Math.max(0.95, p0 + dp * t + 0.3) + 0.2 * r() : 1.0 + 0.3 * r()); } };
+            const dr = k.drape + (1 - k.drape) * f * f, sh2 = shade * (0.86 + 0.2 * t), stF = Math.max(dr, p0 + dp * t + 0.3) + 0.2 * r();   // (toward the top of the tree they hang steeper, whatever the boughs do: laid level there they make a flat head, hanging they make a point)
+            // (`drape`: the least any hangs below level. `crossed`: one lying along the bough is two, rolled either way about its own length, so that seen from the side it is not an edge)
+            if (fwd && k.crossed) { const tw0 = 0.5 + 0.3 * r(); hang(at, dir, Ls, sh2, stF, tw0); hang(at, dir, Ls, sh2 * 0.94, stF, -tw0); }
+            else hang(at, dir, Ls, sh2, fwd ? stF : Math.min(1.0, dr + 0.3) + 0.3 * r()); } };
         const shingle = (base, out1, L, shade) => (k.pitch && bud ? (budN++ % 2 ? hang([base[0], base[1] + 0.03 * W.height, base[2]], out1, (0.17 + 0.03 * r()) * W.height, shade, 1.2 + 0.15 * r()) : hang([base[0], base[1] - 0.04 * W.height, base[2]], out1, (0.21 + 0.04 * r()) * W.height, shade, 1.0 + 0.2 * r())) : k.pitch ? bough(base, out1, L, shade) : hang(base, out1, L, shade, Math.min(bud ? 1.38 : 1.15, Math.max(k.steepS, k.grain ? Math.acos(clamp(R / L, 0, 1)) : 0) * (0.8 + 0.4 * r()))));
-        const hang = (base, out1, L, shade, st) => { const side = [-out1[2], 0, out1[0]], yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 25), tw = (r() - 0.5) * k.turn, flip = r() < 0.5;
+        const hang = (base, out1, L, shade, st, roll) => { const side = [-out1[2], 0, out1[0]], yaw = (r() - 0.5) * 0.3, dirv = unit([out1[0] * Math.cos(st) + side[0] * yaw, -Math.sin(st), out1[2] * Math.cos(st) + side[2] * yaw]), w = 0.5 * L * (0.9 + 0.25 * r()), cell = Math.floor(r() * 25), tw = roll !== undefined ? roll : (r() - 0.5) * k.turn, flip = r() < 0.5;
           // (and not a smooth shell: ruffled across its width in one to two and a half waves, deeper toward its foot, and hanging lower on one side)
           const nrm = unit([side[1] * dirv[2] - side[2] * dirv[1], side[2] * dirv[0] - side[0] * dirv[2], side[0] * dirv[1] - side[1] * dirv[0]]), fq = 1 + 1.5 * r(), rph = r() * TAU, ramp = L * (0.05 + 0.07 * r()), skew = L * 0.14 * (2 * r() - 1);   // (a little play in how steep, which way, and how turned)
           out.push([{ kind: 'card', card: cell, grid: 5, flip, grade: k.grade, nu: 9, nv: 7, soft: k.soft, half: w, anchor: c, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: () => out1,

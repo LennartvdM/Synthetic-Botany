@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, bunch: 0, bu: { size: 0.6, pow: 0.45, n: 11, lo: -0.4, out: 0.35, sink: 0.35, wide: 1.25, root: 0.5, sag: 0.4, up: 0.7, under: 0.72, apart: 0.35, most: 230 }, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -160,6 +160,10 @@
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // DOME: the proto's flutes and hand, gathered into rounded bunches, one at the end of every limb of a wood that parts low
+    // into a fan of limbs (grow it on habit=dome, which hands the limbs on as `t.axes`)
+    dome: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, bunch: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -517,6 +521,31 @@
     // full length, and a ring of fixed ones over them, so the top was broad and blunt). The outline keeps its sides nearly
     // straight low down and pinches in over its top part: as a share of the widest, 1 - (1 - d)^`belly`, narrowed again within
     // `spire` of the top, where d is the depth below the tip as a share of the crown's height. `shape` 0 is the old straight taper.
+    // BUNCHES (`bunch`, with `t.axes`): the foliage is not walked up a stem but sits where the wood ends. At the end of every
+    // limb a rounded bunch of short flutes, each leaving a point a little inside the bunch's middle (`sink`) and running out
+    // every way from straight up to a little below level (`lo`, as a sine), turned a little toward the way the limb was going
+    // (`out`). A bunch's size goes with the girth of the limb it ends (`size` of the tree's height, by the limb's share of
+    // the trunk's girth to `pow`), and a lesser bunch whose middle falls inside a greater (`apart`) is left out, so the
+    // canopy is separate bunches with gaps and hollows between, not one skin. Flutes below level are darker (`under`).
+    // Every flute is toothed by the tree's one HAND. (Placed: a bunch is a cheat, as the skirts are; where it goes is the wood's.)
+    if (k.bunch && tree.axes) { const B = k.bu, Hh = W.height, A = tree.axes, R0 = A[0].r0, ends = [];
+      const kids = A.map(() => 0); A.forEach((a) => { if (a.parent >= 0) kids[a.parent]++; });
+      A.forEach((a, i) => { const L = a.line, m = L.length; if (m < 2) return; const tip = L[m - 1], d = unit(sub(tip, L[Math.max(0, m - 3)])), rr = a.rad ? a.rad[Math.max(0, m - 2)] : a.r0;
+        const S0 = B.size * Hh * Math.pow(a.end || Math.max(a.r0, 1e-3) / R0, B.pow) * (0.8 + 0.4 * r());   // (`end`: the share of the strands the limb still carries at its end)
+        ends.push({ c: add(add(tip, d, 0.25 * S0), [0, 1, 0], 0.15 * S0), S: S0, d, i, rr }); });
+      ends.sort((a, b) => b.S - a.S); const kept = [];
+      for (const e of ends) if (!kept.some((q) => dist(q.c, e.c) < B.apart * (q.S + e.S))) kept.push(e);
+      const want = kept.reduce((v, e) => v + Math.round(clamp(B.n * Math.pow(e.S / (0.2 * Hh), 0.8), 5, 2 * B.n)), 0), thin = Math.min(1, B.most / Math.max(1, want));
+      const ylo = Math.min(...kept.map((e) => e.c[1])), yhi = Math.max(...kept.map((e) => e.c[1]));
+      for (const e of kept) { const nF = Math.max(4, Math.round(thin * clamp(B.n * Math.pow(e.S / (0.2 * Hh), 0.8), 5, 2 * B.n))), lift = (e.c[1] - ylo) / Math.max(1e-3, yhi - ylo);
+        const ho = unit([e.d[0], 0, e.d[2]]), ph = r() * TAU;
+        const M = { dim: 0.8 + 0.2 * lift, mid: e.c, tall: 0.5 * e.S + 0.05, org: add(e.c, [0, 1, 0], -1.5 * e.S) };
+        for (let j = 0; j < nF; j++) { const sy = 1 - (1 - B.lo) * (j + 0.5) / nF + 0.08 * (r() - 0.5), rad = Math.sqrt(Math.max(0, 1 - sy * sy)), az = ph + j * 2.39996;   // (spread evenly over the bunch, from the top down)
+          const d0 = unit([rad * Math.cos(az) + B.out * ho[0], sy, rad * Math.sin(az) + B.out * ho[2]]);
+          const U0 = sub([0, 1, 0], [d0[0] * d0[1], d0[1] * d0[1], d0[2] * d0[1]]), U = Math.hypot(U0[0], U0[1], U0[2]) > 0.15 ? unit(U0) : unit([-ho[0], 0.2, -ho[2]]);
+          const L = e.S * (0.85 + 0.35 * r()) * (1 - 0.2 * Math.max(0, d0[1])), base = add(e.c, d0, -B.sink * L);
+          flute(base, d0, L, (d0[1] < 0 ? B.under : 0.9 + 0.15 * r()), 0.5, M, { U, sag: B.sag * (0.7 + 0.6 * r()), up: B.up, wide: B.wide, root: B.root }); } }
+      out.tiers = kept.length; return out; }
     if (k.flutes) { const Hh = W.height, ht0 = tree.axis ? tree.axis[tree.axis.length - 1][1] : y1, dH = 0.04 * Hh, sp = k.fl.shape, Hp = sp && k.fl.crown ? k.fl.crown * Hh : 0, Y1 = sp ? ht0 - (Hp ? (0.33 * (k.fl.shells - 1) + 0.5) * Hp : 0.035 * Hh) : y1, Rb = 1.15 * k.wide * Hh;
       const prof = (h) => { const d = clamp((ht0 - h) / Math.max(0.1 * Hh, ht0 - y0), 0, 1); return (1 - Math.pow(1 - d, k.fl.belly)) * Math.sqrt(Math.min(1, d / k.fl.spire)); };
       const tf = [], LF = (f) => sp ? clamp(Rb * prof(y0 + (Y1 - y0) * f), 0.03 * Hh, 1.3 * k.fl.len * Hh) : clamp(1.15 * reachAt(f), 0.08 * Hh, 1.3 * k.fl.len * Hh);

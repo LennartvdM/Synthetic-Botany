@@ -47,9 +47,10 @@
     // nearly level, one at a time (no rings, no spurs), each going off toward the side most open. Its stem is drawn as the
     // mast's is, and its limbs as tubes too (`t_limbs`), read off the grown wood; see `limbs` below.
     pads: { w: { foot: 0.08, tall: 1.9, first: 0.48, share: 0.2, up: 0.05, plumb: 2.5, spread: 1.45, strands: 28, every: 0.05, reach: 0.75, twig: 0.3, range: 0, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.9, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.0, cut: 0.06, limbs: 1 } },
-    // TIERS: the mast, for a pine of storeys with bare stem between, where the stem shows: deeper ridges, more knots, and drawn
-    // further up into the small spire.
-    tiers: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 4, ridge: 0.9, spin: 0.8, knots: 12, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.1 } },
+    // TIERS (pines/tiers, round 4): grown wood, drawn as it grew, roots and all; no tube. A tall straight mast that shows bare between
+    // the storeys, so the bole must hold up as grown wood: thicker and on more strands than the mast, wound less, so it does not
+    // fray. A pole that tall wants a wide grip: many roots, running well out from a buttressed foot. Its line is read off the wood (`stems`).
+    tiers: { w: { foot: 0.11, tall: 1.9, first: 0.3, whorl: 4, tier: 0.3, take: 0.045, age: 0.6, share: 0.2, up: 0.2, sag: 0.4, plumb: 2.5, spread: 1.4, strands: 44, every: 0.12, reach: 0.5, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.5, feet: 6, taper: 0.5, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 0.5, helixF: 0.9 }, g: { twist: 0.5, hug: 0.3 }, stems: { sub: 0 }, pine: 1 },
     // BRUSHES (round 4, rooted): no tube; the wood is drawn as it grew. A thick-footed crooked trunk that parts low (`first`) and
     // again and again, a third of what it carries leaving at each fork (`share`), every shoot running straight a while and then
     // turning a hard corner (`kink`, `wander`, `bout`), so the limbs zig-zag out and up. Few root families (`feet`), each a long

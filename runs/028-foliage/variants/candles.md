@@ -305,3 +305,111 @@ even lattice does.
 
 **Proto check:** unchanged: `proto` seeds 92 and 91, `eye` and `near`,
 DPR=1, `getbbox()` `None` for all four, after the final change.
+
+## 028 — pines: candles, round 4: rooted
+
+**Asked (ROOTS.md):** a trunk without roots is disqualified. Candles stood
+on `habit=mast`'s tube, a smooth bell with no roots. Grow a trunk for this
+species from the grown wood's topology, roots included. No tube, no copying
+the mast's wood as it is, no shape put in.
+
+**Retracted:** every earlier section's "Render" line (`Q="habit=mast"`) and
+its trunk. The tufts, bunches and column of rounds 1–3 stand, now on
+`habit=candles`.
+
+**The species' trunk, decided:** a candlestick. The column of tufts hides
+nearly all of the trunk, so what shows is the foot. It should read as a
+stand: one stout straight leader on a swollen foot that parts into a few
+thick, short roots splayed round it like legs. Not a spur, not a bell.
+
+**Rounds:**
+12. *Prediction:* the mast's topology (one leader the whole height, limbs
+    only at the top), kneaded: twice the foot girth (`foot` 0.13 against
+    0.07), twice the strands (36), a lower perch (`perch` 1.0), five root
+    families (`feet` 5) leaving five ways (`clumps` 5), roots longer than
+    the mast's spur (`roots` 0.22), and the few top limbs held steep and
+    short (`up` 0.9, `spread` 0.5, `reach` 0.35) so they stay inside the
+    column. That gives a stout pole on a rooted foot.
+    *Out* (`candles-r12-rooted-first.png`: footw, foot, eye, wood alone):
+    roots on every seed. Seed 92 has four or five splayed evenly, 91 three,
+    12 two that curve forward like hooks, 5 three. The trunk is a long
+    taper to a spike, no limbs showing. But the roots are thin against the
+    stout trunk, so the foot reads as a post with wires, not a stand. And
+    the foot's strands tear apart into flaps with dark slits (91, 12).
+13. *Prediction:* letting more of each strand's girth leave as surface root
+    (`grip` 0.8 against 0.5, with `collar` 1.25 so `collar`×`grip` stays
+    about 1) thickens the roots and buttresses the foot into them.
+    Separately, less winding (`twist` 0.8 against 1.5) stops the tears.
+    *Out* (`candles-r13-grip.png`: before; grip; grip with less twist):
+    grip does it. The roots are thick at the foot and taper outward, and
+    the foot flares down into them. Less twist changed the tears little and
+    left a stray fragment floating off seed 5's trunk, so it was not kept.
+    (A first try passed `grip` and `collar` in the page query, where
+    neither is read. That render was identical and is not kept; they are
+    set in the habit's `g`.)
+14. *Prediction:* the canopy, reading the grown leader through `axes`
+    (ancient's line reading), stands on the wood unchanged.
+    *Out* (`candles-r14-canopy-on-wood.png`): it does. The column is
+    straighter than on the mast, whose tube line carried an S. The roots
+    show under the column on every seed. **Broke:** the grown leader runs
+    higher than the column's closing cap fills, so the head bunch sat on a
+    bare neck of leader above the column (92, 91, 5).
+15. *Prediction:* setting the head cluster's foot deeper into the column
+    (`cd.topSink` 1.1 tuft lengths below the leader's tip, against 0.45),
+    with the cap closing over a shorter top (`cap` 0.14 against 0.2), joins
+    head and column.
+    *Out* (`candles.png`): the neck is gone, and the head is a cupped bunch
+    growing out of the column's top.
+
+**What changed:**
+- `foliage.js`: habit `candles`, a new one (the mast is untouched):
+  `w: { foot: 0.13, perch: 1.0, tall: 1.9, first: 0.8, share: 0.15, up:
+  0.9, plumb: 2.5, spread: 0.5, strands: 36, every: 0.15, reach: 0.35,
+  twig: 0.3, range: 0, lengths: 0, kink: 0.2, wander: 0.1, roots: 0.22,
+  feet: 5, taper: 0.75, domeR: 0.45, domeH: 2.1, high: 2.0, wide: 0.95 }`,
+  `g: { twist: 1.5, clumps: 5, grip: 0.8, collar: 1.25 }`, `axes: 1`,
+  `pine: 1`. It reads its lines through the existing `axes` block, adds no
+  code, and has no `t`, so no tube.
+- `canopy.js`: `cd.topSink` (default 0.45, as before) and, in the `candles`
+  cut only, `cd: { topSink: 1.1, cap: 0.14 }`.
+
+**What came out** (`candles-roots.png`: top row the grown wood at `footw`,
+bottom row the old tube at the same camera; `candles.png`: whole tree, eye
+and near): the trunk is a straight, thick pole, ridged and seamed where its
+strands lie together, swelling at the foot into a skirt that parts into
+three to five roots. They are thick where they leave and run out a tree's
+width or so over the ground, tapering to points; some dip into it at their
+ends. Seed 92's spread nearly all round like a stand's legs, 91's three
+fan to one side, 5's run out wide left and right, and 12's two curve
+forward like hooks. The tube row has the same smooth bell on every seed.
+Whole, the column of bunches stands on that foot: about a fifth of the
+height of bare trunk shows above the roots, and the roots splay out beyond
+the column's width.
+
+**Surprised:** the grown leader is straighter than the tube's line was,
+even though the tube was read off grown wood. The mast's thin bundle
+wandered, and a fat one barely does. So candles lost its S-bends for free.
+
+**Not right yet:**
+- Seed 12 has only two visible roots, both on one side. The trunk looks
+  propped rather than stood. The other root families go straight down.
+- Strand seams and small tears show on the foot close up (dark slits on
+  91, 12, 5), which reads as split wood rather than bark.
+- The leader's last part, above the old `cut`, is drawn. It is hidden in
+  the head bunch on these seeds, but nothing stops it from showing.
+- Stem still shows in slots low on seeds 12 and 5.
+
+**Render:**
+```bash
+SEED=92 Q="habit=candles" CAM=eye,near DPR=2 node runs/028-foliage/tools/shots.cjs OUT/s92 '[{"n":"candles","o":{"cut":"candles"}}]'
+SEED=92 Q="habit=candles&bare=1" CAM=footw,foot DPR=2 node runs/028-foliage/tools/shots.cjs OUT/s92 '[{"n":"candles","o":{"cut":"candles"}}]'
+```
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and
+`near`, DPR=1, against the renders from before round 1: `getbbox()` `None`
+for all four, after the final change.
+
+**Tube code from this variation that can be retracted at merge:** none.
+Candles never added tube code. It used `habit=mast`'s tube as it was. Its
+own code is all canopy (`skirts.candles`, `skirts.cd`, `tuft()` in
+`skirts()`), and none of it reads `T` or the tube.

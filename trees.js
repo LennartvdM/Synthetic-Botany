@@ -697,6 +697,9 @@
     const R0 = Q.foot; let p0 = [0, Q.perch * R0, 0], lean = [0, 0, 0];
     if (Gq) { let y = 1.95; while (y > -0.05 && Gq(Q.site[0], y, Q.site[1]) > 0) y -= 0.01; const e = 0.01, gn = unit([Gq(Q.site[0] + e, y, Q.site[1]) - Gq(Q.site[0] - e, y, Q.site[1]), Gq(Q.site[0], y + e, Q.site[1]) - Gq(Q.site[0], y - e, Q.site[1]), Gq(Q.site[0], y, Q.site[1] + e) - Gq(Q.site[0], y, Q.site[1] - e)]); p0 = [Q.site[0], y + Q.perch * R0, Q.site[1]]; lean = [0.5 * gn[0], 0, 0.5 * gn[2]]; }
     domeC[0] = p0[0]; domeC[1] = p0[1] - Q.perch * R0; domeC[2] = p0[2];   // the dome stands on the ground at the tree's foot
+    // (`lean`: the trunk sets out this far off upright, toward a side drawn from the seed alone (no draw is taken from the tree's
+    // own sequence, so nothing else moves), and rights itself as it goes by whatever `up` and `plumb` it has. Nought by default.)
+    if (Q.lean) { const la = Q.seed * 2.39996 + 0.7; lean = [lean[0] + Q.lean * Math.cos(la), 0, lean[2] + Q.lean * Math.sin(la)]; }
     const d0 = unit([lean[0] + 0.25 * (r() - 0.5), 1, lean[2] + 0.25 * (r() - 0.5)]), top = shoot(p0, d0, n, Q.tall, 0, true);
     const tidy = (sh, par) => sh.limbs.map((k) => { const o = { at: Math.min(0.97, k.s / sh.total), count: k.count, path: k.path, from: k.from, dir: k.dir, s: k.s, host: sh, par, own: k, depth: par ? par.depth + 1 : 1 }; o.limbs = tidy(k, o); return o; });
     // Snapping. `snap` of the side shoots break off close to where they left: ones carrying at least `least` strands and

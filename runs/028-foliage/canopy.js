@@ -110,6 +110,13 @@
                             // width. Nought: `n` tiers of `fronds`, each shingle as long as its tier reaches, as before.
       sprays: 0, sprayLen: 0.45, ribShare: 0.5,   // sprays off each frond's rib, their length against the frond's, and how wide the rib is then
       flare: 1,             // above 1, a frond is narrow at the trunk and widest out toward its end, a fan
+      // WIND (with `flutes`): one steady wind from one side, `s` strong (0: none), blowing toward the tree's own wind (`tree.wind`,
+      // from its habit) or else toward `az`. It is stronger higher up. What faces into it goes without: a flute's length is cut by
+      // `starve` times the exposure times how squarely it faces upwind, and one cut to under a fifth is not grown at all; what
+      // faces away grows on, `lee` times longer. Every flute is combed downwind (`comb`: its root turned toward the wind's way;
+      // `stream`: its length bent further that way toward its tip) and lifted from hanging toward level (`lift`). The spire is
+      // sheared over downwind (`shear`) and pressed down (`flat`), its sheets longer to the lee and shorter to the wind.
+      wind: { s: 0, az: 0, lee: 1, starve: 1.2, comb: 0.8, stream: 0.5, lift: 0.6, shear: 0.6, flat: 0.35 },
       follow: 0 },          // with 1, clumps are set at the ends of the tree's own branches near that height, where it has any
     tone: { tint: [1, 1, 1],    // the colour of the whole canopy, against the sheet's own
       alt: [1, 1, 1], vary: 0,   // ...and each tree is moved toward `alt` by up to `vary`, at random, so no two are one colour
@@ -160,6 +167,10 @@
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // WINDSWEPT: the proto in one steady wind. Grow it on `habit=windswept`, whose wood leans and dog-legs in the same wind;
+    // the flutes read that wind off the tree. (The proto's random `flag` is off: the wind makes the asymmetry.)
+    windswept: { body: 'skirts', skirts: { grain: 0.6, cover: 1.4, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1, wind: { s: 1, lee: 0.75, shear: 0.45, flat: 0.25 } },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -444,6 +455,7 @@
       for (const s of S) for (let i = s.root; i < s.K; i++) { if (Math.abs(s.X[i * 3 + 1] - h) > 0.05) continue; const m = s.rho[i] * s.rho[i]; w += m; x += s.X[i * 3] * m; z += s.X[i * 3 + 2] * m; }
       return w ? [x / w, h, z / w] : [W.foot[0], h, W.foot[2]]; };
     const y0 = W.foot[1] + W.height * k.low, y1 = W.foot[1] + W.height * k.top, lee = r() * TAU;
+    const WN = k.wind.s ? (() => { const az = tree.wind ? tree.wind.az : k.wind.az; return { s: k.wind.s, az, d: [Math.cos(az), 0, Math.sin(az)] }; })() : null;   // (the wind: which way it blows, and how hard)
     // (with `grain`: the tiers are walked up from the lowest, each a shingle's hang over `cover` above the last)
     const reachAt = (f) => k.wide * W.height * Math.pow(1 - k.point * f, k.shrink), lenAt = (f) => Math.min(k.grain * W.height * (1 - 0.75 * f), k.longest * W.height, 0.8 * (y0 + (y1 - y0) * f - W.foot[1]), k.pitch ? 1.2 * reachAt(f) / Math.max(0.35, Math.cos(pitchAt(f) - 0.5 * sweepAt(f))) : 9);   // (never hanging to the ground; and a bough with a pitch no longer than carries it to its tier's reach, so the outline stays a cone)
     const pitchAt = (f) => k.pitch[0] + (k.pitch[1] - k.pitch[0]) * Math.pow(f, 1.2), sweepAt = (f) => k.sweep[0] + (k.sweep[1] - k.sweep[0]) * f;
@@ -480,7 +492,8 @@
     const flute = (base, out1, L, shade, f, M, q) => { const F = k.fl, U = q && q.U || [0, 1, 0], wq = F.wide * (q && q.wide || 1), rq = q && q.root || 0.28, side = unit(cross(out1, U)), C = F.coarse, lean = Math.exp(0.25 * C * (2 * r() - 1)), yaw = 0.15 * C * (r() - 0.5);
       const o1 = unit([out1[0] + side[0] * yaw, out1[1] + side[1] * yaw, out1[2] + side[2] * yaw]), s1 = unit(cross(o1, U)), wob = [r() * TAU, r() * TAU, r() * TAU, r() * TAU], sag = F.sag * (0.8 + 0.4 * r()) * (q && q.sag || 1), up = F.up * (0.7 + 0.6 * r()) * (q && q.up !== undefined ? q.up : 1);
       const ridge = (t) => { const kick = Math.max(0, (t - 0.55) / 0.45), d = L * (-sag * t + 0.4 * up * kick * kick) +   /* (down from the stem nearly straight, then flicked up over its last part, as a roof's corner is) */ 0.02 * C * L * Math.sin(2.5 * TAU * t + wob[0]), sw = 0.04 * C * L * Math.sin(1.5 * TAU * t + wob[1]) * t;
-        return [base[0] + o1[0] * L * t + s1[0] * sw + U[0] * d, base[1] + o1[1] * L * t + s1[1] * sw + U[1] * d, base[2] + o1[2] * L * t + s1[2] * sw + U[2] * d]; };   // (U: the flute's own up, the stem's way at its root)
+        const pt = [base[0] + o1[0] * L * t + s1[0] * sw + U[0] * d, base[1] + o1[1] * L * t + s1[1] * sw + U[1] * d, base[2] + o1[2] * L * t + s1[2] * sw + U[2] * d];   // (U: the flute's own up, the stem's way at its root)
+        return q && q.comb ? add(pt, q.comb, L * Math.pow(t, 1.5)) : pt; };   // (`comb`, with wind: the flute bent downwind the more the further out along it)
       const widthAt = (t, sd) => wq * L * Math.pow(1 - t, 0.55) * Math.min(1, rq + 3.2 * t) * (sd > 0 ? lean : 1 / lean) * (1 + 0.14 * C * Math.sin((3 + sd) * TAU * t / 2 + wob[2 + (sd > 0 ? 1 : 0)])) * (1 - F.scallop * C * Math.pow(Math.abs(Math.sin((5.5 + sd) * Math.PI * t + wob[2])), 0.6));   // (`scallop`: the eave cut back in a few broad bays, so it is a run of tufts, not a line)
       const lay = (sd) => { if (!HAND) return null; const n = Math.max(2, Math.round(HAND.teeth * (0.8 + 0.4 * r()))), sz = [];
         for (let j = 0; j < n; j++) sz.push(Math.exp(HAND.vary * (2 * r() - 1)) * (1 - 0.4 * j / n));
@@ -523,17 +536,19 @@
       for (let f = 0; f < 1 && tf.length < 80; f += Math.max(sp ? 0.022 : 0.03, 0.42 * LF(f) / k.cover / (Y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
       // (each whorl is set square to the stem where it leaves it, not to the world: `fl.follow` 1 is wholly the stem's way, 0 level)
       const upAt = (h) => { const a = Math.min(h, ht0 - 2 * dH) - dH, tg = unit(sub(centre(a + 2 * dH), centre(a))), fw = k.fl.follow; return unit([tg[0] * fw, 1 - fw + tg[1] * fw, tg[2] * fw]); };
-      const one = (f, hb, az, L, sg, upq, shade, wd, rt) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));
+      const one = (f, hb, az, L, sg, upq, shade, wd, rt, ex) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = ex ? add([Math.cos(az), 0, Math.sin(az)], WN.d, k.wind.comb * ex) : [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));   // (`ex`, with wind: how exposed; the root is turned downwind by it)
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
-        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt }); };
+        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt, comb: ex ? [WN.d[0] * k.wind.stream * ex, 0, WN.d[2] * k.wind.stream * ex] : null }); };
       for (const f of tf) { const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
         const nF = Math.max(3, Math.round(k.flutes * tv * (0.8 + 0.4 * r()) * (1 - k.fl.thin * f) * (sp ? clamp(Math.sqrt(LF(f) / (0.6 * Rb)), 0.65, 1) : 1))),   /* (with `shape`, a small whorl near the top has fewer flutes: as many as it needs to close round the stem) */ ph0 = r() * TAU, sg = 1.5 - 0.9 * f;
         for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, vv = k.clump ? vig(f, az) : 0;
           if (vv < 0 && f <= 0.8 && r() < Math.min(0.5, -vv * k.clump) * clamp(f / 0.2, 0.25, 1)) continue;
+          // (with wind: how exposed this height is, and what that does to a flute facing this way: long to the lee, starved to the wind, and none at all where starved past a fifth)
+          let ex = 0, wf = 1; if (WN) { ex = WN.s * (0.45 + 0.55 * f); const cw = Math.cos(az - WN.az); wf = (1 + k.wind.lee * ex * Math.max(0, cw)) * Math.max(0, 1 + k.wind.starve * ex * Math.min(0, cw)); if (wf < 0.2) continue; }
           const hb = h + (r() - 0.5) * 0.04 * Hh * (1 - 0.5 * f), lw = sp ? clamp(1 - (Y1 - hb) / ((Hp ? 0.15 : 0.2) * Math.max(0.1 * Hh, ht0 - y0)), 0, 1) : 0, sgi = sg * (0.8 + 0.4 * r()) * (1 - lw) - 1.5 * lw;   // (`lw`: over the top fifth the flutes turn from hanging off the leader to rising along it, so they clothe it and do not stand out from it)
-          const L = Math.min(0.8 * (hb - W.foot[1]) / Math.max(0.35, k.fl.sag * sgi + 0.35), LF(f) * (1 + k.flag * Math.cos(az - lee)) * Math.exp(0.15 * k.clump * vv) * (1 + k.reachVar * (2 * r() - 1)));
-          one(f, hb, az, L, sgi, (0.6 + 0.8 * f) * (1 - lw), 0.9 + 0.2 * r(), 1 + 1.2 * lw, 0.28 + 0.6 * lw); } }
+          const L = Math.min(0.8 * (hb - W.foot[1]) / Math.max(0.35, k.fl.sag * sgi + 0.35), LF(f) * (1 + k.flag * Math.cos(az - lee)) * Math.exp(0.15 * k.clump * vv) * (1 + k.reachVar * (2 * r() - 1)) * wf);
+          one(f, hb, az, L, ex ? sgi * (1 - k.wind.lift * Math.min(1, ex)) : sgi, (0.6 + 0.8 * f) * (1 - lw), 0.9 + 0.2 * r(), 1 + 1.2 * lw, 0.28 + 0.6 * lw, ex); } }
       // THE PINNACLE (`fl.crown`: its height, as a share of the tree's). The top is not stem with flutes on it but the year's
       // fresh growth: one closed piece standing round the leader's tip, radially folded. Its folds (`folds`, as many again as the
       // hand's teeth say) run down from a sharp point and widen (radius `cr` of its height at the foot); between each two the
@@ -565,10 +580,11 @@
         const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 1.1 * Rb * prof(ht0 + footDn), ph = r() * TAU;
         const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(top - 0.6 * Hx) };   // (lit from a centre inside the spire: its sheets face out sideways as the crown's flanks do, not up into the light, which washed them pale)
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
-          for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot)
+          for (const sd of [-1, 1]) { const u0 = r(), cw = WN ? sd * dot(d, WN.d) : 0, ww = WN ? (1 + k.wind.lee * WN.s * Math.max(0, cw)) * Math.max(0.15, 1 + k.wind.starve * WN.s * Math.min(0, cw)) : 1, wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)) * ww, hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot; with wind, a half is longer to the lee and shorter to the wind)
             out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
               uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
-              at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(onStem(top - t * Hx), d, sd * sx * hw(t)); } }, M]); } } };
+              at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, p = add(onStem(top - t * Hx), d, sd * sx * hw(t));
+                if (!WN) return p; const b = (1 - t) * (1 - t) * Hx * WN.s; return [p[0] + WN.d[0] * k.wind.shear * b, p[1] - k.wind.flat * b, p[2] + WN.d[2] * k.wind.shear * b]; } }, M]); } } };   // (with wind: the spire bent over downwind and pressed down, the more toward its tip)
       if (Hp && tree.axis) { if (k.fl.cross) crossed(); else pinnacle(); }
       // (the tip: a few short flutes hanging steeply from just over the stem's end, and a ring of longer ones under them)
       else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;

@@ -613,7 +613,7 @@
   // rule, and `share` is its main number (small: a leader with side shoots; a half: even forks and no leader).
   // Returns { strands, trunk, limbs } for grow(), and what it made (shoots, tips, deepest).
   function sprout(rule) {
-    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95, wide: 0.9, high: 1.9, sag: 0, plumb: 0, taper: 0.5, whorl: 0, tier: 0.2, take: 0.05, age: 0, helix: 0, helixF: 0.8 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
+    const Q = Object.assign({ strands: 18, seed: 1, share: 0.35, every: 0.1, first: 0.25, spread: 1.3, up: 0.4, wander: 0.5, reach: 1.15, tall: 1.1, twig: 0.22, fall: 0.5, foot: 0.2, step: 0.08, kink: 0.7, bout: 0.16, set: 0.8, snap: 0, as: 'mixed', least: 2, most: 0.25, regrow: true, feet: 8, lap: 0.3, ground: null, site: [0, 0], roots: 0.55, perch: 1.9, uneven: 0.95, range: 0, lengths: 0, dome: 0, domeR: 1.05, domeH: 1.95, wide: 0.9, high: 1.9, sag: 0, plumb: 0, taper: 0.5, whorl: 0, tier: 0.2, take: 0.05, age: 0, helix: 0, helixF: 0.8, wind: 0, windAz: 0, windH: 1, windDie: 0 }, rule), r = rng(Q.seed + 700), n = Q.strands, st = Q.step, forks = [], ran = [];
     // HOW FAST A SHOOT SHORTENS as it carries fewer strands. At `fall` 0.5 this is the square root it has
     // always been, and a child carrying a third of its parent's strands still runs about two thirds as far,
     // so every limb is nearly as long as the one it left and the wood keeps extending. Raising it makes a
@@ -651,6 +651,7 @@
       const pts = [], kids = [], phase = TAU * r(); const gap = () => Q.every * (0.4 + 2.2 * Math.sqrt(c / n)) * (0.7 + 0.6 * r());   // a heavy shoot runs further between forks than a light one
       const bout = () => Q.bout * (0.5 + 1.1 * Math.sqrt(c / n)) * (0.6 + 0.8 * r()), bend = () => Q.kink * (0.6 + 0.8 * r()) * (1 - 0.6 * Math.sqrt(c / n));   // a heavy shoot runs further between corners and turns less at each
       const mine = Q.dome > 0 ? (lead ? 1.08 : 0.8 + 0.28 * r()) : 1;
+      let died = false;   // (with `windDie`: this leader has lost its top once already)
       let gone = 0, next = lead ? Q.first * len * (Q.range > 0 ? 0.6 + 0.8 * r() : 1) : gap(), w = [0, 0, 0], turnN = 0, node = Q.kink ? bout() : 0; shoots++; deepest = Math.max(deepest, depth);
       while (gone < len) {
         w = w.map((v) => 0.6 * v + 0.4 * (2 * r() - 1)); const al = dot(w, d), lift = Q.up * (lead ? 0.4 : 1);
@@ -660,6 +661,13 @@
         // (`helix`: the leader is pushed sideways, the push turning round it `helixF` times a unit of height, so it
         // corkscrews gently. Nought by default.)
         if (lead && Q.helix) { const ha = helixPh + TAU * Q.helixF * gone; d = unit([d[0] + st * Q.helix * Math.cos(ha), d[1], d[2] + st * Q.helix * Math.sin(ha)]); }
+        // (`wind`: ONE STEADY WIND, blowing toward `windAz`. Every shoot is pushed downwind, the harder the higher it stands
+        // (as height over `high`, to the power `windH`), against the leader's righting (`plumb`), so the stem leans and bows. With
+        // `windDie`: a leader bent further than this from upright loses its top, and the bud under it takes over standing up
+        // again, a little into the wind; the wind then bends that one too, and the stem has a dog-leg. Nought by default.)
+        if (Q.wind) { const ex = Q.wind * Math.pow(Math.max(0, p[1]) / Q.high, Q.windH), wd = [Math.cos(Q.windAz), 0, Math.sin(Q.windAz)], aw = dot(wd, d);
+          d = unit(d.map((v, k) => v + st * ex * (wd[k] - v * aw)));
+          if (lead && Q.windDie && !died && d[1] < Math.cos(Q.windDie) && gone > 0.3 * len) { died = true; d = unit([0.2 * d[0] - 0.25 * wd[0], 1, 0.2 * d[2] - 0.25 * wd[2]]); } }
         const q = p.map((v, k) => v + d[k] * st); if ((!inside(q) || !inDome(q, mine)) && pts.length >= 2) break; p = q; gone += st; pts.push(p); laid.push(p);
         // (with `range`: between its corners a shoot may still throw a SPUR, anything up to a fifth of itself;
         // at a corner, anything. Held to the corners, as every fork used to be, a trunk could fork four times

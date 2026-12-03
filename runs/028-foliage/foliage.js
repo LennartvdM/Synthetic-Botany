@@ -14,7 +14,7 @@
   for (const k of ['twist', 'wind', 'fill', 'taut', 'stiff', 'swell', 'hug', 'kink', 'weave', 'snake', 'collar', 'flare', 'tip', 'sinew'])
     if (q && q.get('g_' + k) !== null) g[k] = +q.get('g_' + k);
   if (q && q.get('g_mixed') !== null) g.mixed = !!+q.get('g_mixed');
-  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH', 'wide', 'high', 'sag', 'plumb', 'taper', 'perch', 'whorl', 'tier', 'take', 'age', 'helix', 'helixF']) if (q && q.get(k) !== null) w[k] = +q.get(k);
+  for (const k of ['foot', 'roots', 'feet', 'uneven', 'bout', 'set', 'range', 'lengths', 'dome', 'domeR', 'domeH', 'wide', 'high', 'sag', 'plumb', 'taper', 'perch', 'whorl', 'tier', 'take', 'age', 'helix', 'helixF', 'wind', 'windAz', 'windH', 'windDie']) if (q && q.get(k) !== null) w[k] = +q.get(k);
   // `habit`: A KIND OF TRUNK. Four ways for the wood to carry itself, each only settings the wood already had,
   // laid under whatever the query gives. They are described by what they do to the wood, nothing more:
   //   stout      a broad foot and a short heavy trunk, wound hard, parting low into few thick limbs
@@ -38,6 +38,11 @@
     whorled: { w: { foot: 0.17, tall: 1.85, first: 0.1, whorl: 5, tier: 0.15, take: 0.045, age: 0.9, up: 0, sag: 1.1, plumb: 2.5, spread: 1.4, strands: 56, every: 0.05, range: 1.5, reach: 0.9, twig: 0.35, fall: 0.6, lengths: 0.3, kink: 0.25, wander: 0.15, roots: 0.3, feet: 5, domeR: 0.75, domeH: 2.15, high: 2.0 }, g: { twist: 0.8 } },
     // MAST: a straight leader the whole height, a few short limbs only at the top. A pole to hang skirts on.
     mast: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16 } },
+    // WINDSWEPT: the mast in one steady wind (`wind`, blowing toward `windAz`, radians; -0.6 is to the right as the eye camera
+    // sees it). The wind pushes the growing leader over, harder the higher it is, so the stem leans and bows downwind; where
+    // it leans too far its top dies and the bud below stands up again (`windDie`), so the stem has a dog-leg. The canopy is told
+    // the same wind (`tree.wind`), so a single direction makes the whole tree's asymmetry.
+    windswept: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 1.2, domeH: 2.1, high: 2.0, helix: 0.6, helixF: 0.9, wind: 2.2, windAz: -0.6, windH: 0.6, windDie: 0.6, plumb: 1.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16 } },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
@@ -128,6 +133,8 @@
     Object.assign(F, f0, { layerAt: (x, y, z) => (gr && gr(x, y, z) < wood(x, y, z) ? 5 : L) });
     t.axis = line.map((p) => p.slice());   // (the skirts are hung on this same line, so crown and stem cannot part)
     S[0][1] = F; }
+  // (the wind the wood grew in, handed on to the canopy, so leaves and wood answer the one direction)
+  if (w.wind) S[0][1].tree.wind = { az: w.windAz || 0, s: w.wind };
   window.Fantastic = { fields: S.map((s) => s[1]), names: S.map((s) => s[0]), orbs: S.map((s) => s[1].orb), counts: S.map((s) => s[1].count),
     build: (i) => { const g = mesh(S[i][1], S[i][0], 0.011, 2.05), n = g.pos.length / 3; g.layer = new Uint8Array(n);
       for (let k = 0; k < n; k++) g.layer[k] = S[i][1].layerAt(g.pos[k * 3] - g.nrm[k * 3] * 0.004, g.pos[k * 3 + 1] - g.nrm[k * 3 + 1] * 0.004, g.pos[k * 3 + 2] - g.nrm[k * 3 + 2] * 0.004); return g; },

@@ -11952,3 +11952,54 @@ Rules, one at a time (sheets are in `runs/029-rocks/exp/`):
 - The surface mottling is fine-grained and blotchy, nearer noise than
   grit.
 - No flared or undercut base at the ground line yet.
+
+## foliage textures: distortion audit and fixes, merged (`pines/texture`)
+
+The full account is in `variants/texture.md`.
+
+**Viewing aids:**
+- `uvcheck=1` swaps every painting for a directional checker.
+- `UVSTAT=1` makes `shots.cjs` print per-kind stretch, shear, px per
+  world unit and clamped share.
+
+With both off, they change nothing.
+
+**Found, on all 13 cuts:**
+1. Needles were drawn out about 2:1 along every eave; 4:1 on candles and
+   10:1 on brushes. The across period was the aprons' 1.24, not
+   2 × `paint`.
+2. Flute depth was measured from above, not on the surface.
+3. Spires used nominal lengths, so windswept's sheared spire was
+   stretched 3.3.
+4. Linings were sheared 30–40°.
+5. Chevrons appeared on the tooth flanks of every toothed flute.
+6. Pieces deeper than the painting were clamped into streaks: candles'
+   tufts and brushes.
+7. Dome's bunch cores were painted at a size that scaled with the bunch,
+   with a seam.
+
+**Fixed, one commit each:**
+- a square across period;
+- flutes, linings and spires laid by distances on the surface;
+- toothed flutes laid in from halfway between eave and teeth
+  (`fl.envS` 0.5);
+- pieces deeper than the painting fold through the closed mat instead of
+  clamping;
+- the core painted by meridian length.
+
+**Results:**
+- Every cut changes appearance, by 3–13% of the frame at eye.
+- Needles are finer and unsmeared; spires show separate sprays.
+- Silhouettes and `STAT` are unchanged.
+
+**Remaining:**
+- tooth-flank shear of 27–46° on flutes, pads worst;
+- candle tufts stretched 6.3;
+- core poles pinch;
+- brushes and candles wear the painting 5× and 2× finer than the other
+  cuts;
+- the pinnacle and the aprons are untouched.
+
+**Merge check:** dome and candles, s91, are pixel-identical between the
+merge and the branch. `rooted` differs only by the proto's round-4b
+dials, which the branch predates.

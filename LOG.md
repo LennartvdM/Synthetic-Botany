@@ -11501,3 +11501,66 @@ The gate passed on 92, 91, 12 and 5. I looked at the sheet myself.
 
 **Checks:** dome matches its branch pixel for pixel on seed 92. Every
 other tree, the proto included, is unchanged against HEAD.
+
+## round 4: parasol, brushes and windswept, rooted, merged
+
+All three passed the gate. I looked at each `-roots.png` myself: roots
+show on 92, 91, 12 and 5, and no foot is a bell. Each is merged from its
+branch, and each matches that branch pixel for pixel on seed 92. Every
+other tree is unchanged.
+
+**parasol** (habit `parasol`, cut `parasol`; `variants/parasol.md`):
+- **Trunk:** a thick, dark, ridged pole for about two thirds of the
+  height. It parts at the top into a short crown of thick rising limbs
+  under the flat-bottomed parasol.
+- **Roots:** the foot swells into 4 to 6 thick roots that run out flat
+  over the ground, tapering, sometimes forking.
+- **How it was kneaded:** foot 0.13; perch 1.2; 22 strands; first
+  0.48; share 0.45; sag -3, which lifts the side shoots so they flare
+  and turn up under the low ceiling; roots 0.45; feet 5.
+- **Canopy:** `para.leader`, so the leader's tip counts as a tip. This
+  stopped a spike through the top on seeds 92 and 12.
+- **Weak:**
+  - the pole is beefier than slim, because thinner strands fray;
+  - the limb crown is short and mostly hidden inside the parasol;
+  - a stray strand pokes through the top on seed 92;
+  - some root tips break into loose bits (seeds 91 and 12).
+
+**brushes** (habit `brushes`; `variants/brushes.md`):
+- **Trunk:** a crooked, knobbled column. It parts at a quarter to a
+  third of the height into two or three limbs that fork again and
+  zig-zag out and up with hard elbows.
+- **Roots:** a knot of three or four crooked roots, thick at the foot,
+  sprawling out and down over the ground.
+- **How it was kneaded:** foot 0.075; feet 3; roots 0.5; first 0.15;
+  share 0.32; corners as before; no helix; 14 strands, so that a twig of
+  one strand is still solid.
+- **Canopy:** lines read by `stems()`, with a brush at each line's end.
+- **Weak:**
+  - the finest twig ends break into dashes;
+  - the strand seams read as torn on seed 92;
+  - seed 91 leans hard, with all its roots to one side;
+  - only 5 to 7 brushes a tree, so seed 5 is nearly bare.
+
+**windswept** (habit `windswept`; `variants/windswept.md`):
+- **Trunk:** the sprout's own wood, grown in the wind. It is about
+  twice the tube's girth at the foot. It leans downwind from the ground
+  and bows harder above the crown's foot.
+- **Roots:** two or three fat roots.
+- **New growth rule, `windRoot`** (0.6; in `trees.js` the sprout passes
+  `gale` to the tree; both are off by default). A root heading into the
+  wind runs e^k as far, and one heading with it e^-k. So the long roots
+  all run upwind, and the lee side under the lean has only short spurs.
+  From above, the roots fan to windward and the crown streams to
+  leeward, on one line through the foot.
+- **Weak:**
+  - the crown is sparser than in round 3;
+  - the leader's top frays into thin prongs above the spire (92, 12);
+  - seed 92's roots are the thinnest;
+  - the dog-leg is still hidden in the crown;
+  - the sheet needs camera `wide`.
+
+**Not yet retracted:** parasol's `t_spray` block and brushes' `t_forks`
+and `t_ltaper`. They are tangled into the shared tube block, which the
+proto cut on `habit=mast` still uses. They come out in one pass when the
+round is in.

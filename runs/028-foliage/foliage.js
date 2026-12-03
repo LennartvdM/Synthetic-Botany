@@ -38,11 +38,12 @@
     whorled: { w: { foot: 0.17, tall: 1.85, first: 0.1, whorl: 5, tier: 0.15, take: 0.045, age: 0.9, up: 0, sag: 1.1, plumb: 2.5, spread: 1.4, strands: 56, every: 0.05, range: 1.5, reach: 0.9, twig: 0.35, fall: 0.6, lengths: 0.3, kink: 0.25, wander: 0.15, roots: 0.3, feet: 5, domeR: 0.75, domeH: 2.15, high: 2.0 }, g: { twist: 0.8 } },
     // MAST: a straight leader the whole height, a few short limbs only at the top. A pole to hang skirts on.
     mast: { w: { foot: 0.07, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16 } },
-    // FORK: a mast that parts once, about halfway, into two near-equal leaders. Half of what the trunk carries leaves at
-    // its first fork (`share` 0.5, no ranks) and nothing forks again (`every` far longer than the tree). With no corners
+    // FORK: a mast that gives off one smaller leader about halfway. A third of what the trunk carries leaves at its first
+    // fork (`share` 0.3, no ranks), and runs shorter for being lighter (`fall` 0.7); nothing forks again (`every` far longer
+    // than the tree). With no corners
     // (`kink` 0) both halves are steered only by being drawn upright, the one that left by `up`, the one that went on by
     // `plumb` and a little of `up`: they lean apart at the fork and come back upward, standing a little apart.
-    fork: { w: { foot: 0.085, tall: 1.9, first: 0.42, share: 0.5, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 24, every: 6, reach: 1.45, twig: 0.12, fall: 0.5, kink: 0, wander: 0.08, roots: 0.06, feet: 4, taper: 0.8, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16, fork: 1, leadcut: 0.26 } },
+    fork: { w: { foot: 0.085, tall: 1.9, first: 0.42, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 24, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.06, feet: 4, taper: 0.8, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16, fork: 1, leadcut: 0.26 } },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');

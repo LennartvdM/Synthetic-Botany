@@ -1,5 +1,10 @@
 ## 028 — pine variation: `fork`
 
+> **Retracted as the default (see "Round 5" at the end):** the even split described in rounds 0–4.
+> The asker wants a main stem with a smaller branch sprouting from it, not two equal leaders.
+> The even split's sheets are kept as `fork-even*.png`. It can still be grown with
+> `habit=fork&share=0.5&fall=0.5` and `fl: { forkMain: 0, forkWide: 0.6 }`.
+
 **Asked:** a single fork about halfway up the stem. One trunk below it. At the fork two
 near-equal leaders lean apart and curve back upward, so the two tops stand roughly
 parallel, a little apart. Each leader carries its own whorls of flutes, closing to its own
@@ -38,7 +43,7 @@ crotch point along its own sort's line, eased.
 
 The tubes are the proto's tube: ridges, flare, knots on the trunk. They are joined by a smooth
 minimum over `crotch` × the girth at the crotch, so the crotch is one surface, not tubes
-crossing (`fork-wood.png`). A leader's girth is its sort's share of the trunk's section (the
+crossing (`fork-even-wood.png`). A leader's girth is its sort's share of the trunk's section (the
 pipe rule), tapering along its own length.
 
 **Broke on the way:** on seed 92 the fork limb's strands start higher than the trunk's foot, so
@@ -146,8 +151,8 @@ of its length is left, it is not grown.
 SEED=91 Q="habit=fork" CAM=eye,turn DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"fork","o":{"cut":"fork"}}]'
 ```
 
-Seeds 92, 91, 12 and 5 give 896, 808, 880 and 820 pieces. `fork.png` is `eye` over `turn`;
-`fork-near.png` is the `near` camera.
+Seeds 92, 91, 12 and 5 give 896, 808, 880 and 820 pieces. `fork-even.png` (was `fork.png`) is `eye` over `turn`;
+`fork-even-near.png` is the `near` camera.
 
 ### Still not right
 
@@ -173,3 +178,62 @@ Seeds 92, 91, 12 and 5 give 896, 808, 880 and 820 pieces. `fork.png` is `eye` ov
 `proto` on `habit=mast`, seeds 92 and 91, `eye` and `near` at DPR 1, before and after all the
 edits: `ImageChops.difference(...).getbbox()` is `None` for all four images; 386 and 462 pieces,
 as before.
+
+## Round 5: a main stem and a smaller branch, not an even split
+
+**Asked:** the fork should not be a symmetrical split. It needs to be a main stem with a smaller
+branch sprouting out of it.
+
+**Prediction:** if the branch takes a third of the strands instead of half (`share` 0.3), the
+main stem is hardly turned at the fork (it is turned by the share that left), and `plumb` keeps
+it straight on. The branch is about 0.55 of the trunk's girth by the pipe rule, against 0.84 for
+the main stem. A steeper fall-off of length with weight (`fall`) makes the lighter branch run
+shorter, so its top stands lower than the main one's. On the canopy side, the main line should
+carry the proto's whole crown, foot to spire, as the proto's stem does, and only the branch gets
+a crown of its own. The room between two crowns is shared by their widths, not halved, so the
+main crown gives up less.
+
+**What changed:**
+- **`foliage.js`, habit `fork`:** `share` 0.5 → 0.3; `fall` 0.5 → 0.9, then 0.7.
+- **`canopy.js`, new setting `fl.forkMain`** (default 0; 1 in the `fork` cut):
+  - axes[0] carries a full proto crown, with the avoid rule, and there is no separate trunk pass;
+  - each line that leaves it carries a crown `forkWide` wide (0.55 in the cut), and that crown's
+    spire height is scaled by its own height against the main crown's;
+  - the avoid rule's cut plane sits at each crown's share of the gap by width: the main crown
+    keeps 1/(1 + 0.55) ≈ 0.65 of it, the branch 0.35. Each may still overshoot by `share` (0.27)
+    of a flute's length.
+
+**What came out** (`fork-main-rounds.png`: top row `fall` 0.9, bottom row `fall` 0.7 with the
+scaled spire):
+- **`fall` 0.9:** the branch was too short. Its crown topped out at about 60% of the height,
+  half hidden in the main crown's flank. On seed 12 its spire was a flat vertical slab: the
+  spire's height was a fixed share of the whole tree's, taller than that whole small crown.
+- **`fall` 0.7 with the scaled spire** (`fork.png`, `eye` over `turn`; `fork-wood.png`, the
+  bare wood): now the default.
+  - The main stem rises straight up the middle and wears the proto's full cone and spire.
+  - About halfway up, a thinner branch leaves it in one smooth crotch, leans out at 40–60°,
+    turns, and stands upright beside the main crown.
+  - Its own narrower cone ends in a small spire at about three quarters to four fifths of the
+    height: plainly secondary, plainly its own.
+  - Clearest on 12 and 5 from `eye`, and on 92 from `turn`. On 91 the branch's crown is small
+    and sits close against the main crown's flank.
+  - 720–888 pieces.
+
+**Surprised:** the main stem, which only gave up a third of itself, still kinks slightly at the
+crotch and rights itself above it (`plumb`). That small jog in the main line makes the branch
+read as having pushed it aside.
+
+**How to render it now:** `Q="habit=fork"`, cut `{"cut":"fork"}`; seeds 92, 91, 12 and 5.
+
+**Still not right:**
+- The fork is planar, as before: seed 92's branch is hidden from `eye`, and the branches of 91
+  and 12 from `turn`.
+- The branch's crown is thin. Its stem shows through it on 12, and on 91 it barely clears the
+  main crown.
+- The main crown is cut wherever it faces the branch, which leaves a shallow hollow in its flank
+  above the crotch. The branch reads as standing in a niche, not as pushing the main crown aside.
+- The branch's lean is the wood's own, between 40° and 60° by seed, and it cannot be asked for
+  directly except through `spread`.
+
+**Proto check, again after this round:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and
+`near`: `getbbox()` is `None` for all four; 386 and 462 pieces.

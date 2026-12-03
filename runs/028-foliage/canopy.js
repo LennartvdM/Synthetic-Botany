@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { fork: 0, forkWide: 0.6, forkLow: 0, forkFlutes: 0, forkCover: 0, forkFlute: 0, trunkWide: 1, trunkOver: 0, share: 0.27, len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { fork: 0, forkMain: 0, forkWide: 0.6, forkLow: 0, forkFlutes: 0, forkCover: 0, forkFlute: 0, trunkWide: 1, trunkOver: 0, share: 0.27, len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -162,7 +162,7 @@
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // FORK: the proto on wood that parts once, halfway, into two leaders (habit=fork), a crown on each. See forkCrowns().
-    fork: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3, fork: 1, forkWide: 0.6, forkLow: 0.02, forkFlutes: 5, forkCover: 1.7, forkFlute: 0.5, trunkWide: 1, trunkOver: 0 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+    fork: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3, fork: 1, forkMain: 1, forkWide: 0.55, forkLow: 0.02, forkFlutes: 5, forkCover: 1.7, forkFlute: 0.5, trunkWide: 1, trunkOver: 0 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -451,12 +451,17 @@
     const at = (L, h) => { let i = 0; while (i < L.length - 2 && L[i + 1][1] < h) i++; const a = L[i], b = L[i + 1], u = clamp((h - a[1]) / ((b[1] - a[1]) || 1), 0, 1); return [a[0] + (b[0] - a[0]) * u, h, a[2] + (b[2] - a[2]) * u]; };
     const pass = (axis, ko, extra) => { const sub = Object.assign(Object.create(tree), { axis, axes: null }, extra), so = Object.assign({}, o, { skirts: Object.assign({}, k, ko, { fl: Object.assign({}, k.fl, ko.fl || {}, { fork: 0, hand: hand.h, handOut: hand }) }) });
       const got = skirts(sub, W, so, r); for (const pc of got) out.push(pc); out.tiers += got.tiers || 0; };
-    pass(A[0].line, { wide: k.wide * (k.fl.trunkWide || 1) }, { __below: Fy + (k.fl.trunkOver || 0) * H });
-    lines.forEach((L, j) => { const others = lines.filter((_, q) => q !== j);
-      const avoid = (c, d, len) => { let lim = len; for (const O of others) { const q = at(O, c[1]), n = [q[0] - c[0], 0, q[2] - c[2]], g = Math.hypot(n[0], n[2]); if (g < 1e-3) continue;
-          const cs = (d[0] * n[0] + d[2] * n[2]) / g; if (cs <= 0.05) continue; lim = Math.min(lim, 0.5 * g / cs + (k.fl.share || 0.27) * len); }
+    // (`forkMain`: the first line is a main stem, not one of two equals: it carries the whole tree's crown, foot to spire, as the
+    // proto's stem does, and only the lines that leave it get crowns of their own. The room between two crowns is then shared by
+    // their widths, not halved: a crown `forkWide` as wide as the main one gets that share of the gap.)
+    const main = k.fl.forkMain, wOf = (j) => (main && j === 0 ? 1 : k.fl.forkWide || 0.6);
+    if (!main) pass(A[0].line, { wide: k.wide * (k.fl.trunkWide || 1) }, { __below: Fy + (k.fl.trunkOver || 0) * H });
+    lines.forEach((L, j) => { const others = lines.map((O, q) => [O, q]).filter(([, q]) => q !== j);
+      const avoid = (c, d, len) => { let lim = len; for (const [O, q0] of others) { const q = at(O, c[1]), n = [q[0] - c[0], 0, q[2] - c[2]], g = Math.hypot(n[0], n[2]); if (g < 1e-3) continue;
+          const cs = (d[0] * n[0] + d[2] * n[2]) / g; if (cs <= 0.05) continue; lim = Math.min(lim, g * wOf(j) / (wOf(j) + wOf(q0)) / cs + (k.fl.share || 0.27) * len); }
         return lim < 0.25 * len ? 0 : lim; };
-      pass(L, { low: (Fy - W.foot[1]) / H - (k.fl.forkLow || 0), wide: k.wide * (k.fl.forkWide || 0.6), flutes: k.fl.forkFlutes || k.flutes, cover: k.fl.forkCover || k.cover, fl: k.fl.forkFlute ? { wide: k.fl.forkFlute } : {} }, { __avoid: avoid }); });
+      if (main && j === 0) return pass(L, {}, { __avoid: avoid });
+      pass(L, { low: (Fy - W.foot[1]) / H - (k.fl.forkLow || 0), wide: k.wide * (k.fl.forkWide || 0.6), flutes: k.fl.forkFlutes || k.flutes, cover: k.fl.forkCover || k.cover, fl: Object.assign(k.fl.forkFlute ? { wide: k.fl.forkFlute } : {}, main ? { crown: k.fl.crown * clamp((L[L.length - 1][1] - Fy) / ((1 - k.low) * H), 0.25, 1) } : {}) }   /* (with `forkMain`, a side crown's spire is as much shorter as the crown is) */, { __avoid: avoid }); });
     return out; }
 
   function skirts(tree, W, o, r) {

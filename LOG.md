@@ -10919,3 +10919,56 @@ clear once the toothed flutes are on whole trees.
 
 (The two sheets above were rendered before the root was narrowed;
 `flute-teeth-root.png` shows seeds 92 and 5 before and after it.)
+
+## 028 — toothed flutes on whole trees
+
+**Asked:** put the toothed flutes on whole trees.
+
+**Prediction:** a tree made of whorls of flutes, longest at the foot and
+shorter toward the top, will have a jagged cone outline. If the whorls
+stack closely enough, the notches of one tier will show the tier below
+instead of the sky, so the body stays closed while the outline stays
+broken. Trees whose hands differ (few deep teeth against many shallow)
+should look different at a glance.
+
+**What changed** (`canopy.js`, cut `pagodas`, setting `skirts.flutes`):
+tiers are stacked up the stem the same way as the aprons. Each tier is a
+whorl of about `flutes` flutes at even angles, each turned a little at
+random. Their length follows the crown's reach, so the outline is a
+cone. They droop at the foot (`sag` ×1.5) and run nearly level near the
+top, flicking up at the tip (`up` rising with height). The `clump`
+hollows leave some flutes out. The tip is four short flutes hanging
+steeply over the stem's end, with a ring of five longer ones below
+them. Every flute's teeth come from the one hand per tree. Must be run
+on the `mast` stem: on the default habit the flutes hang off a thick
+cell-grown trunk with roots and limbs (first render, discarded).
+
+**Varied:** 6 flutes to a whorl, thinning to two thirds at the top,
+`wide` 0.3, `cover` 1.6, against 7 to a whorl, not thinning, `wide`
+0.38, `cover` 2.1 (`pagodas-whorls.png`, seeds 92, 91, 12, 5, top row
+against bottom row).
+
+**What came out:** the sparse version reads as a tree built in shelves,
+but the stem shows all the way up, the upper half is a skeleton of
+separate flutes, and the flutes are narrow at the stem, so there are
+gaps between them there. The dense version closes the body and hides
+the stem above the lowest tier, and the outline stays jagged: hooked
+points all round, no smooth edge anywhere. The dense version is now the
+default for `pagodas`. Trees differ in kind: seed 91 is a rounded head
+of many small ruffled points, seeds 92 and 12 have broad hooked shelves
+with deep bays, seed 5 has a tidy narrow cone (`pagodas-near.png`, top
+half of each).
+
+**Surprised:** the tip came for free. Four short flutes hanging from the
+stem's end make a pitched spire with flicked corners, and that is the
+cleanest part of every tree.
+
+**Not right yet:** about 120 flutes, 460–530 pieces to a tree. That is
+quantity again, the thing the aprons were meant to get away from. Close
+up, the dense trees go busy: the overlapping teeth add up to a speckle,
+and seed 91 is nearly a scribble. This is the diffuseness the asker
+warned about, coming back from the number of flutes rather than from
+noise. The tiers lose their stacked shelving in the dense version. The
+stem still shows under the spire on seed 5. The next thing to try is
+fewer, larger flutes (3 or 4 to a whorl, each much wider), so each
+tooth is big enough to read as a corner at tree scale.

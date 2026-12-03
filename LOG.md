@@ -10630,3 +10630,43 @@ skirt; shingle size is unchanged in effect (the larger `least` was offset
 by fewer, shorter boughs); shingles on the far side, seen from within
 through the lower gaps, are much darker than the rest and read as loose
 dark pieces at the rim.
+
+### 028 — the backdrop hid the pines
+
+Lennart: "I think the environment prevents you from accurately reading
+the pines. It's a teal background and the trees themselves are also
+teal." True, and it had been so for every pine sheet so far: a dark teal
+sky over a teal floor, behind teal foliage. Outline, gaps and far-side
+shingles could not be told from what stood behind them.
+
+The bench now stands on pale warm paper (`sky=`, `floor=` to change it).
+The foliage's colour is untouched.
+
+**The entry above read wrongly.** "Every seed is one cone" does not hold
+on paper (`paper-before-a.png`, `paper-before-b.png`, the same recipe):
+seed 12 has a waist and a separate wide skirt under it; seed 33 has a
+bite out of one side from a third to two thirds of its height, the stem
+bare in it; the outlines are fringes of thin blades, which are shingles
+lying along their boughs seen edge-on; and inside the outline the tiers
+do not read, the crown is one even mass.
+
+**Changed, now that it can be seen:**
+- every shingle hangs steeply (at least 0.95 below level), those lying
+  along the bough too;
+- hollows are about half as tall, so one takes a bite from a tier or
+  two; a tier's strength is no less than 0.75 of the usual;
+- fewer and fuller tiers: `cover` 2.2 → 1.8, `boughs` 6 → 7, and a tier's
+  boughs leave the stem within 0.045 of the height of each other (was
+  0.07).
+
+**What came out** (`paper-after-a.png`, `paper-after-b.png`): 290–390
+shingles in 10–13 tiers. The tiers read as layers of hanging drapes, each
+lapping the one below, with shadow between. The outline is scalloped by
+the hanging ends, not bladed.
+
+**Not right yet:** seed 97 has one tier missing at a third of its height
+and reads as two crowns, one on the other; seed 91 has a mass standing
+out sideways at the foot of the crown and a blunt, wide top with no tip
+to it; seed 12 has a lobe at the lower right; the hang is now so even
+that every tree droops alike, and the lift at the ends of the low boughs
+no longer shows.

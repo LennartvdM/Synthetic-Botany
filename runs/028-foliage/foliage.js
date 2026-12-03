@@ -65,8 +65,9 @@
     chubby: { w: { foot: 0.12, tall: 1.9, first: 0.85, share: 0.2, up: 0.6, plumb: 2.5, spread: 0.9, strands: 18, every: 0.12, reach: 0.4, twig: 0.3, range: 0.5, lengths: 0.3, kink: 0.2, wander: 0.1, roots: 0.06, feet: 4, taper: 0.8, domeR: 0.4, domeH: 2.1, high: 2.0, helix: 2.0, helixF: 0.9 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 5, ridge: 0.6, wob: 0.2, flare: 0.8, slim: 1.6, cut: 0.3 } },
     // DOME: a short trunk that parts low, all at once, into a ring of limbs (`whorl` 6, each taking `take` of the strands)
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
-    // wood is drawn as branching tubes, one round every line the sprout grew (`t_axes`).
-    dome: { w: { foot: 0.075, tall: 0.55, first: 0.18, whorl: 6, take: 0.15, tier: 3, share: 0.45, up: 0.35, spread: 0.85, strands: 40, every: 0.1, range: 0, lengths: 0, fall: 0.6, twig: 0.3, reach: 1.15, kink: 0.35, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.92, domeH: 0.95, wide: 0.98, plumb: 1 }, g: { twist: 1.5 }, t: { tube: 1, axes: 1, ridges: 4, ridge: 0.22, flare: 0.35, wob: 0.04 } },
+    // wood is drawn as it grew, roots and all; its lines are read off it (`stems`) for the bunches.
+    dome: { w: { foot: 0.14, perch: 0.6, tall: 0.55, first: 0.18, whorl: 6, take: 0.15, tier: 3, share: 0.45, up: 0.2, spread: 1.1, strands: 24, every: 0.1, range: 0, lengths: 0, fall: 0.6, twig: 0.3, reach: 1.15, kink: 0.35, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.92, domeH: 0.95, wide: 0.98, plumb: 1 }, g: { twist: 1.5 },
+      stems: { sub: 3 }, pine: 1 },
     // FORK: a mast that gives off one smaller leader about halfway. A third of what the trunk carries leaves at its first
     // fork (`share` 0.3, no ranks), and runs shorter for being lighter (`fall` 0.7); nothing forks again (`every` far longer
     // than the tree). With no corners

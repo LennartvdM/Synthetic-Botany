@@ -11627,3 +11627,42 @@ sides were kept.
 **Not yet retracted:** fork's `t_grown` block (`glimbs`, `gaxes`,
 `limbAtG`, `woodG`) joins parasol's `t_spray` and brushes' `t_forks`
 for the single tube cleanup pass.
+
+## round 4: tiers, rooted, merged; storeys now read off the grown wood
+
+Tiers passed the gate. I looked at `variants/tiers-roots.png` myself:
+roots show on 92, 91, 12 and 5. Merged; it matches its branch pixel for
+pixel on seed 92, and every other tree is unchanged. Its conflict with
+the brushes merge was only between neighbouring habit lines; both new
+habits were kept.
+
+**What came out** (`variants/tiers.md`, "round 4: rooted"):
+- **Trunk:** a thick, slightly tapering bole, about a quarter as wide
+  as the lowest storey. It is smooth and columnar low down and gnarled
+  higher up, where rings of limbs leave it as short spines.
+- **Roots:** five to seven (`roots` 0.5, `feet` 6). They leave the foot
+  at the trunk's own girth as buttresses, narrow quickly and run two to
+  three trunk-widths out; some fork, and some dip in at their ends.
+- **The rings are the sprout's own:** `whorl` 4 limbs every `tier`
+  0.3. So the storeys' wood is in the trunk itself.
+
+**What changed in the canopy:** a guarded branch in `storeys()`
+(`fl.storey.wood`, `weak`; cut `tiers` sets `wood` 1). Each storey is
+placed at a grown ring instead of walked up the stem by a spacing rule:
+- a ring's limb girth sets its platform's reach;
+- the side its limbs lean to sets how lopsided the platform is;
+- a ring much weaker than the rest puts up no storey.
+
+The old spacing rule is retracted for tiers. Off by default, so other
+cuts are unchanged.
+
+**Weak:**
+- the upper bole is gnarled and partly holed, so between the upper
+  storeys it reads rough, not as a clean mast;
+- the ring limbs are one- or two-strand spines that do not carry their
+  storeys;
+- storeys crowd low on 92 and 91, and seed 5 gets only two plus the
+  top tuft;
+- the trunk is heavy for its platforms;
+- on seed 12 the top tuft hangs slightly above the leader's splintered
+  top.

@@ -82,6 +82,11 @@
     // rising limbs. A tall pole holds the ground with a wide grip: a few (`feet`) long roots (`roots`) running out from a foot
     // that stands a little proud (`perch`). Lines read off the wood (`axes`); the pines' bark (`pine`).
     parasol: { w: { foot: 0.13, perch: 1.2, tall: 2.4, first: 0.48, share: 0.45, up: 0.3, sag: -3, plumb: 2.5, spread: 1.3, strands: 22, every: 0.09, reach: 1.4, twig: 0.3, fall: 0.5, range: 0, lengths: 0.3, kink: 0, wander: 0.12, taper: 0.7, roots: 0.45, feet: 5, domeR: 1.2, domeH: 2.05, wide: 0.95, high: 2.0 }, g: { twist: 0.3, hug: 0.4 }, axes: 1, pine: 1 },
+    // CANDLES (pines/candles): a candlestick. One straight leader the whole height, stouter than the mast's (`foot`), standing on
+    // a swollen foot that parts into a few thick, short roots (`feet` families, `roots` long, `clumps` ways out of the foot) splayed
+    // round it like a stand's legs; a few short limbs only high up, held steep (`up`, little `spread`) so they stay inside the
+    // narrow column of tufts. Drawn as it grew; its leader is read off it (`axes`) for the canopy.
+    candles: { w: { foot: 0.13, perch: 1.0, tall: 1.9, first: 0.8, share: 0.15, up: 0.9, plumb: 2.5, spread: 0.5, strands: 36, every: 0.15, reach: 0.35, twig: 0.3, range: 0, lengths: 0, kink: 0.2, wander: 0.1, roots: 0.22, feet: 5, taper: 0.75, domeR: 0.45, domeH: 2.1, high: 2.0, wide: 0.95 }, g: { twist: 1.5, clumps: 5, grip: 0.8, collar: 1.25 }, axes: 1, pine: 1 },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } },
     // MOUND: no one trunk. A short foot gives off a single ring of stems low down (`whorl` with a `tier` too long for a second
     // ring), each taking about a sixth of the strands; the leader goes on as one more, short stem. `kink` 0 lets `up` act all

@@ -11870,3 +11870,33 @@ riser's height is the canvas a cliff grows on.
 
 **Next:** boulder clusters and tors on flat and rolling ground, sunk at
 angles. Those carry no risers, so they test the rules without the bench.
+
+## round 4b: the proto's cleanup, merged
+
+`pines/proto` 7ecb1bd. Only the `proto` habit's dials changed:
+- `first` 1 and `range` 0, so the leader no longer parts;
+- `taper` 1;
+- `strands` 32 → 14;
+- no bark cells.
+
+From `variants/proto.md` ("round 4b: cleanup"):
+- **Patches.** The dotted patches were bark cells, not shell plates. With
+  them gone, the flat, dark-seamed slabs went too.
+- **Spire.** The cone in s91's spire had been the leader and a limb side
+  by side. It is now a single line. At DPR 2 near, a thin spike still
+  shows in the dark lower spire.
+- **Strands.** At 14 strands the surface closes into a few broad cords
+  wound round the column. The roots stay at four or five per seed and
+  are chunkier, with blunt square ends.
+- **Broke.** A ring of small dark perforations runs round the collar
+  where the flanges meet the trunk, clearest on 12 and 92.
+
+The roots gate passes on all four seeds (`variants/proto-roots.png`).
+
+Checks:
+- `rooted` on `habit=proto`, s92: merged and branch are pixel-identical.
+- `proto` on `habit=mast`, s91 and s92: identical before and after the
+  merge.
+- No other habit is touched.
+
+The tube's old options can now be retracted. That pass is still to do.

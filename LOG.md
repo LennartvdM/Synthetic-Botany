@@ -11666,3 +11666,45 @@ cuts are unchanged.
 - the trunk is heavy for its platforms;
 - on seed 12 the top tuft hangs slightly above the leader's splintered
   top.
+
+## round 4: pads, rooted, merged
+
+Pads passed the gate. I looked at `variants/pads-roots.png` myself:
+roots show on 92, 91, 12 and 5, and seed 12's are the thinnest. Merged;
+it matches its branch pixel for pixel on seed 92, and every other tree
+is unchanged. Its conflict was only between neighbouring habit lines.
+Its held `t_read` round is retired unmerged.
+
+**What came out** (`variants/pads.md`, round 4):
+- **Trunk:** a grown, S-bent, gnarled pole, about a fifth as thick at
+  its foot as the tree is tall.
+- **Roots:** the foot swells into three to six roots; seed 12 has one
+  heavy root and thin ones.
+- **Limbs:** from about half height, four to six long limbs leave one
+  at a time and bow out nearly level, with two or three shorter ones
+  near the top. A pad sits at each limb's end, and a smaller one caps
+  the leader.
+
+**Surprise:** grown as it grew, the round-2 sprout's crown was a broom
+of rising twigs. The tube had been hiding it.
+
+**New shared code** (both guarded; unset means the old behaviour):
+- `sideEvery` in the sprout (`trees.js`): a side shoot forks that many
+  times less often. Pads uses 4. This removed the broom.
+- `axes: { least }` in the shared axes reader: the fewest strands a limb
+  may carry and still be read as a line, so every limb end gets a pad.
+  ancient's `axes: 1` is unchanged.
+
+The limbs were then brought out level with `sag` 0.6 and `reach` 1.0,
+and foot 0.12 slims the pole.
+
+**Weak:**
+- holes through the torn bark on the upper stem of 91 and 12;
+- a gnarled pole more than a tall clean one;
+- pads crowd on 5 and 12;
+- a few bare twigs;
+- the leader's tip frays into slivers under the crown pad.
+
+**For the tube cleanup:** pads' `limbs`, `limbR`, `limbTip`, `limbMin`,
+the `LB` reading, `limbD`, the `wood0`/`wood` fillet, and the `top`
+field on `t.axes[0]`.

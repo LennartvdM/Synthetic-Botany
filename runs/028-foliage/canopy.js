@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -160,6 +160,10 @@
     // PROTO PINE, pinned 2026-12-03 (branch proto-pine): a frozen copy of `pagodas`, grown on habit=mast.
     // Do not edit. Variations get their own cut and start from a copy of this one.
     proto: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // TIERS: the proto's foliage put up in a few flat storeys with bare stem between (see `fl.storey`), grown on habit=tiers.
+    tiers: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, cross: 3, fold: 0.6, belly: 1.3,
+      storey: { gap: 0.15, grow: 0.25, vary: 0.3, miss: 0.25, lop: 0.5, sag: 0.25, up: -0.4, shelves: 3, step: 0.02, inset: 0.22, many: 1.3, wd: 1.25, tuft: 0.07 }, crown: 0.07, follow: 0.5 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.3, top: 0.92, point: 0.78, wide: 0.24, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -527,7 +531,28 @@
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
         flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt }); };
-      for (const f of tf) { const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
+      // STOREYS (`fl.storey`, off by default): not tiers packed a shingle's hang apart but a few platforms with bare stem between.
+      // ONE RULE places them: the leader puts up a storey, grows on a stretch, and puts up the next; each stretch is `gap` of the
+      // tree's height, longer by `grow` with height, and as long again as the year was vigorous. A year's vigour (`vary`) also sets
+      // its platform's reach; a weak year puts up none (`miss`), and a storey may be pushed to one side (`lop`). Each storey is one
+      // whorl laid out flat (`sag`, small) whose rims droop a little (`up` < 0), with `shelves` rosettes stacked close over it,
+      // each shorter and turned half a flute, so it reads as layered shelves and not a skirt.
+      const storeys = () => { const ST = k.fl.storey, Hs = []; let h = y0, n = 0;
+        while (h < Y1 - 0.03 * Hh && n < 14) { const f = (h - y0) / Math.max(0.01, Y1 - y0), v = Math.exp(ST.vary * (2 * r() - 1)); Hs.push([h, f, v, r(), r() * TAU, r()]); n++;
+          h += ST.gap * Hh * (1 + ST.grow * f) * Math.sqrt(v); }
+        // (the leader's latest whorl: a small tuft just under the spire, rising, so the top is not bare stem; `tuft` its reach, a share of the height)
+        if (ST.tuft && Hs.length && Y1 - Hs[Hs.length - 1][0] > 0.06 * Hh) Hs.push([Y1, 1, 1, 1, 0, 0, 1]);
+        let made = 0;
+        Hs.forEach(([h, f, v, pm, ld, lr, tu], i) => { if (i > 0 && i < Hs.length - 1 && pm < ST.miss) return; made++;
+          const lop = ST.lop * lr * lr, Lb = tu ? ST.tuft * Hh : Rb * prof(h) * Math.min(1.25, v);
+          for (let s = 0; s < ST.shelves; s++) { const hs = h + s * ST.step * Hh, Ls = Lb * (1 - ST.inset * s), nF = Math.max(4, Math.round(k.flutes * ST.many * (0.85 + 0.3 * r()) * clamp(Math.sqrt(Ls / (0.6 * Rb)), 0.6, 1) * (1 - 0.25 * s))), ph0 = r() * TAU;
+            for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.5 * s + 0.4 * (r() - 0.5)) * TAU / nF, hb = hs + (r() - 0.5) * 0.008 * Hh;
+              const L = Math.min(0.8 * (hb - W.foot[1]) / Math.max(0.35, k.fl.sag * ST.sag + 0.35), Ls * (1 + lop * Math.cos(az - ld)) * (1 + k.reachVar * (2 * r() - 1)));
+              if (L < 0.025 * Hh) continue;
+              one(f, hb, az, L, tu ? -0.4 : ST.sag * (0.7 + 0.6 * r()) * (1 + 0.6 * s), tu ? 0.5 : ST.up, (0.92 + 0.16 * r()) * (1 + 0.05 * s), ST.wd, 0.3); } } });
+        return made; };
+      const nSt = k.fl.storey ? storeys() : 0;
+      if (!k.fl.storey) for (const f of tf) { const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
         const nF = Math.max(3, Math.round(k.flutes * tv * (0.8 + 0.4 * r()) * (1 - k.fl.thin * f) * (sp ? clamp(Math.sqrt(LF(f) / (0.6 * Rb)), 0.65, 1) : 1))),   /* (with `shape`, a small whorl near the top has fewer flutes: as many as it needs to close round the stem) */ ph0 = r() * TAU, sg = 1.5 - 0.9 * f;
         for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, vv = k.clump ? vig(f, az) : 0;
           if (vv < 0 && f <= 0.8 && r() < Math.min(0.5, -vv * k.clump) * clamp(f / 0.2, 0.25, 1)) continue;
@@ -574,7 +599,7 @@
       else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;
         for (let a = 0; a < 4; a++) one(1, ht + 0.01 * Hh, a0 + a * TAU / 4 + 0.3 * (r() - 0.5), (sp ? 0.055 : 0.11) * Hh, 3.2, 0.3, 1);
         for (let a = 0; a < 5; a++) one(0.97, ht - 0.05 * Hh, a0 + (a + 0.5) * TAU / 5, sp ? Math.max(0.06 * Hh, Rb * prof(ht - 0.05 * Hh)) : 0.15 * Hh, 2.2, 0.6, 0.95); }
-      out.tiers = tf.length + 1; return out; }
+      out.tiers = (k.fl.storey ? nSt : tf.length) + 1; return out; }
     if (k.aprons) { const Hh = W.height, [Uref, Lref] = k.strip, sagAt = (f) => (f < 0.5 ? k.sag[0] + (k.sag[1] - k.sag[0]) * f * 2 : k.sag[1] + (k.sag[2] - k.sag[1]) * (f * 2 - 1));
       const LA = (f) => clamp(1.1 * reachAt(f) / Math.cos(Math.max(0, sagAt(f) - 0.3 * k.lift * (1 - f))), 0.1 * Hh, Lref), tf = [];
       for (let f = 0; f < 1 && tf.length < 60; f += Math.max(0.03, 0.5 * LA(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);

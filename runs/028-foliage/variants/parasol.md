@@ -7,7 +7,7 @@ two to three times wider than deep, with a smooth, almost level underside
 seen from below and a lumpy top. Upright, tall and clean, not gnarled. Check
 the `low` camera.
 
-**How to render:** habit `parasol`, cut `parasol`.
+**How to render:** *(retracted in round 3; the habit is gone. Use the command in the Round 3 section.)* habit `parasol`, cut `parasol`.
 
 ```bash
 SEED=92 Q="habit=parasol" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"parasol","o":{"cut":"parasol"}}]'
@@ -18,6 +18,8 @@ SEED=92 Q="habit=parasol" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cj
 left to right.
 
 ### The wood (`foliage.js`, habit `parasol`, tube option `t_limbs`)
+
+**Retracted in round 3:** the `parasol` habit and `t_limbs` are removed. See the Round 3 section.
 
 **Prediction:** the mast's leader with near-even forks (`share` 0.45) only
 near its top, under a low ceiling (`high` 2.0), will grow a spray of limbs
@@ -178,7 +180,7 @@ seeds 92 and 5 from `eye` and `low`, before and after this round.
 DPR=1, against the renders made before any edit. `getbbox()` is `None` for
 all four.
 
-**Bark, amended:** at the coordinating session's request, the habit is no
+**Bark, amended** *(retracted in round 3: `foliage.html` is back to `main`'s version, since the tree is grown on `mast` again)*: at the coordinating session's request, the habit is no
 longer named in a list in `foliage.html`, which every branch would also be
 editing. Instead, `foliage.js` sets `window.__tube = !!T.tube` before the tube
 block. The page loads `foliage.js` with `document.write` before its viewer
@@ -188,3 +190,77 @@ as a tube now gets the pines' bark without a merge conflict. The parasol on
 seed 92 (`eye`, DPR=2) renders pixel-identical to round 2's render. The proto
 check is repeated on seeds 92 and 91, `eye` and `near`: `getbbox()` is `None`
 for all four.
+
+### Round 3: no new trunk; the mast's own topology, mangled
+
+**Asked:** no new trunks. The original topology may be mangled, but the
+trunk system has to apply, because that is also how the roots are handled.
+
+**Retracted:**
+- The `parasol` habit, which was a second grown wood with its own sprout
+  settings.
+- `t_limbs`, a second way of drawing wood: limbs as plain tapered tubes,
+  unioned onto the stem.
+- The `PINE` / `window.__tube` edits to `foliage.html`, which only existed to
+  give the new habit bark. `foliage.html` is back to `main`'s version.
+
+**Prediction:** if the mast's own line is forked near the top, and the limbs
+are drawn by the mast's own tube system, the tree keeps the proto's foot,
+flare, roots and bark. It gets a fork-spray under the parasol, and the
+canopy needs no change, since it reads `t.axes`.
+
+**What changed** (`foliage.js`, tube block, `t_fork`, 0 by default):
+- At `t_part` (0.68) of the stem's height, the mast's read line gives off
+  `t_fork` limbs round itself, `t_open` (0.75 rad) off the upright.
+- Each limb is turned back up as it runs (`t_lift`) and stops at about the
+  stem's own top. Halfway along it parts in two, `t_split` either side,
+  `t_fdepth` (2) times over. The stem goes on as one of them.
+- The limbs wear the same skin as the stem: girth read off the stem's
+  `rad()` at the same height (`t_limbR` 0.75, then three quarters again at
+  each parting), the same ridges, spiral, wobble and flare formula. They are
+  joined to the stem with a smooth union.
+- The stem's own `wood` function, with its foot, flare, knots and the line
+  carried down into the ground, is unchanged and still draws the stem.
+- `t.axes` is set as the brief names it: `[0]` the leader (the unchanged
+  `t.axis` line), then each limb with `parent` and `at`.
+- The limbs are placed by a rule off the stem, not grown: a cheat, of the
+  same kind as the tube.
+
+**Varied** (`parasol-round3.png`: seeds 92 and 5 from `low`; left, round 2 on
+its own habit; middle, the mast forked; right, the mast forked with
+`helix=0`):
+- The mast's own corkscrew (`helix` 2) makes the forked mast an S-bent pole
+  under a candelabra. Characterful, but not the straight pole asked for.
+- `helix=0`, a sprout dial that changes the mast's topology and nothing
+  else, gives a straight pole.
+- `t_taper=0.7` made the pole fat. 0.85 keeps it slim and gives the limbs
+  enough girth to read.
+
+**What came out** (`parasol.png`, re-rendered):
+- A straight, brown, ridged pole about two thirds of the height, with the
+  proto's flared foot.
+- At the top, four limbs leave together and part again into a candelabra
+  of 8–12 upward-curving limbs. All of them read from `low`.
+- On them sits a flat, wide parasol, its lit, sloping teal top over a dark,
+  nearly level underside. The parasol is 2.5–3 times wider than the limbs'
+  spread, which is narrower than it was on the round-2 habit.
+- 496–520 pieces a tree.
+
+**How to render:**
+
+```bash
+SEED=92 Q="habit=mast&t_fork=4&t_taper=0.85&helix=0" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"parasol","o":{"cut":"parasol"}}]'
+```
+
+**Still not right:**
+- The forks are placed by rule, not grown. They are evenly spaced and all
+  part at the same height, so the four trees' sprays look alike. Only the
+  canopy and the pole's small bends tell the seeds apart.
+- The underside's lower edge is ragged where upper-tier flutes hang past the
+  hem, as in round 2.
+- The settings live in the query (`t_fork`, `t_taper`, `helix`), not in the
+  cut, because the cut cannot reach the wood.
+
+**Proto check, round 3:** `proto` on seeds 92 and 91, `eye` and `near`,
+DPR=1, against the renders made before any edit. `getbbox()` is `None` for
+all four.

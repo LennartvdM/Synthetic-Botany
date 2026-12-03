@@ -10916,3 +10916,6 @@ from above (smaller than before); seed 5's fingers are thin enough to
 read as loose strands rather than corners of one fold; and it is still
 one flute on a bare stem. Whether each tree's hand shows only becomes
 clear once the toothed flutes are on whole trees.
+
+(The two sheets above were rendered before the root was narrowed;
+`flute-teeth-root.png` shows seeds 92 and 5 before and after it.)

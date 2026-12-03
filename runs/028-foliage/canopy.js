@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, table: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
       // WEEPING (`weep`, see skirts): whorls of long pendant tassels hung along the leader by its own length, so a leader that
       // nods over is clothed round its crook. `wp`: tassels to a whorl (`n`), whorls every `every` of the height along the stem,
       // the run out from the stem before falling (`reach` at the lowest whorl, `top` at the highest, `bell`: how the run grows
@@ -204,6 +204,10 @@
     // WEEPING (branch pines/weeping): the proto's hand and painting, but the whorls are long pendant tassels hung along a
     // leader that nods over under its own load (grow on habit=weeping)
     weeping: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, weep: 1, wp: { n: 11, cap: 0.3, part: 0.8, gap: 0.45, parts: 5, fold: 0.45, young: 0.25, every: 0.035, wide: 0.32, htop: 0.85, top: 0.03, reach: 0.26, bell: 2, tip: 0.12, tipn: 4, thin: 0.35, hang: [0.55, 0.95] }, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.2, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // ANCIENT: the proto's flutes, whorled flat into pads on the ends of an old tree's limbs (habit=ancient), meeting as a table.
+    ancient: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1,
+      table: { n: 9, tiers: 4, reach: 0.32, most: 0.5, meet: 1.25, tilt: 0.25, rise: 0.035, drop: 0.03, grow: 0.3, sag: [0.12, 0.7], up: 0.7, wide: 1.25, under: 0.45 } },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -557,6 +561,24 @@
       const mid = flute([c[0] + out1[0] * 0.03, h, c[2] + out1[2] * 0.03], out1, L, 1, 0.45, M);
       if (typeof window !== 'undefined') window.__flute = { mid, L, base: [c[0], h, c[2]], out: out1 };
       out.tiers = 1; return out; }
+    // TABLE (`table`, with `flutes`; ancient's, called `pads` on its branch): A TABLE OF PADS ON THE LIMBS' ENDS, for a tree whose wood is read as several lines (`tree.axes`).
+    // At the end of every line that ends (a limb, or the leader) the flutes are whorled flat: `table.tiers` whorls stacked one under
+    // the other, the top one lying nearly level and flicking up at its points, each lower one longer, hanging more and darker, so a
+    // pad is a low dome with a ragged hem. A pad's reach is `table.reach` of the tree's height, longer where its neighbours are far
+    // (`table.meet`: toward half the way to the nearest other pad), so pads meet and the crown reads as one table.
+    if (k.table && k.flutes && tree.axes) { const P = k.table, Hh = W.height, AX = tree.axes, ends = [];
+      AX.forEach((A, ai) => { const n = A.line.length, kids = AX.filter((B) => B.parent === ai && B.at > 0.7 * (n - 1)).length; if (!kids || ai === 0) ends.push(ai); });
+      const tips = ends.map((ai) => AX[ai].line[AX[ai].line.length - 1]), base = AX[0].line[0];
+      for (let e = 0; e < ends.length; e++) { const A = AX[ends[e]], c = tips[e], L0 = A.line, pv = L0[Math.max(0, L0.length - 4)];
+        let near = 9; tips.forEach((q, j) => { if (j !== e) near = Math.min(near, Math.hypot(q[0] - c[0], q[2] - c[2])); });
+        const Rp = Math.max(P.reach * Hh, Math.min(P.most * Hh, P.meet * 0.6 * near)) * (0.85 + 0.3 * r());
+        // (the pad faces up, turned a little toward the way its limb was going)
+        const go = [c[0] - pv[0], 0, c[2] - pv[2]], gl = Math.hypot(go[0], go[2]) || 1, U = unit([P.tilt * go[0] / gl, 1, P.tilt * go[2] / gl]);
+        const M = { dim: 1, mid: [c[0], c[1] - 0.3 * Rp, c[2]], tall: 0.5 * Rp + 0.05, org: [c[0], c[1] - 1.4 * Rp, c[2]] };
+        for (let ti = 0; ti < P.tiers; ti++) { const lo = ti / Math.max(1, P.tiers - 1), nF = Math.max(4, Math.round(P.n * (0.85 + 0.3 * r()) * (1 + 0.3 * lo))), ph0 = r() * TAU, hb = c[1] + P.rise * Hh - P.drop * Hh * ti;
+          for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, h0 = [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), L = Rp * (1 + P.grow * lo) * (1 + k.reachVar * (2 * r() - 1));
+            flute([c[0] + out1[0] * 0.02, hb, c[2] + out1[2] * 0.02], out1, L, (0.95 + 0.15 * r()) * (1 - (P.under || 0.22) * lo), 0.5, M, { sag: P.sag[0] + (P.sag[1] - P.sag[0]) * lo, up: P.up * (1 - 0.6 * lo), U, wide: P.wide, root: 0.5 }); } } }
+      out.tiers = ends.length * P.tiers; return out; }
     // WEEPING (`weep`): THE WHORLS HANG. Walked along the leader by its own length, not by height, so a leader that has nodded
     // over (habit=weeping) is still clothed past its crook. Each whorl is a ring of tassels round the stem, square to it where
     // they leave. A tassel is a flute on a line of its own: it leaves the stem rising a little along it, runs out its shoulder

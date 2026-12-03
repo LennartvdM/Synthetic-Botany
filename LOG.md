@@ -11255,3 +11255,86 @@ renders the same. Results are gathered here as they are reviewed.
 **Known in the proto, not fixed:** the drawn stem's end shows through
 the spire's foot on seeds 91 and 5; the spire's edges are the fringe's
 raggedness only; close up, the crown is busy.
+
+## 028 — the pine manifold, gathered: twelve variations on one branch
+
+**Asked:** the variations of the proto pine, merged so that every one of
+them can be grown from one checkout, with the proto unchanged.
+
+**Where:** branch `pines/all`. Each variation's own notes, rounds and
+sheets are in `runs/028-foliage/variants/<name>.md` and `.png`, and on
+its own branch `pines/<name>`. `variants/overview.png` shows all of them
+on seed 92.
+
+**How it was checked:** after each merge, the proto on seeds 92 and 91
+against the pinned renders (pixel-identical every time), and the
+variation against a fresh checkout of its own branch (pixel-identical
+for all but brushes, which now wears the pines' dark bark instead of
+the pale clay its branch showed it in). At the end all of them were
+checked again together.
+
+**How to grow each** (cut = the name, unless said):
+
+| variation | query | what it is, in geometry |
+|---|---|---|
+| windswept | `habit=windswept` | stem leaning and bowed one way, dog-legged where its top died back; whorls long to the lee, starved to the wind, the spire sheared flat |
+| pads | `habit=pads` | tall clean stem parting above half its height into a few long, nearly level limbs, each ending in one flat rosette |
+| tiers | `habit=tiers` | a few flat storeys of shelves stacked close, bare stem between, the stretches growing longer with height |
+| brushes | `habit=brushes` | crooked trunk parting low into zig-zag limbs, a ball of short flutes at every limb's end, no spire |
+| parasol | `habit=mast&t_spray=4&t_taper=0.85&helix=0` | tall bare pole; at two thirds of its height its own line forks into 8 to 12 rising limbs under one wide, flat-bottomed, low-domed canopy |
+| ancient | `habit=ancient&bark=8e4f3a&barkDeep=2c1612` (camera `wide`) | short, wound, leaning grown wood dividing at once into four heavy limbs; flat pads stacked at their ends meet as one table |
+| chubby | `habit=chubby` | the proto's tube grown from a thicker foot; few fat whorls, each a stack of eaves going darker underneath |
+| dome | `habit=dome` | short trunk parting low into a fan of limbs; at each end a lobed clump of scales over a painted core |
+| candles | `habit=mast` | a narrow column of upright, toothed-tipped tufts set in bunches from shared feet |
+| fork | `habit=fork` | the proto with one thinner leader leaving the stem halfway and carrying its own smaller crown; the two crowns give way to each other |
+| mound | `habit=mound` (cameras `eyew`, `abovew`, `nearw`) | no trunk: stems sprawl from one foot and turn up; their coats of upturned flutes run together into one low cushion, flutes of two stems pushing each other aside |
+| weeping | `habit=weeping` | **rejected** after round 2 (see `variants/weeping.md`); its code stays, off by default |
+
+**Round 3, asked of some workers directly:** no new trunks built from
+scratch and no new textures; a trunk has to be the proto's own trunk
+system, its topology changed if need be, because that system is also
+how the roots are handled. On that:
+- **Retracted** (marked in the variants' notes): ancient's limb tubes
+  (`t_boughs`/`t_limbs`, `t_girth`) and its plated bark (`t_plates`, the
+  bark tile and shader in `foliage.html`); its wood is now drawn as it
+  grew, and its lines are only read off it for the canopy. Chubby's
+  `t_flareH` and `t_spur`, and `t_fat` on the mast's tube. Parasol's
+  own habit and its limbs snapped to strands.
+- **Added:** parasol's fork of the mast's own line. On its branch this
+  is `t_fork`; here it is **`t_spray`** (with `sprayAt`, `sprayOpen`,
+  `sprayLift`, `spraySplit`, `sprayDepth`, `sprayR`), because the fork
+  variation already owns `t_fork`.
+- **Not yet asked of:** pads (`t_limbs`), brushes (`t_forks`), dome
+  (`t_axes`), fork (`t_fork`) and mound (`t_stems`) still draw their
+  limbs or stems with trunk code of their own. By the round-3 rule
+  these would go the same way.
+
+**Merge renames, for anyone reading a branch's notes against this one:**
+brushes' `t_limbs` is `t_forks`; parasol's first `t_limbs`/`t_depth`
+became `t_spray`/`t_depth`, both since retracted; ancient's `t_limbs` and
+skirts `pads` were `t_boughs` and skirts `table`, the first since
+retracted. The pines' dark bark is now given to any wood drawn as a tube
+(`window.__tube`, set by `foliage.js`), not to a list of habit names.
+
+**Surprised:** the twelve workers reached for the same thing about a
+dozen times: a second way to draw wood. Five separate limb-tube systems
+arrived, each sound alone, two of them under the same name. That is
+what the round-3 rule cut back.
+
+**Broke in merging, and fixed:** a resolver dropped other branches' new
+defaults from the one shared defaults line; a block landed inside
+another's function; a shared closing line of one cut went missing at a
+conflict's edge, three times; a colour was missed and found only by
+pixel difference.
+
+**Still not right, across the set** (each variation's notes have the
+full list):
+- fork's second leader leaves in the plane of the first, so from some
+  sides there is only one crown (seed 92 from `eye`);
+- brushes leaves a ball floating clear of any wood on seed 92;
+- candles fills the `eye` frame top to bottom, and its head bunch is
+  darker than the body;
+- dome's clumps run back into one mass on seed 92;
+- parasol's sprays are placed by rule and look alike from seed to seed;
+- mound's stem tips do not show through its skin;
+- ancient's limb ends stand through the table on seeds 12 and 91.

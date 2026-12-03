@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, table: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, table: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, storey: 0, brush: 0, bristle: 0.8, per: 12, bwide: 0.55, bsag: 0.5, bup: 0.8, root: 0.28, crossW: 1.1, cap: 0, riseW: 1.2, crossDn: 0.15, stack: 1, stackDn: 0.12 }, pads: 0, pd: { size: 0.17, rings: 4, n: 6, dome: 0.28, sag: 0.12, up: 0.2, fold: 0.35, wide: 1.9, out: 0.3, crown: 0.6, root: 0.12, lift: 0.06 }, para: { on: 0, tiers: 6, n: 16, under: 0.25, drop: 0.02, cap: 0.06, wide: 0.3, over: 1.35, sag: 0.4, up: 0.5, fw: 1, lump: 0.3, belly: 2, upper: 1.3, aspect: 0, floor: 1, soft: 0.1 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
       // WEEPING (`weep`, see skirts): whorls of long pendant tassels hung along the leader by its own length, so a leader that
       // nods over is clothed round its crook. `wp`: tassels to a whorl (`n`), whorls every `every` of the height along the stem,
       // the run out from the stem before falling (`reach` at the lowest whorl, `top` at the highest, `bell`: how the run grows
@@ -208,6 +208,10 @@
     // ANCIENT: the proto's flutes, whorled flat into pads on the ends of an old tree's limbs (habit=ancient), meeting as a table.
     ancient: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1,
       table: { n: 9, tiers: 4, reach: 0.32, most: 0.5, meet: 1.25, tilt: 0.25, rise: 0.035, drop: 0.03, grow: 0.3, sag: [0.12, 0.7], up: 0.7, wide: 1.25, under: 0.45 } },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    // CHUBBY (pines/chubby): the proto made squat and toy-like. Few fat whorls with deep shadowed undersides, a short spire,
+    // grown on habit=chubby (a short, very thick tube with a buttressed foot).
+    chubby: { body: 'skirts', skirts: { grain: 0.6, cover: 0.8, clump: 0, bud: 1, flutes: 11, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, fold: 1.2, lin: 0.9, sag: 0.3, up: 0.35, curl: 0.4, root: 0.5, thin: 0, shape: 1, crown: 0.12, cross: 3, crossW: 0.55, crossDn: 1.5, cap: 0.12, riseW: 0.4, stack: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.08, uneven: 0.1, low: 0.2, top: 0.92, point: 0.78, wide: 0.34, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -685,6 +689,8 @@
       const prof = (h) => { const d = clamp((ht0 - h) / Math.max(0.1 * Hh, ht0 - y0), 0, 1); return (1 - Math.pow(1 - d, k.fl.belly)) * Math.sqrt(Math.min(1, d / k.fl.spire)); };
       const tf = [], LF = (f) => sp ? clamp(Rb * prof(y0 + (Y1 - y0) * f), 0.03 * Hh, 1.3 * k.fl.len * Hh) : clamp(1.15 * reachAt(f), 0.08 * Hh, 1.3 * k.fl.len * Hh);
       for (let f = 0; f < 1 && tf.length < 80; f += Math.max(sp ? 0.022 : 0.03, 0.42 * LF(f) / k.cover / (Y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
+      // (`cap`: where the last whorl fell well short of the spire's foot, a closing whorl is set just under it, so no bare leader shows)
+      if (k.fl.cap && tf.length && tf[tf.length - 1] < 1 - k.fl.cap) tf.push(1 - 0.5 * k.fl.cap);
       // (each whorl is set square to the stem where it leaves it, not to the world: `fl.follow` 1 is wholly the stem's way, 0 level)
       const upAt = (h) => { const a = Math.min(h, ht0 - 2 * dH) - dH, tg = unit(sub(centre(a + 2 * dH), centre(a))), fw = k.fl.follow; return unit([tg[0] * fw, 1 - fw + tg[1] * fw, tg[2] * fw]); };
       // PADS (`pads`, with `t.axes`): NO TIERS ON THE STEM. The stem is bare; each limb that leaves it ends in a pad, and the
@@ -708,7 +714,11 @@
       const one = (f, hb, az, L, sg, upq, shade, wd, rt, ex) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = ex ? add([Math.cos(az), 0, Math.sin(az)], WN.d, k.wind.comb * ex) : [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));   // (`ex`, with wind: how exposed; the root is turned downwind by it)
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
-        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt, comb: ex ? [WN.d[0] * k.wind.stream * ex, 0, WN.d[2] * k.wind.stream * ex] : null }); };
+        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt, comb: ex ? [WN.d[0] * k.wind.stream * ex, 0, WN.d[2] * k.wind.stream * ex] : null });
+        // (`stack`: THE SKIRT IN LAYERS. The flute drawn again under itself, each copy set down the stem by `stackDn` of its length,
+        // a little shorter, drooping more and darker, so a tier is a thick rim of eaves one under another going into shadow)
+        for (let j = 1; j < k.fl.stack && f < 0.95; j++) { const dn = k.fl.stackDn * L * j, Lj = L * (1 - 0.1 * j);
+          flute([c[0] + out1[0] * off - U[0] * dn, hb - U[1] * dn, c[2] + out1[2] * off - U[2] * dn], out1, Lj, shade * (1 - 0.25 * j), f, M, { sag: sg * (1 + 0.25 * j), up: upq * 0.7, U, wide: wd * (1 + 0.1 * j), root: rt }); } };
       // STOREYS (`fl.storey`, off by default): not tiers packed a shingle's hang apart but a few platforms with bare stem between.
       // ONE RULE places them: the leader puts up a storey, grows on a stretch, and puts up the next; each stretch is `gap` of the
       // tree's height, longer by `grow` with height, and as long again as the year was vigorous. A year's vigour (`vary`) also sets
@@ -738,7 +748,7 @@
           let ex = 0, wf = 1; if (WN) { ex = WN.s * (0.45 + 0.55 * f); const cw = Math.cos(az - WN.az); wf = (1 + k.wind.lee * ex * Math.max(0, cw)) * Math.max(0, 1 + k.wind.starve * ex * Math.min(0, cw)); if (wf < 0.2) continue; }
           const hb = h + (r() - 0.5) * 0.04 * Hh * (1 - 0.5 * f), lw = sp ? clamp(1 - (Y1 - hb) / ((Hp ? 0.15 : 0.2) * Math.max(0.1 * Hh, ht0 - y0)), 0, 1) : 0, sgi = sg * (0.8 + 0.4 * r()) * (1 - lw) - 1.5 * lw;   // (`lw`: over the top fifth the flutes turn from hanging off the leader to rising along it, so they clothe it and do not stand out from it)
           const L = Math.min(0.8 * (hb - W.foot[1]) / Math.max(0.35, k.fl.sag * sgi + 0.35), LF(f) * (1 + k.flag * Math.cos(az - lee)) * Math.exp(0.15 * k.clump * vv) * (1 + k.reachVar * (2 * r() - 1)) * wf);
-          one(f, hb, az, L, ex ? sgi * (1 - k.wind.lift * Math.min(1, ex)) : sgi, (0.6 + 0.8 * f) * (1 - lw), 0.9 + 0.2 * r(), 1 + 1.2 * lw, 0.28 + 0.6 * lw, ex); } }
+          one(f, hb, az, L, ex ? sgi * (1 - k.wind.lift * Math.min(1, ex)) : sgi, (0.6 + 0.8 * f) * (1 - lw), 0.9 + 0.2 * r(), 1 + k.fl.riseW * lw, k.fl.root + 0.6 * lw, ex); } }
       // THE PINNACLE (`fl.crown`: its height, as a share of the tree's). The top is not stem with flutes on it but the year's
       // fresh growth: one closed piece standing round the leader's tip, radially folded. Its folds (`folds`, as many again as the
       // hand's teeth say) run down from a sharp point and widen (radius `cr` of its height at the foot); between each two the
@@ -767,7 +777,7 @@
       // tip, widening to the foot along the crown's outline, and wearing the same ragged fringe as the flutes, painted in from its
       // outer edge, so its edge is that same mess. Every height is centred on the stem, so the sheets bend with it.
       const crossed = () => { const U = upAt(ht0), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), A = tree.axis[tree.axis.length - 1];
-        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 1.1 * Rb * prof(ht0 + footDn), ph = r() * TAU;
+        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - k.fl.crossDn * Hp, Hx = top - footDn, Wf = k.fl.crossW * Rb * prof(ht0 + footDn), ph = r() * TAU;
         const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(top - 0.6 * Hx) };   // (lit from a centre inside the spire: its sheets face out sideways as the crown's flanks do, not up into the light, which washed them pale)
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
           for (const sd of [-1, 1]) { const u0 = r(), cw = WN ? sd * dot(d, WN.d) : 0, ww = WN ? (1 + k.wind.lee * WN.s * Math.max(0, cw)) * Math.max(0.15, 1 + k.wind.starve * WN.s * Math.min(0, cw)) : 1, wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)) * ww, hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot; with wind, a half is longer to the lee and shorter to the wind)

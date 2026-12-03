@@ -79,3 +79,92 @@ SEED=92 Q="habit=tiers" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs 
 **Proto check:** `proto` on seeds 92 and 91 (`habit=mast`, eye and near, DPR 1) was rendered before the edits, again
 after, and from a clean checkout of `main`. `ImageChops.difference(...).getbbox()` is `None` for all eight comparisons;
 386 and 462 pieces as before.
+
+## 028 — pines: tiers, round 4: rooted
+
+**Asked** (`ROOTS.md`): the tube trunk has no roots, so it is disqualified. Grow a new trunk for tiers from the grown wood's
+topology, kneaded for this species, roots included. No tube. The gate is roots visible at `footw` with `bare=1` on seeds
+92, 91, 12 and 5.
+
+**Retracted:** the trunk of every section above. It was the mast's tube, drawn round one line read off the wood, standing on
+a smooth bell with no roots (`tiers-roots.png`, bottom row). Also retracted as the default: the storey spacing rule of round
+1–5 above (`gap`, `grow`, `vary`, `miss`, `lop` walked up the stem by the canopy). The storeys now come from the wood. The
+rule is still in the code, reached with `storey.wood` 0.
+
+**What the species needs from its wood:** a tall straight bole that is seen bare between the storeys, so it has to hold up
+as grown wood. Storeys at the places where the leader put out a ring of limbs. A pole that tall wants a wide grip: many
+roots, running well out from a flared, buttressed foot.
+
+**Round A** (`habit=tiers`, grown, no tube: the mast's sprout with `foot` 0.07→0.11, `strands` 18→36, `roots` 0.06→0.5,
+`feet` 4→6, `twist` 0.8→0.5; lines read off the wood by `stems`). *Prediction:* six roots running out over the ground from a
+buttressed foot, and a thicker bole. *Came out:* roots on all four seeds, four to six each, running out and down over the
+ground. Seed 12 also has one beaded root hanging in the air. But from mid-height up the trunk parts into ribbons with holes
+between them, and the top is a frayed spike. That bole is exactly what shows between storeys.
+
+**Round B** (on seeds 92 and 12, one dial at a time: `taper` 0.8→0.5; `g_hug` 0.45 with `g_fill` 0.95; `helix` 0).
+*Prediction:* one of these is what parts the strands. *Came out:* the strands keep their own girth while the trunk's line
+tapers. At `taper` 0.5 most of the mid-trunk holes close and the bole stays full. `hug` thickens the foot's buttresses (seed
+12). No helix straightens the stem. None stops the top fraying, and those ribbons turned out to be the mast's top limbs
+(`first` 0.85) peeling off along the stem. Kept: `taper` 0.5, `hug` 0.3, `helix` 0.5.
+
+**Round C, the storeys in the wood** (the sprout's `whorl` 4, `tier` 0.3, `take` 0.05, `age` 0.6, `first` 0.3, `spread`
+1.4, `sag` 0.4). *Prediction:* the leader puts out rings of near-level limbs at intervals, with bare bole between, the
+trunk thinning in a step at each. *Came out:* rings grew on every seed. **Broke:** each ring limb carries about two strands,
+so they are thin spines. With `up` 0.6 some climb back and hug the stem as long ribbons (92, 91).
+
+**Round D** (`up` 0.2, `take` 0.07; the canopy reads its storeys off the rings, `storey.wood` 1). *Prediction:* limbs stay
+out from the stem, and each ring carries a storey. *Came out:* limbs no longer climb, and the storeys sit on the rings. But
+there are only two or three storeys, all low; the upper half is bare stem with spines. Each ring took about ten of the 36
+strands, so after three rings the leader was too thin to ring again (the sprout needs more than three strands left).
+
+**Round E** (`strands` 44, `take` 0.045). *Prediction:* rings all the way up. *Came out:* seed 92 has four storeys, 91 and
+12 have three, seed 5 two plus the tuft (its upper rings are too weak, under `weak` × the mean, and put up no storey). That
+gap is the "one missing" the brief asked for, now coming out of the wood. Kept.
+
+**What came out** (`tiers.png`, eye and low; `tiers-roots.png`, top row): the trunk is a thick, slightly tapering grown bole,
+about a quarter as wide as the lowest storey. It is smooth low down and gnarled higher up, where the ring limbs leave it: short
+spines and stubs at each ring, and here and there a limb looping back. It stands on five to seven roots that leave the foot
+at the trunk's own girth as buttresses, narrow within a short way, and run out over the ground two to three trunk-widths,
+some forking, some dipping in at their ends. The storeys are flat platforms at the rings, widest low, with bare bole between
+them. Their reach follows the girth of the ring's limbs, and they are pushed toward the side the limbs lean to. Pieces
+218–282 a tree.
+
+**Surprised:** the spacing no longer needs a rule in the canopy. The sprout's own `tier`, with the leader running out of
+strands as it rings, gives storeys that are close low down and thin out higher up, and sometimes skip a ring.
+
+**What changed:**
+- `foliage.js`, habit `tiers` replaced: grown wood, no `t` block, no tube. Sprout dials `foot` 0.11, `strands` 44, `first`
+  0.3, `whorl` 4, `tier` 0.3, `take` 0.045, `age` 0.6, `up` 0.2, `sag` 0.4, `spread` 1.4, `taper` 0.5, `roots` 0.5, `feet`
+  6, `helix` 0.5; growth `twist` 0.5, `hug` 0.3; `stems: { sub: 0 }` reads `t.axis`/`t.axes` off the grown strands (the
+  shared `stems` function, unchanged); `pine: 1` for the dark bark.
+- `canopy.js`, `storeys()`: a guarded branch `storey.wood` (default 0) reads rings from `t.axes` limbs whose parent is the
+  leader. Limbs leaving within 0.06 of the height of each other are one ring. Each ring gives a storey at its height, with
+  reach ∝ √(ring girth / mean) and a lopsidedness from the girth-weighted direction its limbs run. A ring under `weak`
+  (0.35) of the mean girth gives none. Cut `tiers` sets `wood: 1`, `weak: 0.35`.
+
+**Render:** cut `tiers`, query `habit=tiers` (wood alone: `habit=tiers&bare=1`, camera `footw`):
+
+```bash
+SEED=92 Q="habit=tiers" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs /tmp/out/s92 '[{"n":"tiers","o":{"cut":"tiers"}}]'
+SEED=92 Q="habit=tiers&bare=1" CAM=footw,foot DPR=2 node runs/028-foliage/tools/shots.cjs /tmp/out/s92 '[{"n":"tiers","o":{"cut":"tiers"}}]'
+```
+
+**Not right yet:**
+- The bole is gnarled and holed in its upper half, where the rings leave. As bare stem between storeys it reads rough and
+  partly hollow, not as a clean mast with ridges. The round 3 brief's ridges and knots are now whatever the wood grew.
+- The ring limbs are spines of one or two strands. They don't carry their storey; the flutes hang off the stem round them.
+- The storeys crowd together low down on 92 and 91, and seed 5 has only two.
+- The trunk is heavy for the storeys: about a quarter of the lowest platform's width.
+- The spire is still the crossed sheets, with the grown leader running up through it.
+- On seed 12 the tuft and spire hang a little above the grown leader's splintered top: the line read off the wood runs
+  past where the drawn wood thins out.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, eye and near, DPR 1, rendered after this round and compared
+with the renders made before round 1: `ImageChops.difference(...).getbbox()` is `None` for all four; 386 and 462 pieces.
+
+**Tube code this variation added, to retract at merge:**
+- `foliage.js`: the `t` block of the old `tiers` habit (`tube: 1, ridges: 4, ridge: 0.9, spin: 0.8, knots: 12, wob: 0.2,
+  flare: 0.5, slim: 1.3, cut: 0.1`). Already gone with this round's habit.
+- `foliage.html`: `PINE = ['mast', 'tiers'].includes(...)`. Already replaced on `pines/all` by `window.__tube`.
+- Nothing in `canopy.js` was tube-specific. The `storey` walk (`gap`, `grow`, `vary`, `miss`, `lop`) is not tube code. It
+  is unused by the cut now (`wood: 1`), and can be dropped at merge if nobody uses it.

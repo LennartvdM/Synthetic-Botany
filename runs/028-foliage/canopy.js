@@ -191,7 +191,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // TIERS: the proto's foliage put up in a few flat storeys with bare stem between (see `fl.storey`), grown on habit=tiers.
     tiers: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, cross: 3, fold: 0.6, belly: 1.3,
-      storey: { gap: 0.15, grow: 0.25, vary: 0.3, miss: 0.25, lop: 0.5, sag: 0.25, up: -0.4, shelves: 3, step: 0.02, inset: 0.22, many: 1.3, wd: 1.25, tuft: 0.07 }, crown: 0.07, follow: 0.5 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.3, top: 0.92, point: 0.78, wide: 0.24, shrink: 1.0, lee: 0.1 },
+      storey: { gap: 0.15, grow: 0.25, vary: 0.3, miss: 0.25, lop: 0.5, sag: 0.25, up: -0.4, shelves: 3, step: 0.02, inset: 0.22, many: 1.3, wd: 1.25, tuft: 0.07, wood: 1, weak: 0.35 }, crown: 0.07, follow: 0.5 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.3, top: 0.92, point: 0.78, wide: 0.24, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // BRUSHES (pines/brushes): grown on habit=brushes. No tiers and no spire: the trunk and its crooked limbs stand bare, and
     // every limb's and twig's end carries a brush, a ball or short cylinder of short flutes radiating from it (`fl.brush`).
@@ -949,6 +949,18 @@
       // whorl laid out flat (`sag`, small) whose rims droop a little (`up` < 0), with `shelves` rosettes stacked close over it,
       // each shorter and turned half a flute, so it reads as layered shelves and not a skirt.
       const storeys = () => { const ST = k.fl.storey, Hs = []; let h = y0, n = 0;
+        // (`wood`: the storeys are not walked by a rule here but read off the grown wood, at the rings of limbs the leader put out
+        // (`whorl` in the sprout). A ring's limbs, by their girth, set its platform's reach; the side they lean to, weighed the same
+        // way, is the side it is pushed to; a ring much weaker than the rest puts up no storey. `t.axes` limbs off the leader.)
+        const AX = ST.wood && tree.axes ? tree.axes.filter((a) => a.parent === 0 && a.line.length > 1) : [];
+        if (AX.length) { const A0 = tree.axes[0].line, rings = [];
+          for (const a of AX.map((a) => ({ h: A0[a.at][1], w: a.r0 * a.r0, d: [a.line[a.line.length - 1][0] - a.line[0][0], a.line[a.line.length - 1][2] - a.line[0][2]] })).sort((p, q) => p.h - q.h)) {
+            const g = rings[rings.length - 1]; if (g && a.h - g.h < 0.06 * Hh) { g.w += a.w; g.n++; const l = Math.hypot(a.d[0], a.d[1]) || 1; g.x += a.w * a.d[0] / l; g.z += a.w * a.d[1] / l; }
+            else { const l = Math.hypot(a.d[0], a.d[1]) || 1; rings.push({ h: a.h, w: a.w, n: 1, x: a.w * a.d[0] / l, z: a.w * a.d[1] / l }); } }
+          const use = rings.filter((g) => g.h > W.foot[1] + 0.15 * Hh && g.h < Y1 - 0.03 * Hh), mw = use.reduce((a, g) => a + g.w, 0) / Math.max(1, use.length);
+          for (const g of use) { if (g.w < ST.weak * mw) continue; const f = clamp((g.h - y0) / Math.max(0.01, Y1 - y0), 0, 1);
+            Hs.push([g.h, f, clamp(Math.sqrt(g.w / mw), 0.7, 1.25), 1, Math.atan2(g.z, g.x), clamp(1.5 * Math.hypot(g.x, g.z) / g.w, 0, 1.3)]); }
+          n = 99; }
         while (h < Y1 - 0.03 * Hh && n < 14) { const f = (h - y0) / Math.max(0.01, Y1 - y0), v = Math.exp(ST.vary * (2 * r() - 1)); Hs.push([h, f, v, r(), r() * TAU, r()]); n++;
           h += ST.gap * Hh * (1 + ST.grow * f) * Math.sqrt(v); }
         // (the leader's latest whorl: a small tuft just under the spire, rising, so the top is not bare stem; `tuft` its reach, a share of the height)

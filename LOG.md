@@ -11171,3 +11171,31 @@ may want pulling down toward the crown. A short length of bare stem
 still shows between the spire's foot and the crown on seed 91. All
 trees share the four paintings, so the spire does not carry the tree's
 hand.
+
+## 028 — the crossed sheets wear the flutes' fringe
+
+**Asked:** don't reinvent the flute from first principles for the
+pinnacle; dress the crossed sheets in the same ragged fringe.
+
+**Retracted:** the four painted tops of the last entry (`pin` in
+`leafsheet.js`, now removed, with the texture offset that made room
+for them). They were a new drawing in a different hand, and read as a
+different material on top of the tree.
+
+**What changed** (`canopy.js`, `crossed`): each of the three sheets is two
+halves either side of the leader. Each half is an eave: nothing at the
+tip, widening to the foot as depth^0.85 out to the crown's outline
+there (each half a little wider or narrower than the others), painted in
+from its outer edge with the fringe exactly as a flute's plane is (`fl.paint`).
+Lit as before: as a round body, the same from both faces.
+
+**What came out** (`pinnacle-fringe.png`): the spire is the same stuff
+as the crown, ragged-edged needle fringe closing to the needle mat
+toward the leader, and its outline is broken by the fringe's own tufts.
+386–478 pieces a tree.
+
+**Not right yet:** it is still lighter than the crown below (the
+two-faced lighting), which reads as fresh growth, but that is not
+chosen. On seeds 91 and 5 the drawn stem's end shows through the
+spire's lower part. Its edges are the fringe's raggedness only, not
+toothed by the tree's hand as the flutes' eaves are.

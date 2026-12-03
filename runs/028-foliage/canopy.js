@@ -118,7 +118,7 @@
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
-      cards: { kind: 'spray', needles: 0, solid: 0, pin: 0 }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
+      cards: { kind: 'spray', needles: 0, solid: 0 }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
@@ -156,7 +156,7 @@
     // ONE FLUTE, alone, to be looked at: a folded wedge (see `flute` in skirts)
     // FLUTES: the same tree built of folded wedges, a whorl of them to a tier, all toothed from the one hand
     pagodas: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
-      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5, pin: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -553,16 +553,18 @@
               ref: () => [Math.cos(pm) * e1[0] + Math.sin(pm) * e2[0] + 0.3 * U[0], Math.cos(pm) * e1[1] + Math.sin(pm) * e2[1] + 0.3 * U[1], Math.cos(pm) * e1[2] + Math.sin(pm) * e2[2] + 0.3 * U[2]],
               at: (su, sv) => { const g = geo(su, sv), c = Math.cos(g.ag) * g.rr, sn = Math.sin(g.ag) * g.rr, o = onStem(top - g.Hs * g.tt + g.lift);
                 return [o[0] + e1[0] * c + e2[0] * sn, o[1] + e1[1] * c + e2[1] * sn, o[2] + e1[2] * c + e2[2] * sn]; } }, M]); } } };
-      // CROSSED SHEETS (`fl.cross`: how many). The old way: the pinnacle painted, not built. As many flat sheets stand through
-      // the leader at even angles, each wearing one of the painted tops (see `pin` in leafsheet.js), each centred on the stem at
-      // every height so they bend with it, from a little over its tip down to where the flutes begin.
+      // CROSSED SHEETS (`fl.cross`: how many). The old way: the pinnacle is flat sheets standing through the leader at even
+      // angles, not a built cone. Each sheet is two halves either side of the leader, and each half is an eave: nothing at the
+      // tip, widening to the foot along the crown's outline, and wearing the same ragged fringe as the flutes, painted in from its
+      // outer edge, so its edge is that same mess. Every height is centred on the stem, so the sheets bend with it.
       const crossed = () => { const U = upAt(ht0), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), A = tree.axis[tree.axis.length - 1];
-        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 2.2 * Rb * prof(ht0 + footDn), v0 = Math.floor(4 * r()), ph = r() * TAU;
+        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 1.1 * Rb * prof(ht0 + footDn), ph = r() * TAU;
         const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(footDn - Hx) };
-        for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]], vi = (v0 + i) % 4;
-          out.push([{ kind: 'card', card: 0, eave: [0, k.strip[0], k.fl.paint], grade: k.grade, nu: 3, nv: 14, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 1.1,   /* (lit as the skin of a round body, whichever way a sheet faces) */ rims: [0, 0, 0, 0], plain: false,
-            uvAt: (su, sv) => [(vi + clamp((su + 1) / 2, 0.004, 0.996)) / 4, (sv + 1) / 2 - 1], ref: (pt) => sub(pt, M.org),
-            at: (su, sv) => { const o = onStem(footDn + (sv + 1) / 2 * Hx); return add(o, d, 0.5 * Wf * su); } }, M]); } };
+        for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
+          for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot)
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 1, rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+              at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(onStem(top - t * Hx), d, sd * sx * hw(t)); } }, M]); } } };
       if (Hp && tree.axis) { if (k.fl.cross) crossed(); else pinnacle(); }
       // (the tip: a few short flutes hanging steeply from just over the stem's end, and a ring of longer ones under them)
       else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;

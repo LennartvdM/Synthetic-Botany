@@ -11226,3 +11226,32 @@ it. Nothing at the top stands out by colour.
 **Not right yet:** as before, the drawn stem's end shows through the
 spire's foot on seeds 91 and 5, and the spire's edges are the fringe's
 raggedness only.
+
+## 028 — the proto pine, pinned; a manifold of variations begins
+
+**Asked:** pin this tree as the first pine, the proto pine, and start
+many workers making variations on it, of trunk and of foliage: a single
+fork halfway with both leaders curving back up, and the range that real
+pines show (four photographs were given: a broad open dome of tufts on a
+short trunk; a tall clean stem with a few long level limbs each ending
+in a flat pad; a dense column of upright tufts; an old, leaning,
+many-limbed trunk under a flat-topped canopy of pads).
+
+**What changed:** `canopy.js` has a `proto` cut, a frozen copy of
+`pagodas`, grown on `habit=mast`, tagged `proto-pine` in git. It renders
+pixel-identical to `pagodas` on seeds 92 and 91 (386 and 462 pieces).
+`proto-pine.png` is its reference sheet, seeds 92, 91, 12 and 5, whole
+and near the top. The render rig used all through 028 is now in the
+repository, `tools/shots.cjs` and `tools/sheet.py`, and finds its own
+checkout, so any copy of the repository can render.
+
+**How the variations are run:** one worker per variation, each in its
+own session and machine, each on its own branch `pines/<name>`, each
+writing its notes to `runs/028-foliage/variants/<name>.md` rather than
+here, so the branches do not collide in this log. Every new setting
+defaults to what the proto does, and each worker checks the proto still
+renders the same. Results are gathered here as they are reviewed.
+
+**Known in the proto, not fixed:** the drawn stem's end shows through
+the spire's foot on seeds 91 and 5; the spire's edges are the fringe's
+raggedness only; close up, the crown is busy.

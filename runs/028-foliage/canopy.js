@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -118,7 +118,7 @@
       pad: 0.3,             // light along the top of a mass, dark under its skirts
       soft: 0.7 },          // how far a hollow piece is lit by where it sits in its mass and not by its own tilt
     sheet: { tile: 0.6, px: 1024, leaf: 0.045, broad: 0.34, cover: 2.0, lobes: 3.5, notch: 0.62, blunt: 0.88, gloss: 0.6, sheen: 0.12,
-      cards: { kind: 'spray', needles: 0, solid: 0 }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
+      cards: { kind: 'spray', needles: 0, solid: 0, pin: 0 }, // what is painted for cards: 'spray' (whole branches) or 'shingle' (hanging fans); see leafsheet.js
       rim: 2.5,             // how many leaf-lengths in from a patch's edge the leaves thin out
       comb: 0,              // leaves combed along a piece, this far off its axis (see leafsheet.js); 0 is any way
       tuft: 1, fan: 0.6,    // each place a clump of this many long needles fanned this wide (1: single leaves)
@@ -155,8 +155,8 @@
       sheet: { cards: { kind: 'fringe', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // ONE FLUTE, alone, to be looked at: a folded wedge (see `flute` in skirts)
     // FLUTES: the same tree built of folded wedges, a whorl of them to a tier, all toothed from the one hand
-    pagodas: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
-      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
+    pagodas: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11, cross: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+      sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5, pin: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -400,7 +400,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = pc.flip ? 1 - iu / (NU - 1) : iu / (NU - 1), g = pc.grid || 4, col = pc.card % g, row = Math.floor(pc.card / g), e = 0.004;
         const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = pc.grade ? shade * (pc.grade[0] + (pc.grade[1] - pc.grade[0]) * Math.pow(t, 1.2)) : shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
-        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.uvAt) { const q = pc.uvAt(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1); G.uv.push(q[0], q[1]); } else if (pc.eave) G.uv.push(pc.eave[0] + va[k] / pc.eave[1], clamp((ul[iv] - ua[k]) / pc.eave[2], 0.003, 0.997));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.uvAt) { const q = pc.uvAt(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1); G.uv.push(q[0], q[1]); } else if (pc.eave) G.uv.push(pc.eave[0] + va[k] / pc.eave[1], clamp((ul[iv] - ua[k]) / pc.eave[2], 0.003, 0.997));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(pc.both ? 2 : 1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
@@ -553,7 +553,17 @@
               ref: () => [Math.cos(pm) * e1[0] + Math.sin(pm) * e2[0] + 0.3 * U[0], Math.cos(pm) * e1[1] + Math.sin(pm) * e2[1] + 0.3 * U[1], Math.cos(pm) * e1[2] + Math.sin(pm) * e2[2] + 0.3 * U[2]],
               at: (su, sv) => { const g = geo(su, sv), c = Math.cos(g.ag) * g.rr, sn = Math.sin(g.ag) * g.rr, o = onStem(top - g.Hs * g.tt + g.lift);
                 return [o[0] + e1[0] * c + e2[0] * sn, o[1] + e1[1] * c + e2[1] * sn, o[2] + e1[2] * c + e2[2] * sn]; } }, M]); } } };
-      if (Hp && tree.axis) pinnacle();
+      // CROSSED SHEETS (`fl.cross`: how many). The old way: the pinnacle painted, not built. As many flat sheets stand through
+      // the leader at even angles, each wearing one of the painted tops (see `pin` in leafsheet.js), each centred on the stem at
+      // every height so they bend with it, from a little over its tip down to where the flutes begin.
+      const crossed = () => { const U = upAt(ht0), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), A = tree.axis[tree.axis.length - 1];
+        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn), top = 0.035 * Hh, footDn = Y1 - ht0 - 0.15 * Hp, Hx = top - footDn, Wf = 2.2 * Rb * prof(ht0 + footDn), v0 = Math.floor(4 * r()), ph = r() * TAU;
+        const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(footDn - Hx) };
+        for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]], vi = (v0 + i) % 4;
+          out.push([{ kind: 'card', card: 0, eave: [0, k.strip[0], k.fl.paint], grade: k.grade, nu: 3, nv: 14, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 1.1,   /* (lit as the skin of a round body, whichever way a sheet faces) */ rims: [0, 0, 0, 0], plain: false,
+            uvAt: (su, sv) => [(vi + clamp((su + 1) / 2, 0.004, 0.996)) / 4, (sv + 1) / 2 - 1], ref: (pt) => sub(pt, M.org),
+            at: (su, sv) => { const o = onStem(footDn + (sv + 1) / 2 * Hx); return add(o, d, 0.5 * Wf * su); } }, M]); } };
+      if (Hp && tree.axis) { if (k.fl.cross) crossed(); else pinnacle(); }
       // (the tip: a few short flutes hanging steeply from just over the stem's end, and a ring of longer ones under them)
       else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;
         for (let a = 0; a < 4; a++) one(1, ht + 0.01 * Hh, a0 + a * TAU / 4 + 0.3 * (r() - 0.5), (sp ? 0.055 : 0.11) * Hh, 3.2, 0.3, 1);

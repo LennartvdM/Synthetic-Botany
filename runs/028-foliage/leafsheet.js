@@ -79,7 +79,9 @@
         .replace('#include <begin_vertex>', 'unfInit();\n  vRim = rim;\n  vec3 transformed = pivot + unfRot(position - pivot) * unfE;');
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', '#include <common>\nvarying float vRim;')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.a *= mix(0.40, 1.0, smoothstep(0.0, 1.0, vRim));');
+        .replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.a *= mix(0.40, 1.0, smoothstep(0.0, 1.0, vRim));')
+        // (a piece marked with rim 2 is lit the same from both faces: the renderer turns a back face's normal round, which on an upright sheet seen from behind lights it as if it faced away; this turns it back)
+        .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n  #ifdef DOUBLE_SIDED\n  if (vRim > 1.5) normal *= faceDirection;\n  #endif');
     };
     m.customProgramCacheKey = () => key;
     return m;
@@ -275,8 +277,36 @@
     const ci2 = x.getImageData(0, 0, Wd, Hc), ai = k.getImageData(0, 0, Wd, Hc).data;
     for (let i = 0; i < ci2.data.length; i += 4) ci2.data[i + 3] = ai[i];
     x.putImageData(ci2, 0, 0);
-    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; return tex;
+    if (!S.pin) { const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; return tex; }
+    // PINNACLES (`pin`), for crossed sheets: a band under the fringe holding four paintings of a tree's top, each a leader
+    // with whorls of short needled shoots, rising near the tip and running out level lower down, their ends making a jagged
+    // outline that widens downward. The fringe keeps the upper half of the sheet (the texture is offset so its 0..1 lands
+    // there); a pinnacle is reached with v from -1 (its foot) to 0 (its tip), and u from n/4 to (n + 1)/4.
+    const c2 = document.createElement('canvas'), pc = document.createElement('canvas'), pa = document.createElement('canvas'); c2.width = pc.width = pa.width = Wd; c2.height = 2 * Hc; pc.height = pa.height = Hc;
+    const y2 = c2.getContext('2d'), px2 = pc.getContext('2d'), pk = pa.getContext('2d'); y2.drawImage(c, 0, 0);
+    px2.fillStyle = 'rgb(64,84,90)'; px2.fillRect(0, 0, Wd, Hc); pk.fillStyle = '#000'; pk.fillRect(0, 0, Wd, Hc);
+    const both = (f) => { f(px2, false); f(pk, true); };
+    for (let vi = 0; vi < 4; vi++) { const cx = (vi + 0.5) * Wd / 4, hw = 0.46 * Wd / 4, top = 14, foot = Hc - 10, span = foot - top;
+      const outline = (y) => hw * Math.pow(clamp01((y - top) / span), 0.85);
+      // (the leader, dark, thinning to its tip)
+      both((ctx, a) => { ctx.strokeStyle = a ? '#fff' : col(30); ctx.lineCap = 'round'; for (let i = 0; i < 12; i++) { const ya = top + span * i / 12, yb = top + span * (i + 1) / 12; ctx.lineWidth = 3 + 9 * (i + 1) / 12; ctx.beginPath(); ctx.moveTo(cx + 3 * Math.sin(i * 1.7 + vi), ya); ctx.lineTo(cx + 3 * Math.sin((i + 1) * 1.7 + vi), yb); ctx.stroke(); } });
+      // (whorls, closer near the tip, each a shoot either side: rising at the top, level lower down, a little drooping at the foot)
+      const shoots = []; let y = top + 0.06 * span;
+      while (y < foot - 0.04 * span) { const d = (y - top) / span; for (const sd of [-1, 1]) for (let e = 0; e < (d > 0.4 ? 2 : 1); e++) { const L = outline(y) * (0.75 + 0.4 * rnd()) * (e ? 0.6 : 1), up = 1.05 - 1.25 * d + 0.25 * (rnd() - 0.5); shoots.push([y + (e ? 0.02 * span : 0), sd, L, up, d]); }
+        y += span * (0.035 + 0.07 * d) * (0.75 + 0.5 * rnd()); }
+      // (a tuft at the tip)
+      for (let q = 0; q < 14; q++) { const ang = -Math.PI / 2 + 1.1 * (rnd() - 0.5), ll = 26 + 20 * rnd(), v = 90 + Math.floor(30 * rnd()); sliver(px2, cx, top + 4 + 30 * rnd(), ang, ll, Math.max(2.6, ll * 0.14), col(v)); sliver(pk, cx, top + 4 + 30 * rnd(), ang, ll, Math.max(2.6, ll * 0.14), '#fff'); }
+      for (const [yy, sd, L, up, d] of shoots) { let q = [cx, yy], an = sd > 0 ? -up : Math.PI + up; const nn = 6, st = L / nn, v0 = 80 + Math.floor(22 * (1 - d) + 14 * (rnd() - 0.5)), segs = [];
+        for (let i = 0; i < nn; i++) { an += 0.12 * (rnd() - 0.5) + sd * 0.035 * d;   /* (bending down a little as it goes, more lower down) */ const q2 = [q[0] + Math.cos(an) * st, q[1] + Math.sin(an) * st]; segs.push([q, q2, an, (i + 1) / nn]); q = q2; }
+        both((ctx, a) => { ctx.strokeStyle = a ? '#fff' : col(v0 - 32); ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(segs[0][0][0], segs[0][0][1]); for (const sg of segs) ctx.lineTo(sg[1][0], sg[1][1]); ctx.stroke(); });
+        for (const pass of [0, 1]) for (const [a0, b0, ag, t] of segs) for (const ss of [-1, 1]) for (let m = 0; m < 3; m++) { const f = rnd(), ll = (24 + 16 * rnd()) * (1 - 0.35 * t) * (pass ? 1 : 1.12), aa = ag + ss * (0.45 + 0.5 * rnd()), v = pass ? v0 + Math.floor(26 * rnd() + 10 * t) : v0 - 24;
+          const ppx = a0[0] + (b0[0] - a0[0]) * f, ppy = a0[1] + (b0[1] - a0[1]) * f; sliver(px2, ppx, ppy, aa, ll, Math.max(2.6, ll * 0.14), col(v)); sliver(pk, ppx, ppy, aa, ll, Math.max(2.6, ll * 0.14), '#fff'); }
+        const e = segs[nn - 1][1]; for (let m = 0; m < 4; m++) { const aa = segs[nn - 1][2] + (m - 1.5) * 0.3, ll = 22 + 14 * rnd(); sliver(px2, e[0], e[1], aa, ll, Math.max(2.6, ll * 0.14), col(v0 + 20)); sliver(pk, e[0], e[1], aa, ll, Math.max(2.6, ll * 0.14), '#fff'); } } }
+    const pi2 = px2.getImageData(0, 0, Wd, Hc), pai = pk.getImageData(0, 0, Wd, Hc).data; for (let i = 0; i < pi2.data.length; i += 4) pi2.data[i + 3] = pai[i]; px2.putImageData(pi2, 0, 0);
+    y2.drawImage(pc, 0, Hc);
+    const tex = new T.CanvasTexture(c2); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; tex.repeat.set(1, 0.5); tex.offset.set(0, 0.5); return tex;
   }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
   function make(S) {
     const map = sheet(S);

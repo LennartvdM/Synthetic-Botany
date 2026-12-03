@@ -11116,3 +11116,58 @@ pinnacle on seeds 91 and 5, and lower down inside the crown on 12 and 5.
 On seed 5 the pinnacle leans hard to one side, which reads as a broken
 top. Its folds are not yet visible as folds from the eye camera; at
 that distance it reads as a needled spike.
+
+## 028 — the pinnacle on crossed sheets
+
+**Asked:** instead of building the pinnacle as a cone, do it the old way:
+crossed sheets.
+
+**Prediction:** three flat sheets standing through the leader's tip, each
+wearing a painting of a tree's top, will read as a spire from any side.
+The painting can carry a finer, more jagged outline than the shells
+could, at a handful of pieces.
+
+**What changed:**
+- `leafsheet.js`, `fringe` with `pin`: a band under the needle sheet
+  holds four painted tops (`pinnacle-paintings.png`). Each is a dark
+  leader thinning to a tuft. Whorls of short needled shoots come off it,
+  closer together near the tip, rising there, running out level lower
+  down and bending down a little. Their ends make a jagged outline that
+  widens toward the foot. The sheet's own 0..1 is moved to its upper
+  half (texture offset and repeat), so every other piece wears the
+  fringe as before.
+- `canopy.js`, `fl.cross` (3 for `pagodas`): as many sheets stand
+  through the leader at even angles. Each wears one of the four tops,
+  centred on the stem at every height so it bends with it, from a
+  little over the tip down to where the flutes begin. The width comes
+  from the crown's outline there. This replaces the shells (`fl.cross`
+  0 brings them back).
+- The sheets are lit as the skin of a round body (`soft` 0.92), and the
+  same from both faces: they carry rim 2, and the card shader undoes the
+  renderer's turning of a back face's normal for such pieces. Without
+  this, a sheet seen from behind was lit as if it faced away from the
+  light, and three of four spires came out nearly black.
+- `foliage.js`, the `mast` trunk: `cut` 0.16. The wood is drawn only to
+  that far below its line's top, so the painted leader is the only
+  leader in the spire. The crown still hangs on the whole line. This
+  changes every recipe drawn on `mast`; their tips are covered by their
+  own caps.
+
+**Tries** (`pinnacle-crossed-first.png`): the first sheets were painted
+too dark and lit dark from behind, nearly black against the crown, and
+the drawn stem ran up through every spire as a brown rod. Lifting the
+painting's values and lighting the sheets as a round body changed
+little. The back-face fix is what cured it.
+
+**What came out** (`pinnacle-crossed.png`): a slender spire of fine
+jagged shoots on every tree, lit evenly, lighter than the crown below,
+which reads as the year's fresh growth. 380–475 pieces a tree, the
+fewest yet for this recipe.
+
+**Not right yet:** the spire is drawn in a finer, crisper hand than the
+broad brushed flutes below it, so it reads as a different material, a
+fishbone stuck on top. Its lightness is from lighting, not chosen, and
+may want pulling down toward the crown. A short length of bare stem
+still shows between the spire's foot and the crown on seed 91. All
+trees share the four paintings, so the spire does not carry the tree's
+hand.

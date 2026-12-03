@@ -11455,3 +11455,49 @@ kneads its own trunk out of the grown wood's topology: roots, foot,
 trunk, partings. The proto is remade the same way on a new habit
 `proto`. The gate is roots visible at the foot on all four seeds,
 wood alone.
+
+## round 4: dome, rooted, merged
+
+The first trunk of round 4 to come back (worker on `pines/dome`; notes in
+`variants/dome.md`, "round 4: rooted").
+
+**What came out** (`variants/dome-roots.png`, wood alone at `footw`; the
+old tube below it):
+- **Trunk:** short and stout, about as tall as it is wide at the foot.
+  It swells into a buttressed foot.
+- **Roots:** 8 to 14 per seed, splaying out over the ground on every
+  side. Each is thick where it leaves and thins outward; some fork.
+- **Limbs:** just above the foot the trunk parts at once into a fan of
+  thick limbs that lean up and out.
+- **With the canopy** (`variants/dome.png`): a broad, low dome, wider
+  than tall, with the fan showing under its rim and the roots under the
+  trunk.
+- **The old tube:** a smooth bell under thin branching rods.
+
+The gate passed on 92, 91, 12 and 5. I looked at the sheet myself.
+
+**How it was kneaded:**
+- **Strands:** 24 instead of 40, with the foot at 0.14 instead of 0.075.
+  At 40 strands on a thin foot, roots and twigs frayed into ribbons
+  about one mesh cell thick. Fewer, fatter strands make solid cords.
+- **Perch:** 0.6. At the default the roots stood as stilts under a
+  lifted body; at 0.6 they set the foot on the ground as buttresses.
+- **Fan:** spread 1.1 and up 0.2 open it.
+- **Canopy:** lines are read off the wood by mound's `stems()`
+  (`sub: 3`).
+- **Bark:** `pine: 1`.
+
+**Weak:**
+- The limbs are horn-shaped, fat and then pointed, more than they
+  branch.
+- The clumps merge more than they did on the tube wood: the canopy
+  reads as one lumpy mass with hollows.
+- A few thin strand tips still fray.
+- On seed 5 the lower limbs reach out and down.
+
+**Retracted at this merge:** the `T.tube && T.axes` block in
+`foliage.js` (dome's old branching tubes), with its `t_axes` and
+`t_blend` options.
+
+**Checks:** dome matches its branch pixel for pixel on seed 92. Every
+other tree, the proto included, is unchanged against HEAD.

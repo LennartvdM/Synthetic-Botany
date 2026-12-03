@@ -318,3 +318,184 @@ clumps grow into each other faster than the spacing opens.
 **Proto check (round 3):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
 and `near` at `DPR=1`, against the images rendered before any edit:
 `getbbox()` is `None` for all four; pieces 386 and 462.
+
+## 028 — pine variation: dome, round 4: the trunk is the proto's trunk
+
+**Retracted** (see "round 4: rooted" below): this round was held and is retired unmerged. Its `t_grown`
+tube had no roots: it stood on the tube's bell like every tube trunk.
+
+**Asked (the user's rule, passed on by the coordinating session):** no new
+trunks built from scratch and no new textures. The trunk has to be the
+proto's own trunk system; its topology may change, but it must stay that
+system, which is also how the roots are handled. Otherwise it reads as an
+asset flip from another game.
+
+**Retracted** (removed from `foliage.js`, not left at a default):
+- `t_axes` and `t_blend`, the branching-tube system of rounds 1–3. It had
+  its own girth rule (a pipe rule stepping down past every limb), its own
+  smooth-min joins, ridges on the leader only, and its own foot read off
+  the recipe's trunk. That is a second way of drawing wood beside the mast's
+  tube. Its girth stepping and the joint fix of round 1's round 6 go with
+  it.
+- Kept from it: only the hand-off to the canopy, `t.axes` with `end`, now
+  built inside the mast's tube.
+
+**Prediction:** if the stem is the mast's own tube (its line read off the
+strands as the proto reads it) and every limb is drawn by that same tube on
+the lines the sprout grew, the wood will gain the mast's ridged spiral
+skin, flared foot and wobble. Its limbs will taper with height as the
+stem's girth does, so the high limbs will be thin. The fan's shape and the
+clumps will not change.
+
+**What changed** (`foliage.js`; `canopy.js` unchanged):
+- New tube option `t_grown` (default 0), inside the mast's own `if (T.tube)`
+  block.
+  - The limbs are the recipe's grown `limbs`, each starting from the
+    nearest point of the line it left.
+  - Each is drawn exactly as parasol's forked limbs are: the stem's `rad`
+    at that height, times `limbR`·√(share of the strands it carries), with
+    the stem's ridges, spiral and wobble, smoothly joined to the stem
+    (k 0.015).
+  - The foot, flare, knots and roots are the stem's, untouched.
+- `t.axes` (`{ line, r0, parent, at, end }`, [0] the stem) is handed on
+  for the bunches, as before.
+- `habit=dome` takes the mast's tube dials (`ridges` 3, `ridge` 0.6, `wob`
+  0.2, `flare` 0.5, `slim` 1.3) with `grown` 1, `limbR` 2. Its bark is the
+  mast's colour, as before.
+
+**Varied** (`dome-r4-limbR.png`, low view): `limbR` 1 against 2.
+- At 1, with the stem's girth thinning by height, the limbs are thin
+  sticks under the clumps and the fan barely reads.
+- At 2 they read as limbs. 2 is the default.
+
+**What came out** (`dome.png`, `dome-turn.png`; round 3's wood is kept as
+`dome-r3.png`):
+- **Trunk:** short, with the mast's flared foot and bark. It is a little
+  slimmer than round 3's and, on seed 91, leans, since its line is read
+  off the strands.
+- **Limbs:** they leave it in the same fan. They are thinner and more
+  tapered than before, rounder in section, and wear the faint spiral of
+  the stem's ridges.
+- **Canopy:** the clumps are unchanged in kind.
+- Pieces 853–866.
+
+**Not right yet:**
+- At this scale the mast's ridges are faint on the limbs: they are scaled
+  to the limb's girth, and the limbs are thin.
+- Limbs that leave other limbs join them by the plain least, as in
+  parasol, so a fork has no swelling.
+- High limbs taper fast because the stem's girth-by-height does. The
+  fan's outer forks are twig-thin.
+- The `trunk` camera sits inside this low canopy and shows only foliage.
+
+**Proto check (round 4):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
+and `near` at `DPR=1`, against the images rendered before any edit:
+`getbbox()` is `None` for all four; pieces 386 and 462.
+
+## 028 — pine variation: dome, round 4: rooted
+
+**Asked (ROOTS.md, the user's ruling passed on by the coordinating
+session):** a trunk without roots is no trunk. Every tube trunk is
+disqualified, dome's among them. Draw the grown wood as it grew, roots
+included, kneaded from the trunk topology for this species: a short trunk
+parting low into a fan of limbs. No tube, no stand-in round a line, no
+shape put in. The gate is roots visible at `footw` with `bare=1` on seeds
+92, 91, 12 and 5.
+
+**Retracts:**
+- Rounds 1–3's wood (`t_axes`) and the held round above (`t_grown`).
+- Nothing in the canopy: the round-3 clumps (`bu.ball`, `core`, `lobes`,
+  `nolin`) stay, and the bunches now read `t.axes` off the grown wood.
+
+**Started from:** `pines/all` merged in, taking its side on conflicts.
+
+**4a. Prediction:** the `dome` habit with its tube removed and nothing
+else changed (`foot` 0.075, 40 strands, `perch` the default 1.9, `roots`
+0.3, `feet` 5) will show its own roots. The wood will part low into about
+six bundles, as the lines did.
+*Came out:* roots on every seed, a skirt of them running out over the
+ground. But the trunk is slender, and roots and twigs alike fray into
+twisted ribbons and broken dashes. A strand is about one mesh cell thick
+(foot radius 0.075 over 40 strands), the fraying the mast's stem had.
+Forty thin roots, not a beefy foot (`dome-r4-rounds.png`, top row).
+
+**4b. Prediction:** fewer, fatter strands (`strands` 24, `foot` 0.14) will
+make every strand about 2.5 cells thick. Roots and limbs will be solid
+cords, the trunk stout, the roots fewer and thicker.
+*Came out:* yes to all of that. The trunk is now a thick, hourglass body.
+Two things broke:
+- **Stilts:** the foot sits high (`perch` 1.9 × 0.14 ≈ 0.27 above ground),
+  so the roots arch down to the ground as stilts, under a lifted body.
+- **Horns:** the limbs are fat at the base and pointed, a crown of horns
+  (middle row).
+
+**4c. Prediction:** `perch` 0.6 (as mound uses) will set the foot on the
+ground, and the roots will splay over the surface from a swollen base.
+*Came out:* yes. A short, stout trunk widens into a buttressed foot, and
+eight to fourteen roots run out over the ground, thick where they leave
+and thinning outward, some forking (bottom row).
+
+**4d.** The whole tree, then `spread` 0.85→1.1 and `up` 0.35→0.2.
+*Prediction:* the limbs open into a wider fan, and the canopy goes lower
+and wider. *Came out:* yes, a broad, low dome. The clumps run together
+more than on the tube wood, though: the grown limbs end in more, closer
+tips, so the clumps overlap.
+
+**Surprised:**
+- The fraying was not a mesh problem to work round but a girth one: the
+  same wood with fewer, fatter strands is solid.
+- The first thing that read as beefy was the stilted foot of 4b. Setting
+  `perch` turned stilts into buttresses.
+
+**What changed:**
+- `foliage.js`, the `dome` habit:
+  - no `t` (no tube);
+  - `stems: { sub: 3 }` (mound's reader: the leader and the shoots off it,
+    three deep, read off the grown strands as `t.axes`/`t.axis`);
+  - `pine: 1` (the dark pine bark);
+  - `foot` 0.14, `perch` 0.6, `strands` 24, `spread` 1.1, `up` 0.2.
+  - Everything else is as round 1 grew it: `whorl` 6, `take` 0.15, `first`
+    0.18, `tall` 0.55, `roots` 0.3, `feet` 5, `domeR` 0.92, `domeH` 0.95,
+    `fall` 0.6, and the rest.
+- `canopy.js`: unchanged. `stems` hands on no `end`, so a bunch is sized
+  by its limb's share of the strands where it leaves (`r0/R0`), the
+  fallback that was already there.
+
+**Query:** `Q="habit=dome"`, cut `dome` (cameras `eyew`, `loww`, `turnw` for
+the whole tree; `bare=1` with `footw`/`foot` for the wood).
+
+**What came out:**
+- **Wood** (`dome-roots.png`: top row grown, bottom row the old tube at
+  the same camera, which stands on its smooth bell):
+  - a short, stout trunk, about as tall as it is wide at the foot;
+  - it swells into a buttressed foot from which eight to fourteen roots
+    splay out over the ground on every seed;
+  - just above, it parts at once into a fan of thick, tapering limbs that
+    lean out and up.
+- **Whole tree** (`dome.png`: eyew on top, loww below; `dome-turn.png`):
+  a broad, low dome of lobed clumps, wider than tall. The fan of limbs
+  shows under the canopy's rim, and the roots under the trunk. 828–854
+  pieces.
+
+**Gate:** roots visible at `footw`, `bare=1`, on 92, 91, 12 and 5. Passed
+on all four (`dome-roots.png`, top row).
+
+**Not right yet:**
+- The clumps merge more than they did on the tube wood. The dome reads as
+  one lumpy mass with hollows, not as separate bunches.
+- Close to the foot, a few thin strand ends still fray to ribbons at root
+  and twig tips.
+- The limbs are horn-shaped (fat, then pointed) more than branching.
+- Seed 5's lower limbs reach out and down, under the rest.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and
+`near` at `DPR=1`, against the images rendered before any of this work:
+`getbbox()` is `None` for all four; pieces 386 and 462.
+
+**Tube code dome added earlier, which can be retracted at merge:**
+- `foliage.js`: the `if (T.tube && T.axes)` block ("`axes`: SEVERAL
+  STEMS"), with options `t_axes` and `t_blend` in `T` and its `segs`/
+  `smin`/`wood` closure. Nothing uses it any more.
+- `foliage.js` on the held `pines/dome` round only: `t_grown` and `limbR`
+  (that round's `limbAt`/`woodT`). These were never merged into
+  `pines/all`; any `t_grown` there belongs to another variation.

@@ -240,3 +240,81 @@ canopy worse, not better.
 and `near` at `DPR=1`, against the images rendered before any edit:
 `ImageChops.difference(...).getbbox()` is `None` for all four; pieces 386
 and 462.
+
+## 028 — pine variation: dome, round 3: clumps, not spheres
+
+**Asked (by the asker, on round 2):** the spheres don't look good, too
+synthetic.
+
+**Why, looking at them:** four things gave it away.
+- Every bunch was a near-perfect sphere, and all were the same shape.
+- The mat-painted core was the visible surface, lit as a smooth gradient
+  that reads as airbrushed.
+- The core, not the toothed flutes, made each bunch's outline.
+
+**Prediction:** if a bunch is a clump of lobes and not one ball, the round
+shapes go. That means:
+- a few bulges pushed out at random above its middle, its underside drawn
+  in flat, and each bunch squashed and drawn out along its limb by its own
+  share;
+- the core smaller and in shade, so it is the bunch's dark inside and not
+  its skin;
+- twice as many scale flutes, without linings to keep the piece count
+  (`bu.nolin`), following the lobed shape.
+
+The outline will then be teeth, the clumps uneven, and the bunches
+different from one another.
+
+**Steps** (`dome-r3-rounds.png`: rows r2, 3A, 3B, 3A2, 3A3, eye view,
+seeds 92, 91, 12, 5; `dome-r3-close.png`: 3A on the left against 3A3 on
+the right, seeds 12 and 5):
+- **3A** (4 lobes, core 0.65 at shade 0.7, 24 flutes): no spheres left.
+  Lumpy clumps still separate on seeds 12, 5 and 91 and run together on 92.
+  Close up, the core still shows inside each clump as a soft ball. Flutes
+  on the upward lobes stand out as flat paper flags.
+- **3B** (5 bigger lobes, smaller core, longer flutes): merges into one
+  flaky mass; no bunches left.
+- **3A2** (3A, kept further apart and larger). *Predicted:* separation
+  back. *Came out:* the opposite. Fewer, bigger clumps overlap into one
+  canopy, with more flags on top.
+- **3A3** (3A, scales laid flatter along the surface, `hang` 0.45→0.6;
+  core darker, `coreShade` 0.55). *Came out:* the flags mostly lie down
+  into shingled, layered scales. The core recedes into shadow, and the
+  clumps read as tufts of toothed scales over a dark inside. This is now
+  the default.
+
+**Surprised:** spacing the clumps further apart made them merge. Larger
+clumps grow into each other faster than the spacing opens.
+
+**What changed** (`canopy.js` only):
+- `bu.lobes` (default 0: the plain ball), with `lobe` as the bulges' size.
+  Core and scales both follow the lobed shape. Each bunch also gets its own
+  squash and stretch along its limb.
+- `bu.coreShade` (default 0.95, round 2's value).
+- `bu.nolin`: ball flutes without linings, through a guarded `q.nolin` on
+  `flute` that nothing else passes.
+- The `dome` cut is now: `bu: { ball: 1, core: 0.65, coreShade: 0.55,
+  lobes: 4, nolin: 1, skin: 0.65, len: 1.15, hang: 0.6, n: 24, most: 420,
+  apart: 0.45, size: 0.66 }`.
+
+**What came out** (`dome.png`, `dome-turn.png`; round 2 is kept as
+`dome-r2.png`, `dome-r2-turn.png`):
+- The same trunk and fan of limbs, carrying uneven clumps of layered,
+  toothed scales with dark insides.
+- Clumps are of several sizes and no two the same shape. Their outlines
+  are broken by teeth, not by a ball's edge.
+- They separate with limbs between them on seeds 12 and 5, less on 91, and
+  run together on 92.
+- 856–865 pieces a tree.
+
+**Not right yet:**
+- The clumps are less distinct than round 2's balls. Seed 92's canopy is
+  close to one mass again.
+- A few flags remain, most on seed 91's top.
+- Where a core shows between scales, it still has a smooth gradient.
+- The scales without linings look papery at their edges when seen from
+  the side.
+
+**Proto check (round 3):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
+and `near` at `DPR=1`, against the images rendered before any edit:
+`getbbox()` is `None` for all four; pieces 386 and 462.

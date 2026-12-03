@@ -141,3 +141,117 @@ SEED=92 Q="habit=chubby" CAM=eye,low DPR=2 node runs/028-foliage/tools/shots.cjs
 DPR 1, rendered before any edit and after all of them:
 `ImageChops.difference(...).getbbox()` is `None` for all four images.
 Pieces 386 and 462, as before.
+
+## chubby, round 2: puffy skirts from layered flutes
+
+**Review (from the coordinating session):** keep the root flare and the
+squat proportion. The foliage went wrong:
+- The flutes became huge, flat, torn sheets, with the painting stretched
+  and smeared.
+- The tiers do not read as tiers, and the crown is chaotic.
+
+Wanted:
+- flutes nearer the proto's size, more to a whorl;
+- thickness from layering, not from blowing one flute up;
+- a strong overhang with a deep shadow under each tier;
+- five to seven clearly separated tiers.
+
+**Why the smear:**
+- The painting is laid in world units in from each eave, and clamped at
+  `fl.paint` (0.3) deep.
+- Round 1's flutes were wider than that (`fl.wide` 0.7 of a long flute),
+  so their inner part wore the painting's last row, dragged out along the
+  flute. The texture did not scale with the flute. A flute wider than the
+  painting's depth shows the same thing.
+- So the cure is the same as the review's ask: flutes no wider than the
+  painting reaches.
+
+**Prediction:**
+- `fl.wide` back to the proto's 0.38, and the crown's reach a little in
+  (`wide` 0.36 → 0.3). With that, no plane is wider than the painting's
+  depth, and the smear goes.
+- 11 flutes to a whorl instead of 7. The flutes then overlap side by side,
+  so each whorl closes into a ring.
+- A new `fl.stack`: each flute is drawn again, as copies under itself.
+  - Each copy is set down along the stem by a share of the flute's
+    length.
+  - Each is a little shorter and drooping a little more.
+  - Each is shaded darker.
+- Seen from the side, a tier then becomes a thick rim of two or three
+  toothed eaves, one under another, darkening downward into the shadow
+  under the tier. That is a bulging skirt made of layers.
+- `clump` 0 and less `uneven`, so the tiers come regularly spaced. `cover`
+  is set for six tiers or so.
+- Pieces rise to roughly 400–700.
+
+**Rounds** (`chubby-round2.png`, `eye` on seeds 92, 91, 12, 5: top row
+round 1's last state, middle row the first try below, bottom row the
+final):
+
+1. `fl.wide` 0.38, 11 flutes to a whorl, `fl.stack` 3 (`stackDn` 0.12,
+   each copy 10% shorter, 25% more droop and 17% darker per layer),
+   `sag` 0.3, `clump` 0, `uneven` 0.1, `cover` 0.8, `wide` 0.3.
+   - **What came out:** six tiers on every seed, regularly spaced. Each
+     is a ring of overlapping toothed flutes, with a second and third
+     eave showing under the first at the rim.
+   - The smear is gone: no plane is wider than the painting's depth.
+   - The tarps are gone.
+   - 606–714 pieces.
+   - **Broke:** the crown drew in. It is now about 1.7 tall for 1 wide, so
+     the squat proportion was lost.
+2. `wide` back out to 0.34, and the layers darkened 25% per step.
+   - About 1.45 tall for 1 wide again, five to six tiers, 486–630
+     pieces.
+   - On seeds 12 and 5 the spire stood on a bare length of leader above
+     the top whorl.
+3. `cap` 0.25, to force a closing whorl.
+   - **Surprised:** this did not change seed 12 at all. Its last whorl
+     already lay above the threshold. On seed 92 it moved the top whorls
+     and opened a stalk there instead.
+   - So the gap is not a missing whorl. It is the distance between the
+     spire's flat foot and the top whorl. Retracted (`cap` back to
+     0.12).
+4. `crossDn` 1.5 (the spire's sheets reach down into the top whorl),
+   `crossW` 0.55 so the deeper, wider foot is not a broad card.
+   - The spire now rises out of the top whorl on all four seeds.
+
+**What came out** (`chubby.png`, DPR 2, `eye` above `low`):
+- **Proportions:** a squat body about 1.45 times as tall as it is wide,
+  on the same buttressed foot as before.
+- **Tiers:** five to six tiers stacked like rings, each wider than the
+  one above. The lowest two are the broadest and reach out past the foot.
+- **Rims:** each tier's rim is a band of overlapping flutes of about the
+  proto's size, with two or three eaves one under another. They darken
+  downward, and the tier's underside is in shadow, so the tiers read
+  apart from each other from the eye and from below.
+- **Outline:** toothed all round.
+- **Spire:** short, and grows out of the top whorl.
+- **Pieces:** 486–630 a tree.
+
+**What changed** (`canopy.js`):
+- new `fl.stack` (default 1, off) and `fl.stackDn` (default 0.12). They
+  are drawn in `one()`, after the flute itself, so with `stack` 1 nothing
+  else changes.
+- cut `chubby`: `flutes` 11, `cover` 0.8, `clump` 0, `uneven` 0.1,
+  `wide` 0.34. In `fl`: `wide` 0.38, `sag` 0.3, `stack` 3, `crossW`
+  0.55, `crossDn` 1.5.
+- The trunk (`habit=chubby`) is unchanged.
+
+**Still not right:**
+- The tiers are rings of sheets with stacked eaves. They bulge at the
+  rim, but seen from the side a tier's upper surface is still a sloping
+  sheet, not a rounded swell.
+- Seed 12's tiers are less separated than the others'. Its whorls fall
+  closer together, and the second and third run into one skirt.
+- On seed 92 the spire's tip is lit paler than the crown below, a little
+  of the old discolouration.
+- A short length of leader still shows inside the spire on 12 and 5.
+- The layers are copies of the same flute set down the stem. That is
+  layering by drawing, the same cheat as the skirts themselves, not
+  grown.
+
+**Proto check, round 2:** `proto` on `habit=mast`, seeds 92 and 91,
+`eye` and `near`, DPR 1, against the renders made before any edit:
+`getbbox()` is `None` for all four. Pieces 386 and 462.
+
+**How to render:** unchanged: `Q="habit=chubby"`, cut `chubby`.

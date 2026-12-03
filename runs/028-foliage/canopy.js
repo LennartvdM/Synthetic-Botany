@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, root: 0.28, crossW: 1.1, cap: 0, riseW: 1.2, crossDn: 0.15 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, cross: 0, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4, root: 0.28, crossW: 1.1, cap: 0, riseW: 1.2, crossDn: 0.15, stack: 1, stackDn: 0.12 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -163,7 +163,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // CHUBBY (pines/chubby): the proto made squat and toy-like. Few fat whorls with deep shadowed undersides, a short spire,
     // grown on habit=chubby (a short, very thick tube with a buttressed foot).
-    chubby: { body: 'skirts', skirts: { grain: 0.6, cover: 0.75, clump: 0.15, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.7, fold: 1.2, lin: 0.9, sag: 0.18, up: 0.35, curl: 0.4, root: 0.5, thin: 0, shape: 1, crown: 0.12, cross: 3, crossW: 0.7, crossDn: 0.6, cap: 0.12, riseW: 0.4 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.08, uneven: 0.25, low: 0.2, top: 0.92, point: 0.78, wide: 0.36, shrink: 1.0, lee: 0.1 },
+    chubby: { body: 'skirts', skirts: { grain: 0.6, cover: 0.8, clump: 0, bud: 1, flutes: 11, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, fold: 1.2, lin: 0.9, sag: 0.3, up: 0.35, curl: 0.4, root: 0.5, thin: 0, shape: 1, crown: 0.12, cross: 3, crossW: 0.55, crossDn: 1.5, cap: 0.12, riseW: 0.4, stack: 3 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.08, uneven: 0.1, low: 0.2, top: 0.92, point: 0.78, wide: 0.34, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -532,7 +532,11 @@
       const one = (f, hb, az, L, sg, upq, shade, wd, rt) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
-        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt }); };
+        flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt });
+        // (`stack`: THE SKIRT IN LAYERS. The flute drawn again under itself, each copy set down the stem by `stackDn` of its length,
+        // a little shorter, drooping more and darker, so a tier is a thick rim of eaves one under another going into shadow)
+        for (let j = 1; j < k.fl.stack && f < 0.95; j++) { const dn = k.fl.stackDn * L * j, Lj = L * (1 - 0.1 * j);
+          flute([c[0] + out1[0] * off - U[0] * dn, hb - U[1] * dn, c[2] + out1[2] * off - U[2] * dn], out1, Lj, shade * (1 - 0.25 * j), f, M, { sag: sg * (1 + 0.25 * j), up: upq * 0.7, U, wide: wd * (1 + 0.1 * j), root: rt }); } };
       for (const f of tf) { const h = y0 + (Y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
         const nF = Math.max(3, Math.round(k.flutes * tv * (0.8 + 0.4 * r()) * (1 - k.fl.thin * f) * (sp ? clamp(Math.sqrt(LF(f) / (0.6 * Rb)), 0.65, 1) : 1))),   /* (with `shape`, a small whorl near the top has fewer flutes: as many as it needs to close round the stem) */ ph0 = r() * TAU, sg = 1.5 - 0.9 * f;
         for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, vv = k.clump ? vig(f, az) : 0;

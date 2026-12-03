@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, solo: 0, flutes: 0, fl: { len: 0.3, wide: 0.3, fold: 1.1, sag: 0.35, up: 0.6, curl: 0.8, lin: 0.35, paint: 0.3, coarse: 1, scallop: 0.2, teeth: 0, thin: 0.35, follow: 1, shape: 0, belly: 2, spire: 0.25, crown: 0, folds: 6, valley: 0.35, shells: 3, notch: 0.55, rake: 0.6, flick: 0.5, vary: 0.45, pleat: 0.4 }, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -155,7 +155,7 @@
       sheet: { cards: { kind: 'fringe', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // ONE FLUTE, alone, to be looked at: a folded wedge (see `flute` in skirts)
     // FLUTES: the same tree built of folded wedges, a whorl of them to a tier, all toothed from the one hand
-    pagodas: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
+    pagodas: { body: 'skirts', skirts: { grain: 0.6, cover: 2.1, clump: 0.55, bud: 1, flutes: 7, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0, wide: 0.38, thin: 0, shape: 1, crown: 0.11 }, pitch: [0.55, -0.15], flag: 0.12, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, wide: 0.19, shrink: 1.0, lee: 0.1 },
       sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     pagoda1: { body: 'skirts', skirts: { solo: 1, grade: [0.58, 1.14], fl: { teeth: 5, scallop: 0 } }, sheet: { cards: { kind: 'fringe', needles: 1, solid: 0.5 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
@@ -513,7 +513,7 @@
     // full length, and a ring of fixed ones over them, so the top was broad and blunt). The outline keeps its sides nearly
     // straight low down and pinches in over its top part: as a share of the widest, 1 - (1 - d)^`belly`, narrowed again within
     // `spire` of the top, where d is the depth below the tip as a share of the crown's height. `shape` 0 is the old straight taper.
-    if (k.flutes) { const Hh = W.height, ht0 = tree.axis ? tree.axis[tree.axis.length - 1][1] : y1, dH = 0.04 * Hh, sp = k.fl.shape, Y1 = sp ? ht0 - 0.035 * Hh : y1, Rb = 1.15 * k.wide * Hh;
+    if (k.flutes) { const Hh = W.height, ht0 = tree.axis ? tree.axis[tree.axis.length - 1][1] : y1, dH = 0.04 * Hh, sp = k.fl.shape, Hp = sp && k.fl.crown ? k.fl.crown * Hh : 0, Y1 = sp ? ht0 - (Hp ? (0.33 * (k.fl.shells - 1) + 0.5) * Hp : 0.035 * Hh) : y1, Rb = 1.15 * k.wide * Hh;
       const prof = (h) => { const d = clamp((ht0 - h) / Math.max(0.1 * Hh, ht0 - y0), 0, 1); return (1 - Math.pow(1 - d, k.fl.belly)) * Math.sqrt(Math.min(1, d / k.fl.spire)); };
       const tf = [], LF = (f) => sp ? clamp(Rb * prof(y0 + (Y1 - y0) * f), 0.03 * Hh, 1.3 * k.fl.len * Hh) : clamp(1.15 * reachAt(f), 0.08 * Hh, 1.3 * k.fl.len * Hh);
       for (let f = 0; f < 1 && tf.length < 80; f += Math.max(sp ? 0.022 : 0.03, 0.42 * LF(f) / k.cover / (Y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
@@ -527,11 +527,35 @@
         const nF = Math.max(3, Math.round(k.flutes * tv * (0.8 + 0.4 * r()) * (1 - k.fl.thin * f) * (sp ? clamp(Math.sqrt(LF(f) / (0.6 * Rb)), 0.65, 1) : 1))),   /* (with `shape`, a small whorl near the top has fewer flutes: as many as it needs to close round the stem) */ ph0 = r() * TAU, sg = 1.5 - 0.9 * f;
         for (let a = 0; a < nF; a++) { const az = ph0 + (a + 0.6 * (r() - 0.5)) * TAU / nF, vv = k.clump ? vig(f, az) : 0;
           if (vv < 0 && f <= 0.8 && r() < Math.min(0.5, -vv * k.clump) * clamp(f / 0.2, 0.25, 1)) continue;
-          const hb = h + (r() - 0.5) * 0.04 * Hh * (1 - 0.5 * f), lw = sp ? clamp(1 - (ht0 - hb) / (0.2 * Math.max(0.1 * Hh, ht0 - y0)), 0, 1) : 0, sgi = sg * (0.8 + 0.4 * r()) * (1 - lw) - 1.5 * lw;   // (`lw`: over the top fifth the flutes turn from hanging off the leader to rising along it, so they clothe it and do not stand out from it)
+          const hb = h + (r() - 0.5) * 0.04 * Hh * (1 - 0.5 * f), lw = sp ? clamp(1 - (Y1 - hb) / ((Hp ? 0.15 : 0.2) * Math.max(0.1 * Hh, ht0 - y0)), 0, 1) : 0, sgi = sg * (0.8 + 0.4 * r()) * (1 - lw) - 1.5 * lw;   // (`lw`: over the top fifth the flutes turn from hanging off the leader to rising along it, so they clothe it and do not stand out from it)
           const L = Math.min(0.8 * (hb - W.foot[1]) / Math.max(0.35, k.fl.sag * sgi + 0.35), LF(f) * (1 + k.flag * Math.cos(az - lee)) * Math.exp(0.15 * k.clump * vv) * (1 + k.reachVar * (2 * r() - 1)));
           one(f, hb, az, L, sgi, (0.6 + 0.8 * f) * (1 - lw), 0.9 + 0.2 * r(), 1 + 1.2 * lw, 0.28 + 0.6 * lw); } }
+      // THE PINNACLE (`fl.crown`: its height, as a share of the tree's). The top is not stem with flutes on it but the year's
+      // fresh growth: one closed piece standing round the leader's tip, radially folded. Its folds (`folds`, as many again as the
+      // hand's teeth say) run down from a sharp point and widen (radius `cr` of its height at the foot); between each two the
+      // surface is set in to a valley (`valley`), so its cross-section is a coarse star. Its foot is toothed as a flute's eave is:
+      // each ridge ends in a point, flicked out and up, and the rim is cut up toward each valley, by the hand's notch and flick.
+      // Below it the flutes are the growth of years before: rising and close under it, opening and hanging as they get older.
+      const pinnacle = () => { const U = upAt(ht0), e1 = unit(cross(U, Math.abs(U[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), e2 = cross(U, e1), A = tree.axis[tree.axis.length - 1];
+        // (a point `dn` along the leader from its tip: above the tip straight on along U, below it on the stem itself, so the pinnacle bends with the leader)
+        const onStem = (dn) => dn >= 0 ? add(A, U, dn) : centre(A[1] + dn);
+        const n = clamp(Math.round(k.fl.folds * (HAND ? HAND.teeth / k.fl.teeth : 1) * (0.85 + 0.3 * r())), 4, 9), ph0 = r() * TAU, nc = HAND ? 0.5 * HAND.notch : 0.25, fk = HAND ? HAND.flick : 0.25;
+        // (`shells`: the pinnacle is the last few years' shoots wrapped round the leader, each a closed folded cone with its own toothed foot, set into the one above and turned half a fold)
+        for (let i = 0; i < k.fl.shells; i++) { const top = 0.03 * Hh - 0.33 * i * Hp, hs = Hp * (0.5 + 0.12 * i), Rf = Math.max(0.25 * hs, 0.9 * Rb * prof(A[1] + top - hs)), ph = ph0 + i * Math.PI / n, PH = [], RJ = [], HJ = [];
+          for (let j = 0; j < n; j++) { PH.push(ph + (j + 0.35 * (r() - 0.5)) * TAU / n); RJ.push(Rf * Math.exp(0.25 * k.fl.coarse * (2 * r() - 1))); HJ.push(hs * (0.85 + 0.3 * r())); }
+          const apex = onStem(top), M = { dim: 1, mid: onStem(top - 0.5 * hs), tall: 0.5 * hs + 0.05, org: onStem(top - 2 * hs) };
+          for (let j = 0; j < n; j++) for (const sd of [-1, 1]) { const nb = (j + sd + n) % n, pn = PH[nb] + (sd > 0 && j === n - 1 ? TAU : 0) - (sd < 0 && j === 0 ? TAU : 0), pv = PH[j] + 0.5 * (pn - PH[j]);
+            const Rv = 0.5 * (RJ[j] + RJ[nb]) * (1 - k.fl.valley), Hv = 0.5 * (HJ[j] + HJ[nb]), u0 = r(), arc = 0.7 * RJ[j] * Math.abs(pv - PH[j]), pm = 0.5 * (PH[j] + pv);
+            const geo = (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, te = 1 - nc * Math.pow(sx, 1.5), tt = t * te, Hs = HJ[j] + (Hv - HJ[j]) * sx, ag = PH[j] + (pv - PH[j]) * sx, kk = Math.pow(1 - sx, 3) * Math.pow(Math.max(0, (tt - 0.7) / 0.3), 2);
+              return { t, sx, te, tt, Hs, ag, rr: (RJ[j] + (Rv - RJ[j]) * sx) * Math.pow(tt, 0.7) * (1 + 0.5 * fk * kk), lift: 0.15 * fk * Hs * kk }; };
+            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 10, nv: 20, soft: 0.1, half: 0.5 * hs, anchor: apex, lit: true, shade: (0.95 + 0.1 * r()) * (1 - 0.06 * i), rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const g = geo(su, sv); return [u0 + g.sx * arc / k.strip[0], clamp(0.85 * (1 - g.t), 0.003, 0.997)]; },   // (painted up from its toothed foot: open fringe at the foot, closing to the needle mat near its top, which the shell above covers)
+              ref: () => [Math.cos(pm) * e1[0] + Math.sin(pm) * e2[0] + 0.3 * U[0], Math.cos(pm) * e1[1] + Math.sin(pm) * e2[1] + 0.3 * U[1], Math.cos(pm) * e1[2] + Math.sin(pm) * e2[2] + 0.3 * U[2]],
+              at: (su, sv) => { const g = geo(su, sv), c = Math.cos(g.ag) * g.rr, sn = Math.sin(g.ag) * g.rr, o = onStem(top - g.Hs * g.tt + g.lift);
+                return [o[0] + e1[0] * c + e2[0] * sn, o[1] + e1[1] * c + e2[1] * sn, o[2] + e1[2] * c + e2[2] * sn]; } }, M]); } } };
+      if (Hp && tree.axis) pinnacle();
       // (the tip: a few short flutes hanging steeply from just over the stem's end, and a ring of longer ones under them)
-      if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;
+      else if (k.bud && tree.axis) { const ht = tree.axis[tree.axis.length - 1][1], a0 = r() * TAU;
         for (let a = 0; a < 4; a++) one(1, ht + 0.01 * Hh, a0 + a * TAU / 4 + 0.3 * (r() - 0.5), (sp ? 0.055 : 0.11) * Hh, 3.2, 0.3, 1);
         for (let a = 0; a < 5; a++) one(0.97, ht - 0.05 * Hh, a0 + (a + 0.5) * TAU / 5, sp ? Math.max(0.06 * Hh, Rb * prof(ht - 0.05 * Hh)) : 0.15 * Hh, 2.2, 0.6, 0.95); }
       out.tiers = tf.length + 1; return out; }

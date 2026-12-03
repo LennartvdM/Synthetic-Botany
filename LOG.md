@@ -11060,3 +11060,59 @@ through the spire flutes, worst on seed 12. The stem there is already
 as thin as the mesh holds, so the spire needs more cover, not a thinner
 stem. Pieces are 580–670 a tree, up from about 500. The busyness close up
 is unchanged.
+
+## 028 — the pinnacle: the top is fresh growth, not stem
+
+**Asked:** the top of a pine is not trunk with flutes on it. It is fresh
+growth, a flute of its own kind: a radially folded, still coarse
+pinnacle standing on the top. As it is replaced from above, it seems
+to open and become a hanging shingle. (This fits how such trees grow:
+each year a new leader with its whorl of buds stands above last year's,
+whose shoots open out and droop with age.)
+
+**Prediction:** one closed folded piece round the leader's tip, toothed
+at its foot by the tree's hand, with the flutes coming out from under it
+rising and close, then opening and hanging lower down, will give a top
+that is part of the crown and no longer bare stem.
+
+**What changed** (`canopy.js`, `fl.crown`: the pinnacle's height as a
+share of the tree's, 0.11 for `pagodas`; `folds`, `valley`, `shells`):
+- The pinnacle is a ring of folds round the stem's axis. Each fold is a
+  ridge running down from a sharp point and widening (radius ∝ depth^0.7).
+  Between ridges the surface is set in to a valley (`valley` 0.35), so
+  its cross-section is a coarse star. Fold count is `folds` (6) scaled
+  by the hand's teeth, 4–9. Ridges vary in radius and length.
+- Its foot is toothed as a flute's eave is: each ridge ends in a point
+  flicked out and up (the hand's `flick`), and the rim is cut up toward
+  each valley (the hand's `notch`).
+- It is three shells (`shells`), each a short closed cone with its own
+  toothed foot, set into the one above and turned half a fold. Every
+  level of every shell is centred on the stem at that depth, so the
+  pinnacle bends with the leader. The shells' width comes from the same
+  outline as the flutes.
+- Each shell is painted up from its foot: open fringe at the rim,
+  closing to the needle mat near its top, which the shell above covers.
+- Tiers stop under the lowest shell's foot. The zone where flutes rise
+  along the stem now starts there, so the flutes nearest the pinnacle
+  rise close to it and the older ones below open and hang.
+
+**Tries** (`pinnacle-first.png`, close up: top row the old hanging cap,
+middle the first pinnacle, bottom a taller one): the first pinnacle was
+one tall cone built straight along the stem's direction at its tip. It
+was taller than the needle painting reaches up from its rim, so it wore
+the painting's dark fill: a smooth dark horn, standing on the crown like
+a hat. On seed 91 the curved leader came out through its side. The
+nested shells answer all three. With the shells' painting kept to its
+open fringe the stem showed through the gaps between sprays, hence the
+closed upper part.
+
+**What came out** (`pinnacle-shells.png`: whole and close up): a coarse
+needled spike that is one piece with the crown, toothed at each shell's
+foot, bending with the leader. Pieces dropped to 410–510 a tree (from
+580–670), since the pinnacle replaces the many small spire flutes.
+
+**Not right yet:** a short length of stem still shows just under the
+pinnacle on seeds 91 and 5, and lower down inside the crown on 12 and 5.
+On seed 5 the pinnacle leans hard to one side, which reads as a broken
+top. Its folds are not yet visible as folds from the eye camera; at
+that distance it reads as a needled spike.

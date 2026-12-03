@@ -564,7 +564,6 @@
       for (let f = 0; f < 1 && tf.length < 80; f += Math.max(sp ? 0.022 : 0.03, 0.42 * LF(f) / k.cover / (Y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
       // (each whorl is set square to the stem where it leaves it, not to the world: `fl.follow` 1 is wholly the stem's way, 0 level)
       const upAt = (h) => { const a = Math.min(h, ht0 - 2 * dH) - dH, tg = unit(sub(centre(a + 2 * dH), centre(a))), fw = k.fl.follow; return unit([tg[0] * fw, 1 - fw + tg[1] * fw, tg[2] * fw]); };
-      const one = (f, hb, az, L, sg, upq, shade, wd, rt, ex) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = ex ? add([Math.cos(az), 0, Math.sin(az)], WN.d, k.wind.comb * ex) : [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));   // (`ex`, with wind: how exposed; the root is turned downwind by it)
       // PADS (`pads`, with `t.axes`): NO TIERS ON THE STEM. The stem is bare; each limb that leaves it ends in a pad, and the
       // leader's tip in a smaller one (`pd.crown` of the size). A pad is a rosette of flutes laid nearly flat round the limb's end,
       // their roots close round it and their tips out: `pd.rings` rings, the outer of about `pd.n` flutes and each ring inward
@@ -583,6 +582,7 @@
           pad(E, Math.atan2(E[2] - B[2], E[0] - B[0]), Rp, 0.95, false); }
         const A = ax[0].line, T0 = ax[0].top !== undefined ? centre(ax[0].top) : A[A.length - 1]; pad(T0, 0, P.crown * P.size * Hh, 1, true);   // (on the drawn stem's end, where it has one)
         out.tiers = ax.length; return out; }
+      const one = (f, hb, az, L, sg, upq, shade, wd, rt, ex) => { const c = centre(Math.min(hb, ht0)), U = upAt(hb), h0 = ex ? add([Math.cos(az), 0, Math.sin(az)], WN.d, k.wind.comb * ex) : [Math.cos(az), 0, Math.sin(az)], out1 = unit(add(h0, U, -dot(h0, U))), Rr = reachAt(Math.min(1, f));   // (`ex`, with wind: how exposed; the root is turned downwind by it)
         const M = { dim: 0.82 + 0.18 * Math.min(1, f), mid: [c[0], hb - 0.25 * Rr, c[2]], tall: 0.5 * Rr + 0.05, org: [c[0], hb - 1.5 * Rr, c[2]] };
         const off = 0.03 * clamp(L / (0.1 * Hh), 0.25, 1);   // (a small flute near the top starts on the thin leader, not off it)
         flute([c[0] + out1[0] * off, hb, c[2] + out1[2] * off], out1, L, shade, f, M, { sag: sg, up: upq, U, wide: wd, root: rt, comb: ex ? [WN.d[0] * k.wind.stream * ex, 0, WN.d[2] * k.wind.stream * ex] : null }); };

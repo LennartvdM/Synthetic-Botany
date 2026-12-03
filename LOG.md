@@ -11564,3 +11564,66 @@ other tree is unchanged.
 and `t_ltaper`. They are tangled into the shared tube block, which the
 proto cut on `habit=mast` still uses. They come out in one pass when the
 round is in.
+
+## round 4: fork, candles and chubby, rooted, merged
+
+All three passed the gate. I looked at each `-roots.png` myself: roots
+show on 92, 91, 12 and 5. Each is merged and matches its branch pixel
+for pixel on seed 92. Every other tree is unchanged. Fork and candles
+conflicted with the earlier merges only in neighbouring habit lines,
+and in one canopy defaults line where candles adds `cd.topSink`. Both
+sides were kept.
+
+**fork** (habit `fork`, cut `fork`; `variants/fork.md`):
+- **Trunk:** short and fat below the crown, corded, with long shallow
+  grooves winding about a turn per height. The main stem goes straight
+  on and thins fast. About halfway, a smaller branch carrying a third
+  of the strands leaves at 40 to 60 degrees and bends up beside it.
+- **Roots:** the foot is buttressed, with three to five roots running
+  one to two trunk-widths out; some fork once.
+- **How it was kneaded:**
+  - Foot 0.17 on 40 strands, then foot 0.12, both shredded the trunk
+    into slabs.
+  - Foot 0.15 on 14 strands closed the surface into cords. Each strand
+    is then about three mesh cells thick, not one and a half.
+  - Taper 0.95 stopped the leader tips poking through the spires as
+    spikes.
+- **Lines:** ancient's `axes` block.
+- **Weak:**
+  - a torn patch where the trunk meets a root on 91 and 12;
+  - the fork lies in one plane, so its branch hides from some cameras;
+  - hairline leader tips in the spires on 91 and 5.
+
+**candles** (habit `candles`, cut `candles`; `variants/candles.md`):
+- **Trunk:** a straight, thick, ridged pole on 36 strands. It swells at
+  the foot into a skirt that parts into three to five roots. They taper
+  to points over about a tree's width, and some dip in at their ends.
+  About a fifth of the height shows as bare trunk under the column of
+  bunches.
+- **Canopy:** `cd.topSink` (shared default 0.45, candles 1.1) and
+  `cap` 0.14 settle the head bunch.
+- **Weak:**
+  - seed 12 has only two visible roots, both on one side, so it looks
+    propped;
+  - seams and small tears at the foot close up.
+
+**chubby** (habit `chubby`, cut `chubby`; `variants/chubby.md`):
+- **Trunk:** about half the crown's width at the foot, made of thick
+  cords wound round each other. Above the foot it is a twisted cone
+  narrowing to a point inside the spire. Under the crown it reads as a
+  squat, splayed foot below the lowest tier.
+- **Roots:** four to six flat, broad roots running out about half the
+  crown's reach.
+- **How it was kneaded:** foot 0.24; perch 0.8; 24 strands; roots
+  0.45; feet 5; taper 0.95; no limbs (`every` 6); twist 2.5, hug 0.4,
+  fill 0.9.
+- **Weak, and sent back:** the surface has torn into slabs and flaps,
+  worse than on any other rooted tree. Close up at the foot it reads as
+  broken, not as bark. Fork's finding (fewer, fatter strands close the
+  surface into cords) is the lead.
+- **Also weak:** the roots lie flat, with no rise where they leave the
+  foot. Seed 12's roots show on one side only.
+
+**Not yet retracted:** fork's `t_grown` block (`glimbs`, `gaxes`,
+`limbAtG`, `woodG`) joins parasol's `t_spray` and brushes' `t_forks`
+for the single tube cleanup pass.

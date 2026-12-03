@@ -7,6 +7,7 @@ with bare wood between. The silhouette is a loose scatter of balls on
 crooked sticks, with plenty of sky through it.
 
 **What changed:**
+- *(Retracted in round 3: the `brushes` habit and `t_limbs`. See Round 3.)*
 - `foliage.js`, new habit `brushes`. Its sprout settings:
   - `kink` 1.1, `wander` 0.6, `bout` 0.22: shoots run straight, then turn
     hard corners.
@@ -45,7 +46,7 @@ crooked sticks, with plenty of sky through it.
     same for every brush. It is not scaled to the asset.
   - `lin` 0: brushes have no lining, which halves their piece count.
 
-**How to render:**
+**How to render:** *(retracted in round 3; use the command in the Round 3 section)*
 cut `brushes`, query `habit=brushes&bark=6a5a50&barkDeep=302a28`.
 `foliage.html` gives the dark pine bark only to `habit=mast`, so the bark
 is passed in the query rather than editing the shared page.
@@ -123,3 +124,104 @@ Pieces: 314–712 a tree.
 **Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, `DPR=1`,
 rendered before any edit and after all of them. `ImageChops.difference`
 `getbbox()` is `None` for all four images. Pieces are unchanged (386, 462).
+
+### Round 3: no new trunk; the mast's own tube on a crooked line graph
+
+**Asked (the user's rule, passed on by the coordinating session):** no new
+trunks built from scratch and no new textures. The trunk has to be the
+proto's own trunk system. Its topology may change, but it must stay that
+system, because that is also how the roots are handled.
+
+**Retracted:**
+- The `brushes` habit. It was a second grown wood with its own settings
+  table.
+- `t_limbs` and `t_ltaper` (renamed `t_forks` on the merged main). They
+  were a second way of drawing wood: each limb a plain tapered tube on the
+  sprout's line, unioned onto the stem, with none of the stem's ridges,
+  spiral or wobble.
+
+**Prediction:** the mast's own wood, with its sprout dials turned in the
+query (`kink`, `wander`, `bout` up; `first`, `share`, `strands`, `every`
+toward an early, repeated fork), will grow the same crooked, zig-zag limbs as
+the retracted habit did. The mast's own settings stay as they are: foot,
+roots, `helix` and the tube's dials. Then:
+- Read each limb's line off the grown strands, as the leader's is: each
+  sprout point pulled to the strand-weighted middle of the wood near it.
+- Draw each limb with the stem's own skin: girth taken from the stem's
+  `rad()` where the limb leaves it, times the limb's share of the strands;
+  the same ridges in the same spiral; the same wobble.
+
+The tree will keep the zig-zags. The limbs will read as the same bark and
+ridging as the trunk rather than smooth pipes. The foot, flare and roots
+will be the proto's. Pulled onto the wood, the lines will be a little
+smoother at the elbows than the sprout's raw corners. Twigs drawn no
+thinner than 0.016 (the mesh step is 0.011) will not drop out, so no brush
+will float.
+
+**What changed** (`foliage.js`, tube block, `t_grown`, 0 by default):
+- The wood is the mast's, with its sprout dials turned in the query:
+  `tall` 1.6, `first` 0.25, `share` 0.3, `up` 0.5, `plumb` 0.6,
+  `spread` 1, `strands` 40, `every` 0.16, `reach` 1.1, `twig` 0.25,
+  `range` 0, `lengths` 0.5, `kink` 1.1, `wander` 0.6, `bout` 0.22,
+  `domeR` 0.9.
+  - The mast's own foot, roots, `helix` and tube dials are left as they are.
+  - `t_cut` 0, so the leader's end is drawn under its brush.
+- `t_grown` n: every sprout limb down to n forks deep has its line read off
+  the grown wood. Each point of the sprout's line is pulled to the
+  strand-weighted middle of the strands within 0.05 of it. The leader's
+  line is read off the strands the same way.
+- Each limb is drawn with the stem's own skin:
+  - Girth at its foot is the stem's `rad()` there × √(strands carried /
+    half the strands), capped at 0.85 of what it leaves, thinning to 0.45
+    by its end, never under 0.016.
+  - The same `wob`, the same `ridges` running in the same `spin`, and
+    the same `ridge` depth, by height.
+  - Joined to the stem with a smooth minimum. The stem's own `wood` (foot,
+    flare, knots, its line carried into the ground) is untouched.
+- `t.axes` as before: `[0]` the leader (`t.axis`), then each limb with
+  `parent` and `at`.
+- The canopy (`fl.brush`) is unchanged.
+- Cheat, as with every tube: the girth and skin are drawn by hand round
+  lines read off the wood.
+
+**Tries** (`brushes-round3.png`, eye):
+- Top row: round 2, on the retracted habit.
+- Middle row: the first try. The limb lines were pulled onto the wood and
+  then eased twice. Every elbow came out rounded, so the limbs read as
+  sinuous curves, not zig-zags.
+- Bottom row: the easing dropped. Now the default.
+
+**What came out** (`brushes.png`, re-rendered: `eye` above, `turn` below):
+- The zig-zags are back: right-angle elbows on s12 and s91 (`turn`), and
+  Y-forks.
+- The limbs wear the trunk's bark and ridging. They are thicker than the
+  smooth pipes of round 2, so they read as one wood with the stem.
+- **Surprised:** the mast's `helix` turns the stem into a swaying S. The
+  trunk now twists from the ground up, where round 2's habit stood nearly
+  straight to its first fork. The tree is more scraggly for it.
+- 5–8 brushes a tree (round 2 had 6–13) and 266–420 pieces, because the
+  mast's wood forks less. Every brush sits on a twig.
+- The floating brush is gone: twigs are drawn no thinner than 0.016, above
+  the mesh step.
+- The bark is dark without query colours, since the habit is `mast`.
+
+**How to render:**
+
+```bash
+SEED=92 Q="habit=mast&tall=1.6&first=0.25&share=0.3&up=0.5&plumb=0.6&spread=1.0&strands=40&every=0.16&reach=1.1&twig=0.25&range=0&lengths=0.5&kink=1.1&wander=0.6&bout=0.22&domeR=0.9&t_cut=0&t_grown=3" CAM=eye,turn DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"brushes","o":{"cut":"brushes"}}]'
+```
+
+**Still not right:**
+- The wood's settings live in the query, not in the cut, because the cut
+  cannot reach the wood (the same as parasol's).
+- Fewer tips than round 2. A sparser tree, as asked, but s91's brushes
+  crowd into one knot at the top.
+- s92's two main limbs cross each other in `eye`. s5 has a long slot
+  between the leader and a limb that runs beside it before parting, which
+  reads as a hole through the trunk.
+- s5's top runs out of the `eye` frame.
+- Close up, the brushes' flutes still read partly as leaves (unchanged).
+
+**Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, `DPR=1`,
+against the images kept before any work. `getbbox()` is `None` for all
+four. Pieces 386 and 462.

@@ -318,3 +318,73 @@ clumps grow into each other faster than the spacing opens.
 **Proto check (round 3):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
 and `near` at `DPR=1`, against the images rendered before any edit:
 `getbbox()` is `None` for all four; pieces 386 and 462.
+
+## 028 — pine variation: dome, round 4: the trunk is the proto's trunk
+
+**Asked (the user's rule, passed on by the coordinating session):** no new
+trunks built from scratch and no new textures. The trunk has to be the
+proto's own trunk system; its topology may change, but it must stay that
+system, which is also how the roots are handled. Otherwise it reads as an
+asset flip from another game.
+
+**Retracted** (removed from `foliage.js`, not left at a default):
+- `t_axes` and `t_blend`, the branching-tube system of rounds 1–3. It had
+  its own girth rule (a pipe rule stepping down past every limb), its own
+  smooth-min joins, ridges on the leader only, and its own foot read off
+  the recipe's trunk. That is a second way of drawing wood beside the mast's
+  tube. Its girth stepping and the joint fix of round 1's round 6 go with
+  it.
+- Kept from it: only the hand-off to the canopy, `t.axes` with `end`, now
+  built inside the mast's tube.
+
+**Prediction:** if the stem is the mast's own tube (its line read off the
+strands as the proto reads it) and every limb is drawn by that same tube on
+the lines the sprout grew, the wood will gain the mast's ridged spiral
+skin, flared foot and wobble. Its limbs will taper with height as the
+stem's girth does, so the high limbs will be thin. The fan's shape and the
+clumps will not change.
+
+**What changed** (`foliage.js`; `canopy.js` unchanged):
+- New tube option `t_grown` (default 0), inside the mast's own `if (T.tube)`
+  block.
+  - The limbs are the recipe's grown `limbs`, each starting from the
+    nearest point of the line it left.
+  - Each is drawn exactly as parasol's forked limbs are: the stem's `rad`
+    at that height, times `limbR`·√(share of the strands it carries), with
+    the stem's ridges, spiral and wobble, smoothly joined to the stem
+    (k 0.015).
+  - The foot, flare, knots and roots are the stem's, untouched.
+- `t.axes` (`{ line, r0, parent, at, end }`, [0] the stem) is handed on
+  for the bunches, as before.
+- `habit=dome` takes the mast's tube dials (`ridges` 3, `ridge` 0.6, `wob`
+  0.2, `flare` 0.5, `slim` 1.3) with `grown` 1, `limbR` 2. Its bark is the
+  mast's colour, as before.
+
+**Varied** (`dome-r4-limbR.png`, low view): `limbR` 1 against 2.
+- At 1, with the stem's girth thinning by height, the limbs are thin
+  sticks under the clumps and the fan barely reads.
+- At 2 they read as limbs. 2 is the default.
+
+**What came out** (`dome.png`, `dome-turn.png`; round 3's wood is kept as
+`dome-r3.png`):
+- **Trunk:** short, with the mast's flared foot and bark. It is a little
+  slimmer than round 3's and, on seed 91, leans, since its line is read
+  off the strands.
+- **Limbs:** they leave it in the same fan. They are thinner and more
+  tapered than before, rounder in section, and wear the faint spiral of
+  the stem's ridges.
+- **Canopy:** the clumps are unchanged in kind.
+- Pieces 853–866.
+
+**Not right yet:**
+- At this scale the mast's ridges are faint on the limbs: they are scaled
+  to the limb's girth, and the limbs are thin.
+- Limbs that leave other limbs join them by the plain least, as in
+  parasol, so a fork has no swelling.
+- High limbs taper fast because the stem's girth-by-height does. The
+  fan's outer forks are twig-thin.
+- The `trunk` camera sits inside this low canopy and shows only foliage.
+
+**Proto check (round 4):** `proto` on `habit=mast`, seeds 92 and 91, `eye`
+and `near` at `DPR=1`, against the images rendered before any edit:
+`getbbox()` is `None` for all four; pieces 386 and 462.

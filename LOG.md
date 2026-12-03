@@ -10775,3 +10775,38 @@ flat patches with a straight side show at the ends of low aprons (seeds
 33, 92); every apron is the same kind of lobe, so tiers differ in size
 and turn but not in character; the stem's tip still shows between the
 topmost three.
+
+### 028 — pines: thick boughs
+
+Lennart: "I think part of the problem is that the flutes are flat
+sheets, but in reality the pine branches are quite thick."
+
+**Predicted:** an apron given a body (a lit top, a dark underside, and
+layers between, all wearing the fringe) would read as a heavy bough in
+face view, and seen side-on at the outline as a wedge, not a sliver.
+
+**What changed** (`thick`, `layers`; cut `aprons`). Each apron is
+`layers` copies of its surface, each set in along the inward normal of
+its arc (in and down off it, so the underside stays under even where the
+apron hangs steep), the deepest by `thick` of the height. Thickest at
+the middle of its length and width, thinner toward the stem, its ends
+and its rim. Each deeper layer is a little shorter, darker (to 0.62 of
+the top), and lit as an underside. The tip's lobes stay single: set in,
+they passed through the stem and stood up as a hollow cylinder, an open
+hat on the tree (seen on the first try, fixed).
+
+**Try 1** (`thick-try1-a.png`): `thick` 0.075, three layers. The tiers
+had a dark underside in face view, but side-on at the outline they were
+still thin wedges: 0.075 of the height is thin next to a bough a third
+of it long.
+
+**What came out** (`thick-a.png`, `thick-b.png`, flat beside six seeds;
+`thick-near.png`): `thick` 0.13, four layers, 90–130 pieces. Each tier is
+a heavy drooping mass, lit on its upper face and dark under its lip; the
+outline is rounder and heavier; side-on slivers are mostly gone.
+
+**Not right yet:** in places a front apron reads as one smooth curtain
+from its tier nearly to the ground (seed 91), its painting drawn into
+long streaks near the stem; the crowns have lost most of their air: the
+stem shows only at the foot; a few dark wedges remain at the outline
+(seeds 12, 5, left side); with the extra layers the cone is wider again.

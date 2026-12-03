@@ -93,7 +93,7 @@
                             // at their ends, the top ones reach up and arch over
       flag: 0,              // boughs this much longer on one side of the tree than the other
       boughs: 5,            // with `pitch`: about this many boughs to a tier
-      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
+      every: 0.03, least: 0.22, drape: 0.95, crossed: 0, aprons: 0, thick: 0, layers: 1, strip: [1.24, 0.62], sag: [0.9, 0.75, 1.1], lift: 0.3, under: 1,          // ...and a shingle every so far along a bough's line, a share of the tree's height: close enough that they
                             // overlap and the bough is one fringed mass
       wood: null,           // ...and no wood drawn along it. A single-stemmed pine has no limbs apart from its boughs: the bough is
                             // the foliage. (A tone here, against the leaves' own, draws the line as a thin limb; that was tried, and read
@@ -151,7 +151,7 @@
     shingled: { body: 'skirts', skirts: { grain: 0.6, cover: 1.8, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.23, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'shingle', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     // APRONS: the same tree in few pieces. A tier is two to four broad lobes of one surface each, wearing a painted fringe of sprays.
-    aprons: { body: 'skirts', skirts: { grain: 0.6, cover: 1.9, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, aprons: 3, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.28, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
+    aprons: { body: 'skirts', skirts: { grain: 0.6, cover: 1.9, clump: 0.55, turn: 1.1, cup: 0.4, bud: 1, aprons: 3, thick: 0.13, layers: 4, under: 0, pitch: [0.55, -0.15], drape: 0.3, crossed: 1, flag: 0.12, boughs: 7, every: 0.048, least: 0.3, n: 27, fronds: 13, cards: 1, shingle: 1, steepS: 1.0, reachVar: 0.15, uneven: 0.25, low: 0.33, top: 0.92, point: 0.78, thin: 0, wide: 0.28, shrink: 1.0, drop: 0.5, steep: 0.6, miss: 0.03, lee: 0.1, inner: 0.02, jitter: 0.2 },
       sheet: { cards: { kind: 'fringe', needles: 1 } }, tone: { tint: [0.68, 0.82, 0.78] } },
     painted: { body: 'skirts', skirts: { n: 12, fronds: 5, cards: 1, cross: 1, reachVar: 0.35, uneven: 0.4, low: 0.3, top: 0.99, wide: 0.29, shrink: 0.9, drop: 0.55, steep: 0.8, hang: 0.25, miss: 0.04, lee: 0.15, inner: 0.02, jitter: 0.25 },
       tone: { tint: [0.68, 0.82, 0.78] } },
@@ -456,10 +456,18 @@
       for (let f = 0; f < 1 && tf.length < 60; f += Math.max(0.03, 0.5 * LA(f) / k.cover / (y1 - y0)) * (1 + k.uneven * (r() - 0.5)) * (k.clump ? Math.exp(0.5 * k.clump * (2 * r() - 1)) : 1)) tf.push(f);
       const apron = (f, hb, az, wA, L, p0, dp, ring, shade, rin0) => { const cb = centre(hb), n1 = 2 + Math.floor(3 * r()), q1 = r() * TAU, n2 = 5 + Math.floor(4 * r()), q2 = r() * TAU, q3 = r() * TAU, wv = 0.07 * Hh * (ring ? 0.4 : 1) * Math.min(1, L / (0.25 * Hh)), rin = rin0 === undefined ? 0.03 : rin0, Rr = reachAt(f), drop = 0.5 * Rr;
         const M = { dim: 0.82 + 0.18 * f, mid: [cb[0], hb - 0.5 * drop, cb[2]], tall: drop + 0.05, org: [cb[0], hb - 1.5 * Rr, cb[2]] };
-        out.push([{ kind: 'card', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade, rims: [0, 0, 0, 0], plain: false, ref: (pt) => [pt[0] - cb[0], 0.35, pt[2] - cb[2]],
-          at: (su, sv) => { const t = (sv + 1) / 2, th = az + su * wA / 2, lobe = ring ? 1 : 1 - 0.96 * Math.pow(Math.abs(su), 2.6),   /* (down to almost nothing at its two ends: no straight cut edge, all of its free edge is rim) */ Lc = L * lobe * (1 + 0.16 * Math.sin(n1 * th + q1) + 0.08 * Math.sin(n2 * th + q2));
-            const ph = p0 + dp * t, a = Math.abs(dp) < 1e-3 ? Lc * t * Math.cos(p0) : Lc * (Math.sin(ph) - Math.sin(p0)) / dp, d = Math.abs(dp) < 1e-3 ? -Lc * t * Math.sin(p0) : Lc * (Math.cos(ph) - Math.cos(p0)) / dp;
-            return [cb[0] + Math.cos(th) * (rin + a), hb + d - wv * t * Math.sin(n1 * th + q3) - (ring ? 0 : 0.25 * k.cup * Lc * su * su * t), cb[2] + Math.sin(th) * (rin + a)]; } }, M]); };
+        // THICK, NOT A SHEET (`thick`, `layers`). A bough of needles is a body: the apron is a lit top, a dark underside set in
+        // beneath it, and layers between, each wearing the fringe, so its rim is ragged at every depth and seen edge-on it is a
+        // wedge, not a line. The underside is set in along the inward normal of the arc, so it stays under even where the apron
+        // hangs steep; it is thickest at the middle of its length and its width and thins toward the stem, its ends and its rim.
+        const NL = ring || f >= 1 ? 1 : Math.max(1, k.layers || 1),   /* (the tip's lobes hang nearly plumb from the stem's end: set in, they would pass through it) */ T0 = (k.thick || 0) * Hh * Math.min(1, L / (0.2 * Hh));
+        for (let ly = 0; ly < NL; ly++) { const lay = NL > 1 ? ly / (NL - 1) : 0, under = lay > 0.99;
+          out.push([{ kind: 'card', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade: shade * (1 - 0.38 * lay), rims: [0, 0, 0, 0], plain: false,
+            ref: (pt) => [pt[0] - cb[0], under ? -0.5 : 0.35 - 0.3 * lay, pt[2] - cb[2]],
+            at: (su, sv) => { const t = (sv + 1) / 2, th = az + su * wA / 2, lobe = ring ? 1 : 1 - 0.96 * Math.pow(Math.abs(su), 2.6),   /* (down to almost nothing at its two ends: no straight cut edge, all of its free edge is rim) */ Lc = L * lobe * (1 + 0.16 * Math.sin(n1 * th + q1) + 0.08 * Math.sin(n2 * th + q2)) * (1 - 0.07 * lay);
+              const ph = p0 + dp * t, a = Math.abs(dp) < 1e-3 ? Lc * t * Math.cos(p0) : Lc * (Math.sin(ph) - Math.sin(p0)) / dp, d = Math.abs(dp) < 1e-3 ? -Lc * t * Math.sin(p0) : Lc * (Math.cos(ph) - Math.cos(p0)) / dp;
+              const tk = lay * T0 * (0.35 + 0.65 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.15 + 0.85 * t)), 0.6)) * (1 - 0.6 * su * su), ni = -Math.sin(ph) * tk, nd = -Math.cos(ph) * tk;   // (in, and down, off the arc)
+              return [cb[0] + Math.cos(th) * (rin + a + ni), hb + d + nd - wv * t * Math.sin(n1 * th + q3) - (ring ? 0 : 0.25 * k.cup * Lc * su * su * t), cb[2] + Math.sin(th) * (rin + a + ni)]; } }, M]); } };
       for (const f of tf) { const h = y0 + (y1 - y0) * f, tv = k.clump ? clamp(Math.exp(1.2 * k.clump * (r() + r() + r() - 1.5)), f > 0.8 ? 1 : f < 0.2 ? 0.9 : 0.75, 1.8) : 1;
         const nA = Math.max(2, Math.round(k.aprons * tv * (0.8 + 0.4 * r())) - (f > 0.75 ? 1 : 0)), ph0 = r() * TAU;
         for (let a = 0; a < nA; a++) { const az = ph0 + (a + 0.5 * (r() - 0.5)) * TAU / nA, vv = k.clump ? vig(f, az) : 0;

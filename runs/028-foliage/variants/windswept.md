@@ -78,3 +78,80 @@ Turn the wind with `windAz=<radians>` in `Q`, and its strength in the wood with 
 
 **Proto check:** `proto` on `habit=mast`, seeds 92 and 91, eye and near at DPR=1, before and after: pixel-identical
 (`ImageChops.difference(...).getbbox()` is `None` for all four; 386 and 462 pieces as before).
+
+## windswept, round 4: rooted
+
+**Asked** (`ROOTS.md`): the tube trunk has no roots and is disqualified. Grow a rooted trunk from the grown wood's topology,
+kneaded for this species, with no tube and no shape put in. The gate: roots visible at `footw` with `bare=1` on seeds 92, 91,
+12 and 5.
+
+**Retracted** from round 1–3 above: the trunk. `t: { tube: 1, … cut: 0.16 }` on the `windswept` habit is gone. The trunk
+description under "What came out" (a bare flared stem) was the tube's. The `foliage.html` habit list for dark bark had
+already been replaced on `pines/all` by `window.__tube`, and is now reached through `pine: 1`.
+
+**Prediction (4a):** the wood the sprout grew in the wind is the trunk. Drawn as it grew, from more strands on a thicker foot
+(`foot` 0.07 → 0.15, `strands` 18 → 30) with real roots (`roots` 0.06 → 0.35, `feet` 5), it will keep round 2's lean and
+bow, and stand on a few roots running out over the ground. Its lines are read off it with the habit flag `axes` (the reader
+ancient uses), so the canopy, which hangs on `t.axis`, lands on the wood with no change to the cut.
+
+**4a** (`windswept-roots-rounds.png`, first column): roots on every seed, but the trunk stood on them like stilts: its bottom
+was held well above the ground by thin root legs. `perch` (1.9 × foot) sets how high the trunk starts above the ground.
+The trunk itself was a slab-sided block with seams between the strand bundles.
+
+**4b** (`perch` 0.6, `foot` 0.12; second column): the trunk now meets the ground and its foot swells into the roots, which
+run out flat over the ground. The roots point any way, though, as the root clumps fall, and are thin.
+
+**Prediction (4c):** the wind should decide the roots as it decided the flags. A tree in one wind is pulled over toward the
+lee, so what holds it is on the windward side. New rule: a root heading into the wind runs e^k as far, one heading with it
+e^-k. This should give long roots upwind and stubs under the lean.
+
+**4c** (`windRoot` 0.9; third column, from above): yes. The long roots all run upwind (lower left from above, against the
+lean toward upper right), and on the lee there are only short stubs. **Broke:** the longest roots thinned out along their
+length until the mesh broke them into dashes (seeds 12 and 5).
+
+**4d** (`windRoot` 0.6, `feet` 3; fourth column): fewer, fatter roots, two or three to a tree, all still biased upwind. None
+breaks up. Kept.
+
+**What came out** (`windswept-roots.png`: top row the grown wood at `footw`, bottom row the old tube at the same camera; and
+`windswept.png`: whole trees, `wide` above, `above` below):
+- **Roots:** visible on all four seeds, running out from the foot over the ground. The two or three longest run upwind, a
+  root-length or more out. The foot swells into their bases as broad flanges. On the lee there are only short spurs.
+- **Trunk:** about twice as thick at the foot as the tube was. It leans downwind from the ground and bows over harder above
+  the crown's foot.
+- **Bark:** its surface is the strands' own: shallow seams and ridges running up it, and a few openings where bundles part.
+- **Top:** the leader frays into two or three thin prongs. On seed 12 one stands nearly upright beside the swept top, a bare
+  spike above the crown. This was not aimed at, but reads as the dead top the asker mentioned.
+- **From above:** the roots spread to the windward and the crown to the lee, on the same line through the foot.
+- **Compared with the tube:** the old trunk is a smooth bell on the ground with nothing running out of it.
+
+Seed 92's roots are the thinnest of the four but still run out clearly.
+
+**What changed:**
+- `foliage.js`, habit `windswept`: no `t`, so no tube. It now has `axes: 1` (lines read off the grown strands, the reader
+  ancient uses) and `pine: 1` (dark bark). Sprout dials changed: `foot` 0.12, `perch` 0.6, `strands` 30, `roots` 0.35,
+  `feet` 3, `windRoot` 0.6. The rest are as before: wind 2.2 toward -0.6, `windH` 0.6, `windDie` 0.6, `plumb` 1.0, `kink` 0,
+  `helix` 0.6, `domeR` 1.2. `windRoot` is added to the query dials.
+- `trees.js`: `sprout` takes `windRoot` (default 0) and, only when `wind` and `windRoot` are both set, hands the tree
+  `gale: [windAz, windRoot]`. In `grow`, a root's length is multiplied by `exp(-k cos(root direction - windAz))` when `gale`
+  is set. The default `gale: null` changes nothing.
+- `canopy.js`: unchanged. The `windswept` cut lands on `t.axis` read off the wood. With the thicker trunk read from strands,
+  it now grows 240–290 pieces a tree.
+
+**Render:** `SEED=92 Q="habit=windswept" CAM=wide,above node runs/028-foliage/tools/shots.cjs OUT '[{"n":"ws","o":{"cut":"windswept"}}]'`;
+the gate: `Q="habit=windswept&bare=1" CAM=footw,foot`.
+
+**Not right yet:**
+- The crown is sparser than in round 3: fewer and thinner flags. The trunk is thicker, the line read off strands sits
+  slightly differently, and the windward cut-off now leaves almost nothing.
+- The leader's frayed prongs show above the spire on 92 and 12. On 12 this reads well; on 92 it is a thin spike.
+- The eye camera now crops the lee flags: the roots widen the tree's box toward the windward side. `wide` frames it.
+- The die-back dog-leg is still inside the crown.
+- Seed 92's roots are thin.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, eye and near at DPR=1: pixel-identical to the renders kept before
+round 1 (`getbbox()` `None` for all four; 386 and 462 pieces).
+
+**Tube code this variation added earlier, to retract at merge:** only the `t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2,
+flare: 0.5, slim: 1.3, cut: 0.16 }` on the `windswept` habit (already removed here). No tube functions or options were added
+by this variation. Its wind settings (`wind`, `windAz`, `windH`, `windDie`, now `windRoot` and `gale`) are growth rules on
+the sprout and the grown wood, not tube code, and stay.

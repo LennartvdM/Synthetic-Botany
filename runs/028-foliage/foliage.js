@@ -74,6 +74,12 @@
     // that run up and out and fork again, held in a low wide dome; the leader goes on only as one more, thinner limb. Its
     // wood is drawn as branching tubes, one round every line the sprout grew (`t_axes`).
     dome: { w: { foot: 0.075, tall: 0.55, first: 0.18, whorl: 6, take: 0.15, tier: 3, share: 0.45, up: 0.35, spread: 0.85, strands: 40, every: 0.1, range: 0, lengths: 0, fall: 0.6, twig: 0.3, reach: 1.15, kink: 0.35, wander: 0.2, roots: 0.3, feet: 5, domeR: 0.92, domeH: 0.95, wide: 0.98, plumb: 1 }, g: { twist: 1.5 }, t: { tube: 1, axes: 1, ridges: 4, ridge: 0.22, flare: 0.35, wob: 0.04 } },
+    // FORK: a mast that gives off one smaller leader about halfway. A third of what the trunk carries leaves at its first
+    // fork (`share` 0.3, no ranks), and runs shorter for being lighter (`fall` 0.7); nothing forks again (`every` far longer
+    // than the tree). With no corners
+    // (`kink` 0) both halves are steered only by being drawn upright, the one that left by `up`, the one that went on by
+    // `plumb` and a little of `up`: they lean apart at the fork and come back upward, standing a little apart.
+    fork: { w: { foot: 0.085, tall: 1.9, first: 0.42, share: 0.3, range: 0, up: 2.6, plumb: 2.2, spread: 1.6, strands: 24, every: 6, reach: 1.45, twig: 0.12, fall: 0.7, kink: 0, wander: 0.08, roots: 0.06, feet: 4, taper: 0.8, dome: 0, wide: 0.95, high: 2.0 }, g: { twist: 0.8 }, t: { tube: 1, ridges: 3, ridge: 0.6, wob: 0.2, flare: 0.5, slim: 1.3, cut: 0.16, fork: 1, leadcut: 0.26 } },
     forked: { w: { foot: 0.2, tall: 1.0, first: 0.3, share: 0.5, up: 0.55, spread: 0.9, strands: 36, every: 0.14, range: 0, domeR: 0.9 }, g: { twist: 0.8 } } };
   const habit = q && q.get('habit');
   if (habit) { if (!HABITS[habit]) throw new Error('foliage bench: no such habit: ' + habit + ' (' + Object.keys(HABITS).join(', ') + ')');
@@ -131,12 +137,68 @@
   // (three ways to draw limbs as tubes, one per habit that wanted them: `limbs` 0/1, pads' limbs read off the wood beside the
   // leader; `forks` n, every limb to n forks deep on the sprout's own lines (brushes); `spray` 0/1, the limbs a parasol's top parts
   // into, snapped to the strands, to `depth` forks)
-  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, fat: 1, flareH: 0.12, spur: 0, axes: 0, blend: 0.035, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4, nod: 0, load: 3, stiff: 0.08, soft: 0.3, hard: 400, nudge: 0.25, boughs: 0, girth: 1, plates: 0 }, (habit && HABITS[habit].t) || {});
-  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'fat', 'flareH', 'spur', 'axes', 'blend', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth', 'nod', 'load', 'stiff', 'soft', 'hard', 'nudge', 'boughs', 'girth', 'plates']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
+  const T = Object.assign({ tube: 0, ridges: 4, spin: 1.5, ridge: 0.4, flare: 0.8, knots: 7, taper: 0.97, wob: 0.15, slim: 0.9, cut: 0, fat: 1, flareH: 0.12, spur: 0, axes: 0, blend: 0.035, fork: 0, crotch: 0.6, leadcut: 0, limbs: 0, limbR: 0.95, limbTip: 0.45, limbMin: 0.15, forks: 0, ltaper: 0.65, spray: 0, depth: 4, nod: 0, load: 3, stiff: 0.08, soft: 0.3, hard: 400, nudge: 0.25, boughs: 0, girth: 1, plates: 0 }, (habit && HABITS[habit].t) || {});
+  for (const k of ['tube', 'ridges', 'spin', 'ridge', 'flare', 'knots', 'taper', 'wob', 'slim', 'cut', 'fat', 'flareH', 'spur', 'axes', 'blend', 'fork', 'crotch', 'leadcut', 'limbs', 'limbR', 'limbTip', 'limbMin', 'forks', 'ltaper', 'spray', 'depth', 'nod', 'load', 'stiff', 'soft', 'hard', 'nudge', 'boughs', 'girth', 'plates']) if (q && q.get('t_' + k) !== null) T[k] = +q.get('t_' + k);
   // (`t_plates`: the page wears the plated bark on the wood; see foliage.html)
   window.__bark = T.plates ? { plates: T.plates } : null;
   if (typeof window !== 'undefined') window.__tube = !!T.tube;   // (the page draws a tube's wood in the pines' dark bark)
-  if (T.tube && T.boughs) limbTubes();
+  // `t_fork`: THE TUBE, BRANCHED. The same cheat, for wood that the habit has made divide: the strands are sorted by the limb
+  // they end on, one line read off each sort height by height, and where those lines part (more than `crotch` of the trunk's
+  // girth apart and widening) the trunk ends and each goes on as a leader of its own. The tubes round the lines are joined by a
+  // smooth minimum, so the crotch is one surface, not tubes crossing. Handed on as `t.axes` (axes[0] is the trunk and the leader
+  // that went on; `t.axis` is that same line), so the canopy can hang a crown on each.
+  function forkTube() {
+    const f0 = S[0][1], t = f0.tree, R0 = f0.recipe ? f0.recipe.trunk[0][3] : 0.08, gr = GR[0].level ? null : GR[0], TAU = 2 * Math.PI, rt = rngG(seed * 31 + 7);
+    const cnt = {}; for (const s of t.strands) if (!s.loop) cnt[s.limb] = (cnt[s.limb] || 0) + 1;
+    const nS = Object.values(cnt).reduce((a, b) => a + b, 0), gid = Object.keys(cnt).map(Number).filter((l) => cnt[l] >= 0.2 * nS).sort((a, b) => a - b);   // (the trunk's own, -1, first)
+    const pts = gid.map(() => []), all = []; for (const s of t.strands) if (!s.loop) { const g = gid.indexOf(s.limb); for (let i = s.root; i < s.K; i++) { const p = [s.X[i * 3], s.X[i * 3 + 1], s.X[i * 3 + 2], s.rho[i] * s.rho[i]]; all.push(p); if (g >= 0) pts[g].push(p); } }
+    let foot = 9; for (const p of all) if (Math.hypot(p[0] - GR[1][0], p[2] - GR[1][1]) < 0.15) foot = Math.min(foot, p[1]);
+    const read = (P) => { const L = []; let c = [GR[1][0], GR[1][1]];
+      for (let h = foot; h < 2.2; h += 0.03) { let x = 0, z = 0, m = 0; const near = Math.max(0.08, 2.5 * R0 * (1 - 0.6 * (h - foot)));
+        for (const p of P) if (Math.abs(p[1] - h) < 0.025 && Math.hypot(p[0] - c[0], p[2] - c[1]) < near) { x += p[0] * p[3]; z += p[2] * p[3]; m += p[3]; }
+        if (!m) { if (L.some(Boolean)) break; L.push(null); continue; } c = [x / m, z / m]; L.push([c[0], h, c[1]]); } return L; };   // (a sort whose strands start higher holds no place below them)
+    const lines = pts.map(read), trunkAll = read(all);
+    // where the sorts part: the lowest height above which the two lines stay more than `crotch` of the trunk's girth apart
+    const n = Math.min(...lines.map((l) => l.length)); let iF = n - 1;
+    if (lines.length > 1) for (let i = n - 1; i >= 0; i--) { const a = lines[0][i], b = lines[1][i]; if (!a || !b || Math.hypot(a[0] - b[0], a[2] - b[2]) < T.crotch * 2 * R0) { iF = i; break; } }
+    const trunk = trunkAll.slice(0, iF + 1);
+    let gy = 1.5; while (gy > -0.5 && GR[0](trunk[0][0], gy, trunk[0][2]) > 0) gy -= 0.005;
+    for (let h = trunk[0][1] - 0.03; h > gy - 0.06; h -= 0.03) trunk.unshift([trunk[0][0], h, trunk[0][2]]);
+    foot = gy; const C = trunk[trunk.length - 1];
+    const ease = (L, fixed) => { for (let pass = 0; pass < 4; pass++) for (let i = fixed; i < L.length - 1; i++) for (const k of [0, 2]) L[i][k] = (L[i - 1][k] + 2 * L[i][k] + L[i + 1][k]) / 4; return L; };
+    ease(trunk, 1);
+    // each leader: from the crotch on along its own sort's line (a few steps eased in, so it leaves the crotch smoothly)
+    const leads = lines.map((l) => ease([C.slice()].concat(l.slice(iF + 2).map((p) => p.slice())), 1));
+    const top = Math.max(...leads.map((l) => l[l.length - 1][1])), span = top - foot || 1, ph = TAU * rt(), ph2 = TAU * rt();
+    const Rt = (h) => { const u = Math.max(0, (h - foot) / span); return Math.max(0.012, R0 * Math.pow(Math.max(0, 1 - T.taper * u), T.slim)) * (1 + T.wob * Math.sin(7 * u + ph2) * Math.sin(3.1 * u + ph)) * (1 + T.flare * Math.exp(-Math.max(0, h - foot) / 0.12)); };
+    const RF = Rt(C[1]);
+    // a leader's girth: its sort's share of the trunk's at the crotch (the pipes' rule: sections add), tapering along its own length to a point
+    const tubes = [{ L: trunk, rad: (h, v) => Rt(h) }].concat(leads.map((l, g) => { const sh = cnt[gid[g]] / gid.reduce((a, q) => a + cnt[q], 0), r0 = RF * Math.sqrt(sh) * 1.12, ltop = l[l.length - 1][1];
+      const lc = T.leadcut || T.cut; return { L: lc ? l.filter((p, i) => i < 2 || p[1] <= ltop - lc) : l, r0, rad: (h, v) => Math.max(0.012, r0 * Math.pow(Math.max(0, 1 - T.taper * v), T.slim)) }; }));
+    for (const tb of tubes) { tb.acc = [0]; for (let i = 1; i < tb.L.length; i++) tb.acc.push(tb.acc[i - 1] + Hy(tb.L[i][0] - tb.L[i - 1][0], tb.L[i][1] - tb.L[i - 1][1], tb.L[i][2] - tb.L[i - 1][2])); tb.len = tb.acc[tb.acc.length - 1] || 1;
+      tb.lo = [9, 9, 9]; tb.hi = [-9, -9, -9]; for (const p of tb.L) for (let k = 0; k < 3; k++) { tb.lo[k] = Math.min(tb.lo[k], p[k]); tb.hi[k] = Math.max(tb.hi[k], p[k]); } }
+    const knots = []; for (let i = 0; i < T.knots; i++) { const u = 0.22 + 0.65 * rt(), j = Math.min(trunk.length - 1, Math.round(u * (trunk.length - 1))), a = TAU * rt(), R = Rt(trunk[j][1]); knots.push([trunk[j][0] + Math.cos(a) * R * 0.9, trunk[j][1], trunk[j][2] + Math.sin(a) * R * 0.9, R * (0.22 + 0.18 * rt())]); }
+    const kF = T.crotch * RF;   // (how far round the crotch the surfaces are blended)
+    const one = (tb, x, y, z) => { const out = Math.max(tb.lo[0] - x, x - tb.hi[0], tb.lo[2] - z, z - tb.hi[2], tb.lo[1] - 0.1 - y, y - tb.hi[1] - 0.05); if (out > 0.3) return out;
+      let best = 9, bq = null, bv = 0; for (let i = 0; i < tb.L.length - 1; i++) { const a = tb.L[i], b = tb.L[i + 1], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [x - a[0], y - a[1], z - a[2]], s = Math.max(0, Math.min(1, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] || 1)));
+        const e = Hy(v[0] - d[0] * s, v[1] - d[1] * s, v[2] - d[2] * s); if (e < best) { best = e; bq = [a[0] + d[0] * s, a[1] + d[1] * s, a[2] + d[2] * s]; bv = (tb.acc[i] + s * (tb.acc[i + 1] - tb.acc[i])) / tb.len; } }
+      const u = Math.max(0, (bq[1] - foot) / span), th = Math.atan2(z - bq[2], x - bq[0]), R = tb.rad(bq[1], bv);
+      const amp = (T.ridge + 0.6 * T.flare * Math.exp(-Math.max(0, bq[1] - foot) / 0.15)) * (0.75 + 0.25 * Math.sin(2 * th + 4 * u + ph));
+      return best - R * (1 + amp * (Math.pow(0.5 + 0.5 * Math.cos(T.ridges * th + TAU * T.spin * u + ph), 1.5) - 0.35)); };
+    const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
+    const wood = (x, y, z) => { let d = one(tubes[0], x, y, z); for (let i = 1; i < tubes.length; i++) d = smin(d, one(tubes[i], x, y, z), kF);
+      for (const k of knots) { const kd = Hy(x - k[0], (y - k[1]) * 0.6, z - k[2]) - k[3], hh = Math.max(0, Math.min(1, 0.5 + 0.5 * (kd - d) / 0.02)); d = d * hh + kd * (1 - hh) - 0.02 * hh * (1 - hh); }
+      return d; };
+    const F = gr ? (x, y, z) => Math.min(wood(x, y, z), gr(x, y, z)) : wood;
+    const A0 = trunk.concat(leads[0].slice(1)).map((p) => p.slice());
+    const mid = A0[Math.floor(A0.length / 2)], Lb = f0.layerAt(mid[0], mid[1], mid[2]);   // (the bark's layer, read where the proto reads it: halfway up the leader's whole line)
+    Object.assign(F, f0, { layerAt: (x, y, z) => (gr && gr(x, y, z) < wood(x, y, z) ? 5 : Lb) });
+    t.axis = A0;   // (the leader: the trunk and the half that went on)
+    t.axes = [{ line: A0, r0: Rt(foot), parent: -1, at: 0 }].concat(leads.slice(1).map((l, g) => ({ line: l.map((p) => p.slice()), r0: tubes[g + 2].r0, parent: 0, at: trunk.length - 1 })));
+    t.forkAt = trunk.length - 1;
+    S[0][1] = F; }
+  if (T.tube && T.fork) forkTube();
+  else if (T.tube && T.boughs) limbTubes();
   // `axes`: SEVERAL STEMS. The same cheat, for a tree whose wood forks: not one line read off the strands but every line the
   // sprout grew (the trunk and each limb, as the wood was grown round them), each drawn as a tube whose girth is the share of
   // the strands it carries (a fork's two sides are as thick together as the stem they left), joined smoothly where one leaves

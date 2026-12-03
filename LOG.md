@@ -11708,3 +11708,47 @@ and foot 0.12 slims the pole.
 **For the tube cleanup:** pads' `limbs`, `limbR`, `limbTip`, `limbMin`,
 the `LB` reading, `limbD`, the `wood0`/`wood` fillet, and the `top`
 field on `t.axes[0]`.
+
+## round 4: the proto, rooted, merged (habit `proto`, cut `rooted`)
+
+The proto worker (`pines/proto`, `variants/proto.md`) remade the proto
+pine on grown wood. It is a new habit, `proto`, with a new cut,
+`rooted`. The old `proto` cut on `habit=mast` stays untouched as the
+record of the pin, its trunk retracted. The gate passed: I looked at
+`variants/proto-roots.png` myself, and roots show on 92, 91, 12 and 5.
+Merged; it matches its branch pixel for pixel on seed 92, and every
+other tree is unchanged.
+
+**What came out:**
+- **Trunk:** one straight leader, a fat column about a seventh of the
+  tree's height across at the foot, thinning in a steep cone (`foot`
+  0.2, `taper` 0.85) so its top hides inside the spire.
+- **Roots:** heavy flanged feet, three to five roots per seed:
+  - 92: four, splayed round three sides;
+  - 91: four, fanned forward and to both sides;
+  - 12: three or four, two heavy front legs and one behind;
+  - 5: five, evenly round.
+
+**Kneaded over six rounds.** The ones that mattered:
+- Roots in families of much one size (`rank` low), going out each their
+  own way (`clumps`).
+- `cling` 0.88 → 0.35, so each root runs out from where its family sits
+  in the foot instead of being pulled toward a shared heading.
+- **Surprise:** that last change also rearranged the torn slabs up the
+  stem. The strands settle against where their roots are anchored.
+
+**Canopy:** cut `rooted` is the proto's, plus a new `fl.crossUp`
+(default 0; `rooted` sets 0.06). It raises the spire's tip over the
+grown leader's thicker top.
+
+**Weak, and sent back for a cleanup round:**
+- two dotted mesh patches on the trunk above the foot on 92, visible
+  even at `eye`;
+- the leader shows through the spire as a brown cone in `near`,
+  clearly on 12 and 92;
+- the trunk surface is torn into flat-faced slabs with dark seams,
+  gritty rather than a bold smooth mass;
+- blocky collars on 91;
+- seed 12's roots grip two ways only;
+- the skirt whorls are still placed by height, not on limbs the wood
+  grew. tiers now shows that they can be.

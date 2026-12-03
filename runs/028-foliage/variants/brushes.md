@@ -228,3 +228,143 @@ SEED=92 Q="habit=mast&tall=1.6&first=0.25&share=0.3&up=0.5&plumb=0.6&spread=1.0&
 **Proto check:** `proto` on seeds 92 and 91, `eye` and `near`, `DPR=1`,
 against the images kept before any work. `getbbox()` is `None` for all
 four. Pieces 386 and 462.
+
+## Round 4: rooted
+
+**Asked (`ROOTS.md`):** a trunk without roots is no trunk. The brushes
+trunk, the tube, stood on a smooth bell and is disqualified. Grow a new
+trunk from the grown wood's own topology, kneaded for this species, roots
+included. No tube.
+
+**Retracted:**
+- The round 3 trunk (`t_grown`, held and never merged) is retired.
+- The tube trunk of rounds 1–2 (`HABITS.brushes` with `t: { tube: 1,
+  forks: 3 }`, on main as `t_forks`) is replaced by the habit below.
+- The merge of `pines/all` took its side wherever this branch conflicted.
+
+**What the species needs from its wood:** a crooked trunk that parts low
+into a few long zig-zag limbs, with bare wood everywhere and the foliage only
+at the ends. The roots should be of a piece with that: few, long and
+crooked, sprawling over the ground like the limbs above, a claw and not a
+skirt. The foot is a knot where three or four roots and the trunk meet,
+not a bell.
+
+**Round 4.1 prediction:** the mast's growth rule with these dials turned
+will grow that wood, drawn as it grew:
+- corners (`kink` 1.1, `wander` 0.6, `bout` 0.22);
+- an early first fork (`first` 0.15) and a third of the strands leaving at
+  each fork (`share` 0.32);
+- no `helix`;
+- a thicker foot (`foot` 0.11);
+- few root families (`feet` 3), and long roots (`roots` 0.5).
+
+From `footw` the foot will show three thick roots running out and down over
+the ground, each a bundle of strands that thins as it goes, and the trunk
+above will lean and kink. The limbs, being bundles of a few strands, may
+fray at their ends.
+
+**Rounds** (`brushes-round4.png`: the wood alone at `footw`; rows 4.1, 4.3, 4.4):
+1. **4.1** (prediction above). Every seed has roots: two to four running
+   out from the foot over the ground and dipping in and out of it. But the
+   foot was 0.11. The trunk came out a fat, flattened bundle, nearly as wide
+   as a fifth of its height, and on s5 it twisted into a ribbon. Above it,
+   limbs of one or two strands frayed into beaded chains. Loose flat chips
+   stood off the trunk, and on s91 a square-ended block stood beside the
+   foot.
+2. **4.2, prediction:** the drawing's `bare` flag (no slivers, plates or
+   bark cells) will clear the chips. **Came out:** almost nothing changed.
+   The chips are not drawing detail. They are strands that snap short and
+   keep their girth to the break, a rule of the growing itself that the
+   other grown trees share. Reverted. (Not in the sheet: it looks the same
+   as 4.1.)
+3. **4.3, prediction:** a thinner foot (0.075) will give a slimmer trunk
+   with longer-looking limbs. The roots will thin with it but still read.
+   **Came out:** yes. The roots now part from the foot as three or four
+   separate claws, splayed and crooked. **Surprised:** the trunk being
+   thinner made the roots more visible, not less, because they no longer
+   merge into the foot's mass. But every strand was now about one mesh
+   cell thick. The upper limbs frayed worse, into dashed chains and ribbons
+   of single strands.
+4. **4.4, prediction:** fewer, fatter strands (`strands` 36 → 14, each
+   about 1.6 times as thick) will draw every limb solid. There will be
+   fewer forks, so fewer tips, which suits a sparse tree. **Came out:**
+   - Solid limbs, zig-zag, with hard elbows (s91 and s5 have right-angle
+     turns).
+   - The trunk is a crooked, knobbled column. It parts at a quarter to a
+     third of the height into two or three limbs, which fork again.
+   - The foot is a knot from which three to four roots run out and down:
+     long (up to half the tree's height across the ground), thick at the
+     foot, thinning to points, crooked, one or two forking. On s91 they
+     spread like fingers; on s92 there is one long root to the left and a
+     short heavy spur to the right.
+   - Only the last centimetres of the finest twigs still break into dashes.
+
+**What changed** (`foliage.js`):
+- `HABITS.brushes` is replaced. It no longer has `t`, so there is no tube.
+  - `pine: 1`, for the dark bark.
+  - `stems: { sub: 3 }`: the lines are read off the grown wood by mound's
+    `stems()`, the leader and every shoot three forks deep, handed on as
+    `t.axes`.
+  - Wood: `foot` 0.075, `tall` 1.4, `first` 0.15, `share` 0.32, `up` 0.5,
+    `plumb` 0.6, `spread` 1, `strands` 14, `every` 0.16, `reach` 1.1,
+    `twig` 0.25, `range` 0, `lengths` 0.5, `kink` 1.1, `wander` 0.6,
+    `bout` 0.22, `roots` 0.5, `feet` 3, `taper` 0.6, `domeR` 0.9, `domeH` 2,
+    `high` 1.9, `wide` 0.95.
+  - Growing: `twist` 1.5.
+  - Nothing is placed: the roots, foot and trunk are what the sprout and
+    the growing make of these dials.
+- The canopy cut `brushes` is unchanged. Its brushes sit on the ends of the
+  read lines. A line read off the wood stops where the wood stops, so every
+  brush sits on wood.
+
+**What came out** (`brushes.png`, re-rendered: `eye` above, `turn` below):
+- A dark, crooked, knobbled trunk standing on three or four sprawling root
+  claws, leaning on some seeds (s91 strongly).
+- It parts low into a few long limbs that zig-zag out and up, with 5–7
+  round bristly brushes at their ends and bare wood and sky between.
+- More gnarled and less sleek than the tube trunk: holes and seams where
+  strands part and rejoin, knobs where they snap.
+- 254–344 pieces a tree.
+
+**How to render:**
+
+```bash
+SEED=92 Q="habit=brushes" CAM=eye,turn DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"brushes","o":{"cut":"brushes"}}]'
+SEED=92 Q="habit=brushes&bare=1" CAM=footw,foot DPR=2 node runs/028-foliage/tools/shots.cjs OUT '[{"n":"brushes","o":{"cut":"brushes"}}]'
+```
+
+**The gate** (`brushes-roots.png`, top row: the grown wood at `footw`,
+`bare=1`): roots run out from the foot over the ground on all four seeds.
+- s92: one long root to the left that forks, and a broad spur to the right.
+- s91: four finger roots fanning to the right.
+- s12: three roots, one hooking back.
+- s5: four, two long.
+
+No bell anywhere. The bottom row is the old tube trunk from this branch
+(round 3, `t_grown`), rendered before any change, standing on its smooth
+bell.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and
+`near`, `DPR=1`, against the images kept before round 1. `getbbox()` is
+`None` for all four. Pieces 386 and 462.
+
+**Tube code this variation added, to be retracted at merge:**
+- In `foliage.js` on `pines/all`, the tube option `forks` (`t_forks`) and
+  `ltaper` (`t_ltaper`), with their block "`forks`: THE LIMBS TOO, AS
+  TUBES". Nothing else uses them now. They were this branch's `t_limbs` /
+  `ltaper`.
+- The old tube-based `HABITS.brushes` (`t: { tube: 1, …, forks: 3 }`),
+  already replaced here.
+- `t_grown` from round 3 was never merged. (The `fork` habit's own
+  `t: { grown: 1 }` on `pines/all` is that worker's, and is not this.)
+
+**Still not right:**
+- The finest twig ends still break into short dashes beyond the brushes
+  (s12, top middle).
+- Some brushes sit a little short of their twig's end, where the line
+  reading stopped before the wood did.
+- The trunk has holes and seams where strands part. That is gnarled, as
+  wanted, but on s92 it reads as torn.
+- s91 leans hard and its roots all go one way. Characterful, but it may
+  read as falling over.
+- Only 5–7 brushes a tree. Sparse, as asked, but s5 is close to bare.

@@ -465,6 +465,10 @@
     let fold = 1;
     if (pc.turned) { let num = 0, den = 0; for (let iv = 0; iv < NV; iv++) { let sm = 0; for (let iu = 0; iu < NU; iu++) sm += pc.pole ? vl[iu] - va[id(iu, iv)] : va[id(iu, iv)]; sm /= NU;
         sm += pc.poleAt || 0; if (sm < 1e-6) continue; const w = ul[iv] * sm; num += w * Math.min(1, ul[iv] / (2 * Math.PI * sm)); den += w; } fold = den ? clamp(num / den, 0.03, 1) : 1; }
+    // (`env`: [rows, share]. The eave the painting is laid in from is not wholly each row's own but `share` of it and the rest the
+    // envelope of the eave over `rows` rows either side (the points of its teeth), so a toothed eave's slanting flanks do not drag
+    // the painting's edge along them, and a notch shows the fringe a little way in rather than its tips)
+    let EV = null; if (pc.eave && pc.env) { const [w, sh] = pc.env; EV = new Float32Array(NV); for (let iv = 0; iv < NV; iv++) { let m = 0; for (let j = Math.max(0, iv - w); j <= Math.min(NV - 1, iv + w); j++) m = Math.max(m, ul[j]); EV[iv] = sh * ul[iv] + (1 - sh) * m; } }
     const R = pc.rims || [1, 1, 1, 1];   // which of the patch's four edges are open rims: where su is least, most, and sv likewise
     // (an `align`ed piece lays the sheet square to itself, across and along, its middle on the sheet's middle,
     // so a combed sheet runs along it with its rib down the piece's middle)
@@ -476,7 +480,7 @@
       n = unit(mix(n, unit(sub(p, M.org)), pc.soft));
       if (pc.card !== undefined) { const t = iv / (NV - 1), cu = pc.flip ? 1 - iu / (NU - 1) : iu / (NU - 1), g = pc.grid || 4, col = pc.card % g, row = Math.floor(pc.card / g), e = 0.004;
         const n0 = unit(cross(sub(P[id(iu + 1, iv)], P[id(iu - 1, iv)]), sub(P[id(iu, iv + 1)], P[id(iu, iv - 1)]))), nn = dot(n0, pc.ref(p)) < 0 ? [-n0[0], -n0[1], -n0[2]] : n0, nd = unit(mix(nn, unit(sub(p, M.org)), pc.soft)), tt = pc.grade ? shade * (pc.grade[0] + (pc.grade[1] - pc.grade[0]) * Math.pow(t, 1.2)) : shade * (1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1)), C = Z0.tint;
-        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.uvAt) { const q = pc.uvAt(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1); G.uv.push(q[0], q[1]); } else if (pc.eave) G.uv.push(pc.eave[0] + va[k] / pc.eave[1], clamp((ul[iv] - ua[k]) / pc.eave[2], 0.003, 0.997));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(pc.both ? 2 : 1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
+        G.pos.push(p[0], p[1], p[2]); G.nrm.push(nd[0], nd[1], nd[2]); if (pc.uvAt) { const q = pc.uvAt(iu / (NU - 1) * 2 - 1, iv / (NV - 1) * 2 - 1); G.uv.push(q[0], q[1]); } else if (pc.eave && pc.mat) G.uv.push(pc.eave[0] + Math.max(1, Math.round(Math.max(...ul) / pc.eave[1])) * iu / (NU - 1), deepV(pc.mat + va[k] / pc.eave[2]));   /* (a closed body painted all over with the mat: round it a whole number of the painting's widths (at its widest), so its two ends meet without a seam, and up each meridian by its length on the surface from the pole, turning through the mat (see deepV)) */ else if (pc.eave) G.uv.push(pc.eave[0] + va[id(0, iv)] / pc.eave[1], deepV(((EV ? EV[iv] : ul[iv]) - ua[k]) / pc.eave[2]));   /* (an eave: so far along the piece, and so far in from its eave, in the world's units, both measured on the surface itself. Along is read off the piece's first column, its ridge or stem, so a whole row across is one place along; each column's own length (which on a toothed or wavering eave is far longer than the ridge's) drew the rows apart into a shear) */ else if (pc.strip) G.uv.push(pc.strip[0] + cu * (pc.ring ? Math.max(1, Math.round(ul[NV - 1] / pc.strip[1])) : ul[NV - 1] / pc.strip[1]), clamp((vl[iu] - va[k]) / pc.strip[2], 0.003, 0.997));   /* (a strip: so far round its rim, and so far in from its rim, both in the world's units: the fringe is one size on every piece and its ragged edge is the piece's edge) */ else if (pc.grid) G.uv.push((col + e + cu * (1 - 2 * e)) / g, 1 - (row + e + t * (1 - 2 * e)) / g); else G.uv.push((col + e + cu * (1 - 2 * e)) / 4, 1 - (row + 1) / 2 + (e + t * (1 - 2 * e)) / 2); G.rim.push(pc.both ? 2 : 1); G.tin.push(tt * C[0], tt * C[1], tt * C[2]);
         G.bir.push(birth); G.piv.push(pc.anchor[0], pc.anchor[1], pc.anchor[2]); G.axs.push(ax[0], ax[1], ax[2]); continue; }
       const sP = (pc.pole ? vl[iu] - va[k] : va[k]) + (pc.poleAt || 0), an = (iu / (NU - 1) * 2 - 1) * Math.PI * fold, u = pc.turned ? sP * Math.cos(an) : pc.align ? ua[k] - ua[id(NU >> 1, iv)] : ua[k] - ul[iv] / 2, v = pc.turned ? sP * Math.sin(an) : pc.align ? va[id(NU >> 1, iv)] - vl[NU >> 1] / 2 : va[k] - vl[iu] / 2, pad =   // (an aligned strip is laid by distance from and along its middle, so a cut edge neither shears nor drags the sheet)
          1 + o.tone.pad * clamp((p[1] - M.mid[1]) / (1.4 * M.tall), -1, 1), t = shade * (pc.lit ? pad : Math.min(1, pad));
@@ -500,6 +504,22 @@
         const pu = [0, 1, 2].map((j) => (e1[j] * d2[1] - e2[j] * d1[1]) / det), pv = [0, 1, 2].map((j) => (e2[j] * d1[0] - e1[j] * d2[0]) / det);
         const A = dot(pu, pu), B = dot(pu, pv), C = dot(pv, pv), m = (A + C) / 2, dd = Math.sqrt(Math.max(0, (A - C) * (A - C) / 4 + B * B)), hi = Math.sqrt(m + dd), lo = Math.sqrt(Math.max(1e-18, m - dd));
         T.push([hi / lo, Math.sqrt(hi * lo) / o.sheet.tile, area]); } }
+    // HOW A CARD'S PAINTING LIES (read only; `uvstat` in what is returned, the page's `__uvstat`). The same, for a piece that
+    // wears a painting, in the painting's own pixels (the fringe is 2048 across and 1024 up, so a square there is a square of
+    // needles): per facet, the ratio of the two singular values of the painting-to-surface map (1: not pulled out of shape),
+    // the shear (how far the painting's across and up stand off square on the surface, in degrees), the painting's pixels per
+    // unit of the world (the geometric mean, and along each of across and up), and whether the facet lies wholly at the
+    // painting's clamped top or foot (one row of it drawn out: streaks). Kept by `uvk`, the kind of piece.
+    if (pc.card !== undefined && G.uvm) { const T = (G.uvm[pc.uvk || 'card'] = G.uvm[pc.uvk || 'card'] || []), PW = 2048, PH = 1024;
+      for (let iu = 0; iu < NU - 1; iu++) for (let iv = 0; iv < NV - 1; iv++) for (const [a, b, c] of [[base + iu * NV + iv, base + (iu + 1) * NV + iv + 1, base + (iu + 1) * NV + iv], [base + iu * NV + iv, base + iu * NV + iv + 1, base + (iu + 1) * NV + iv + 1]]) {
+        const e1 = [0, 1, 2].map((j) => G.pos[b * 3 + j] - G.pos[a * 3 + j]), e2 = [0, 1, 2].map((j) => G.pos[c * 3 + j] - G.pos[a * 3 + j]);
+        const d1 = [(G.uv[b * 2] - G.uv[a * 2]) * PW, (G.uv[b * 2 + 1] - G.uv[a * 2 + 1]) * PH], d2 = [(G.uv[c * 2] - G.uv[a * 2]) * PW, (G.uv[c * 2 + 1] - G.uv[a * 2 + 1]) * PH], det = d1[0] * d2[1] - d1[1] * d2[0];
+        const area = H(...cross(e1, e2)) / 2; if (area < 1e-10) continue;
+        const vs = [a, b, c].map((q) => G.uv[q * 2 + 1]), clampd = vs.every((v) => v > 0.996) || vs.every((v) => v < 0.004) ? 1 : 0;
+        if (Math.abs(det) < 1e-9) { T.push([99, 90, 0, 0, 0, area, clampd]); continue; }   // (the painting collapsed to a line or a point over the facet)
+        const pu = [0, 1, 2].map((j) => (e1[j] * d2[1] - e2[j] * d1[1]) / det), pv = [0, 1, 2].map((j) => (e2[j] * d1[0] - e1[j] * d2[0]) / det);
+        const A = dot(pu, pu), B = dot(pu, pv), C = dot(pv, pv), m = (A + C) / 2, dd = Math.sqrt(Math.max(0, (A - C) * (A - C) / 4 + B * B)), hi = Math.sqrt(m + dd), lo = Math.sqrt(Math.max(1e-18, m - dd));
+        T.push([Math.min(99, hi / lo), Math.abs(90 - Math.acos(clamp(B / Math.sqrt(A * C), -1, 1)) * 180 / Math.PI), 1 / Math.sqrt(hi * lo), 1 / Math.sqrt(A), 1 / Math.sqrt(C), area, clampd]); } }
   }
 
   // SKIRTS: A CHEAT, ON PURPOSE. Everything above grows foliage out of where the wood is. A tree for the cold
@@ -508,6 +528,16 @@
   // lowest widest and the rest narrowing to the top. All this reads of the tree is how tall it is and where its
   // leader stands at each height. It breaks the rule this run started from (no shape is put in) and is meant to.
   const Z0 = { tint: [1, 1, 1] };   // what is chosen once for a whole tree
+  // THE FRINGE IS TWICE AS WIDE AS IT IS TALL (2048 by 1024; see `fringe` in leafsheet.js). A piece that wears it in from an eave
+  // (`paint`: how deep, in the world's units, the painting's height reaches) lays one width of it along `FA` times that, so a
+  // square of the painting is a square on the piece. (It was `strip[0]`, 1.24, the aprons' own: right for their 0.62-deep
+  // strips, but on a flute painted 0.3 deep it drew every needle out 2.1 times along the eave, 4.1 on candles' 0.15, 10 on brushes' 0.06.)
+  const FA = 2;
+  // DEEPER THAN THE PAINTING. The fringe does not tile up (its foot is the ragged edge, its top `solid` share a closed mat); a
+  // piece deeper than `paint` from its eave was clamped at the painting's top row, which then ran on as one row of pixels drawn
+  // out into streaks. Past MAT[1] the way in now turns and runs back and forth through the closed mat, between MAT[0] and
+  // MAT[1], at the same scale, so a deep piece is mat all the way and still one size in the world.
+  const MAT = [0.55, 0.997], deepV = (v) => { if (v <= MAT[1]) return Math.max(0.003, v); const w = MAT[1] - MAT[0], x = (v - MAT[1]) / w, m = x % 2; return m < 1 ? MAT[1] - m * w : MAT[0] + (m - 1) * w; };
   // A FORKED TREE'S CROWNS (`fl.fork`, on a tree whose wood hands on `axes`: see `t_fork` in foliage.js). The whorls are walked
   // once per crown, by the same rules as for one stem. Below the fork they belong to the trunk: the tree's whole outline, cut
   // off where the trunk ends. Above it each leader carries a crown of its own, from `forkLow` of the height under the fork to its
@@ -596,9 +626,10 @@
             return { tri: u < p ? Math.pow(u / p, 1.4) : Math.pow((1 - u) / (1 - p), 1.4), dep: u < p ? nb[j] : nb[j + 1] }; } }; };
       const TT = { '-1': lay(-1), '1': lay(1) };
       for (const sd of [-1, 1]) for (const lining of [0, 1]) { if (lining && (!F.lin || (q && q.nolin))) continue; const T = lining ? null : TT[sd], u0 = r(), lcut = TT[sd] ? 1 - 0.85 * HAND.notch : 1;   // (the lining has no teeth: it lies inside the notches, smooth)
-        out.push([{ kind: 'card', card: 0, eave: [r(), k.strip[0], F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
+        out.push([{ kind: 'card', uvk: lining ? 'lining' : T ? 'flute' : 'flute-plain', card: 0, eave: [r(), FA * F.paint, F.paint], grade: k.grade, nu: T ? 8 : 7, nv: T ? 64 : 15,
           // (with teeth, the painting is laid straight: along by the length, in by the share of the way from the row's own eave, so its ragged edge follows every tooth and notch and is not dragged in and out with them)
-          uvAt: T ? (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, ce = 1 - T.at(t).dep * (1 - T.at(t).tri); return [u0 + t * L / k.strip[0], clamp((1 - sx) * widthAt(t, sd) * ce / F.paint, 0.003, 0.997)]; } : null, soft: q && q.soft !== undefined ? q.soft : q && q.ball && !lining ? 0.85 : 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
+          // (laid by the eave's own measure, on the surface (see emit). It was along by the nominal length t·L and in by the width as seen from above, (1 - sx)·width, which on planes falling at `fold` is 1.3 to 1.6 times short, and cut at t where the tooth is cut at a raked t)
+          uvAt: null, env: T ? [Math.max(2, Math.round(32 / T.n)), F.envS === undefined ? 0.5 : F.envS] : null, soft: q && q.soft !== undefined ? q.soft : q && q.ball && !lining ? 0.85 : 0.1, half: 0.5 * L, anchor: base, lit: true, shade: shade * (lining ? 0.6 : 1), rims: [0, 0, 0, 0], plain: false,
           // (`q.ball`: a flute that is a scale on a ball is lit as the ball's skin, from its middle, so the ball has a lit top and a shaded side)
           ref: PQ ? (pt) => PQ.ref(pt, sd, lining) : lining ? () => [-U[0], -U[1], -U[2]] : q && q.ball ? (pt) => sub(pt, q.ball) : () => [s1[0] * sd * 0.6 + U[0], s1[1] * sd * 0.6 + U[1], s1[2] * sd * 0.6 + U[2]],
           at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, w = widthAt(t, sd) * (lining ? 0.8 * lcut : 1), R0 = ridge(t), x = sx * w, fr = PQ ? PQ.frame(t) : null, S1 = fr ? fr.s : s1, UU = fr ? fr.u : U;   // (su runs from the ridge to the eave)
@@ -636,11 +667,11 @@
           // straight from the neck, untoothed. The fringe is painted down its length from that toothed top, so the sprays run root
           // to tip and end in the points, and a tuft reads as one bunch combed upward, not as rings round its outline.)
           if (C.form) { const TA = teethOf(), top = (su) => (1 - C.dome * su * su) * (1 - C.tdeep * (1 - TA(0.08 + 0.92 * (0.5 + 0.5 * su))) / Math.max(0.1, HAND ? HAND.notch : 0.5)), wd = (t) => Wt * (C.neck + (1 - C.neck) * Math.min(1, Math.pow(t / tm, 0.8)));
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => { const T = top(su), t = (sv + 1) / 2 * T; return [u0 + su * wd(t) / k.strip[0], clamp((T - t) * L / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+            out.push([{ kind: 'card', uvk: 'tuft', card: 0, eave: [u0, FA * C.paint, C.paint], grade: C.grade, nu: 17, nv: 14, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const T = top(su), t = (sv + 1) / 2 * T; return [u0 + su * wd(t) / (FA * C.paint), deepV((T - t) * L / C.paint)]; }, ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2 * top(su); return add(ax(t), sd, su * wd(t)); } }, M]); continue; }
-          out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
-            uvAt: (su, sv) => { const t = (sv + 1) / 2; return [u0 + t * L / k.strip[0], clamp((1 - Math.abs(su)) * wAt(su, t) / C.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+          out.push([{ kind: 'card', uvk: 'tuft-edged', card: 0, eave: [u0, FA * C.paint, C.paint], grade: C.grade, nu: 9, nv: 22, soft: C.soft, both: 1, half: 0.5 * L, anchor: B0, lit: true, shade: shade * (0.95 + 0.1 * r()), rims: [0, 0, 0, 0], plain: false,
+            uvAt: (su, sv) => { const t = (sv + 1) / 2; return [u0 + t * L / (FA * C.paint), deepV((1 - Math.abs(su)) * wAt(su, t) / C.paint)]; }, ref: (pt) => sub(pt, M.org),
             at: (su, sv) => { const t = (sv + 1) / 2; return add(ax(t), sd, su * wAt(su, t)); } }, M]); } };
       // (`core`: as many again, shorter and darker, their tips only `coreR` of the way out: the inside of the column, so its gaps show shade and not the stem)
       const N = Math.round(C.n), NC = Math.round(C.core), sizes = [];
@@ -738,8 +769,8 @@
         const top = 0.03 * Hh, Wf = P.tipw * Hh, ph = r() * TAU, M = { dim: 1, mid: onArc(Ls + top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onArc(Ls + top - 0.6 * Hx) };
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, dAt = (sa) => { const m = unit(cross(tan(Math.min(Ls, sa)), nb)); return [0, 1, 2].map((j) => Math.cos(a) * nb[j] + Math.sin(a) * m[j]); };
           for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onArc(Ls + top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+            out.push([{ kind: 'card', uvk: 'spire-weep', card: 0, eave: [u0, FA * k.fl.paint, k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onArc(Ls + top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+              /* (laid by the eave's own measure, on the surface: see emit) */ ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, sa = Ls + top - t * Hx; return add(onArc(sa), dAt(sa), sd * sx * hw(t)); } }, M]); } } }
       out.tiers = tiers + 1; return out; }
     // A MOUND OF STEMS (`mound`, with `tree.axes`): the flutes are walked along every stem, not up one leader. Along a stem,
@@ -801,8 +832,8 @@
         const M = { dim: 1, mid: add(foot, U, 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: add(foot, U, 0.4 * Hx) };
         for (let i = 0; i < k.fl.cross; i++) { const g = ph + i * Math.PI / k.fl.cross, d = add(e1.map((v) => v * Math.cos(g)), e2, Math.sin(g));
           for (const sd of [-1, 1]) { const u0 = r(), wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)), hw = (t) => Wf * wv * Math.pow(t, 0.85);
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 12, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: add(foot, U, Hx), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+            out.push([{ kind: 'card', uvk: 'spire-mound', card: 0, eave: [u0, FA * k.fl.paint, k.fl.paint], grade: k.grade, nu: 6, nv: 12, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: add(foot, U, Hx), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+              /* (laid by the eave's own measure, on the surface: see emit) */ ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return add(add(foot, U, Hx * (1 - t)), d, sd * sx * hw(t)); } }, M]); } } });
       if (typeof window !== 'undefined') window.__mound = { flutes: F.length, byPass, stems: AX.length };
       out.tiers = F.length; return out; }
@@ -898,8 +929,8 @@
             const at = (su, sv) => { const a = Math.PI * (su + 1), p = 0.04 + 0.92 * Math.PI * (sv + 1) / 2, k = 1 + B.lumps * Math.sin(3 * a + lp[0]) * Math.sin(2.5 * p + lp[1]) + 0.6 * B.lumps * Math.sin(5 * a + 3 * p + lp[2]);
               if (B.lobes) { const w = place([Math.sin(p) * Math.cos(a), Math.cos(p), Math.sin(p) * Math.sin(a)], Rc * k); return [cc[0] + w[0], cc[1] + B.flat * w[1], cc[2] + w[2]]; }
               return [cc[0] + Rc * k * Math.sin(p) * Math.cos(a), cc[1] + B.flat * Rc * k * Math.cos(p), cc[2] + Rc * k * Math.sin(p) * Math.sin(a)]; };
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 16, nv: 10, soft: 0.9, both: 1, half: Rc, anchor: cc, lit: true, shade: B.coreShade, rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => [u0 + (su + 1) * Math.PI * Rc / k.strip[0], 0.72 + 0.25 * (sv + 1) / 2], ref: (pt) => sub(pt, org), at }, M]); }   // (painted across as well as round, so the mat is not drawn out into stripes)
+            out.push([{ kind: 'card', uvk: 'core', card: 0, eave: [u0, FA * k.fl.paint, k.fl.paint], grade: k.grade, nu: 16, nv: 10, soft: 0.9, both: 1, half: Rc, anchor: cc, lit: true, shade: B.coreShade, rims: [0, 0, 0, 0], plain: false,
+              mat: 0.72, ref: (pt) => sub(pt, org), at }, M]); }   // (painted across as well as round, so the mat is not drawn out into stripes; it was up by a fixed quarter of the painting pole to pole, whatever the core's size, and round by a width that did not close)
           for (let j = 0; j < nF; j++) { const sy = B.cap - (B.cap - B.low) * Math.pow((j + 0.5) / nF, 0.85) + 0.06 * (r() - 0.5), rad = Math.sqrt(Math.max(0, 1 - sy * sy)), az = ph + j * 2.39996;
             const nn = unit([rad * Math.cos(az) + 0.15 * ho[0], sy, rad * Math.sin(az) + 0.15 * ho[2]]), t0 = [nn[1] * nn[0], nn[1] * nn[1] - 1, nn[1] * nn[2]], tl = Math.hypot(t0[0], t0[1], t0[2]);
             const tg = tl > 0.12 ? [t0[0] / tl, t0[1] / tl, t0[2] / tl] : unit([Math.cos(az), -0.3, Math.sin(az)]), d0 = unit(add(nn, tg, B.hang / (1 - B.hang + 1e-3)));
@@ -1007,8 +1038,8 @@
             const Rv = 0.5 * (RJ[j] + RJ[nb]) * (1 - k.fl.valley), Hv = 0.5 * (HJ[j] + HJ[nb]), u0 = r(), arc = 0.7 * RJ[j] * Math.abs(pv - PH[j]), pm = 0.5 * (PH[j] + pv);
             const geo = (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, te = 1 - nc * Math.pow(sx, 1.5), tt = t * te, Hs = HJ[j] + (Hv - HJ[j]) * sx, ag = PH[j] + (pv - PH[j]) * sx, kk = Math.pow(1 - sx, 3) * Math.pow(Math.max(0, (tt - 0.7) / 0.3), 2);
               return { t, sx, te, tt, Hs, ag, rr: (RJ[j] + (Rv - RJ[j]) * sx) * Math.pow(tt, 0.7) * (1 + 0.5 * fk * kk), lift: 0.15 * fk * Hs * kk }; };
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 10, nv: 20, soft: 0.1, half: 0.5 * hs, anchor: apex, lit: true, shade: (0.95 + 0.1 * r()) * (1 - 0.06 * i), rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => { const g = geo(su, sv); return [u0 + g.sx * arc / k.strip[0], clamp(0.85 * (1 - g.t), 0.003, 0.997)]; },   // (painted up from its toothed foot: open fringe at the foot, closing to the needle mat near its top, which the shell above covers)
+            out.push([{ kind: 'card', uvk: 'pinnacle', card: 0, eave: [u0, FA * k.fl.paint, k.fl.paint], grade: k.grade, nu: 10, nv: 20, soft: 0.1, half: 0.5 * hs, anchor: apex, lit: true, shade: (0.95 + 0.1 * r()) * (1 - 0.06 * i), rims: [0, 0, 0, 0], plain: false,
+              uvAt: (su, sv) => { const g = geo(su, sv); return [u0 + g.sx * arc / (FA * k.fl.paint), clamp(0.85 * (1 - g.t), 0.003, 0.997)]; },   // (painted up from its toothed foot: open fringe at the foot, closing to the needle mat near its top, which the shell above covers)
               ref: () => [Math.cos(pm) * e1[0] + Math.sin(pm) * e2[0] + 0.3 * U[0], Math.cos(pm) * e1[1] + Math.sin(pm) * e2[1] + 0.3 * U[1], Math.cos(pm) * e1[2] + Math.sin(pm) * e2[2] + 0.3 * U[2]],
               at: (su, sv) => { const g = geo(su, sv), c = Math.cos(g.ag) * g.rr, sn = Math.sin(g.ag) * g.rr, o = onStem(top - g.Hs * g.tt + g.lift);
                 return [o[0] + e1[0] * c + e2[0] * sn, o[1] + e1[1] * c + e2[1] * sn, o[2] + e1[2] * c + e2[2] * sn]; } }, M]); } } };
@@ -1021,8 +1052,8 @@
         const M = { dim: 1, mid: onStem(top - 0.5 * Hx), tall: 0.5 * Hx + 0.05, org: onStem(top - 0.6 * Hx) };   // (lit from a centre inside the spire: its sheets face out sideways as the crown's flanks do, not up into the light, which washed them pale)
         for (let i = 0; i < k.fl.cross; i++) { const a = ph + i * Math.PI / k.fl.cross, d = [Math.cos(a) * e1[0] + Math.sin(a) * e2[0], Math.cos(a) * e1[1] + Math.sin(a) * e2[1], Math.cos(a) * e1[2] + Math.sin(a) * e2[2]];
           for (const sd of [-1, 1]) { const u0 = r(), cw = WN ? sd * dot(d, WN.d) : 0, ww = WN ? (1 + k.wind.lee * WN.s * Math.max(0, cw)) * Math.max(0.15, 1 + k.wind.starve * WN.s * Math.min(0, cw)) : 1, wv = Math.exp(0.2 * k.fl.coarse * (2 * r() - 1)) * ww, hw = (t) => Wf * wv * Math.pow(t, 0.85);   // (t: 0 at the tip, 1 at the foot; with wind, a half is longer to the lee and shorter to the wind)
-            out.push([{ kind: 'card', card: 0, eave: [u0, k.strip[0], k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
-              uvAt: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2; return [u0 + t * Hx / k.strip[0], clamp((1 - sx) * hw(t) / k.fl.paint, 0.003, 0.997)]; }, ref: (pt) => sub(pt, M.org),
+            out.push([{ kind: 'card', uvk: 'spire', card: 0, eave: [u0, FA * k.fl.paint, k.fl.paint], grade: k.grade, nu: 6, nv: 16, soft: 0.92, both: 1, half: 0.5 * Hx, anchor: onStem(top), lit: true, shade: 0.9, rims: [0, 0, 0, 0], plain: false,
+              /* (laid by the eave's own measure, on the surface: see emit) */ ref: (pt) => sub(pt, M.org),
               at: (su, sv) => { const t = (sv + 1) / 2, sx = (su + 1) / 2, p = add(onStem(top - t * Hx), d, sd * sx * hw(t));
                 if (!WN) return p; const b = (1 - t) * (1 - t) * Hx * WN.s; return [p[0] + WN.d[0] * k.wind.shear * b, p[1] - k.wind.flat * b, p[2] + WN.d[2] * k.wind.shear * b]; } }, M]); } } };   // (with wind: the spire bent over downwind and pressed down, the more toward its tip)
       if (Hp && tree.axis && !tree.__below) { if (k.fl.cross) crossed(); else pinnacle(); }
@@ -1042,7 +1073,7 @@
         // hangs steep; it is thickest at the middle of its length and its width and thins toward the stem, its ends and its rim.
         const NL = ring || f >= 1 ? 1 : Math.max(1, k.layers || 1),   /* (the tip's lobes hang nearly plumb from the stem's end: set in, they would pass through it) */ T0 = (k.thick || 0) * Hh * Math.min(1, L / (0.2 * Hh));
         for (let ly = 0; ly < NL; ly++) { const lay = NL > 1 ? ly / (NL - 1) : 0, under = lay > 0.99;
-          out.push([{ kind: 'card', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade: shade * (1 - 0.38 * lay), rims: [0, 0, 0, 0], plain: false,
+          out.push([{ kind: 'card', uvk: 'apron', card: 0, strip: [r(), Uref, Lref], ring, grade: k.grade, nu: ring ? 15 : Math.max(8, Math.round(wA / TAU * 24) + 1), nv: 6, soft: k.soft, half: 0.5 * L, anchor: cb, lit: true, shade: shade * (1 - 0.38 * lay), rims: [0, 0, 0, 0], plain: false,
             ref: (pt) => [pt[0] - cb[0], under ? -0.5 : 0.35 - 0.3 * lay, pt[2] - cb[2]],
             at: (su, sv) => { const t = (sv + 1) / 2, th = az + su * wA / 2, lobe = ring ? 1 : 1 - 0.96 * Math.pow(Math.abs(su), 2.6),   /* (down to almost nothing at its two ends: no straight cut edge, all of its free edge is rim) */ Lc = L * lobe * (1 + 0.16 * Math.sin(n1 * th + q1) + 0.08 * Math.sin(n2 * th + q2)) * (1 - 0.07 * lay);
               const ph = p0 + dp * t, a = Math.abs(dp) < 1e-3 ? Lc * t * Math.cos(p0) : Lc * (Math.sin(ph) - Math.sin(p0)) / dp, d = Math.abs(dp) < 1e-3 ? -Lc * t * Math.sin(p0) : Lc * (Math.cos(ph) - Math.cos(p0)) / dp;
@@ -1171,7 +1202,7 @@
     // opens the bounds or shuts them; what is convex is drawn through bounds narrowed again by `convex`.
     const pull = (lo, hi, k) => Math.pow(lo * Math.pow(hi / lo, r()), k), draw = { any: (lo, hi) => pull(lo, hi, o.size.uneven), convex: (lo, hi) => pull(lo, hi, o.size.uneven * o.size.convex) };
     // two meshes: what wears the sheet of leaves, and what is too fine to and is toned as one thing instead
-    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = fresh(), halves = []; let masses = [], seats = [];
+    const fresh = () => ({ pos: [], nrm: [], uv: [], rim: [], tin: [], bir: [], piv: [], axs: [], idx: [] }), G = Object.assign(fresh(), { lie: {} }), Gp = fresh(), Gc = Object.assign(fresh(), { uvm: {} }), halves = []; let masses = [], seats = [];
     let tiersMade = 0;
     if (!o.leafless && o.body === 'skirts') { const sk = skirts(tree, W, o, r); tiersMade = sk.tiers; for (const [pc, M] of sk) { if (!pc.wood) halves.push(pc.half); emit(pc.card !== undefined ? Gc : pc.plain ? Gp : G, pc, M, W, o, r); } }
     else if (!o.leafless) { seats = seat(W, o); masses = fan(size(seats, W, o, draw), W, o, r, draw);
@@ -1181,9 +1212,14 @@
     // by kind of piece, weighed by area: [a leaf's pull out of shape at the middle, at the ninetieth part; its size at the middle]
     const lie = {}; for (const kind of Object.keys(G.lie)) { const T = G.lie[kind], all = T.reduce((a, t) => a + t[2], 0), at = (col, f) => { const srt = T.slice().sort((x, y) => x[col] - y[col]); let acc = 0; for (const t of srt) { acc += t[2]; if (acc >= f * all) return t[col]; } return 0; };
       lie[kind] = [+at(0, 0.5).toFixed(2), +at(0, 0.9).toFixed(2), +at(1, 0.5).toFixed(2)]; }
+    // (the painting's lie on the cards, by kind of piece, weighed by area: stretch and shear at the middle and the ninetieth part,
+    // pixels per world unit at the tenth part, middle and ninetieth, along across and up at the middle, and the share of area clamped)
+    const uvstat = {}; for (const kind of Object.keys(Gc.uvm)) { const T = Gc.uvm[kind], all = T.reduce((a, t) => a + t[5], 0) || 1, at = (col, f) => { const srt = T.slice().sort((x, y) => x[col] - y[col]); let acc = 0; for (const t of srt) { acc += t[5]; if (acc >= f * all) return t[col]; } return 0; };
+      const r2 = (v) => +v.toFixed(2), r0 = (v) => Math.round(v);
+      uvstat[kind] = { n: T.length, stretch: [r2(at(0, 0.5)), r2(at(0, 0.9))], shear: [r0(at(1, 0.5)), r0(at(1, 0.9))], px: [r0(at(2, 0.1)), r0(at(2, 0.5)), r0(at(2, 0.9))], pxU: r0(at(3, 0.5)), pxV: r0(at(4, 0.5)), clamped: r2(T.reduce((a, t) => a + t[5] * t[6], 0) / all) }; }
     const typed = (g) => ({ pos: new Float32Array(g.pos), nrm: new Float32Array(g.nrm), uv: new Float32Array(g.uv), rim: new Float32Array(g.rim), tin: new Float32Array(g.tin),
       bir: new Float32Array(g.bir), piv: new Float32Array(g.piv), axs: new Float32Array(g.axs), idx: new Uint32Array(g.idx) });
-    return { settings: o, mesh: typed(G), plain: typed(Gp), cards: typed(Gc),
+    return { settings: o, mesh: typed(G), plain: typed(Gp), cards: typed(Gc), uvstat,
       // the spread of sizes, every time: masses least / middle / most, and pieces middle / ninetieth / most
       stat: { sheet: lie, seats: seats.length, masses: ms.length, lesser: masses.length - ms.length, pieces: halves.length, vertices: (G.pos.length + Gp.pos.length) / 3,
         mass: [f2(ms[0] || 0), f2(quant(ms, 0.5)), f2(ms[ms.length - 1] || 0)], piece: [f2(mid), f2(quant(halves, 0.9)), f2(halves[halves.length - 1] || 0)],

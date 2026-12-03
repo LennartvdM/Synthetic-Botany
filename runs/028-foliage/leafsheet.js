@@ -280,15 +280,33 @@
     const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; return tex;
   }
 
-  function make(S) {
-    const map = sheet(S);
+  // A CHECKER, for looking at how a painting lies (`uvcheck=1` on the page; off, nothing here is used). Square cells in the
+  // painting's own pixels, `nx` across and `ny` up, so where the painting lies undistorted the cells are square on the surface.
+  // Each cell carries a mark: a long arrow along +u (across the painting, along an eave) and a short bar along +v (up the
+  // painting, in from the eave). Rows are tinted by v, warm at v 0 (the painting's lower, ragged edge) to cool at v 1, so a
+  // stretch of surface held at one v (a coordinate clamped at the painting's edge) shows as one colour drawn out in streaks.
+  function checker(Wd, Hc, nx, ny) {
+    const c = document.createElement('canvas'); c.width = Wd; c.height = Hc; const x = c.getContext('2d'), cw = Wd / nx, chh = Hc / ny;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = (j + 0.5) / ny, py = Hc - (j + 1) * chh, px = i * cw, dark = (i + j) % 2;
+      const r = Math.round(230 - 150 * v), g = Math.round(150 + 40 * Math.sin(Math.PI * v)), b = Math.round(70 + 170 * v), k = dark ? 0.45 : 1;
+      x.fillStyle = 'rgb(' + Math.round(r * k) + ',' + Math.round(g * k) + ',' + Math.round(b * k) + ')'; x.fillRect(px, py, cw, chh);
+      x.strokeStyle = dark ? '#fff' : '#111'; x.fillStyle = x.strokeStyle; x.lineWidth = Math.max(2, cw * 0.06); x.lineCap = 'round';
+      const ox = px + 0.2 * cw, oy = py + 0.8 * chh;   // (the mark's foot, low left in the cell; canvas y runs down, v up)
+      x.beginPath(); x.moveTo(ox, oy); x.lineTo(px + 0.75 * cw, oy); x.stroke();
+      x.beginPath(); x.moveTo(px + 0.85 * cw, oy); x.lineTo(px + 0.68 * cw, oy - 0.1 * chh); x.lineTo(px + 0.68 * cw, oy + 0.1 * chh); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(ox, oy); x.lineTo(ox, py + 0.45 * chh); x.stroke(); }
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8; tex.wrapS = T.RepeatWrapping; return tex;
+  }
+
+  function make(S, check) {
+    const map = check ? checker(1024, 1024, 8, 8) : sheet(S); if (check) map.wrapT = T.RepeatWrapping;
     const leaf = wear(new T.MeshStandardMaterial({ map, vertexColors: true, alphaTest: 0.42, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'leaf');
     // the shadow pass has its own material; it wears the same sheet, so a shadow is leaf-shaped
     const shadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map, alphaTest: 0.42 }), 'leaf-shadow');
     // ...and for what is too fine to wear leaves: no sheet, the middle tone of a leaf, shaded by its vertices
     const plain = wear(new T.MeshStandardMaterial({ vertexColors: true, color: new T.Color(0x7b9197).convertSRGBToLinear(), side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'plain');
     const plainShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide }), 'plain-shadow');
-    const sprayMap = S.cards && S.cards.kind === 'fringe' ? fringe(S.cards) : S.cards && S.cards.kind === 'shingle' ? shingles(S.cards) : sprays(S.cards || {});
+    const sprayMap = check ? checker(2048, 1024, 16, 8) : S.cards && S.cards.kind === 'fringe' ? fringe(S.cards) : S.cards && S.cards.kind === 'shingle' ? shingles(S.cards) : sprays(S.cards || {});
     const card = wear(new T.MeshStandardMaterial({ map: sprayMap, vertexColors: true, alphaTest: 0.5, side: T.DoubleSide, shadowSide: T.DoubleSide, roughness: S.gloss, metalness: S.sheen }), 'card');
     const cardShadow = wear(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, side: T.DoubleSide, map: sprayMap, alphaTest: 0.5 }), 'card-shadow');
     return { leaf, shadow, plain, plainShadow, card, cardShadow, map };

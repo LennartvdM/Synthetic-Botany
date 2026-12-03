@@ -23,13 +23,16 @@ const three = fs.readFileSync(threePath, 'utf8');
   // [azimuth, polar, distance, look-at height, fit margin]
   const CAM = { eye: [0.6, 1.53, 7.4, 1.05, 0.9], low: [0.6, 1.68, 7.4, 1.05, 0.85], turn: [2.7, 1.45, 7.4, 1.05, 0.9], near: [0.78, 1.22, 2.9, 1.62, 0], trunk: [0.9, 1.25, 1.9, 0.92, 0], foot: [0.6, 1.4, 1.5, 0.22, 0], footw: [0.6, 1.3, 3.2, 0.3, 0], above: [0.6, 0.35, 7.4, 1.05, 0.9], wide: [0.6, 1.5, 7.4, 1.05, 1.22],   // (wide: eye, fitted looser)
     // (the same views fitted looser, for a body much wider than tall, which the tall portrait frame would crop at the sides)
-    eyew: [0.6, 1.53, 7.4, 1.05, 1.12], loww: [0.6, 1.68, 7.4, 1.05, 1.12], turnw: [2.7, 1.45, 7.4, 1.05, 1.12], abovew: [0.6, 0.35, 7.4, 1.05, 1.0], nearw: [0.78, 1.3, 3.8, 0.4, 0] };
+    eyew: [0.6, 1.53, 7.4, 1.05, 1.12], loww: [0.6, 1.68, 7.4, 1.05, 1.12], turnw: [2.7, 1.45, 7.4, 1.05, 1.12], abovew: [0.6, 0.35, 7.4, 1.05, 1.0], nearw: [0.78, 1.3, 3.8, 0.4, 0],
+    // (close views, for looking at how a painting lies on single pieces: mid crown from a little above, lower crown, the top)
+    zmid: [0.6, 1.25, 1.25, 1.05, 0], zlow: [0.6, 1.1, 1.3, 0.75, 0], ztop: [0.78, 1.35, 1.0, 1.75, 0], zund: [0.6, 1.9, 1.2, 0.8, 0] };
   for (const v of JSON.parse(variants)) {
     await p.evaluate((o) => window.__foliage(o), v.o);
     for (const cm of (process.env.CAM || 'eye').split(',')) { const c = CAM[cm];
       await p.evaluate((c) => { window.__cheats.set(0, 'none', c[0], c[1], c[2], c[3], 0); if (c[4]) window.__fit(0, c[4]); }, c);
       await p.waitForTimeout(250); await p.locator('#stage').screenshot({ path: prefix + '_' + v.n + '-' + cm + '.png', timeout: 180000 }); }
     console.log('STAT ' + v.n + ' ' + JSON.stringify(await p.evaluate(() => window.__stat)));
+    if (process.env.UVSTAT) console.log('UVSTAT ' + v.n + ' ' + JSON.stringify(await p.evaluate(() => window.__uvstat)));
   }
   await b.close();
 })();

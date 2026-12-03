@@ -102,3 +102,89 @@ because `mast` and other habits still read it.
   limbs the wood grew.
 - **Proportion:** the trunk is very stout for its height (about 1:7 at the foot), so in `eye` the canopy reads
   narrower against it than the proto's did.
+
+## round 4b: cleanup
+
+**Asked** (by the coordinator, after round 4 was merged into `pines/all`), one change at a time:
+1. the two dotted patches on seed 92's trunk;
+2. the leader showing through the spire, to be hidden by growth, not by the canopy;
+3. the torn, flat-faced slabs, trying fewer, fatter strands while keeping the roots.
+
+**Changes and what came out.** Seeds 92, 91, 12 and 5; wood alone at `footw`, whole tree at `eye` and `near`.
+
+### 1. The dotted patches
+
+**Prediction (`plates: 0`):** the patches are page7's shell plates. These are drawn `rho × 0.2–0.3` thick, about
+0.008 here, which is less than one mesh cell (0.011), so they mesh as perforated lattices. The patches go.
+
+**Came out: nothing changed.** The page reported 0 plates, and the patches were still there. So they were not plates.
+
+**Prediction (`bark: 0`, which replaces `plates: 0`):** the field had one bark layer of 25 cells, about 0.015 thick
+with some peeling. The patches are bark cells, and the flat, dark-seamed slabs may be bark too.
+
+**Came out:**
+- Both patches are gone on 92, and so are the flat, dark-seamed slabs on every seed. Those slabs were bark cells,
+  not strands.
+- What is left is the strands' own wound bands.
+- The roots are unchanged.
+
+**Lost:**
+- The bark carried the darker colour, so the wood now reads a lighter, warmer brown.
+- s5 shows a short row of small dark dots high on the trunk.
+
+### 2. The leader in the spire
+
+**Prediction (`first` 0.85 → 1, `range` 0.5 → 0):** with `range` > 0, the first parting fell anywhere from half the
+leader's length to past its top. On 12 that parting made two wood prongs standing in front of the spire, one with
+a split tip pointing sideways. With no partings, the prongs go, and the leader ends alone inside the spire.
+
+**Came out:**
+- The prongs on 12 are gone.
+- 91's wide brown cone narrowed to a line. Surprise: that cone had been the leader and a limb side by side.
+- A thin leader line was left in the spire on 92, 91 and 5.
+- The wood no longer parts at all: roots, foot and trunk, with no partings.
+
+**Prediction (`taper` 0.85 → 1):** the leader's girth runs to nothing at its top. The line thins by about a third
+where the spire begins, and the lower trunk barely changes (about 5% thinner at a third of the height).
+
+**Came out:** as predicted. At DPR 1 the leader is a faint line in the lower spire. At DPR 2 (`variants/proto.png`,
+`near`) it still shows on all four seeds as a thin spike in the dark lower spire. It is not a cone any more, but it is
+not fully hidden either.
+
+### 3. The torn slabs
+
+**Prediction (`strands` 32 → 14 at the same foot):** each strand becomes about 0.046 thick, roughly four mesh cells
+(it was about 0.031). The surface closes into about 14 thick twisted cords. The roots keep their number and total
+girth, made of fewer, fatter strands, and the top may end in a few chunky strand ends.
+
+**Came out:**
+- The trunk's surface closed into a few broad cords wound round the column, with far fewer torn facets.
+- The roots stayed at 4–5 per seed and got chunkier.
+- The leader in the spire got a little thinner again.
+
+**Surprise:** the root tips came out blunt and square-ended, notched on s5.
+
+**Broke:** a ring of small dark perforations runs round the collar, where the flanges meet the trunk, clearest on 12
+and 92, faint on 5.
+
+**The gate** (`variants/proto-roots.png`): roots are visible on all four seeds.
+- 92: four, two forward legs with squared ends.
+- 91: five, splayed round.
+- 12: four or five, a blocky cluster forward and a long one to the right.
+- 5: five, one long to the left and a notched one forward.
+
+**Settings now:**
+- `habit=proto` sprout dials: `strands` 14, `first` 1, `range` 0, `taper` 1.
+- Growing dials: `bark: 0` is added.
+
+The cut is still `rooted`, and the queries are the same as in round 4. Pieces per tree: 326–438.
+
+**Proto check:** `proto` on `habit=mast`, seeds 92 and 91, `eye` and `near`. The difference `getbbox()` is `None`
+against the renders made before round 4.
+
+**Still not right:**
+- The leader is a thin visible spike in the lower spire at DPR 2.
+- The ring of perforations at the collar.
+- The squared root ends.
+- The lighter wood without bark.
+- Seed 12's roots still lean forward.

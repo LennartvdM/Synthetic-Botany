@@ -12206,3 +12206,38 @@ across is now not a block.
 - The plate-length experiment for the pointed sheets
   (`exp/facets2-plate.png`) was rendered but not read before the
   pictures arrived.
+
+## rocks: two ranges of the shattered ridge (floor tilt, block size)
+
+Both on seed 7, one rule changed at a time.
+
+**Floor tilt** (`exp/blocks2-floor.png`: 0, 14, 27, 40 degrees).
+Predicted: at 0 a level-topped coursed wall that reads as a toy; at 40
+blades again and more falling.
+
+- 0: upright blocks in rough courses, and the top is *not* level: a few
+  tall blocks stand well proud. The chunkiest of the four. The "toy"
+  half of the prediction was wrong.
+- 14: the same, the courses just leaning.
+- 27: everything raked one way; no block stands proud.
+- 40: long thin splinters, 247 blocks. The "blades" half was right.
+
+**Block size** (`exp/blocks3-size.png`: x0.6, x1, x1.6, x2.4 of
+1.7 x 0.55 x 1.3). Predicted: small gives a cobble heap, large gives few
+blocks with a jagged top.
+
+- x0.6: 543 blocks, splintery, nothing reads as a block.
+- x1: the first sheet.
+- x1.6: 70 blocks; big flat split faces on the flanks, clusters of
+  smaller blocks between the big ones.
+- x2.4: 34 blocks, mostly one block through the slab's whole height.
+  Heavy, but the ridge is now a row of separate stones.
+
+**Taken from these:** blocks 2.6 x 0.85 x 2.0 (about x1.5), floors at
+half the saw's tilt (about 14 degrees), `fine` 0.3 so some blocks split
+once more. `exp/blocks4-ridge.png` is that on seeds 3, 7, 11: 51 to 80
+blocks, one or two standing proud on each.
+
+**Weak:** with blocks this large the ridge is lower and less of a long
+line; it reads more as an outcrop than a ridge. Height and length are
+the march's business and have not been retuned for thick slabs.

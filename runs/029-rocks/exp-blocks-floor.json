@@ -1,0 +1,134 @@
+[
+ {
+  "n": "floor0",
+  "o": {
+   "h": 0.022,
+   "stage": {
+    "steps": [
+     {
+      "run": 10
+     }
+    ],
+    "roll": 0.14,
+    "W": 7
+   },
+   "slate": {
+    "start": [
+     -5.6,
+     -1.8
+    ],
+    "L": 11.5,
+    "saw": 0.8,
+    "slope": 0,
+    "hold": 0.84,
+    "part": 1,
+    "partAt": [
+     0.35,
+     0.55
+    ],
+    "tail": 3
+   },
+   "blocks": true,
+   "seed": 7
+  }
+ },
+ {
+  "n": "floor17",
+  "o": {
+   "h": 0.022,
+   "stage": {
+    "steps": [
+     {
+      "run": 10
+     }
+    ],
+    "roll": 0.14,
+    "W": 7
+   },
+   "slate": {
+    "start": [
+     -5.6,
+     -1.8
+    ],
+    "L": 11.5,
+    "saw": 0.8,
+    "slope": 17,
+    "hold": 0.84,
+    "part": 1,
+    "partAt": [
+     0.35,
+     0.55
+    ],
+    "tail": 3
+   },
+   "blocks": true,
+   "seed": 7
+  }
+ },
+ {
+  "n": "floor34",
+  "o": {
+   "h": 0.022,
+   "stage": {
+    "steps": [
+     {
+      "run": 10
+     }
+    ],
+    "roll": 0.14,
+    "W": 7
+   },
+   "slate": {
+    "start": [
+     -5.6,
+     -1.8
+    ],
+    "L": 11.5,
+    "saw": 0.8,
+    "slope": 34,
+    "hold": 0.84,
+    "part": 1,
+    "partAt": [
+     0.35,
+     0.55
+    ],
+    "tail": 3
+   },
+   "blocks": true,
+   "seed": 7
+  }
+ },
+ {
+  "n": "floor50",
+  "o": {
+   "h": 0.022,
+   "stage": {
+    "steps": [
+     {
+      "run": 10
+     }
+    ],
+    "roll": 0.14,
+    "W": 7
+   },
+   "slate": {
+    "start": [
+     -5.6,
+     -1.8
+    ],
+    "L": 11.5,
+    "saw": 0.8,
+    "slope": 50,
+    "hold": 0.84,
+    "part": 1,
+    "partAt": [
+     0.35,
+     0.55
+    ],
+    "tail": 3
+   },
+   "blocks": true,
+   "seed": 7
+  }
+ }
+]

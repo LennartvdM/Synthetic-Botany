@@ -109,7 +109,7 @@
     for (const [n, d, tag] of cuts) { const r = cut(sol, n, d, tag); if (r.length >= 4) sol = r; } return sol; }
 
   function Shatter(st, rd, spec, seed) {
-    const P = Object.assign({ L: 1.7, T: 0.55, H: 1.3, fine: 0.2, coarse: 0.35, rakeVar: 14, skew: 7, floorVar: 12, at: [0.36, 0.64], minT: 0.16, slim: 0.16, minV: 0.004,
+    const P = Object.assign({ L: 2.6, T: 0.85, H: 2.0, fine: 0.3, coarse: 0.35, floor: 0.5, rakeVar: 14, skew: 7, floorVar: 12, at: [0.36, 0.64], minT: 0.16, slim: 0.16, minV: 0.004,
       peel: 0.35, tooth: 0.5, toothLen: 1.7, endRake: 58, jog: 0.04, wear: 0.07, wearLean: 0.7, wearRun: 0.12, knock: 0.18, knockSize: [0.15, 0.4], prism: 2.2, bury: 0.5,
       fall: 1, spill: 0.25, reach: 0.45, tilt: [12, 55], sink: [0.1, 0.3], share: 0.27, fallWear: 1.4 }, spec), R = rd.P, rad = PI / 180;
     const pieces = [], loose = [], U = (q, r) => r[0] + (r[1] - r[0]) * q(), tn = (d) => Math.tan(d * rad); let made = 0;
@@ -141,7 +141,7 @@
           if (y0 - upM > w.env + 0.3) return; if (depth > 14 || rm < 0.9 || (rm < 1.6 && q() > P.fine) || (!strad && rm < 3 && q() < P.coarse)) { out.push(b); return; }
           const n = ax === 0 ? unit([u[0] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[0] + tn(P.skew * (2 * q() - 1)) * nr[0], -tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[1], u[2] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[2] + tn(P.skew * (2 * q() - 1)) * nr[2]])
             : ax === 1 ? unit([nr[0] + 0.04 * (2 * q() - 1) * u[0], 0.04 * (2 * q() - 1), nr[2] + 0.04 * (2 * q() - 1) * u[2]])
-            : (() => { const m = tn(R.slope * R.saw + P.floorVar * (2 * q() - 1)), bv = tn(R.bevel * 0.5 * (2 * q() - 1)); return unit([up[0] + m * u[0] + bv * nr[0], up[1], up[2] + m * u[2] + bv * nr[2]]); })();
+            : (() => { const m = tn(R.slope * R.saw * P.floor + P.floorVar * (2 * q() - 1)), bv = tn(R.bevel * 0.5 * (2 * q() - 1)); return unit([up[0] + m * u[0] + bv * nr[0], up[1], up[2] + m * u[2] + bv * nr[2]]); })();
           const [lo, hi] = span(b, n), d = lo + U(q, P.at) * (hi - lo), tag = 'cjt'[ax], A = cut(b, n, d, tag), B = cut(b, n.map((v) => -v), -d, tag);
           if (A.length < 4 || B.length < 4) { out.push(b); return; } rec(A, depth + 1); rec(B, depth + 1); };
         rec(sol, 0);

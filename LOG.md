@@ -15019,7 +15019,8 @@ to `mass08`.
   (`mass04`, seed 7 most clearly; `mass05` for none, flat, steep, few,
   many).
 - With the ground pile drawn it is an apron along the foot, not a band
-  of knobs (`mass07`).
+  of knobs. (Not pictured: ruled out while this was being made, "No
+  floor pile up, it only distracts". It stays off.)
 - Lumps twice as tall stand up as cones (`mass06`): the swell is one
   smooth bump per piece, and tall it is a spike.
 - Flat-shaded, the same surface shows its triangles and reads as noise

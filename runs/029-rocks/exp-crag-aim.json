@@ -1,0 +1,60 @@
+[
+ {
+  "n": "aim-s13-none",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "shatter": 0
+   }
+  }
+ },
+ {
+  "n": "aim-s13-at",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "shatter": 0.3,
+    "aim": "at",
+    "uneven": 0.5
+   }
+  }
+ },
+ {
+  "n": "aim-s13-own",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "shatter": 0.3
+   }
+  }
+ },
+ {
+  "n": "aim-s7-none",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "shatter": 0
+   }
+  }
+ },
+ {
+  "n": "aim-s7-at",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "shatter": 0.3,
+    "aim": "at",
+    "uneven": 0.5
+   }
+  }
+ },
+ {
+  "n": "aim-s7-own",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "shatter": 0.3
+   }
+  }
+ }
+]

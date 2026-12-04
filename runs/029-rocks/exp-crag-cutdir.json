@@ -1,0 +1,50 @@
+[
+ {
+  "n": "dir-s3-free",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "cutDir": "free"
+   }
+  }
+ },
+ {
+  "n": "dir-s3-set",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "dir-s13-free",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "cutDir": "free"
+   }
+  }
+ },
+ {
+  "n": "dir-s13-set",
+  "o": {
+   "seed": 13,
+   "crag": {}
+  }
+ },
+ {
+  "n": "dir-s11-free",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "cutDir": "free"
+   }
+  }
+ },
+ {
+  "n": "dir-s11-set",
+  "o": {
+   "seed": 11,
+   "crag": {}
+  }
+ }
+]

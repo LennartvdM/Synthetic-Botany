@@ -12839,3 +12839,62 @@ tipping as the pressed blocks.
   largest masses, which is the contrast this whole exercise is about.
 
 **Default now** `shatter` 0.3. `shatter: 0` gives the face as it was.
+
+## rocks, crag: the broken strip retracted; where pointed faces come from
+
+**Ruling.** On the sheet of broken strips: "No that's a step back.
+Triangles never feel natural." This is the second time (the first:
+"how about 4 corners at least"). Taken as standing: no piece of the
+face should come to a point.
+
+**Retracted:** `shatter` as a default (entry above). It stays in the
+code, off. Its strips were aimed straight at the intruder and turned up
+to 12 degrees, and its cross breaks up to 18, so fragments were wedges.
+
+**A measure, with its limits.** Each face as seen (the visible pieces of
+one plane of one block, taken together) is called pointed if it is
+convex and has a corner under 45 degrees. Faces that are not convex are
+not judged, and a sliver too small to notice counts the same as a wedge
+a third of the face high, so the share of area is the number to read,
+and the sheet before either. Six seeds, summed:
+
+| rules on                      | faces seen | pointed | pointed share of area |
+|-------------------------------|------------|---------|-----------------------|
+| thrown blocks only            | 804        | 124     | 3.3%                  |
+| + further faces, any angle    | 943        | 144     | 4.0%                  |
+| + pressing                    | 873        | 149     | 4.3%                  |
+| + broken strips, aimed        | 1166       | 176     | 7.0%                  |
+| + broken strips, own way      | 1210       | 152     | 4.9%                  |
+
+- Pointed faces were there from the first attempt. Most are sides,
+  ledges and undersides (111 of 124): the step between a block and
+  what stands behind it tapers to nothing wherever the two fronts are
+  not parallel. Fronts themselves are rarely pointed (9).
+- Further faces and pressing each add a little. The aimed strips nearly
+  doubled the pointed area, and their fragments are the largest single
+  group (52). That agrees with the eye.
+
+**Tried: strips along the block's own directions** (`aim: 'own'`,
+`exp/crag14-aim.png`, seeds 13 and 7: none, aimed, own). The strip is
+taken off whichever of the block's own four sides most faces the
+intruder, and broken square across. Fragments are four-cornered and
+none of the large wedges remain; pointed area falls from 7.0% to 4.9%.
+What is left of the fault: rows of near-equal pieces along a long strip
+(seed 7), and the same loss of the largest masses (three largest hold
+0.33 against 0.43). Off by default until judged.
+
+**Tried: further faces along two shared directions**
+(`cutDir: 'set'`, `exp/crag15-cutdir.png`, seeds 3, 13, 11). The cliff
+has one direction a little off upright and one a little off level; a
+further face must follow one of them and cross the front from one side
+to the opposite side, never take a corner. Predicted: fewer pointed
+faces, since a corner taken off is a three-cornered face. Result:
+pointed further faces fall from 25 to 16, but more of them are seen
+(107 to 135) and the pointed area hardly moves (4.3% to 3.9%). The
+sheets differ without one being plainly better. Left at any angle,
+which is what was last looked at and let stand.
+
+**So:** the pointed faces that offend are the large ones, and those
+came from the aimed strips. The small tapering steps were always there
+and are a consequence of fronts turned against each other, which is
+also what makes the face read as rock.

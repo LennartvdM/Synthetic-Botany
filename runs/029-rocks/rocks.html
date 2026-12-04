@@ -18,6 +18,7 @@ canvas { display: block; width: 100%; height: 100%; }
 <script src="runs/029-rocks/wall.js"></script>
 <script src="runs/029-rocks/crag.js"></script>
 <script src="runs/029-rocks/mass.js"></script>
+<script src="runs/029-rocks/fold.js"></script>
 <script>
 // The rock bench: the stage as a plain ground, the cliffs and boulders grown on it, lit as the trees are lit.
 const T = THREE, cv = document.getElementById('view');
@@ -48,6 +49,9 @@ function behind() { const w = cv.width, h = cv.height; red.width = w; red.height
   for (let y = 0; y < h; y++) { const v = (y + 0.5) / h; for (let x = 0; x < w; x++) { const u = (x + 0.5) / w; for (let i = 0; i < 3; i++) D[i] = a[i] + u * (b[i] - a[i]) + v * (c[i] - a[i]);
     const r = nookOf(O, D); if (r <= 0) continue; const q = (y * w + x) * 4; px[q] = 232; px[q + 1] = 30; px[q + 2] = 22; px[q + 3] = Math.round(235 * (1 - Math.exp(-r / 0.4))); } }
   cx.putImageData(im, 0, 0); return nookOf.stat; }
+// A mesh marked `behind` (the fold cliff's own surface, given a second time) is drawn in red only where it lies behind what
+// is already seen: the part of a fold that has gone round the back of the rock in front of it. It casts no shadow.
+const behindMat = new T.MeshBasicMaterial({ color: 0xe0281c, transparent: true, opacity: 0.45, side: T.DoubleSide, depthFunc: T.GreaterDepth, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 });
 // the stage: a plain heightfield, the ground the rocks sit in
 function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) / dx) + 1, nz = Math.ceil((st.zmax - st.zmin + 6) / dx) + 1, x0 = st.xmin - 3, z0 = st.zmin - 3;
   const pos = new Float32Array(nx * nz * 3), idx = [];
@@ -55,9 +59,9 @@ function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) /
   for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { const a = k * nx + i; idx.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: GROUND, roughness: 1 })); m.receiveShadow = true; m.castShadow = true; return m; }
-window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; if (o.sb !== undefined) sun.shadow.bias = o.sb; if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = o.mass ? Mass.scene(o) : o.crag ? Crag.scene(o) : o.wall ? Wall.scene(o) : o.face ? Face.scene(o) : o.facets || o.blocks ? Facets.scene(o) : o.slate ? Slate.scene(o) : Geology.scene(o);
+window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; if (o.sb !== undefined) sun.shadow.bias = o.sb; if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = o.fold ? Fold.scene(o) : o.mass ? Mass.scene(o) : o.crag ? Crag.scene(o) : o.wall ? Wall.scene(o) : o.face ? Face.scene(o) : o.facets || o.blocks ? Facets.scene(o) : o.slate ? Slate.scene(o) : Geology.scene(o);
   if (!o.noGround) group.add(ground(s.stage));
-  let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), rockMat); mm.castShadow = true; mm.receiveShadow = true; group.add(mm); tris += m.idx.length / 3; }
+  let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), m.behind ? behindMat : rockMat); if (m.behind) mm.renderOrder = 5; else { mm.castShadow = true; mm.receiveShadow = true; } group.add(mm); tris += m.idx.length / 3; }
   nookOf = o.behind && s.nook ? s.nook : null;
   scene.add(group); look = s.look ? [s.look[0], (s.ymin + s.ymax) / 2, s.look[2]] : [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);

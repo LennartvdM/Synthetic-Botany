@@ -14001,6 +14001,11 @@ ignored).
 
 ## Mass: where a player could get in or behind (`Nooks`, `behind` third form)
 
+**[SET ASIDE as the way to depth, see "Fold: the face as one sheet".
+Ruling: "The idea doesn't work. We're meant to make inward folds and
+creases, not assign little bodies or air pockets". The measurements
+here stand as measurements of the mass cliff.]**
+
 **Ruling:** "What I mean is that I'm not seeing anything I'd anticipate
 a player crawling in or behind".
 
@@ -14084,6 +14089,11 @@ nothing until 7.
 
 ## Mass: rock depth 5.8, and a viewer to turn it in
 
+**[SET ASIDE as the way to depth, see "Fold: the face as one sheet".
+Ruling: "The idea doesn't work. We're meant to make inward folds and
+creases, not assign little bodies or air pockets". The measurements
+here stand as measurements of the mass cliff.]**
+
 **Ruling:** "eh sure 5.8 but maybe I need a 3D viewer".
 
 - `front` is now 5.8 by default. Scenes that gave no `front` (all the
@@ -14103,3 +14113,79 @@ nothing until 7.
 
 Not done: nothing yet about whether the way into a place can be seen
 from outside.
+
+## Fold: the face as one sheet with more of itself than it needs (`fold.js`)
+
+**Ruling:** "The idea doesn't work. We're meant to make inward folds
+and creases, not assign little bodies or air pockets".
+
+Depth in the mass cliff came from taking bodies away and looking at
+the holes. That is the wrong kind of depth. A recess, an overhang, a
+rock standing in front, are to be the SURFACE going in and coming out
+again: folds of one thing. This is also what the brief says a sheet
+does when it has more cells than a flat sheet needs.
+
+**The rule** (`runs/029-rocks/fold.js`, scene key `fold`):
+
+- The face and top of a block of ground are one sheet of linked cells,
+  from the foot up the leaning front, over the brow and back to the
+  hill. Its four borders are held. The brow is not.
+- The sheet is laid out in plates (centres with long-tailed strengths,
+  as before, but on the sheet). Inside a plate it resists bending;
+  along a border between plates it hardly does.
+- Every link grows to `more` times its length. The borders do not
+  move, so the sheet buckles and then folds.
+- Rock is behind the sheet, air in front. Two parts with rock between
+  them keep `thick` (0.7) apart; two parts with air between them may
+  close to under a cell. Nothing passes through anything.
+
+The red is back to what it first was, and now fits: the same surface
+drawn again in red where it lies behind what is seen. With one folded
+surface there are no joint faces to confuse it.
+
+**Prediction before running:** small `more` gives a face that jogs in
+and out; more gives folds that turn over, so overhangs and tucked-in
+creases along plate borders; too much tangles.
+
+**`more` 1.1, 1.2, 1.3, 1.45, seeds 3 and 7** (`exp-fold-more.json`;
+`exp/fold01-more.png` from the side and from in front;
+`exp/fold02-more-cuts.png` upright cuts of seed 3, one row per value):
+
+- 1.1: broad plates a couple of units across, meeting in narrow tucked
+  creases. Red only as thin lines in the creases.
+- 1.2 and 1.3: the creases deepen and some turn over. In the cuts: a
+  brow standing out over a hollow face with a foot running out (cuts 2
+  to 4), which is the second of the four sketched forms. Red bands a
+  hand to an arm wide where a plate has gone in behind its neighbour.
+- 1.45: large parts of the sheet lie behind other parts. The surface
+  is crumpled more than folded.
+- Surface made: 93, 107, 131, 167 against 84 flat. Share of it facing
+  downward: 7%, 15%, 19%, 22%.
+
+**Broke on the way, and why:**
+
+- Bending held only by the distance between cells across an edge does
+  nothing at small angles: the sheet rippled at the scale of a cell.
+  Replaced by the reference rule (a cell moves toward the middle of
+  its linked cells, along the sheet's normal).
+- With the air gap far smaller than a cell, one part of the sheet
+  slipped between the cells of another and the rock/air sides swapped.
+- Each cell pushed by fifty others at once overshot and the sheet blew
+  up into a ball. The pushes are now averaged.
+
+**Weak:**
+
+- It reads as soft: draped, pillowed plates with rounded turns. Stone
+  wants flat plates and hard edges. The plates bend because nothing
+  but the smoothing keeps them flat.
+- The creases are saw-toothed, following the cells along the plate
+  borders.
+- White patches inside the rock in some cuts at 1.3 and 1.45 (seed 3,
+  cut 7): either the sheet has crossed itself or a fold running upright
+  is cut across. Not yet told apart.
+- The block is plainly a block: flat top line, flat dark ends.
+- All four sketched forms are not there. No mass standing free in
+  front, none hanging.
+- Slow: about ten seconds a cliff.
+
+The mass cliff and its viewer are left as they are.

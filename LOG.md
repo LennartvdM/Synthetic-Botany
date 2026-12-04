@@ -12625,3 +12625,28 @@ more than for the eye. Default left as it was.
 **Open, from the review, each a single rule to try in turn:** `recede`
 against `proud`; setting blocks back with height; `ledge` against
 `under`; letting block tops set the skyline.
+
+## rocks, crag: how far a wide front may fall away (`recede`)
+
+**Ruling on the review above:** "Gemini is not your master. He's just
+something that riffs and helps you get out of a rut." The entry above
+reads as a list of verdicts; it should be read as one idea taken from a
+riff and tried. This is that idea.
+
+**Idea:** plates on broad faces come from a wide front falling away
+further (1.2) than size makes it stand out (1.0).
+**Predicted:** less falling away keeps broad faces whole but flattens
+them toward the face, back to plates on a panel.
+
+**What came out** (`exp/crag6-recede.png`, seeds 3 and 13, `recede`
+0.3, 0.6, 1.2, 2.4): the idea is wrong and the prediction's second half
+is what happened. At 0.3 the broad fronts lie parallel to the face and
+to each other, and every block a little further out shows as an
+outlined rectangle on them: more plates, not fewer (seed 3, right
+half). 1.2 and 2.4 are nearly the same picture, since at 16 degrees of
+turn only a block wider than about 4 is held back at all. Counts barely
+move (75 to 89 blocks seen on seed 3 across the range).
+
+**So:** the turn of the fronts is what hides one block on another, by
+giving the two different light and a slanting line where they cross. A
+plate shows where two fronts are nearly parallel. Default left at 1.2.

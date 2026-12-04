@@ -20,6 +20,7 @@ canvas { display: block; width: 100%; height: 100%; }
 <script src="runs/029-rocks/mass.js"></script>
 <script src="runs/029-rocks/fold.js"></script>
 <script src="runs/029-rocks/shear.js"></script>
+<script src="runs/029-rocks/debris.js"></script>
 <script>
 // The rock bench: the stage as a plain ground, the cliffs and boulders grown on it, lit as the trees are lit.
 const T = THREE, cv = document.getElementById('view');
@@ -66,7 +67,7 @@ window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; 
   nookOf = o.behind && s.nook ? s.nook : null;
   scene.add(group); look = s.look ? [s.look[0], (s.ymin + s.ymax) / 2, s.look[2]] : [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
-  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes };
+  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined };
   return window.__stat; };
 // [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]
 window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, t = [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];

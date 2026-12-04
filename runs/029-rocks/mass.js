@@ -185,8 +185,11 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
       nook.stat = K.stat; nook.K = K;
       const c = [0.16, 0.15, 0.14], bx = -P.W + 1, bz = z0 + P.front + 0.9, w = 0.09, v0 = nv, cs = [[-w, -w], [w, -w], [w, w], [-w, w]]; for (let a = 0; a < 4; a++) { const u = cs[a], v = cs[(a + 1) % 4], n = [(u[0] + v[0]) / 2 / w, 0, (u[1] + v[1]) / 2 / w], b0 = nv; for (const [cc, y] of [[u, 0], [v, 0], [v, 1.8], [u, 1.8]]) { pos.push(bx + cc[0], y, bz + cc[1]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); }
       meshes[0] = { name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }; }
-    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
+    // DEBRIS (`debris` on a scene): the small stones come off the standing rock and lie where they stop (see debris.js).
+    // The ones that lie on the floor are not drawn unless `debrisFloor` is set: a way of looking, not a rule.
+    let debris = null; if (o.debris && B.under) { const D = (node ? require('./debris.js') : root.Debris).Build(B, o.debris === true ? {} : o.debris, seed); meshes.push(D.mesh(o.debrisFloor ? null : (e) => !e.floor)); debris = D.stat; }
+    return { stage: st, mass: B, meshes, debris, ymin: 0, ymax: P.H, look: [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
-  const api = { Build, scene, Nooks };
+  const api = { Build, scene, Nooks, cut };
   if (node) module.exports = api; else root.Mass = api;
 })(typeof self !== 'undefined' ? self : this);

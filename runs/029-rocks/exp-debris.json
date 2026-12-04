@@ -1,0 +1,74 @@
+[
+ {
+  "n": "s3-debris",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ },
+ {
+  "n": "s7-debris",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ },
+ {
+  "n": "s13-debris",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ },
+ {
+  "n": "s21-debris",
+  "o": {
+   "seed": 21,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ },
+ {
+  "n": "s34-debris",
+  "o": {
+   "seed": 34,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ },
+ {
+  "n": "s55-debris",
+  "o": {
+   "seed": 55,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "debris": true
+  }
+ }
+]

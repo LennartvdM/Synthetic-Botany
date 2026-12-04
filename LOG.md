@@ -14745,3 +14745,81 @@ The retracted steps (10 to 20) and the state before (1 to 9) are not in
 as it stood at each step, checked to reproduce the earlier cuts byte
 for byte, and the copies were not kept in the repository. Results 21
 to 28 are reproducible from `shear.js` as committed.
+
+## Debris: small stones that come off the face and lie where they stop (`debris.js`)
+
+**Ruling:** "It's beautiful. What I do feel is missing now is finer
+debris accumulating in the places where you expect it to fall." And,
+while the first pictures were being made: "make sure that anything that
+falls on the floor vanishes, that makes it easier to spot (not a game
+rule but a viewer rule)".
+
+**The rule.** Nothing is strewn. A stone comes off the standing rock
+anywhere the bare face is steeper than a stone can lie on (`rest`, 38
+degrees) and the weather can get at it (a clear way straight out, or
+straight up, or between). It drops straight down until something is
+under it. Then it looks one stone's width to every side; if from one of
+those places it would end lower than `rest` allows, it goes to the
+lowest and looks again. Where no side is low enough it stays. Sizes are
+long-tailed (0.03 to 0.22). A stone's form is a block in the rock's
+grain broken eight times. Stones give way to rock and to each other as
+balls 0.7 of their size, so neighbours share a little room and nothing
+passes through anything.
+
+**Predicted, before the first picture:** an apron at the foot, deepest
+under the tallest steep faces and no steeper than `rest`; heaps on
+shelves under steep faces; the floors of clefts filled; nothing on
+steep faces. Expected to break: stones perched on single stones, heaps
+against the two ends of the box, the apron hiding the foot.
+
+**What held** (`exp/debris01-seeds-a.jpg`, `-b.jpg`: six seeds;
+`exp/debris05-cuts.jpg`: cuts): all four. In the cuts the stones lie on
+the ground against the foot, on shelves, in the notches where two rocks
+lean apart, and on sloping tops up to about `rest`; no steep face
+carries any. `exp/debris03-rest.jpg`: at 28 degrees the heaps are low
+and run out wide, at 48 they stand tall against the wall and stay on
+slopes that are bare at 28.
+
+**What surprised.**
+- Most of what gathers on the rock is not on shelves but along the
+  borders between neighbouring rocks: the wedge-shaped gaps collect a
+  string of stones each, so the borders are drawn in rubble.
+- Under a rock that stands out over the ground the stones land in a row
+  that follows the outline of its edge and leave the ground under it
+  bare (seed 7, `exp/debris06-floor.jpg`).
+- A rim of stones on the cliff top beside every rock that stands above
+  it (seed 3). It follows from the rule; whether it is wanted is open.
+- About half of all places tried give no stone: no room in a tight gap,
+  or shut in.
+
+**What broke, and what was changed.**
+- Stones gathered in hollows shut in behind the rock. Hence the weather
+  condition; before it, any steep face gave stones.
+- `n` first counted places tried, so a third fewer stones lay than
+  asked. It now counts stones that come off.
+- With few or shallow breaks the stones were small dice
+  (`exp/debris04-size-and-form.jpg`, rows 2 and 3). Breaks now go 0.35
+  to 0.8 of the way out from the middle, eight of them.
+
+**A way of looking, not a rule.** Each stone knows whether it lies on
+the floor (the ground, or stones that lie on the ground) or on the
+rock. The page leaves the floor ones out unless `debrisFloor` is set on
+the scene (`exp/debris06-floor.jpg`: the same stones, drawn and left
+out). In the cuts they are drawn pale. Of 3000 stones, 750 to 1090 lie
+on the floor.
+
+**Measures** (beside the pictures, not to judge by): 3000 stones take
+0.23 to 0.36 s per cliff, 8000 take 0.8 s, 20000 take 2.4 s
+(`exp/debris02-amount.jpg`). A stone is about 35 triangles: 3000 stones
+are 106 thousand triangles against about 3 thousand for the rock.
+
+**Weak, and open.**
+- The triangle count, if the stones are to be kept as they are.
+- A stone gives way as a ball but is drawn flat and angular: corners
+  can stand a little into rock or into a neighbour, and a stone does
+  not tip to the slope it lies on.
+- Every steep place gives stones alike. Nothing ties the amount to how
+  broken the rock above is, and large stones run no farther than small.
+- Only on a cliff built `under` a fold layer.
+- The amount: 3000 is kept as the default; 8000 reads as gathered
+  rather than scattered, at three times the cost.

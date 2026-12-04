@@ -1,0 +1,68 @@
+[
+ {
+  "n": "s3-shear",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ },
+ {
+  "n": "s7-shear",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ },
+ {
+  "n": "s13-shear",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ },
+ {
+  "n": "s21-shear",
+  "o": {
+   "seed": 21,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ },
+ {
+  "n": "s34-shear",
+  "o": {
+   "seed": 34,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ },
+ {
+  "n": "s55-shear",
+  "o": {
+   "seed": 55,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   }
+  }
+ }
+]

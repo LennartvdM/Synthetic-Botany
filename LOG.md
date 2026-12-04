@@ -14571,3 +14571,82 @@ log were made with the old layer
   sliver lying at the foot. Blades still stand above the top on some
   seeds (7, 34).
 - Keeping the sheet apart is still most of what time is left.
+
+## Shear: the folds with no sheet and nothing to settle (`shear.js`)
+
+**Ruling:** "Ideally we find a brutally efficient algorithm that can
+build these meta folds without needing an initial mesh at all."
+
+**The rule** (`runs/029-rocks/shear.js`; on a mass spec,
+`under: { by: 'shear' }`):
+
+- A block of ground: flat top, a front leaning back, a rounded brow.
+- A shear slides all of space straight along one direction, each
+  place by an amount that depends only on where it lies across that
+  direction (two long waves). In and out by height; up and down by
+  depth.
+- Several, one after another (`order`, `zyzy`): what one pushed out,
+  the next carries up or down, and the one after pushes in or out
+  again.
+- Because a place slides only along the direction its amount does not
+  depend on, each shear can be undone exactly. To ask whether a place
+  is rock, slide it back through the shears, last first, and see where
+  in the block it came from. There are no cells, no links, nothing is
+  built or settled, nothing can pass through anything and no air can
+  be shut in.
+
+**Prediction before running:** one shear only makes the face jog in
+and out and can turn nothing over; two begin to; three or four give a
+top over a recess, a mass in front with a cleft behind, a mass hanging
+over a hollow.
+
+**Held** (`exp/shear01-order-cuts.png`, seed 3, one to six shears;
+`exp/shear02-seeds-cuts.png`, seeds 3, 7, 13 at four):
+
+- One: a face leaning in and out, nowhere overhanging by more than
+  its own slope. Two: tops begin to lean out. Three and four: a mass
+  one to two units out over a recess as deep with a long foot (seed 3
+  cut 1, seed 7 cuts 2 and 3); a rounded mass at the front with a
+  trough behind it open upward (seed 3 cuts 3 and 4, seed 7 cut 7); a
+  lobe hanging forward and down from the top (seed 7 cut 6, seed 13
+  cut 6). Six: more of the same, not different in kind.
+- Where a recess reaches the part kept as hill, it ends in a straight
+  upright wall.
+
+**Cost:** nothing to build but a look over a coarse grid for how high
+and far out the rock reaches, 10 to 20 thousandths of a second. Asking
+about a place: a quarter of a millionth of a second. A whole cliff
+with its rocks: 0.2 to 0.9 s, all of it now the rocks. (The sheet,
+made quick, was 0.46 s for the folds alone; as first made, 4.4 s.)
+
+**With rocks** (`exp/shear03-rocks.png`, six seeds from the side and
+from in front; `exp/shear04-rocks-cut.png`, seed 34): the same kind of
+cliff as the approved one. Seeds 34 and 21 have a recess at mid height
+a third of the cliff deep under rocks standing out; seed 55 a top
+leaning out along most of its length.
+
+**Broke on the way:**
+
+- A sharp brow was drawn out into thin horns; the block's brow is now
+  round (`brow` 0.6).
+- A recess went right through to the back and the backing showed (seed
+  13). The last unit of depth is now hill and is not moved (`hill`).
+
+**Weak:**
+
+- Thin parts. The shears can draw rock out into a tongue or horn a
+  quarter of a unit thick: a curl standing a unit and a half above
+  the top (seed 13 cut 1), an apron running out along the ground (seed
+  3), a blob cut off at the ground (seed 13 cut 5). Fitted with rocks
+  these become pillars above the top (seeds 7, 13, 55), a flat skirt
+  on the ground (seed 3) and stones lying loose in front (seeds 13,
+  34, 55). The sheet could not do this: its two sides had to keep a
+  unit of rock between them.
+- The forms are smoother and more even than the sheet's, being waves:
+  no plates, no creases. Under rocks this is hardly seen.
+- No shear along the cliff was tried (`x` in `order`), so no folds
+  running up the face.
+- `near` finds a place on the face down the slope from a point, not
+  the nearest one.
+
+`under: true` still builds the sheet, which is what was approved.

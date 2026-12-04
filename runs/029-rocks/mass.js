@@ -40,7 +40,8 @@
     // the sheet, in the rock or in the air. Bodies on the two sides then press on each other across the sheet, and the
     // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
     // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
-    let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, cell: 0.3, plates: 14, rmin: 1.5, rmax: 3.5, thick: 1, open: 0.5, roof: 0.3, more: 2, moreAlong: 0.575, stiff: 1, steps: 40, its: 6, rest: 60, skip: 2 }, P.under === true ? {} : P.under), seed);
+    let Un = null; if (P.under && P.under.by === 'shear') Un = (node ? require('./shear.js') : root.Shear).Build(Object.assign({ W: P.W, H: P.H }, P.under), seed);   // the folds from shears: no sheet, nothing to settle (shear.js)
+    if (P.under) { Un = Un || (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, cell: 0.3, plates: 14, rmin: 1.5, rmax: 3.5, thick: 1, open: 0.5, roof: 0.3, more: 2, moreAlong: 0.575, stiff: 1, steps: 40, its: 6, rest: 60, skip: 2 }, P.under === true ? {} : P.under), seed);
       P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - (P.behind == null ? 0 : P.behind); P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
     const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth
@@ -176,7 +177,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // BEHIND (`o.behind`: the size of the player, 0.6 if only `true`). Along one line of sight (from world point O along D,
     // D not unit), the length that runs through places a player could get in or behind (see Nooks). Also a post 1.8 tall
     // in front of the cliff, for scale.
-    let nook = null; if (o.behind && B.under) { const F = B.under, p2 = Float32Array.from(F.X); meshes.push({ name: 'behind', behind: true, pos: p2, nrm: new Float32Array(p2.length).fill(0.577), col: new Float32Array(p2.length).fill(1), idx: Uint32Array.from(F.tris) }); }   // the fold layer itself, for the page to draw in red where it lies behind what is seen
+    let nook = null; if (o.behind && B.under && B.under.X) { const F = B.under, p2 = Float32Array.from(F.X); meshes.push({ name: 'behind', behind: true, pos: p2, nrm: new Float32Array(p2.length).fill(0.577), col: new Float32Array(p2.length).fill(1), idx: Uint32Array.from(F.tris) }); }   // the fold layer itself, for the page to draw in red where it lies behind what is seen
     else if (o.behind) { const K = Nooks(B, { fit: typeof o.behind === 'number' ? o.behind : 0.6 }), lo = [-P.W, B.T0, P.back], hi = [lo[0] + K.nx * K.h, lo[1] + K.ny * K.h, lo[2] + K.nz * K.h];
       nook = (O, D) => { const q = [O[0], e2[1] * O[1] + e2[2] * (O[2] - z0), nn[1] * O[1] + nn[2] * (O[2] - z0)], d = [D[0], e2[1] * D[1] + e2[2] * D[2], nn[1] * D[1] + nn[2] * D[2]], L = Math.hypot(d[0], d[1], d[2]); let t0 = 0, t1 = D[1] < 0 ? -O[1] / D[1] : 1e9;
         for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < 1e-12) { if (q[a] < lo[a] || q[a] > hi[a]) return 0; continue; } let u = (lo[a] - q[a]) / d[a], v = (hi[a] - q[a]) / d[a]; if (u > v) { const w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; } if (t0 >= t1) return 0;

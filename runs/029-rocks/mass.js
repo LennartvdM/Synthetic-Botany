@@ -15,7 +15,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 3.4, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -147,7 +147,7 @@
       nook = (O, D) => { const q = [O[0], e2[1] * O[1] + e2[2] * (O[2] - z0), nn[1] * O[1] + nn[2] * (O[2] - z0)], d = [D[0], e2[1] * D[1] + e2[2] * D[2], nn[1] * D[1] + nn[2] * D[2]], L = Math.hypot(d[0], d[1], d[2]); let t0 = 0, t1 = D[1] < 0 ? -O[1] / D[1] : 1e9;
         for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < 1e-12) { if (q[a] < lo[a] || q[a] > hi[a]) return 0; continue; } let u = (lo[a] - q[a]) / d[a], v = (hi[a] - q[a]) / d[a]; if (u > v) { const w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; } if (t0 >= t1) return 0;
         const dt = 0.7 * K.h / L; let sum = 0; for (let t = t0 + dt / 2; t < t1; t += dt) { const i = Math.floor((q[0] + t * d[0] - lo[0]) / K.h), jj = Math.floor((q[1] + t * d[1] - lo[1]) / K.h), k = Math.floor((q[2] + t * d[2] - lo[2]) / K.h); if (i < 0 || jj < 0 || k < 0 || i >= K.nx || jj >= K.ny || k >= K.nz) continue; const v = K.val[(k * K.ny + jj) * K.nx + i]; if (v) sum += v === 2 ? 1 : 0.35; } return sum * dt * L; };
-      nook.stat = K.stat;
+      nook.stat = K.stat; nook.K = K;
       const c = [0.16, 0.15, 0.14], bx = -P.W + 1, bz = z0 + P.front + 0.9, w = 0.09, v0 = nv, cs = [[-w, -w], [w, -w], [w, w], [-w, w]]; for (let a = 0; a < 4; a++) { const u = cs[a], v = cs[(a + 1) % 4], n = [(u[0] + v[0]) / 2 / w, 0, (u[1] + v[1]) / 2 / w], b0 = nv; for (const [cc, y] of [[u, 0], [v, 0], [v, 1.8], [u, 1.8]]) { pos.push(bx + cc[0], y, bz + cc[1]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); }
       meshes[0] = { name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }; }
     return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,

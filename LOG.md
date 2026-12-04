@@ -14081,3 +14081,25 @@ nothing until 7.
 
 `front` is left at 3.4. `exp-mass-behind.json` and
 `exp-mass-behind-of.json` now draw this view.
+
+## Mass: rock depth 5.8, and a viewer to turn it in
+
+**Ruling:** "eh sure 5.8 but maybe I need a 3D viewer".
+
+- `front` is now 5.8 by default. Scenes that gave no `front` (all the
+  earlier mass experiments) now grow the deeper cliff; the earlier
+  sheets were made at 3.4.
+- `runs/029-rocks/viewer.html`: one cliff, turned by dragging, zoomed
+  by wheel or pinch, moved by shift-drag or two fingers. Controls:
+  seed, rock depth, size of the player, the red on or off, and a cut
+  that slices the cliff upright anywhere along its length and fills
+  the section (hill lighter, player space red), which is the same
+  picture as `tools/slices.cjs` but movable. It loads `geology.js` and
+  `mass.js` from beside it, so it shows whatever the rule now is.
+- In the viewer the red is the outside of the player space drawn as a
+  see-through skin, not the per-line-of-sight blend of the still
+  pictures. It shows the same space; it does not get redder with
+  depth.
+
+Not done: nothing yet about whether the way into a place can be seen
+from outside.

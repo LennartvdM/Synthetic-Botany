@@ -1,0 +1,155 @@
+<title>Cliff Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one screen. A strip of controls that wraps, and the cliff filling everything under it. */
+:root {
+  --sky: #e8e1d5; --ground: #c4bbad; --panel: #f3eee6; --ink: #2b2824; --dim: #6d665d; --line: #cfc6b8;
+  --btn: #e2dacd; --btn-on: #3a3530; --btn-on-ink: #f3eee6; --red: #e2281e; --pale: #efb1a7;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --sky: #23262b; --ground: #4a4946; --panel: #1b1d21; --ink: #e6e1d8; --dim: #9a948a; --line: #3a3d43;
+  --btn: #2c2f35; --btn-on: #e6e1d8; --btn-on-ink: #1b1d21; --red: #f0453a; --pale: #a8635b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --sky: #23262b; --ground: #4a4946; --panel: #1b1d21; --ink: #e6e1d8; --dim: #9a948a; --line: #3a3d43;
+  --btn: #2c2f35; --btn-on: #e6e1d8; --btn-on-ink: #1b1d21; --red: #f0453a; --pale: #a8635b; color-scheme: dark }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; background: var(--panel); color: var(--ink); font: 13px/1.35 var(--sans); overflow: hidden; }
+#bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); border-bottom: 1px solid var(--line); }
+.grp { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.grp > span { color: var(--dim); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+button, select, input[type="number"] { font: 12px var(--mono); color: var(--ink); background: var(--btn); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; }
+button { cursor: pointer; }
+button[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink); border-color: var(--btn-on); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+input[type="number"] { width: 5.2em; }
+input[type="range"] { width: 150px; max-width: 40vw; accent-color: var(--red); }
+#stage { position: relative; flex: 1 1 auto; min-height: 0; background: var(--sky); }
+#view { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#read { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 10px; right: max(16px, env(safe-area-inset-right, 0px)); pointer-events: none; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--ink); }
+#read > div { background: color-mix(in srgb, var(--panel) 82%, transparent); padding: 3px 8px; border-radius: 3px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+#busy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 14px var(--mono); color: var(--ink); background: color-mix(in srgb, var(--sky) 70%, transparent); }
+</style>
+
+<div id="bar">
+  <div class="grp"><span>Seed</span><button id="prev" aria-label="Previous seed">&lt;</button><input id="seed" type="number" min="1" max="9999" value="3"><button id="next" aria-label="Next seed">&gt;</button></div>
+  <div class="grp"><span>Rock depth</span><select id="front"><option>3.4</option><option>4.6</option><option selected>5.8</option><option>7</option></select></div>
+  <div class="grp"><span>Player</span><select id="fit"><option value="0.4">0.4</option><option value="0.6" selected>0.6</option><option value="0.9">0.9</option></select></div>
+  <div class="grp"><button id="red" aria-pressed="true">Red: player space</button></div>
+  <div class="grp"><button id="cut" aria-pressed="false">Cut</button><input id="cutx" type="range" min="-6" max="6" step="0.05" value="0" aria-label="Where the cut is, along the cliff"></div>
+  <div class="grp"><span>Look</span><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="above">Above</button><button data-v="end">End</button><button data-v="close">Close</button></div>
+</div>
+<div id="stage">
+  <canvas id="view"></canvas>
+  <div id="read">
+    <div id="stat">growing the cliff</div>
+    <div><span class="sw" style="background: var(--red)"></span>room a player fits into, behind rock</div>
+    <div><span class="sw" style="background: var(--pale)"></span>under a roof of rock</div>
+    <div>post = 1.8 tall</div>
+    <div>drag: turn &middot; wheel or pinch: zoom &middot; shift-drag or two fingers: move</div>
+  </div>
+  <div id="busy">growing the cliff</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="geology.js"></script>
+<script src="mass.js"></script>
+<script>
+// A viewer for one mass cliff: turn it, go close, lay the player-space red over it, and cut it open anywhere along its length.
+const T = THREE, cv = document.getElementById('view'), $ = (id) => document.getElementById(id);
+const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputEncoding = T.sRGBEncoding; renderer.localClippingEnabled = true;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.05, 300);
+scene.add(new T.HemisphereLight(0xeaf2f5, 0x3a4d55, 0.62));
+const sun = new T.DirectionalLight(0xfff3e2, 0.7); sun.position.set(4, 9, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 }); scene.add(sun);
+const fill = new T.DirectionalLight(0xcfe3ee, 0.22); fill.position.set(-5, 3, -4); scene.add(fill);
+const groundMat = new T.MeshStandardMaterial({ roughness: 1 }), tok = (n, d) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d;
+const sky = () => { scene.background = new T.Color(tok('--sky', '#e8e1d5')); groundMat.color.set(tok('--ground', '#c4bbad')).convertSRGBToLinear(); };
+const clip = new T.Plane(new T.Vector3(-1, 0, 0), 100);
+const rockMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.93, clippingPlanes: [clip], side: T.FrontSide });
+const capMat = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide });
+const redMat = new T.MeshBasicMaterial({ color: 0xe2281e, transparent: true, opacity: 0.3, depthTest: false, depthWrite: false, clippingPlanes: [clip] });
+const paleMat = new T.MeshBasicMaterial({ color: 0xe2281e, transparent: true, opacity: 0.1, depthTest: false, depthWrite: false, clippingPlanes: [clip] });
+
+let S = null, group = null, capGroup = null, redGroup = null, need = false;
+const orbit = { az: 0.75, po: 1.3, dist: 21.5, t: [0, 2, 0] };
+function draw() { need = false; const o = orbit, s = Math.sin(o.po);
+  cam.position.set(o.t[0] + o.dist * s * Math.sin(o.az), o.t[1] + o.dist * Math.cos(o.po), o.t[2] + o.dist * s * Math.cos(o.az)); cam.lookAt(o.t[0], o.t[1], o.t[2]); renderer.render(scene, cam); }
+const ask = () => { if (!need) { need = true; requestAnimationFrame(draw); } };
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); ask(); }
+
+function geo(pos, col, idx, nrm) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+  if (col) { const c = new Float32Array(col.length); for (let i = 0; i < c.length; i++) c[i] = Math.pow(col[i], 2.2); g.setAttribute('color', new T.BufferAttribute(c, 3)); }
+  if (nrm) g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nrm), 3)); g.setIndex(new T.BufferAttribute(new Uint32Array(idx), 1)); return g; }
+function ground(st) { const dx = 0.08, x0 = st.xmin - 5, z0 = st.zmin - 4, nx = Math.ceil((st.xmax - st.xmin + 10) / dx) + 1, nz = Math.ceil((st.zmax - st.zmin + 16) / dx) + 1, pos = new Float32Array(nx * nz * 3), idx = [];
+  for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = x0 + i * dx, z = z0 + k * dx, q = (k * nx + i) * 3; pos[q] = x; pos[q + 1] = st.Show(x, z); pos[q + 2] = z; }
+  for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { const a = k * nx + i; idx.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new T.Mesh(g, groundMat); m.receiveShadow = true; return m; }
+
+// the outside of the player space as a skin of small squares: one skin for BEHIND (2), one for UNDER (1)
+function skin(K, at, want) { const { nx, ny, nz, h, x0, y0, z0, val } = K, pos = [], idx = []; let n = 0; const sy = nx, sz = nx * ny;
+  const quad = (a, b, c, d) => { for (const p of [a, b, c, d]) { const w = at(p); pos.push(w[0], w[1], w[2]); } idx.push(n, n + 1, n + 2, n, n + 2, n + 3); n += 4; };
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = (k * ny + j) * nx + i; if (val[v] !== want) continue; const x = x0 + i * h, y = y0 + j * h, z = z0 + k * h, X = x + h, Y = y + h, Z = z + h;
+    if (i === 0 || val[v - 1] !== want) quad([x, y, z], [x, y, Z], [x, Y, Z], [x, Y, z]); if (i === nx - 1 || val[v + 1] !== want) quad([X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]);
+    if (j === 0 || val[v - sy] !== want) quad([x, y, z], [X, y, z], [X, y, Z], [x, y, Z]); if (j === ny - 1 || val[v + sy] !== want) quad([x, Y, z], [x, Y, Z], [X, Y, Z], [X, Y, z]);
+    if (k === 0 || val[v - sz] !== want) quad([x, y, z], [x, Y, z], [X, Y, z], [X, y, z]); if (k === nz - 1 || val[v + sz] !== want) quad([x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]); }
+  return n ? geo(pos, null, idx) : null; }
+
+// the cut: every standing body sliced by the upright plane at x = c and filled flat (the hill lighter), with the player space on it
+function cap() { if (capGroup) { scene.remove(capGroup); capGroup.traverse((m) => m.geometry && m.geometry.dispose()); capGroup = null; } const on = $('cut').getAttribute('aria-pressed') === 'true'; clip.constant = on ? +$('cutx').value : 100; rockMat.side = on ? T.DoubleSide : T.FrontSide; rockMat.needsUpdate = true; if (!on || !S) return;
+  const c = clip.constant, at = S.at, pos = [], col = [], idx = []; let n = 0;
+  for (const b of S.mass.live) { if (b.fell) continue; const pts = []; for (const g of b.faces) { const p = g.pts; for (let i = 0; i < p.length; i++) { const u = p[i], v = p[(i + 1) % p.length], du = u[0] - c, dv = v[0] - c; if ((du < 0 && dv >= 0) || (du >= 0 && dv < 0)) { const t = du / (du - dv); pts.push([c, u[1] + (v[1] - u[1]) * t, u[2] + (v[2] - u[2]) * t]); } } }
+    if (pts.length < 3) continue; const m = [0, 0]; for (const p of pts) { m[0] += p[1] / pts.length; m[1] += p[2] / pts.length; } pts.sort((p, q) => Math.atan2(p[2] - m[1], p[1] - m[0]) - Math.atan2(q[2] - m[1], q[1] - m[0]));
+    const v = b.held ? 0.66 : 0.4 + ((b.lump * 37) % 5) * 0.04, n0 = n; for (const p of pts) { const w = at(p); if (w[1] < 0) w[1] = 0; pos.push(w[0], w[1], w[2]); col.push(v, v, v * 1.04); n++; } for (let i = 1; i < pts.length - 1; i++) idx.push(n0, n0 + i, n0 + i + 1); }
+  capGroup = new T.Group(); if (n) capGroup.add(new T.Mesh(geo(pos, col, idx), capMat));
+  const K = S.nook && S.nook.K; if (K && $('red').getAttribute('aria-pressed') === 'true') { const i = Math.floor((c - K.x0) / K.h); if (i >= 0 && i < K.nx) for (const [want, tone] of [[2, [0.89, 0.16, 0.12]], [1, [0.94, 0.69, 0.65]]]) { const p2 = [], c2 = [], i2 = []; let q = 0;
+      for (let k = 0; k < K.nz; k++) for (let j = 0; j < K.ny; j++) { if (K.val[(k * K.ny + j) * K.nx + i] !== want) continue; let j1 = j; while (j1 + 1 < K.ny && K.val[(k * K.ny + j1 + 1) * K.nx + i] === want) j1++; const y = K.y0 + j * K.h, Y = K.y0 + (j1 + 1) * K.h, z = K.z0 + k * K.h, Z = z + K.h;
+        for (const p of [[c - 0.004, y, z], [c - 0.004, Y, z], [c - 0.004, Y, Z], [c - 0.004, y, Z]]) { const w = at(p); p2.push(w[0], w[1], w[2]); c2.push(tone[0], tone[1], tone[2]); } i2.push(q, q + 1, q + 2, q, q + 2, q + 3); q += 4; j = j1; }
+      if (q) { const m = new T.Mesh(geo(p2, c2, i2), new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, clippingPlanes: [new T.Plane(new T.Vector3(0, 1, 0), 0)] })); capGroup.add(m); } } }
+  scene.add(capGroup); }
+
+function showRed() { if (redGroup) redGroup.visible = $('red').getAttribute('aria-pressed') === 'true'; }
+function grow() { $('busy').hidden = false; $('stat').textContent = 'growing the cliff';
+  setTimeout(() => { const seed = Math.max(1, Math.round(+$('seed').value || 1)), front = +$('front').value;
+    S = Mass.scene({ seed, behind: +$('fit').value, mass: { front } });
+    if (group) { scene.remove(group); group.traverse((m) => m.geometry && m.geometry.dispose()); } group = new T.Group(); fit();
+    group.add(ground(S.stage)); for (const m of S.meshes) { const mm = new T.Mesh(geo(m.pos, m.col, m.idx, m.nrm), rockMat); mm.castShadow = true; mm.receiveShadow = true; group.add(mm); }
+    redGroup = new T.Group(); const K = S.nook.K, a = skin(K, S.at, 2), b = skin(K, S.at, 1); if (b) { const m = new T.Mesh(b, paleMat); m.renderOrder = 4; redGroup.add(m); } if (a) { const m = new T.Mesh(a, redMat); m.renderOrder = 5; redGroup.add(m); } group.add(redGroup); scene.add(group);
+    orbit.t = [0, (S.ymin + S.ymax) / 2, S.look[2]]; sun.target.position.set(0, 2, S.look[2]); sun.position.set(4, 11, S.look[2] + 9); scene.add(sun.target);
+    const st = S.nook.stat, big = st.largest[0]; $('stat').textContent = 'room behind rock ' + st.behind.toFixed(1) + ' in ' + st.places + (st.places === 1 ? ' place' : ' places') + (big ? ' · largest ' + big.along + ' along × ' + big.up + ' up × ' + big.deep + ' deep' : '');
+    showRed(); cap(); $('busy').hidden = true; ask(); }, 30); }
+
+// looking
+// far enough back that the whole length of the cliff is in the picture, however narrow the window
+let seenOnce = false; const far = (d) => Math.max(d, 15 / (0.573 * cam.aspect)); function fit() { if (!seenOnce) { seenOnce = true; orbit.dist = far(orbit.dist); } }
+const LOOK = { side: [0.75, 1.3, 21.5], front: [0.08, 1.3, 22], above: [0.35, 0.45, 24], end: [1.5, 1.45, 20], close: [0.45, 1.48, 8] };
+for (const b of document.querySelectorAll('[data-v]')) b.addEventListener('click', () => { const v = LOOK[b.dataset.v]; orbit.az = v[0]; orbit.po = v[1]; orbit.dist = b.dataset.v === 'close' || b.dataset.v === 'end' ? v[2] : far(v[2]); if (S) orbit.t = [b.dataset.v === 'end' && clip.constant < 50 ? clip.constant : 0, (S.ymin + S.ymax) / 2, S.look[2]]; ask(); });
+const ptr = new Map(); let pinch = 0, mid = null;
+function pan(dx, dy) { const o = orbit, k = o.dist * 0.0011, r = [Math.cos(o.az), 0, -Math.sin(o.az)], u = [-Math.cos(o.po) * Math.sin(o.az), Math.sin(o.po), -Math.cos(o.po) * Math.cos(o.az)]; for (let i = 0; i < 3; i++) o.t[i] += (-dx * r[i] + dy * u[i]) * k; }
+cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; mid = null; });
+cv.addEventListener('pointermove', (e) => { if (!ptr.has(e.pointerId)) return; const was = ptr.get(e.pointerId), dx = e.clientX - was[0], dy = e.clientY - was[1]; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptr.size === 1) { if (e.shiftKey || e.buttons === 2) pan(dx, dy); else { orbit.az -= dx * 0.006; orbit.po = Math.min(1.62, Math.max(0.05, orbit.po - dy * 0.006)); } }
+  else if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pinch) orbit.dist = Math.min(90, Math.max(1.2, orbit.dist * pinch / d)); if (mid) pan(m[0] - mid[0], m[1] - mid[1]); pinch = d; mid = m; }
+  ask(); });
+for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, (e) => { ptr.delete(e.pointerId); pinch = 0; mid = null; });
+cv.addEventListener('wheel', (e) => { e.preventDefault(); orbit.dist = Math.min(90, Math.max(1.2, orbit.dist * Math.exp(e.deltaY * 0.0012))); ask(); }, { passive: false });
+cv.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// controls
+$('prev').addEventListener('click', () => { $('seed').value = Math.max(1, (+$('seed').value || 1) - 1); grow(); });
+$('next').addEventListener('click', () => { $('seed').value = (+$('seed').value || 1) + 1; grow(); });
+for (const id of ['seed', 'front', 'fit']) $(id).addEventListener('change', grow);
+$('red').addEventListener('click', () => { const b = $('red'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); showRed(); cap(); ask(); });
+$('cut').addEventListener('click', () => { const b = $('cut'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); cap(); ask(); });
+$('cutx').addEventListener('input', () => { if ($('cut').getAttribute('aria-pressed') !== 'true') $('cut').setAttribute('aria-pressed', 'true'); cap(); ask(); });
+new ResizeObserver(resize).observe(cv);
+new MutationObserver(() => { sky(); ask(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { sky(); ask(); });
+sky(); resize(); grow();
+</script>

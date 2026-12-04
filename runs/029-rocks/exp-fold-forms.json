@@ -1,0 +1,104 @@
+[
+ {
+  "n": "s3-a-m16",
+  "o": {
+   "seed": 3,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 1.6,
+    "moreAlong": 0.72
+   }
+  }
+ },
+ {
+  "n": "s3-b-m2",
+  "o": {
+   "seed": 3,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 2,
+    "moreAlong": 0.575
+   }
+  }
+ },
+ {
+  "n": "s7-a-m16",
+  "o": {
+   "seed": 7,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 1.6,
+    "moreAlong": 0.72
+   }
+  }
+ },
+ {
+  "n": "s7-b-m2",
+  "o": {
+   "seed": 7,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 2,
+    "moreAlong": 0.575
+   }
+  }
+ },
+ {
+  "n": "s13-a-m16",
+  "o": {
+   "seed": 13,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 1.6,
+    "moreAlong": 0.72
+   }
+  }
+ },
+ {
+  "n": "s13-b-m2",
+  "o": {
+   "seed": 13,
+   "fold": {
+    "cell": 0.25,
+    "plates": 14,
+    "rmin": 1.5,
+    "rmax": 3.5,
+    "thick": 1,
+    "open": 0.5,
+    "roof": 0.3,
+    "more": 2,
+    "moreAlong": 0.575
+   }
+  }
+ }
+]

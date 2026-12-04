@@ -14436,3 +14436,84 @@ outside 0.08, 0.06, 0.08; unfilled 0.12, 0.16, 0.12.
 wrap, and that rocks should be grown instead as closed coarse skins of
 flat faces, swelling inside the sheet until they meet it and each
 other, both giving way. Open.
+
+## Fold layer alone: until its cuts show depth larger than a rock
+
+Agreed with the user after the second reading: work on the fold layer
+alone until its cuts show the four sketched forms, and only then decide
+between cells and grown rocks. No rocks in this entry until the end.
+
+The layer as `under` had been using it (no plates, cells of 0.7, `more`
+1.5) makes outward swells with small jogs and nothing turned over
+(row 1 of `exp/fold03-forms-cuts.png`). Four rules were changed, one at
+a time, each cut eight times through seed 3 (rows 2 to 7):
+
+1. **Fine cells, few large plates** (`cell` 0.25, 14 plates of 1.5 to
+   3.5, stiff inside, weak hinges between). Predicted: the surplus goes
+   into a few folds along plate borders, large against a rock. Held:
+   a rounded top standing out over a face that slopes back to a foot.
+   Also thin places where the sheet lies against itself and shuts air
+   in.
+2. **An air gap that stays open** (`open` 0.5: two parts of the sheet
+   with air between them come no nearer than that). Predicted: no more
+   shut-in air, creases wide enough to get into. Held.
+3. **Growth upward only** (`moreAlong` set so that nothing is gained
+   along the cliff). Predicted: folds whose axes run along the cliff.
+   Held: the same profile carries from cut to cut, a top standing out
+   over a hollowed face with a foot running out.
+4. **A roof** (`roof` 0.3: the sheet may not rise more than that above
+   the top). Surprise that led to it: I had expected to need a limit on
+   how far OUT the sheet may stand, and added one; it did nothing,
+   because the sheet never stood further out than 0.9. The surplus was
+   going up, as a head rising a unit and more above the top. With the
+   roof it has to go into the face. (The outward limit was taken out
+   again.)
+
+**`more` with all four** (rows 5 to 7): at 1.6 the top stands out over
+a hollowed face. At 2 the recess under the top is as deep as the top
+is thick, the foot stands up as a body of its own in some cuts, and
+the top has a notch behind its front edge. At 2.5 the sheet shuts
+round tubes of air against the pinned back edge in every cut: too
+much.
+
+**Three seeds at `more` 2 upward and 1.15 along**
+(`exp/fold04-forms-seeds.png`; `exp/fold05-forms.png` the sheet itself,
+at 1.6 and 2):
+
+- A face that steps in and out by a third of a unit: the end cuts of
+  every seed.
+- A mass at the top standing one to two units out over a recess as
+  deep, with a foot running out or standing up: seed 3 cuts 2 to 5,
+  seed 13 cuts 2 and 6.
+- A rounded mass at the front on a narrower neck, with a cleft behind
+  it open upward, a half to one unit wide and one to two deep: seed 3
+  cuts 4 to 6. On seed 7 (cuts 5 to 7) the same, but what is behind
+  the front mass is a wide bowl two units across, and the front mass
+  curls over at its tip.
+- A mass hanging from the top over a hollow, with a long sloping foot:
+  seed 13 cut 6, seed 7 cut 6.
+- With 1.15 along there are also places where the profile changes
+  within one cut's spacing, so some folds run up the face; none was
+  looked at closely.
+
+Surface: 155 against 84 flat; 27 to 31% of it faces downward.
+
+**Weak, and what broke:**
+
+- Some links end at two to three times their length (`worstStrain` 2
+  to 2.3 at `more` 2): the sheet is not settled everywhere, or is held
+  stretched across a place it cannot get out of. Not yet found where.
+- White specks along the foot in the pictures of the sheet.
+- Seen as a surface it is draped cloth: smooth rolls. That is what it
+  is for; it is not meant to be looked at.
+
+**The present rocks in this mesh** (`exp/fold06-forms-rocks.png`, mesh
+beside rocks; `exp/fold07-forms-rocks-cut.png`, seed 7, mesh in red):
+they do not follow it. In the cuts the horn at the front is left
+half empty or is one body standing through the red line, gaps run
+between bodies inside the mesh, and blades stand above the top. From
+in front the rolls and hollows of the mesh can hardly be told. The
+measure says otherwise (outside 0.08, unfilled 0.10 on seed 3, as good
+as on the old layer): it averages over the whole sheet and does not
+see that the misses are exactly at the folds. So the cells are what
+is in the way now, and not the mesh.

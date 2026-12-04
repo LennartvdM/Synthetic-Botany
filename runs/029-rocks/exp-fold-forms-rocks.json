@@ -1,0 +1,62 @@
+[
+ {
+  "n": "s3-rocks",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": {
+     "cell": 0.25,
+     "plates": 14,
+     "rmin": 1.5,
+     "rmax": 3.5,
+     "thick": 1,
+     "open": 0.5,
+     "roof": 0.3,
+     "more": 2,
+     "moreAlong": 0.575,
+     "stiff": 1
+    }
+   }
+  }
+ },
+ {
+  "n": "s7-rocks",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": {
+     "cell": 0.25,
+     "plates": 14,
+     "rmin": 1.5,
+     "rmax": 3.5,
+     "thick": 1,
+     "open": 0.5,
+     "roof": 0.3,
+     "more": 2,
+     "moreAlong": 0.575,
+     "stiff": 1
+    }
+   }
+  }
+ },
+ {
+  "n": "s13-rocks",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": {
+     "cell": 0.25,
+     "plates": 14,
+     "rmin": 1.5,
+     "rmax": 3.5,
+     "thick": 1,
+     "open": 0.5,
+     "roof": 0.3,
+     "more": 2,
+     "moreAlong": 0.575,
+     "stiff": 1
+    }
+   }
+  }
+ }
+]

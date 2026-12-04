@@ -11,14 +11,16 @@
 //     nowhere to put the extra but out of its own plane: it buckles, and then it folds.
 //   SUBSTANCE. Behind the sheet is rock, in front of it air. Two parts of the sheet with ROCK between them keep `thick`
 //     apart (a fold of rock has body). Two parts with AIR between them may close to `gap` cells (a crease shuts; less
-//     than about 0.8 of a cell and one part of the sheet slips between the cells of another).
-//     Nothing passes through anything. The sheet cannot go below the ground or further into the hill than `deep`.
+//     than about 0.8 of a cell and one part of the sheet slips between the cells of another), or no nearer than `open`
+//     if that is more: then a crease stays open, wide enough to get into.
+//     Nothing passes through anything. The sheet cannot go below the ground or further into the hill than `deep`,
+//     nor higher above the top than `roof` (where rock that is gone once held it down).
 // A cell: holds its links to their length, resists bending, gives way to cells it is not linked to. Nothing else.
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, deep: 3.2, cell: 0.14, more: 1.3, moreUp: 1, moreAlong: 1, steps: 100, its: 10, rest: 150, thick: 0.7, gap: 0.8, plates: 46, alpha: 2, rmin: 0.5, rmax: 2.4, tall: 1.5, tilt: 10, stiff: 1, hinge: 0.03, shake: 0.04 };
+  const DEF = { W: 6, H: 4.5, ang: 80, deep: 3.2, cell: 0.14, more: 1.3, moreUp: 1, moreAlong: 1, steps: 100, its: 10, rest: 150, thick: 0.7, gap: 0.8, plates: 46, alpha: 2, rmin: 0.5, rmax: 2.4, tall: 1.5, tilt: 10, stiff: 1, hinge: 0.03, shake: 0.04, open: 0, roof: 1e9 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), th = P.ang * rad, s = Math.sin(th), c = Math.cos(th), Lf = P.H / s, zb = -P.H * c / s, Lt = Math.max(0.5, P.deep + zb), Lv = Lf + Lt;
     // where a place on the flat sheet (u along, v from the foot) lies to begin with: up the front, then back across the top
@@ -52,12 +54,12 @@
     let pushed = 0; const mv = new Float64Array(n * 3), cnt = new Int32Array(n); const apart = (t) => { const cs = P.thick; head.fill(-1); mv.fill(0); cnt.fill(0); for (let i = 0; i < n; i++) { const h = key(Math.floor(X[i * 3] / cs), Math.floor(X[i * 3 + 1] / cs), Math.floor(X[i * 3 + 2] / cs)); next[i] = head[h]; head[h] = i; }
       const T2 = P.thick * P.thick; for (let i = 0; i < n; i++) { const gx = Math.floor(X[i * 3] / cs), gy = Math.floor(X[i * 3 + 1] / cs), gz = Math.floor(X[i * 3 + 2] / cs);
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let e = -1; e <= 1; e++) for (let j = head[key(gx + a, gy + b, gz + e)]; j >= 0; j = next[j]) { if (j <= i) continue; const dx = X[j * 3] - X[i * 3], dy = X[j * 3 + 1] - X[i * 3 + 1], dz = X[j * 3 + 2] - X[i * 3 + 2], d2 = dx * dx + dy * dy + dz * dz; if (d2 >= T2 || d2 < 1e-14) continue;
-          const r = grown(i, j, t), rock = dx * nm[i * 3] + dy * nm[i * 3 + 1] + dz * nm[i * 3 + 2] < 0 && dx * nm[j * 3] + dy * nm[j * 3 + 1] + dz * nm[j * 3 + 2] > 0, need = Math.min(rock ? P.thick : P.gap * P.cell, 0.6 * r), d = Math.sqrt(d2); if (d >= need) continue;
+          const r = grown(i, j, t), rock = dx * nm[i * 3] + dy * nm[i * 3 + 1] + dz * nm[i * 3 + 2] < 0 && dx * nm[j * 3] + dy * nm[j * 3 + 1] + dz * nm[j * 3 + 2] > 0, need = Math.min(rock ? P.thick : Math.max(P.gap * P.cell, P.open), 0.6 * r), d = Math.sqrt(d2); if (d >= need) continue;
           const wi = pin[i] ? 0 : 1, wj = pin[j] ? 0 : 1, ws = wi + wj; if (!ws) continue; const f = (need - d) / d / ws; pushed++; mv[i * 3] -= dx * f * wi; mv[i * 3 + 1] -= dy * f * wi; mv[i * 3 + 2] -= dz * f * wi; mv[j * 3] += dx * f * wj; mv[j * 3 + 1] += dy * f * wj; mv[j * 3 + 2] += dz * f * wj; cnt[i]++; cnt[j]++; } }
       for (let i = 0; i < n; i++) if (cnt[i]) { X[i * 3] += mv[i * 3] / cnt[i]; X[i * 3 + 1] += mv[i * 3 + 1] / cnt[i]; X[i * 3 + 2] += mv[i * 3 + 2] / cnt[i]; } };
     const settle = (t, its) => { for (let it = 0; it < its; it++) { for (let e = 0; e < li.length; e++) pull(li[e], lj[e], grown(li[e], lj[e], t), 1); normals(); for (let i = 0; i < n; i++) { if (pin[i]) continue; const N = nbr[i]; let cx = 0, cy = 0, cz = 0; for (const q of N) { cx += X[q * 3]; cy += X[q * 3 + 1]; cz += X[q * 3 + 2]; } const d = ((cx / N.length - X[i * 3]) * nm[i * 3] + (cy / N.length - X[i * 3 + 1]) * nm[i * 3 + 1] + (cz / N.length - X[i * 3 + 2]) * nm[i * 3 + 2]) * 0.6 * kb[i]; X[i * 3] += nm[i * 3] * d; X[i * 3 + 1] += nm[i * 3 + 1] * d; X[i * 3 + 2] += nm[i * 3 + 2] * d; }
       apart(t);
-      for (let i = 0; i < n; i++) { if (pin[i]) continue; if (X[i * 3 + 1] < 0) X[i * 3 + 1] = 0; if (X[i * 3 + 2] < -P.deep) X[i * 3 + 2] = -P.deep; if (X[i * 3] < -P.W) X[i * 3] = -P.W; else if (X[i * 3] > P.W) X[i * 3] = P.W; } } };
+      for (let i = 0; i < n; i++) { if (pin[i]) continue; if (X[i * 3 + 1] < 0) X[i * 3 + 1] = 0; else if (X[i * 3 + 1] > P.H + P.roof) X[i * 3 + 1] = P.H + P.roof; if (X[i * 3 + 2] < -P.deep) X[i * 3 + 2] = -P.deep; if (X[i * 3] < -P.W) X[i * 3] = -P.W; else if (X[i * 3] > P.W) X[i * 3] = P.W; } } };
     for (let k = 1; k <= P.steps; k++) settle(k / P.steps, P.its); settle(1, P.rest);
     // measures (to look at beside the pictures, not to judge by)
     normals(); let strain = 0, worst = 0; for (let e = 0; e < li.length; e++) { const a = li[e] * 3, b = lj[e] * 3, d = Math.hypot(X[a] - X[b], X[a + 1] - X[b + 1], X[a + 2] - X[b + 2]), q = Math.abs(d / grown(li[e], lj[e], 1) - 1); strain += q; if (q > worst) worst = q; }

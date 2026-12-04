@@ -40,7 +40,7 @@
     // the sheet, in the rock or in the air. Bodies on the two sides then press on each other across the sheet, and the
     // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
     // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
-    let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, plates: 0, cell: 0.7, thick: 1, more: 1.5, stiff: 0.5 }, P.under === true ? {} : P.under), seed);
+    let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, cell: 0.3, plates: 14, rmin: 1.5, rmax: 3.5, thick: 1, open: 0.5, roof: 0.3, more: 2, moreAlong: 0.575, stiff: 1, steps: 40, its: 6, rest: 60, skip: 2 }, P.under === true ? {} : P.under), seed);
       P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - (P.behind == null ? 0 : P.behind); P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
     const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth

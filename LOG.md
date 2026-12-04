@@ -14517,3 +14517,57 @@ measure says otherwise (outside 0.08, unfilled 0.10 on seed 3, as good
 as on the old layer): it averages over the whole sheet and does not
 see that the misses are exactly at the folds. So the cells are what
 is in the way now, and not the mesh.
+
+## Approved, and the same made quick
+
+**Ruling**, on the present rocks fitted into the new fold layer
+(`exp/fold06-forms-rocks.png`, which the last entry called a miss):
+"This is good actually, it's convincing. What's good about it is that
+it looks like a manual artist designed the crude placement and a team
+placed the rocks. So yeah we're there, we've done it. Now we need to
+figure out how to do the same result but quick and dirty."
+
+So the last entry's conclusion is **retracted**: the cells are not in
+the way. That the rocks do not follow the mesh closely is what makes it
+read as placed by hand. Growing rocks as skins inside the mesh is
+dropped. Performance work is now asked for.
+
+**Where the time went** (seed 3, in node): 5.3 s a cliff. The fold
+layer 4.4 s of it, and 85% of that in one rule, keeping parts of the
+sheet apart. The rocks 0.9 s, half of it finding the nearest place on
+the sheet by trying every triangle.
+
+**What was cut:**
+
+- The fold layer settles 300 rounds instead of 1150 (`steps` 40, `its`
+  6, `rest` 60), keeps its parts apart every second round (`skip` 2),
+  and has cells of 0.3 instead of 0.25.
+- The nearest place on the sheet is looked for in widening rings of a
+  coarse grid: 26 millionths of a second against 253. Checked against
+  the sheet's own cells on 3000 places: never beaten.
+
+**Result:** 0.85 s a cliff in node (fold 0.46, rocks 0.38); 0.6 to
+1.1 s in the page, against about 6.
+
+- `exp/quick03-fold-cuts.png`: six cheaper settings of the fold layer,
+  seed 3 (w4 is the one taken). All keep a top standing out over a
+  recess with a foot. Fewer rounds make the folds a little shallower;
+  keeping apart only every second round leaves a few places where the
+  sheet pinches to a point; cells of 0.35 shut round tubes of air
+  again, so 0.3 is as coarse as it goes with an air gap of 0.5.
+- `exp/quick01-against-approved.png`: seeds 3, 7, 13, the approved
+  pictures beside the quick ones. Not the same cliffs, since the sheet
+  takes another path; the same kind: a dark recessed band along the
+  face under a row of rocks standing out, large rocks at the face.
+- `exp/quick02-more-seeds.png`: seeds 21, 34, 55.
+
+This is now what `under: true` builds. Earlier `under` scenes in this
+log were made with the old layer
+(`{"plates":0,"cell":0.7,"more":1.5,"stiff":0.5}`).
+
+**Weak:**
+
+- Seed 3 quick has a flat slab at one end as tall as the cliff, and a
+  sliver lying at the foot. Blades still stand above the top on some
+  seeds (7, 34).
+- Keeping the sheet apart is still most of what time is left.

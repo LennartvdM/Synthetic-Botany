@@ -1,0 +1,56 @@
+[
+ {
+  "n": "s3-quick",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s7-quick",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s13-quick",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s21-quick",
+  "o": {
+   "seed": 21,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s34-quick",
+  "o": {
+   "seed": 34,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s55-quick",
+  "o": {
+   "seed": 55,
+   "mass": {
+    "under": true
+   }
+  }
+ }
+]

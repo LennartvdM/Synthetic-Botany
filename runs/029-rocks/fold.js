@@ -20,7 +20,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, deep: 3.2, cell: 0.14, more: 1.3, moreUp: 1, moreAlong: 1, steps: 100, its: 10, rest: 150, thick: 0.7, gap: 0.8, plates: 46, alpha: 2, rmin: 0.5, rmax: 2.4, tall: 1.5, tilt: 10, stiff: 1, hinge: 0.03, shake: 0.04, open: 0, roof: 1e9 };
+  const DEF = { W: 6, H: 4.5, ang: 80, deep: 3.2, cell: 0.14, more: 1.3, moreUp: 1, moreAlong: 1, steps: 100, its: 10, rest: 150, thick: 0.7, gap: 0.8, plates: 46, alpha: 2, rmin: 0.5, rmax: 2.4, tall: 1.5, tilt: 10, stiff: 1, hinge: 0.03, shake: 0.04, open: 0, roof: 1e9, skip: 1 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), th = P.ang * rad, s = Math.sin(th), c = Math.cos(th), Lf = P.H / s, zb = -P.H * c / s, Lt = Math.max(0.5, P.deep + zb), Lv = Lf + Lt;
     // where a place on the flat sheet (u along, v from the foot) lies to begin with: up the front, then back across the top
@@ -58,7 +58,7 @@
           const wi = pin[i] ? 0 : 1, wj = pin[j] ? 0 : 1, ws = wi + wj; if (!ws) continue; const f = (need - d) / d / ws; pushed++; mv[i * 3] -= dx * f * wi; mv[i * 3 + 1] -= dy * f * wi; mv[i * 3 + 2] -= dz * f * wi; mv[j * 3] += dx * f * wj; mv[j * 3 + 1] += dy * f * wj; mv[j * 3 + 2] += dz * f * wj; cnt[i]++; cnt[j]++; } }
       for (let i = 0; i < n; i++) if (cnt[i]) { X[i * 3] += mv[i * 3] / cnt[i]; X[i * 3 + 1] += mv[i * 3 + 1] / cnt[i]; X[i * 3 + 2] += mv[i * 3 + 2] / cnt[i]; } };
     const settle = (t, its) => { for (let it = 0; it < its; it++) { for (let e = 0; e < li.length; e++) pull(li[e], lj[e], grown(li[e], lj[e], t), 1); normals(); for (let i = 0; i < n; i++) { if (pin[i]) continue; const N = nbr[i]; let cx = 0, cy = 0, cz = 0; for (const q of N) { cx += X[q * 3]; cy += X[q * 3 + 1]; cz += X[q * 3 + 2]; } const d = ((cx / N.length - X[i * 3]) * nm[i * 3] + (cy / N.length - X[i * 3 + 1]) * nm[i * 3 + 1] + (cz / N.length - X[i * 3 + 2]) * nm[i * 3 + 2]) * 0.6 * kb[i]; X[i * 3] += nm[i * 3] * d; X[i * 3 + 1] += nm[i * 3 + 1] * d; X[i * 3 + 2] += nm[i * 3 + 2] * d; }
-      apart(t);
+      if (it % P.skip === 0) apart(t);
       for (let i = 0; i < n; i++) { if (pin[i]) continue; if (X[i * 3 + 1] < 0) X[i * 3 + 1] = 0; else if (X[i * 3 + 1] > P.H + P.roof) X[i * 3 + 1] = P.H + P.roof; if (X[i * 3 + 2] < -P.deep) X[i * 3 + 2] = -P.deep; if (X[i * 3] < -P.W) X[i * 3] = -P.W; else if (X[i * 3] > P.W) X[i * 3] = P.W; } } };
     for (let k = 1; k <= P.steps; k++) settle(k / P.steps, P.its); settle(1, P.rest);
     // measures (to look at beside the pictures, not to judge by)
@@ -72,12 +72,17 @@
     const rock = (x, y, z) => { if (y < 0) return true; if (z < -P.deep) return y <= P.H; x = Math.max(-P.W + 1e-6, Math.min(P.W - 1e-6, x)); const L = grid.get(Math.floor(y / gc) * gnx + Math.floor((x + P.W) / gc)); if (!L) return false; let c = 0;
       for (const t of L) { const a = tris[t] * 3, b = tris[t + 1] * 3, e = tris[t + 2] * 3, d = (X[b + 1] - X[e + 1]) * (X[a] - X[e]) + (X[e] - X[b]) * (X[a + 1] - X[e + 1]); if (Math.abs(d) < 1e-12) continue; const l1 = ((X[b + 1] - X[e + 1]) * (x - X[e]) + (X[e] - X[b]) * (y - X[e + 1])) / d, l2 = ((X[e + 1] - X[a + 1]) * (x - X[e]) + (X[a] - X[e]) * (y - X[e + 1])) / d, l3 = 1 - l1 - l2; if (l1 < 0 || l2 < 0 || l3 < 0) continue; if (l1 * X[a + 2] + l2 * X[b + 2] + l3 * X[e + 2] > z) c++; } return c % 2 === 1; };
     // the place on the sheet nearest to a point
-    const near = (x, y, z) => { let bd = 1e18, bp = [x, y, z]; for (let t = 0; t < tris.length; t += 3) { const i = tris[t] * 3, j = tris[t + 1] * 3, k = tris[t + 2] * 3, ax = X[i], ay = X[i + 1], az = X[i + 2], abx = X[j] - ax, aby = X[j + 1] - ay, abz = X[j + 2] - az, acx = X[k] - ax, acy = X[k + 1] - ay, acz = X[k + 2] - az, apx = x - ax, apy = y - ay, apz = z - az;
-        const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz, d00 = abx * abx + aby * aby + abz * abz, d01 = abx * acx + aby * acy + abz * acz, d11 = acx * acx + acy * acy + acz * acz, den = d00 * d11 - d01 * d01; if (den < 1e-14) continue;
+    // (triangles are kept in a coarse grid by their middles and looked for in widening rings around the point; a ring
+    // further off than the best found so far, with one ring to spare for the triangles' own size, ends the search)
+    const ng = 0.6, nmap = new Map(), nkey = (a, b, e) => (a + 512) * 1048576 + (b + 512) * 1024 + (e + 512); for (let t = 0; t < tris.length; t += 3) { const a = tris[t] * 3, b = tris[t + 1] * 3, e = tris[t + 2] * 3, k = nkey(Math.floor((X[a] + X[b] + X[e]) / 3 / ng), Math.floor((X[a + 1] + X[b + 1] + X[e + 1]) / 3 / ng), Math.floor((X[a + 2] + X[b + 2] + X[e + 2]) / 3 / ng)); if (!nmap.has(k)) nmap.set(k, []); nmap.get(k).push(t); }
+    const near = (x, y, z) => { let bd = 1e18, bp = [x, y, z]; const one = (t) => { const i = tris[t] * 3, j = tris[t + 1] * 3, k = tris[t + 2] * 3, ax = X[i], ay = X[i + 1], az = X[i + 2], abx = X[j] - ax, aby = X[j + 1] - ay, abz = X[j + 2] - az, acx = X[k] - ax, acy = X[k + 1] - ay, acz = X[k + 2] - az, apx = x - ax, apy = y - ay, apz = z - az;
+        const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz, d00 = abx * abx + aby * aby + abz * abz, d01 = abx * acx + aby * acy + abz * acz, d11 = acx * acx + acy * acy + acz * acz, den = d00 * d11 - d01 * d01; if (den < 1e-14) return;
         let v = (d11 * d1 - d01 * d2) / den, w = (d00 * d2 - d01 * d1) / den;
         if (v < 0 || w < 0 || v + w > 1) { let best = 1e18, bv = 0, bw = 0; const tryv = (vv, ww) => { const qx = abx * vv + acx * ww - apx, qy = aby * vv + acy * ww - apy, qz = abz * vv + acz * ww - apz, d = qx * qx + qy * qy + qz * qz; if (d < best) { best = d; bv = vv; bw = ww; } };
           tryv(Math.max(0, Math.min(1, d1 / d00)), 0); tryv(0, Math.max(0, Math.min(1, d2 / d11))); { const e = Math.max(0, Math.min(1, ((acx - abx) * (apx - abx) + (acy - aby) * (apy - aby) + (acz - abz) * (apz - abz)) / (d00 + d11 - 2 * d01))); tryv(1 - e, e); } v = bv; w = bw; }
-        const px = ax + abx * v + acx * w, py = ay + aby * v + acy * w, pz = az + abz * v + acz * w, d = (px - x) * (px - x) + (py - y) * (py - y) + (pz - z) * (pz - z); if (d < bd) { bd = d; bp = [px, py, pz]; } } return bp; };
+        const px = ax + abx * v + acx * w, py = ay + aby * v + acy * w, pz = az + abz * v + acz * w, d = (px - x) * (px - x) + (py - y) * (py - y) + (pz - z) * (pz - z); if (d < bd) { bd = d; bp = [px, py, pz]; } };
+      const gx = Math.floor(x / ng), gy = Math.floor(y / ng), gz = Math.floor(z / ng); for (let r = 0; r < 40; r++) { if (bd < 1e17 && Math.sqrt(bd) <= (r - 1) * ng) break;
+        for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const edge = Math.abs(a) === r || Math.abs(b) === r; for (let e = -r; e <= r; e += edge ? 1 : Math.max(1, 2 * r)) { const L = nmap.get(nkey(gx + a, gy + b, gz + e)); if (L) for (const t of L) one(t); } } } return bp; };
     return { P, n, X, tris, plate, U, V, pin, Lf, Lv, zb, lay, rock, near, ymax, zmax, stat: { cells: n, plates: new Set(plate).size, strain: +(strain / li.length).toFixed(3), worstStrain: +worst.toFixed(2), z: [+zmin.toFixed(2), +zmax.toFixed(2)], area: +area.toFixed(1), facingDown: +(over / area).toFixed(3), pushed } }; }
 
   // one upright cut at x: the pieces of the surface it crosses, as [y, z, y, z] segments

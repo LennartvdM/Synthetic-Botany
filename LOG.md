@@ -14713,3 +14713,35 @@ Still 0.3 to 1.2 s a cliff, the folds 0.05 s of it.
 The shear pictures of the last entry (`shear01` to `shear04`) were made
 with four shears of one size (`amp`), which is gone; they cannot be
 made again exactly.
+
+## Shear variation: every step shown with its rocks
+
+**Ruling:** "we won't continue until I've seen every single result",
+then "third attempt. I'm not moving on until I see every single
+result."
+
+What had been shown for the steps of the variation work was cuts of the
+folds alone; the cliff with rocks had only been rendered for the state
+before and the state after. That gap is closed here. No rule changed.
+
+`runs/029-rocks/exp/variation/` holds 28 numbered pictures, one per
+result, in the order made. Each has its cuts (air left, rock grey) and
+under them the cliff with rocks from the side and from in front:
+
+- 1 to 6: how the folds build up, one to six slides, seed 3.
+- 7 to 9: four slides all along the cliff, six seeds (the state that
+  drew "more variation on the cross-sections").
+- 10 to 15: first try, strength only dips, seeds 3 and 7 (retracted in
+  the entry above; shown, not revived).
+- 16 to 20: each slide along a stretch, seeds 3 and 7.
+- 21 to 25: every wave equally steep, at 0.7, 1 and 1.3 and two
+  variants, seeds 3 and 7.
+- 26 to 28: as it now is, six seeds (cuts of seeds 21, 34 and 55 are
+  new; the three before had only been cut for seeds 3, 7 and 13).
+- 29: the cut through seed 34 with rocks, as kept before.
+
+The retracted steps (10 to 20) and the state before (1 to 9) are not in
+`shear.js` any more. They were replayed with scratch copies of the rule
+as it stood at each step, checked to reproduce the earlier cuts byte
+for byte, and the copies were not kept in the repository. Results 21
+to 28 are reproducible from `shear.js` as committed.

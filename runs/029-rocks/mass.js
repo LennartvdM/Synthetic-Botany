@@ -8,14 +8,14 @@
 //     and the body's form is the record of everything it grew against.
 //   STRENGTHS are long-tailed (`alpha`): a few bodies take large volumes, and the weak ones are wedged where the strong
 //     meet, because a weak centre inside a strong body's reach is not there at all (`apart`).
-//   THE FRONT FELL OFF. Every body that reached the old front of the rock has fallen, whole. Then any body left with more
-//     than `loose` of its surface bare falls too, and so on until all that stand are held. A body that reaches back into
-//     the hill is held whatever happens. Nothing is cut: what shows is the walls the fallen bodies pressed on.
+//   WHAT WENT. The old front and top have gone, and then the air has taken the weak rock wherever it could get at it, from
+//     any side, whole lumps at a time (see WHAT WENT below). Nothing is cut: what shows is the walls the lost bodies
+//     pressed on.
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 1.4, hill: -0.9, back: -2.4, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 3.4, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -29,7 +29,7 @@
   const farea = (p) => { let a = [0, 0, 0]; for (let i = 1; i < p.length - 1; i++) { const c = cross(sub(p[i], p[0]), sub(p[i + 1], p[0])); a = [a[0] + c[0], a[1] + c[1], a[2] + c[2]]; } return a; };   // twice the area, as a vector along the normal
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 911 + 7);
-    const T0 = -0.6, T1 = (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
+    const T0 = -0.6, T1 = (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth
     const ct = Math.cos(P.tilt * rad), st = Math.sin(P.tilt * rad), cd = Math.cos(P.dip * rad), sd = Math.sin(P.dip * rad), S = [1, P.tall, P.thin];
     const R = [[ct, -st * cd, st * sd], [st, ct * cd, -ct * sd], [0, sd, cd]];   // columns: across, along the grain, into the rock
@@ -45,7 +45,7 @@
     const bodies = []; seeds.forEach((s, i) => { const order = seeds.map((t, j) => [j, (t.u[0] - s.u[0]) ** 2 + (t.u[1] - s.u[1]) ** 2 + (t.u[2] - s.u[2]) ** 2 - t.w]).filter((o) => o[0] !== i).sort((a, b) => a[1] - b[1]); let f = box0;
       for (const [j] of order) { const t = seeds[j]; f = cut(f, [2 * (t.u[0] - s.u[0]), 2 * (t.u[1] - s.u[1]), 2 * (t.u[2] - s.u[2])], t.uu - s.uu - t.w + s.w, j); if (f.length < 4) break; }
       if (f.length < 4) { bodies.push(null); return; } const F = finish(f.map((g) => ({ pts: g.pts.map(toX), nb: g.nb })));
-      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: F.lo < P.hill, front: F.faces.some((g) => g.nb === -1), tone: 0.86 + 0.24 * q(), fell: 0 }); });
+      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: P.heldBy === 'reach' ? F.lo < P.hill : F.c[2] < P.hill, front: F.faces.some((g) => g.nb === -1), top: F.faces.some((g) => g.nb === -5), bottom: F.faces.some((g) => g.nb === -6), tone: 0.86 + 0.24 * q(), fell: 0 }); });
     // WELDED. Not every border is a break. A body is welded to the strongest body pressing on it, if that one is at least
     // `cling` times as strong as itself; the strongest in a neighbourhood is welded to nothing and is the core of a LUMP:
     // itself and everything welded on to it, directly or through others. Inside a lump the borders stay shut for good
@@ -55,10 +55,23 @@
     // STRONG ROCK STANDS. How easily a body falls goes by the strength of its lump's core: in the strongest lump a body
     // falls only when `loose` of it is bare, in the weakest already at `crumble`, the others in between by rank. So after
     // the front has gone, weak lumps go on losing bodies and draw back toward the hill while strong ones stay out.
-    { const cores = [...new Set(live0.map((b) => b.lump))].sort((x, y) => bodies[x].r - bodies[y].r || x - y), rank = new Map(cores.map((id, i) => [id, cores.length > 1 ? i / (cores.length - 1) : 1])); for (const b of live0) b.loose = P.crumble + (P.loose - P.crumble) * rank.get(b.lump); }
-    // THE FRONT FELL OFF
-    const live = bodies.filter(Boolean); for (const b of live) if (b.front && !b.held) b.fell = 1;
-    for (let pass = 2, ch = true; ch && pass < 60; pass++) { ch = false; const go = []; for (const b of live) { if (b.fell || b.held) continue; let bare = 0; for (const g of b.faces) if (g.nb === -1 || (g.nb >= 0 && bodies[g.nb] && bodies[g.nb].fell)) bare += g.area; if (bare > b.loose * b.surf) go.push(b); } for (const b of go) { b.fell = pass; ch = true; } }
+    const cores = [...new Set(live0.map((b) => b.lump))].sort((x, y) => bodies[x].r - bodies[y].r || x - y), rank = new Map(cores.map((id, i) => [id, cores.length > 1 ? i / (cores.length - 1) : 1])); for (const b of live0) b.loose = P.crumble + (P.loose - P.crumble) * rank.get(b.lump);
+    // WHAT WENT. The rock is several bodies deep in front of the HILL (bodies whose middle lies behind `hill`; they never go).
+    //  1. The old front goes: every body that reached it. The old top stays, but it is open to the air (`top`).
+    //  2. The air gets in wherever it can reach, from any side. A lump whose core is among the weakest `weak` of all lumps
+    //     goes, WHOLE, as soon as any body of it is touched by the air; that lets the air through to what was behind it,
+    //     above it or under it. Strong lumps stand, even alone out in front, even with nothing left beneath them.
+    //  3. What is left holding on to nothing falls: a body that is no longer joined, through standing bodies, to the hill
+    //     or to the ground. (A wall smaller than `grip` holds nothing.)
+    //  4. A body left with more than `loose` of its surface bare falls.
+    // 2 to 4 again until nothing changes. Nothing is cut anywhere.
+    const live = bodies.filter(Boolean), gone = (k) => k >= 0 && bodies[k] && bodies[k].fell, open0 = (k) => k === -1 || (P.top && k === -5) || gone(k);
+    for (const b of live) if (b.front && !b.held) b.fell = 1;
+    const weakLump = new Set(cores.slice(0, Math.round(P.weak * cores.length))), members = new Map(); for (const b of live) { if (!members.has(b.lump)) members.set(b.lump, []); members.get(b.lump).push(b); }
+    for (let pass = 2, ch = true; ch && pass < 300; pass++) { ch = false;
+      for (const b of live) { if (b.fell || b.held || !weakLump.has(b.lump) || !b.faces.some((g) => open0(g.nb))) continue; for (const m of members.get(b.lump)) if (!m.fell && !m.held) m.fell = 2; ch = true; }
+      { const ok = new Set(), st = []; for (const b of live) if (!b.fell && (b.held || b.bottom)) { ok.add(b.id); st.push(b); } while (st.length) { const b = st.pop(); for (const g of b.faces) if (g.nb >= 0 && g.area >= P.grip && bodies[g.nb] && !bodies[g.nb].fell && !ok.has(g.nb)) { ok.add(g.nb); st.push(bodies[g.nb]); } } for (const b of live) if (!b.fell && !ok.has(b.id)) { b.fell = 3; ch = true; } }
+      const go = []; for (const b of live) { if (b.fell || b.held) continue; let bare = 0; for (const g of b.faces) if (open0(g.nb)) bare += g.area; if (bare > b.loose * b.surf) go.push(b); } for (const b of go) { b.fell = 4; ch = true; } }
     // WEDGES. Two bodies left standing side by side do not stay shut. Where the wall between them comes out into the open
     // air, it opens: each body draws back from the wall about a line that lies IN the wall, `bite` of the way in from the
     // open edge, by up to `gape` degrees (each its own amount). So the gap is a wedge, widest at the surface and closed at
@@ -66,7 +79,7 @@
     // uncovers is the body's own side, turning in from its front; under a body it is an underside.
     // `rain`: a body draws back most where the wall is on top of it and least where the wall is beneath it (1: an underside
     // gives only 15% of what a top gives; 0: all alike). So the body above keeps its edge and overhangs; the one below slopes away under it.
-    const stands = (k) => k >= 0 && bodies[k] && !bodies[k].fell, air = (k) => k === -1 || k <= -100 || (k >= 0 && bodies[k] && bodies[k].fell);
+    const stands = (k) => k >= 0 && bodies[k] && !bodies[k].fell, air = (k) => k === -1 || (P.top && k === -5) || k <= -100 || (k >= 0 && bodies[k] && bodies[k].fell);
     let wedges = 0; if (P.gape > 0) { const key = (p) => Math.round(p[0] * 1e5) + ',' + Math.round(p[1] * 1e5) + ',' + Math.round(p[2] * 1e5), ek = (u, v) => { const a = key(u), c = key(v); return a < c ? a + '|' + c : c + '|' + a; };
       for (const b of live) { if (b.fell) continue; const em = new Map(); for (const g of b.faces) for (let i = 0; i < g.pts.length; i++) { const k = ek(g.pts[i], g.pts[(i + 1) % g.pts.length]); if (!em.has(k)) em.set(k, []); em.get(k).push(g); }
         b.cuts = []; for (const g of b.faces) { if (!stands(g.nb) || bodies[g.nb].lump === b.lump) continue; const ex = []; let m = [0, 0, 0]; for (let i = 0; i < g.pts.length; i++) { const u = g.pts[i], v = g.pts[(i + 1) % g.pts.length]; if (em.get(ek(u, v)).some((x) => x !== g && air(x.nb))) { ex.push(u, v); m = [m[0] + u[0] + v[0], m[1] + u[1] + v[1], m[2] + u[2] + v[2]]; } } if (!ex.length) continue;
@@ -82,7 +95,7 @@
     const fr = shown.filter((x) => x.g.open && x.g.n[2] > 0.1), all = fr.reduce((o, x) => o + x.g.area * x.g.n[2], 0), by = new Map(); let ptA = 0, tri = 0, nf = 0; const cn = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (const x of fr) { const a = x.g.area * x.g.n[2]; by.set(x.b.id, (by.get(x.b.id) || 0) + a); if (x.g.area < 0.03) continue; nf++; const c = corner(x.g); cn[Math.min(c[0], 8)]++; if (c[0] === 3) tri++; if (c[1] < 45) ptA += a; }
     const top = [...by.values()].sort((a, b) => b - a), standing = live.filter((b) => !b.fell);
-    return { P, bodies, live, shown, T0, T1, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, firstFall: live.filter((b) => b.fell === 1).length, standing: standing.length, wedges, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
+    return { P, bodies, live, shown, T0, T1, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, fellBy: [1, 2, 3, 4].map((k) => live.filter((b) => b.fell === k).length), hill: live.filter((b) => b.held).length, standing: standing.length, wedges, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.mass === true ? {} : o.mass, seed), P = B.P, th = P.ang * rad;
     const st = Stage({ front: 3, steps: [{ run: 2.5, rise: P.H, ang: P.ang }, { run: 3 }], W: P.W, roll: 0.03, wob: 0, back: 1.0 }, seed), z0 = st.zOf(st.R[0].p) + 0.15;
@@ -90,8 +103,8 @@
     const pos = [], nrm = [], col = [], idx = []; let nv = 0;
     for (const { b, g } of B.shown) { const v = b.tone, tone = [0.37 * v, 0.385 * v, 0.42 * v], n = dir(g.n), v0 = nv; for (const p of g.pts) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(tone[0], tone[1], tone[2]); nv++; } for (let i = 1; i < g.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
     // a dark sheet at the hill line, so that a gap that opens as deep as that shows rock behind it and not soil
-    { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0, P.hill - 0.03], [P.W, B.T0, P.hill - 0.03], [P.W, B.T1 - 0.1, P.hill - 0.03], [-P.W, B.T1 - 0.1, P.hill - 0.03]]) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
-    return { stage: st, mass: B, meshes: [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }], ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4],
+    { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.T1 - P.rise - 0.1], [-P.W, B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
+    return { stage: st, mass: B, meshes: [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }], ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
   const api = { Build, scene };
   if (node) module.exports = api; else root.Mass = api;

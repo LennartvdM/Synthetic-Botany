@@ -13780,3 +13780,84 @@ are held, so there is nothing more to lose. Default 0.5, which is off.
   could open wider.
 - Seed 3's dark hole, the soil at the foot and the slivers at the
   box's ends, as before.
+
+## Mass: real depth. The air takes weak lumps from any side (`weak`)
+
+**Ruling**, with a sketch of four upright cuts through a cliff (open
+air left, rock right): "Yes, real depth can manifest in at least 4
+ways (but more if you count vertical folds, these examples are still
+horizontal folds)". The four, by their geometry: a face that only
+jogs in and out a little; a top that stands far out over a deep
+recess, with a stepped foot; a mass standing in front of the wall
+with a cleft between them open to the sky; a mass hanging from the
+top with a hollow behind it open downward, and a long foot.
+
+**What they have in common.** Rock has gone from places the front
+cannot reach: under a roof, behind a standing mass, behind a hanging
+one. So what goes cannot be decided from the front alone, and it has
+to go in pieces larger than a body.
+
+**Rule.** The rock is now 3.1 deep in front of the hill (`front` 3.4,
+`hill` 0.3, `back` -1.3; before it was 2.3 and most of that held). A
+body whose middle lies behind `hill` is the hill and never goes.
+
+1. The old front goes: every body that reached it.
+2. The air gets in from any side it can reach, the old top included.
+   A lump whose core is among the weakest `weak` (0.6) of all lumps
+   goes whole as soon as any body of it is touched by air.
+3. A body no longer joined through standing bodies to the hill or to
+   the ground falls (a wall under `grip` 0.05 holds nothing).
+4. A body with more than `loose` of its surface bare falls.
+
+2 to 4 repeat until nothing changes. Wedges and welding as before.
+
+**Prediction.** Strong lumps left standing out, some with nothing
+under them, some with air behind them; the hill bare where everything
+in front was weak; relief of one to two units in an upright cut.
+
+**What happened** (`exp/mass10-weak.png`: `weak` 0, 0.4, 0.6, 0.8;
+`exp/mass11-deep-cuts.png`: six upright cuts through each of six
+seeds; `exp/mass12-deep-seeds.png`: six seeds from the side and from
+in front; cuts drawn by `tools/slices.cjs`):
+
+- Six seeds: 1721 bodies, 608 of them hill. 264 went with the front,
+  162 as weak lumps, 190 as loose, 1 for want of support. 89 lumps
+  seen.
+- Over 72 upright cuts (12 a seed): how far out the rock reaches
+  varies within a cut by 0.5 at least, 1.3 at the median, 2.5 at
+  most. In 41 cuts the rock somewhere reaches 0.6 or more further out
+  than it does lower down. In 4 cuts only the hill is left.
+- Seen in the cuts: a top mass over a notch with a separate piece at
+  the foot (seed 7 cut 1; seed 19 cut 6); a mass hanging clear of the
+  ground (seed 3 cut 6; seed 7 cut 6); a low mass standing in front
+  with the hill rising behind it (seed 7 cuts 4 and 5; seed 13 cut
+  2); the bare hill (seed 17 cuts 5 and 6).
+- In the pictures: seed 3 has a hollow at the left with masses over
+  it; seed 7 a dark mass standing out at the right over a recess;
+  seed 11 a mass jutting at the upper left.
+
+**Not trusted:** I also counted cuts with air behind standing rock on
+three or more levels: 60 of 72. That number is inflated by the thin
+wedges between lumps and says little about clefts.
+
+**What broke on the way.** First every body touching the old top fell,
+the hill's too. Bodies are tall, so that took one to three units off
+the height and left the hill a row of points. Now the top stands and
+is only open to the air.
+
+**Surprised:** almost nothing falls for want of support (1 body in six
+cliffs). Lumps interlock enough that taking the weak ones leaves the
+strong ones held.
+
+**Weak:**
+
+- A wide cleft open to the sky, between a standing mass and the wall,
+  does not really occur. What stands in front is still joined to the
+  hill at some level, and the gaps behind it are narrow.
+- A long foot running out along the ground does not occur either.
+- The ends of the box are flat cut planes and are large now that the
+  rock is deep; the top is a straight line where strong lumps reach it.
+- Where everything in front was weak the bare hill shows as a plain
+  leaning slab.
+- All of this is depth in upright cuts. Nothing yet makes a fold that
+  runs upright (a buttress, a chimney) on purpose.

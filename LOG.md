@@ -13584,3 +13584,82 @@ one body ignoring another, at the sides instead of the fronts.
   it stays one flat plane (seed 7's left mass, seed 19's left mass).
 
 **Default now** `crease` 16, `layers` 0.
+
+## Rocks: a new start. The rock as one filled volume (`mass.js`)
+
+**Ruling** on the folds of the entry above: "Very minor. Do you want
+to start from scratch building a cliff face with entirely new
+ontology?"
+
+**Why the crag ran out.** In it a block has its whole shape before it
+meets anything. Every relation between blocks since (pressing, giving
+way, packing, tucking, folding) was a repair made after the fact, and
+each came out small because the shapes were already fixed. The crag
+stays as it is (`crag.js`, sheets `crag01` to `crag41`).
+
+**The new idea, three statements.**
+
+1. The rock is one box of ground wholly filled by bodies. Nothing
+   overlaps, nothing is empty.
+2. A body has no shape of its own. It is a centre of growth with a
+   strength. All bodies grow alike, faster along a grain the rock
+   shares (`tall` 1.5 up the grain, `thin` 0.8 in depth, leaning
+   `tilt` 10 and `dip` 6 degrees). Where two meet, the wall stands
+   where their growth balances, nearer the weaker. So every face of a
+   body is where one particular neighbour pressed back.
+3. The front fell off. Every body that reached the old front falls,
+   whole. Then any body with more than `loose` (0.5) of its surface
+   bare falls too, until all that stand are held. A body reaching back
+   into the hill is always held. Nothing is cut.
+
+Strengths are long-tailed (`alpha` 2, from `rmin` 0.22 to `rmax` 1.6);
+a weak centre inside a stronger body's core is not set (`apart` 0.8).
+
+**Checked, not just looked at:** the bodies' volumes add up to the
+box's to the last digit shown (251.79) on three seeds, so the filling
+is exact.
+
+**Prediction.** No face runs through another, by construction. Faces
+with more than four corners are the rule. Small bodies sit where large
+ones meet. Hollows where bodies fell.
+
+**What happened** (six seeds: `exp/mass01-seeds.png` from in front,
+`exp/mass02-seeds-side.png` from the side; `exp/mass03-loose.png` is
+`loose` at 0.3, 0.4, 0.5, 0.7):
+
+- 120 to 317 bodies a seed; 24 to 53 fall with the front and 2 to 12
+  more after; 43 to 72 are seen.
+- Corners per face over six seeds (faces of 0.03 and over): three 103,
+  four 307, five 255, six 138, seven and more 58. So 88% have four or
+  more and nearly half have five or more. Faces coming to a point:
+  7% to 15% of the area, worse than the crag's 4%.
+- Three largest bodies: 0.19 to 0.41 of the face.
+- The surface is one unbroken skin of flat faces at many angles.
+  Hollows with five to seven sides where bodies fell (seed 17 right of
+  centre, seed 19 centre). Large many-sided fronts beside clusters of
+  small ones.
+- `loose` 0.3: more falls after the front, and what stands is large
+  rounded masses with deep hollows between. 0.7: almost nothing
+  further falls, the face is shallower, and thin leftovers appear.
+
+**Surprised:** how round it is. Walls between bodies meet at wide
+angles all round, so a body's front is a low dome of facets, not a
+slab with a front and sides.
+
+**What broke / weak:**
+
+- It does not read as blocks. Two standing neighbours meet flush:
+  their fronts share an edge with no gap, no step and no shadow. What
+  shows is a crumpled faceted sheet with hollows in it.
+- No ledges, no undersides, no upright sides. The grain stretches the
+  bodies but hardly shows.
+- Three-cornered faces: 12% of faces.
+- Leftovers at the box's ends: a sliver lying on the ground (seed 17,
+  left), spikes at the top corners (seeds 3 and 19).
+- The outline is still the box: straight top, straight ends.
+
+**Open, in the order I would take them:** make the grain decisive, so
+that walls are few directions and not all directions; let standing
+bodies shift once their neighbours have gone, which opens the seams
+between them; then what the falling rule should listen to (weight and
+what is underneath, not only bare surface).

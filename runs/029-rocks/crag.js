@@ -8,6 +8,8 @@
 //   OUT FRONT. A block stands out further the bigger it is (`proud`), give or take (`rough`), the same for a small block as a big one. At every point of the face
 //     you see whichever block stands furthest out there, and nothing else. Big blocks own their ground as broad faces;
 //     small ones are seen only where no big one stands, so they gather in the seams.
+//   FLOOR. So that nowhere is bare, one small block stands in every square of a grid (`grid`). By default it stands where
+//     its size puts it, like any other; `gridAt` sets it at a depth of its own instead.
 // The surface is cut exactly: each plane of each block is kept where it is the block's own lowest and no other block is
 // higher. No noise, no wear, no rubble.
 (function (root) {
@@ -23,11 +25,11 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [];
-    const make = (sc, tc, w, h, full) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = P.proud * g + P.rough * gs();
+    const make = (sc, tc, w, h, full, floor) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = (floor && P.gridAt !== null ? P.gridAt : P.proud * g) + P.rough * gs();
       const ka = clamp(-Math.tan((turn * P.yaw + P.yawVar * gs()) * rad), -P.recede / w, P.recede / w), kp = clamp(Math.tan(P.pitchVar * gs() * rad), -0.5 / h, 0.5 / h);
       const f = [ka, kp, d0 - ka * sc - kp * tc], sL = sc - w / 2, sR = sc + w / 2, tB = full ? T0 - 2 : tc - h / 2, tT = full ? T1 + 0.4 * q() : Math.min(tc + h / 2, T1 + 0.4 * q());
       const end = (s0, k) => { const ln = Math.tan((P.lean * turn + P.leanVar * gs()) * rad); return [f[0] + k, f[1] - k * ln, f[2] - k * (s0 - ln * tc)]; };   // k>0: falls away to the left of the line
@@ -35,11 +37,11 @@
       const L = end(sL, near < 0 ? kS : P.drop), R = end(sR, near < 0 ? -P.drop : -kS);
       const ms = Math.tan((P.dip * turn + P.dipVar * gs()) * rad), ms2 = Math.tan((P.dip * turn + P.dipVar * gs()) * rad), kT = P.ledge * (0.7 + 0.6 * q()), kB = P.under * (0.7 + 0.6 * q());
       const top = [f[0] + kT * ms, f[1] - kT, f[2] + kT * (tT - ms * sc)], bot = [f[0] - kB * ms2, f[1] + kB, f[2] - kB * (tB - ms2 * sc)];
-      blocks.push({ id: blocks.length, sc, tc, w, h, a, d0, full, pl: [f, near < 0 ? L : R, near < 0 ? R : L, top, bot], tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
+      blocks.push({ id: blocks.length, floor: !!floor, sc, tc, w, h, a, d0, full, pl: [f, near < 0 ? L : R, near < 0 ? R : L, top, bot], tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
     for (let sum = 0; sum < P.cover * tot;) { const a = Math.min(amx, P.amin * Math.pow(1 - q() * 0.9999, -1 / P.alpha)), asp = Math.exp(P.tall * gs()); let w = Math.sqrt(a / asp), h = Math.sqrt(a * asp); const full = h >= 0.85 * HH;
       if (full) { h = HH; w = a / h; } w = Math.min(w, 1.8 * P.W); make(-P.W + 2 * P.W * q(), T0 + HH * q(), w, h, full); sum += a; }
     // so that nowhere is bare: one small block in every square of a grid, jostled
-    for (let s = -P.W; s < P.W; s += P.grid) for (let t = T0; t < T1; t += P.grid) make(s + P.grid * (0.2 + 0.6 * q()), t + P.grid * (0.2 + 0.6 * q()), P.grid * (0.9 + 0.5 * q()), P.grid * (0.9 + 0.5 * q()), false);
+    for (let s = -P.W; s < P.W; s += P.grid) for (let t = T0; t < T1; t += P.grid) make(s + P.grid * (0.2 + 0.6 * q()), t + P.grid * (0.2 + 0.6 * q()), P.grid * (0.9 + 0.5 * q()), P.grid * (0.9 + 0.5 * q()), false, true);
     // what of each block can be seen: where it is still above the back of the rock
     const dom = [[-P.W, T0], [P.W, T0], [P.W, TT], [-P.W, TT]];
     for (const b of blocks) { let r = dom; for (const p of b.pl) { r = clip(r, -p[0], -p[1], p[2] + P.deep); if (r.length < 3) break; } b.box = r.length < 3 ? null : r.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [1e9, -1e9, 1e9, -1e9]); }
@@ -57,7 +59,7 @@
       for (const Q of list) { const a = area(Q); b.seen += a; for (const v of Q) { b.t0 = Math.min(b.t0, v[1]); b.t1 = Math.max(b.t1, v[1]); } pieces.push({ b, j, p, Q }); } }
     const vis = live.filter((b) => b.seen > 1e-4), by = vis.map((b) => b.seen).sort((x, y) => y - x), all = by.reduce((x, y) => x + y, 0);
     return { P, blocks, pieces, T0, T1, TT, stat: { thrown: blocks.length, seen: vis.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / all).toFixed(2), tall: vis.filter((b) => b.t1 - b.t0 >= 0.8 * HH).length,
-      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
+      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
   }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.crag === true ? {} : o.crag, seed), P = B.P, th = P.ang * rad;

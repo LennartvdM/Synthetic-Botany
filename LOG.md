@@ -12573,3 +12573,55 @@ each took something from the whole face to do it.
 **Still weak at this setting:** seed 7's broad fronts cross in long
 shallow diagonals; seed 11 has one front running out past the foot at
 the right; seed 3 keeps a low flat shelf along the foot at the left.
+
+## rocks, crag: an outside review, and what the fill-in grid is doing
+
+A second model was asked to challenge `crag.js`. Its points, checked
+against the code:
+
+- **The nests are mostly the grid, not the thrown blocks.** Right, and
+  it corrects the entry two above, which said the small blocks "gather
+  in the seams" by occlusion alone. A grid block has area about 0.65,
+  which by the size rule stands at about 0.3 of `proud`. At `alpha` 1.0
+  three in four thrown blocks are smaller than that and so stand behind
+  it. Measured on six seeds: of 130 to 187 thrown blocks smaller than a
+  grid block, 8 to 33 are seen; of 41 to 75 small blocks seen, 21 to 37
+  are grid blocks. The grid holds 0.10 to 0.21 of the seen area.
+- **A broad front sweeps more depth than size buys.** Right. `recede`
+  lets a front fall 1.2 across its width, `proud` is 1.0, so the far
+  end of the largest block stands lower than a mid-sized block's
+  middle. That is where the plates on broad faces come from, not from
+  scatter. Not yet tried as a range.
+- **Undersides are twice as tall as ledges** (`under` 2.2 against
+  `ledge` 4.5), and nothing sets a block further back the higher it is.
+  Both right as readings of the code; whether they are faults is for
+  looking, not for the numbers.
+- **"No true overhang" was wrongly put.** The face leans back 10
+  degrees, so every underside already faces down. What a relief over
+  the face cannot have is a hollow cut in behind a block, or real ends.
+- Skirt walls drawn twice with one normal, the dark sheet standing in
+  front of the deepest rock, a clamped width still credited at its
+  unclamped area: true, small, none visible in the sheets.
+
+**Range run on the first point** (`exp/crag5-grid.png`, seeds 3 and 13;
+`gridAt` sets the grid at a depth of its own, default unchanged).
+Predicted: with the grid set back the seams would empty into dark
+hollows or show a wider spread of small sizes.
+
+| grid stands | blocks seen | of them grid | small blocks seen |
+|-------------|-------------|--------------|-------------------|
+| by its size | 57 to 83    | 26 to 37     | 41 to 59          |
+| at 0        | 50 to 83    | 17 to 25     | 37 to 62          |
+| at -0.4     | 44 to 69    | 3 to 7       | 29 to 46          |
+| at -0.8     | 40 to 63    | 0 to 3       | 26 to 40          |
+
+**Surprised:** the picture hardly changes. Half the small blocks go and
+the face reads the same from here; the seams are a little plainer and
+no hollow opens. The grid is half the count and little of the look. So
+the count of small segments was a poor judge of the face, and the
+review's "the grid is hijacking the segmentation" holds for the numbers
+more than for the eye. Default left as it was.
+
+**Open, from the review, each a single rule to try in turn:** `recede`
+against `proud`; setting blocks back with height; `ledge` against
+`under`; letting block tops set the skyline.

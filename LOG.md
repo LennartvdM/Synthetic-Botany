@@ -15156,3 +15156,46 @@ the same sizes need 394 pieces for the same cover; lying flatter, 145
   cleft).
 - `cover` is a count of squares by the grid, and it stops the
   setting; it is not a measure of how the result looks.
+
+## Sediment: the pieces as blocks, not thin plates
+
+**Ruling.** "They're too flat/thin, flat thin works without the putty
+but the putty holds them upright making it very jagged and probably
+that's what hogs all the detail. Or at least makes it hard to decimate
+it later".
+
+**Prediction.** A piece about as thick as it is broad shows much the
+same outline whichever way it is stuck in, so the deposit will have
+fewer thin edges standing up, and fewer triangles for the same cover.
+
+**What changed.** The piece is no longer the room of one centre among
+random others, drawn out flat (that gives plates and blades; kept as
+`block: false`). It is a block: six sides, each leaning off square by
+up to `block` 0.35, and three corners knocked off (`facets` 9). A
+little longer than broad than thick (`long` 1 to 1.4, `broad` 0.75 to
+1.1, `thick` 0.6 to 0.9; thick was 0.25 to 0.55). Slant 20 degrees,
+middle between a little over and a little under the surface (`sunk`
+-0.2 to 0.4). Sizes, the largest fifth and 60% cover as before.
+Pictures: `runs/029-rocks/exp/blocks01` to `blocks05`.
+
+**Tried on the way.** Only thickening the old shape: still slivers and
+blades among them, because a room cut by random walls is often a wedge
+whatever it is stretched to.
+
+**What came out.** 107 to 167 blocks a cliff (were 158 to 213), 2.5 to
+3.9 thousand triangles for them (were 4.8 to 5.8), about 23 a block.
+No thin edges standing up; where blocks pass through each other it
+reads as one broken lump (`blocks04`, seed 7).
+
+**What surprised.** The soft surface is now by far the larger part:
+12 to 17 thousand triangles of 14.5 to 20.7 thousand. If the deposit
+is to be made lighter, that is where it is, not the blocks.
+
+**Weak, and open.**
+- With six near-square sides the blocks look cut, like bricks, more
+  than broken (`blocks05`: more askew is less so, at more triangles).
+- They are still the size and grey of the cliff's smaller rocks; on
+  seeds 3 and 21 the deposit reads as more rock (`blocks04`).
+- Little of the soft body shows where blocks lie close.
+- Sunk deeper, three times as many blocks are needed for the same
+  cover (`blocks05`).

@@ -26,9 +26,12 @@
 //     - THE PIECES, many small and few large (`pieces`, `grade`). Only the largest `keep` of them by number are
 //       made; the rest are part of the soft body. They are set one after another, each where no slab lies over the
 //       surface yet, until `cover` of what shows of the deposit lies under one. (With `keep: 1`, one smaller than
-//       `shard` is under the surface and only raises it, by `lump` of its size.) Each is a slab of its
-//       own: the room of one centre among `facets` others about it, drawn out long (`long`), flat (`thick`) and
-//       broad (`broad`), each its own proportions; set where the deposit is at least `hold` of its thickness deep,
+//       `shard` is under the surface and only raises it, by `lump` of its size.) Each is a block of its
+//       own: six sides, each leaning off square by up to `block`, and `facets` less six corners knocked off
+//       (`block: false`: the room of one centre among `facets` others about it, which gives plates and blades);
+//       a little longer (`long`) than broad (`broad`) than thick (`thick`), each its own proportions. Thin flat
+//       pieces were tried first: stuck in the body at a slant they stand up as blades and the deposit is all
+//       edges. Set where the deposit is at least `hold` of its thickness deep,
 //       lying in the surface at a slant (`tilt`, `roll`), its middle between a little over the surface and a
 //       little under it (`sunk`), and not out over a drop. Slabs go through each other, through the body and into
 //       the rock under it freely: the body is what they are stuck in, and it takes up whatever does not fit.
@@ -57,7 +60,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, PI = Math.PI;
-  const DEF = { amount: 12, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, skin: false, pieces: [0.06, 0.7], grade: 1, shard: 0.07, keep: 0.2, cover: 0.6, hold: 0.5, clear: 0, lump: 0.8, long: [1.2, 2.2], thick: [0.25, 0.55], broad: [0.5, 1], tilt: 25, roll: 15, sunk: [-0.5, 0.1], facets: 9, even: 2, lip: 0.12, edge: 0.03, soft: true, mtone: 1.08, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
+  const DEF = { amount: 12, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, skin: false, pieces: [0.06, 0.7], grade: 1, shard: 0.07, keep: 0.2, cover: 0.6, hold: 0.3, clear: 0, lump: 0.8, long: [1, 1.4], thick: [0.6, 0.9], broad: [0.75, 1.1], tilt: 20, roll: 15, sunk: [-0.2, 0.4], block: 0.35, facets: 9, even: 2, lip: 0.12, edge: 0.03, soft: true, mtone: 1.08, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
   const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // a solid's faces with their areas and outward normals
@@ -145,7 +148,8 @@
           // its shape: the room of one centre among `facets` others about it, drawn out long and flat
           const g = 1.4, Cn = (a, b, c) => [(2 * a - 1) * g, (2 * b - 1) * g, (2 * c - 1) * g];
           let f = [{ pts: [Cn(0, 0, 1), Cn(1, 0, 1), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 1, 0), Cn(0, 1, 0)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(0, 1, 0), Cn(0, 1, 1), Cn(0, 0, 1)], nb: -1 }, { pts: [Cn(1, 0, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(1, 0, 1)], nb: -1 }, { pts: [Cn(0, 1, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 0, 1), Cn(0, 0, 1)], nb: -1 }];
-          for (let j = 0; j < P.facets && f.length >= 4; j++) { const u = 2 * q() - 1, an = q() * 2 * PI, h = Math.sqrt(1 - u * u); f = cut(f, [h * Math.cos(an), u, h * Math.sin(an)], 0.45 + 0.5 * q(), j); } if (f.length < 4) continue;
+          for (let j = 0; j < P.facets && f.length >= 4; j++) { const u = 2 * q() - 1, an = q() * 2 * PI, h = Math.sqrt(1 - u * u); let nn = [h * Math.cos(an), u, h * Math.sin(an)], off = 0.45 + 0.5 * q();
+            if (P.block !== false) { if (j < 6) { nn = [DIRS[j][0] + P.block * nn[0], DIRS[j][1] + P.block * nn[1], DIRS[j][2] + P.block * nn[2]]; const l = Math.hypot(nn[0], nn[1], nn[2]); nn = nn.map((v) => v / l); off = 0.6 + 0.3 * q(); } else off = 0.75 + 0.2 * q(); } f = cut(f, nn, off, j); } if (f.length < 4) continue;
           let far = 0; for (const fc of f) for (const p of fc.pts) far = Math.max(far, Math.hypot(p[0], p[1], p[2]));
           const Fn = finish(f.map((fc) => ({ nb: fc.nb, pts: fc.pts.map((p) => [0, 1, 2].map((j) => ce[j] + (p[0] * L * ax[j] + p[1] * Tk * up[j] + p[2] * Br * sd[j]) / far)) }))); if (Fn.faces.length < 4) continue;
           ok = true; const sl = { ce, r, id: slabs.length, c: PF[s] ? 3 : 2, x: ce }; slabs.push(sl); cells.push({ s: sl, faces: Fn.faces });

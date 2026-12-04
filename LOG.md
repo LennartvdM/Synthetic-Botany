@@ -13422,3 +13422,85 @@ depth of the step. Setting back uncovers; standing forward covers.
 
 **Default now** `layers` 0.5, one step, standing forward. `layers: 0`
 gives the cliff of the entries above.
+
+## Rocks: blocks that make room for each other (`pack`)
+
+**Ruling** (with two near views, one with an upright and a leaning
+outline drawn over two blocks that pass through each other): "It's a
+blind dumb algorithm that intersect stuff that breaks the idea that
+these are forces working against each other".
+
+**Diagnosis.** True, and by construction. Every block was thrown
+without regard to any other and the face was the outermost surface of
+the pile. Where two blocks shared ground, each ran on through the
+other as if it were not there, and the line where their fronts crossed
+came out as an edge on the face that belongs to neither. This also
+broke the brief's own rule: bodies may share about 27% of their
+volume, never ignore each other. Measured over six seeds (`tools/
+crossings.cjs`): 928 pairs of seen blocks share ground, 503 of them
+over 30% of the smaller block, and in 121 pairs the two fronts cross
+inside the shared part.
+
+**Rule.** Blocks are placed one at a time, largest first. A new block
+may share at most `share` (0.27) of the smaller front with any block
+already there, and `shareAll` (0.45) with all of them together. If it
+shares more it is moved the shortest way out of the neighbour it
+shares most with (`shove` 0.6 of that way, up to `tries` 24 times);
+failing that it is made smaller by a fifth, up to five times; failing
+that it is left out. Where it still shares ground with a neighbour it
+is moved in depth by the least amount that puts its front wholly in
+front of or wholly behind that neighbour's all along the shared part
+(`tuck` 0.06 clear). One flat block at the back closes what is left
+open. `pack: false` gives the cliff of the entries above.
+
+**Prediction.** No front crosses another; fewer and larger blocks;
+dark gaps where blocks meet; small rock is the first to be left out.
+
+**What happened** (six seeds, `exp/crag36-pack.png`, near views
+`exp/crag37-pack-near.png`, from the side `exp/crag38-pack-side.png`):
+
+| | through each other | packed |
+|---|---|---|
+| blocks seen | 399 | 169 |
+| pairs sharing ground | 928 | 258 |
+| pairs sharing over 30% of the smaller | 503 | 27 |
+| pairs whose fronts cross in the shared part | 121 | 0 |
+| three largest, share of face | 0.46 | 0.58 |
+| pointed area | 4.7% | 8.1% |
+
+- Placed 19 to 70 blocks a seed out of some 250 to 340 thrown; 230 to
+  267 left out. Depth moves: median 0.08 to 0.27, at most 0.66. The
+  flat back shows on under 0.5% of the face.
+- Seeds 3, 11, 17: each block is a whole solid with its own sides
+  showing, and blocks sit on, under and against each other with deep
+  shadow between. Seed 11 has a long slab lying across a leaning one
+  with a hollow under it; seed 3 a long low block along the foot with
+  others standing on it.
+- Seeds 7 and 19: two or three very large fronts fill the face and
+  almost nothing else found room. Bare.
+
+**What broke on the way.** The first depth rule put every new block
+under the one already there. Fronts are ramps, not level, so "under
+all along" meant going back by 1.5 to 3.8; blocks sank below the back
+and the flat back showed over 30% to 70% of some cliffs. Replaced by
+the least move that clears, in front or behind.
+
+**Surprised:** how much of the earlier cliffs' busyness was crossings
+and not blocks. With crossings gone, 169 blocks read as fewer still.
+
+**Weak:**
+
+- Too few small blocks. Largest first leaves little room, and a block
+  that cannot get clear is dropped, not wedged in.
+- Seeds 7 and 19 are bare: nothing leans on the largest fronts.
+- Pointed area went up (4.7% to 8.1%): a corner of one block showing
+  past the edge of another comes to a point.
+- 27 pairs still share more than 30%: placing uses the block's
+  rectangle, the count uses the front as built.
+- Only the new block moves. The brief says both are moved. The one
+  already there is not pushed, turned or broken by what arrives.
+- Sorting by size toward the lines between outcrops still runs before
+  packing and its strip is thinner now, since small rock is what gets
+  left out.
+
+**Default now** `pack: true`.

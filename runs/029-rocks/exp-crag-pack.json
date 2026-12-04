@@ -1,0 +1,98 @@
+[
+ {
+  "n": "pk-s3-off",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s3-on",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pk-s7-off",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s7-on",
+  "o": {
+   "seed": 7,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pk-s11-off",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s11-on",
+  "o": {
+   "seed": 11,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pk-s13-off",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s13-on",
+  "o": {
+   "seed": 13,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pk-s17-off",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s17-on",
+  "o": {
+   "seed": 17,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pk-s19-off",
+  "o": {
+   "seed": 19,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pk-s19-on",
+  "o": {
+   "seed": 19,
+   "crag": {}
+  }
+ }
+]

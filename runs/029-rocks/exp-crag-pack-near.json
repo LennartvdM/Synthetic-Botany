@@ -1,0 +1,50 @@
+[
+ {
+  "n": "pn-s17-off",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pn-s17-on",
+  "o": {
+   "seed": 17,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pn-s3-off",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pn-s3-on",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "pn-s11-off",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "pack": false
+   }
+  }
+ },
+ {
+  "n": "pn-s11-on",
+  "o": {
+   "seed": 11,
+   "crag": {}
+  }
+ }
+]

@@ -4,7 +4,8 @@
 //   - a piece larger than `largest` is always cut again (so no piece is wider than the face is high);
 //   - any other piece is cut again with probability `again`, WHATEVER ITS SIZE;
 //   - nothing smaller than `least` is cut.
-// That is the whole rule. `again` is the one number looked at.
+// The crack stands square across the piece's own longest way, turned by up to `free` degrees either side (90: any way at
+// all). Nothing asks a piece to have four sides: it has as many as the cracks that made it leave it.
 //
 // So that segments can be seen at all, each stands a little in or out and is tilted a degree or two, with a narrow gap
 // round it. That is display only: no wear, no rubble, no relief rule.
@@ -19,15 +20,20 @@
   const box = (p) => { let s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9; for (const v of p) { s0 = Math.min(s0, v[0]); s1 = Math.max(s1, v[0]); t0 = Math.min(t0, v[1]); t1 = Math.max(t1, v[1]); } return { s0, s1, t0, t1, w: s1 - s0, h: t1 - t0 }; };
 
   function Segment(spec, seed) {
-    const P = Object.assign({ W: 6, H: 4.5, again: 0.7, largest: 4.5, least: 0.35, at: [0.35, 0.65], skew: 12 }, spec), q = rng(seed * 17 + 3), cells = [];
-    const rec = (p, depth) => { const b = box(p), big = Math.max(b.w, b.h);
-      if (depth > 16 || Math.min(b.w, b.h) < 2 * P.least || (big <= P.largest && q() >= P.again)) { cells.push({ p, depth, b, a: area(p) }); return; }
-      const ph = (b.w >= b.h ? 0 : PI / 2) + P.skew * (2 * q() - 1) * PI / 180, a = Math.cos(ph), c = Math.sin(ph); let lo = 1e9, hi = -1e9; for (const v of p) { const d = a * v[0] + c * v[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); }
+    const P = Object.assign({ W: 6, H: 4.5, again: 0.7, largest: 4.5, least: 0.35, at: [0.35, 0.65], free: 12 }, spec), q = rng(seed * 17 + 3), cells = [];
+    // a piece's narrowest way, looked for every 10 degrees; its longest way is square to that (not its diagonal)
+    const ext = (p, t) => { const a = Math.cos(t), c = Math.sin(t); let lo = 1e9, hi = -1e9; for (const v of p) { const d = a * v[0] + c * v[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); } return hi - lo; };
+    const ways = (p) => { let small = 1e9, at = 0; for (let k = 0; k < 18; k++) { const e = ext(p, k * PI / 18); if (e < small) { small = e; at = k * PI / 18; } } return { small, ang: at + PI / 2, big: ext(p, at + PI / 2) }; };
+    const leaf = (p, depth) => cells.push({ p, depth, b: box(p), a: area(p) });
+    const rec = (p, depth) => { const w = ways(p);
+      if (depth > 16 || w.small < 2 * P.least || (w.big <= P.largest && q() >= P.again)) { leaf(p, depth); return; }
+      const ph = w.ang + P.free * (2 * q() - 1) * PI / 180, a = Math.cos(ph), c = Math.sin(ph); let lo = 1e9, hi = -1e9; for (const v of p) { const d = a * v[0] + c * v[1]; lo = Math.min(lo, d); hi = Math.max(hi, d); }
       const d = lo + (P.at[0] + (P.at[1] - P.at[0]) * q()) * (hi - lo), A = clip(p, a, c, d), B = clip(p, -a, -c, -d);
-      if (A.length < 3 || B.length < 3) { cells.push({ p, depth, b, a: area(p) }); return; } rec(A, depth + 1); rec(B, depth + 1); };
+      if (A.length < 3 || B.length < 3) { leaf(p, depth); return; } rec(A, depth + 1); rec(B, depth + 1); };
     rec([[-P.W, 0], [P.W, 0], [P.W, P.H], [-P.W, P.H]], 0);
     const tot = 2 * P.W * P.H, by = cells.map((c) => c.a).sort((x, y) => y - x);
-    return { P, cells, stat: { n: cells.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / tot).toFixed(2), tall: cells.filter((c) => c.b.h >= 0.8 * P.H).length, under1: cells.filter((c) => c.a < 1).length } };
+    return { P, cells, stat: { n: cells.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / tot).toFixed(2), tall: cells.filter((c) => c.b.h >= 0.8 * P.H).length, under1: cells.filter((c) => c.a < 1).length,
+      sides: [3, 4, 5, 6].map((k) => cells.filter((c) => (k < 6 ? c.p.length === k : c.p.length >= 6)).length) } };
   }
 
   function scene(o) { const seed = o.seed || 1, F = Object.assign({ ang: 80, gap: 0.035, step: 0.1, tilt: 2.5, deep: 1.3 }, o.face === true ? {} : o.face), sg = Segment(F, seed), P = sg.P;

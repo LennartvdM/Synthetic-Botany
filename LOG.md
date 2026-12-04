@@ -12355,3 +12355,50 @@ everything, so the number alone does not set the look.
 - Every crack is near upright or level, so pieces are near rectangles.
 - A crack always stops at the piece it is in; none runs through several.
 - The count swings too much with the seed.
+
+## rocks, face: which way a crack runs (`free`)
+
+The user, on the first face sheet: "quadrilaterals aren't required, never
+asked for that". Nothing in the rule asked for four sides either; they
+came from every crack standing square across its piece.
+
+**The change.** A crack stands square across the piece's own longest
+way, turned by up to `free` degrees either side. `again` held at 0.7.
+
+**A fault of mine first.** I took "longest way" as the direction of
+greatest extent. For a near-square piece that is its diagonal, so even
+at 12 degrees 29% of pieces were triangles and counts rose by half. The
+longest way is now taken as square to the narrowest way. With that, 12
+degrees gives the earlier sheet again (99% four-sided).
+
+**Prediction:** 12 laid stone; 35 leaning four-siders, still in courses;
+60 to 90 triangles and five-siders, with long thin points at 90.
+
+**What came out** (`exp/face2-free.png`; shares over six seeds):
+
+| free | pieces    | 3 sides | 4   | 5   | 6+ | face in the 3 largest |
+|------|-----------|---------|-----|-----|----|-----------------------|
+| 12   | 27 to 58  | 0%      | 99% | 0%  | 0% | 0.44                  |
+| 35   | 37 to 66  | 16%     | 69% | 16% | 0% | 0.35                  |
+| 60   | 47 to 79  | 22%     | 56% | 21% | 1% | 0.26                  |
+| 90   | 42 to 69  | 26%     | 50% | 22% | 2% | 0.27                  |
+
+- 35: the courses are gone, which I had not predicted. Large wedges
+  and leaning four-siders, nests of small pieces between. The first one
+  that does not read as laid.
+- 60: mostly triangles to the eye; broken glass.
+- 90: long slivers running most of the face's length. Thin.
+
+**Surprised:** four-siders stay at half or more however free the crack
+is, and almost nothing has six sides. A straight crack right through a
+piece can only leave three-, four- and five-siders. Turning the crack
+does not get past that; it takes a different kind of crack (one that
+bends, or three that meet in a point).
+
+**Weak / open:**
+
+- Past about 40 degrees pieces go thin and pointed.
+- No piece with many sides, for the reason above.
+- Every crack still stops at the piece it is in.
+- The largest pieces shrink as `free` grows (0.44 of the face down to
+  0.27), so freedom is paid for in big chunks.

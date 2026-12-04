@@ -14,9 +14,25 @@
 //     its own depth. A square is open at a height if it is open there at its middle or `wide` of the way out to any
 //     corner, so a cleft narrower than a square is still a way down and not a row of pits. `unit`: how much depth
 //     one little adds.)
-//   WHAT IS DRAWN OF IT: ONE SKIN. Not stones. (Dividing the whole deposit into separate stones was tried first and
-//     rejected: individual pebbles again. It is kept as `stones: true`, described at the end.) Only the surface of
-//     the deposit is made, as the border between two sets of centres, the way the cliff hugs its fold layer:
+//   WHAT IS DRAWN OF IT: ONE BODY, AND THE LARGE PIECES IN IT. Debris comes in every size, so most of it is too fine
+//     to be a thing of its own. (Dividing the deposit into separate stones was tried first, then a skin of facets
+//     over it; both read as pebbles. They are kept as `stones: true` and `skin: true`, described at the end.)
+//     - THE BODY. The settled top of the deposit, as one surface: a point over every square that holds any, evened
+//       out with what is beside it (`even`). Over bare rock at the same level it thins to nothing, and where it is
+//       thinner than `thin` it is drawn lower, down to `edge` under the rock where there is none, so its border is
+//       where it comes out of the rock and not the border of the squares. Against rock that stands higher it runs
+//       level into it. Beside a drop there is none: it has gone over. Shaded smooth (`soft`), a little lighter than
+//       the rock (`mtone`).
+//     - THE PIECES, many small and few large (`pieces`, `grade`), enough to cover `cover` of the deposit. One smaller
+//       than `shard` is under the surface and only raises it, by `lump` of its size. A larger one is a slab of its
+//       own: the room of one centre among `facets` others about it, drawn out long (`long`), flat (`thick`) and
+//       broad (`broad`); set where the deposit is deep enough to hold it (`hold`), largest first and apart
+//       (`apart`), lying in the surface at a slant (`tilt`, `roll`), its middle between a little over the surface
+//       and a little under it (`sunk`), and not out over a drop.
+//   LOOKING. The pile on the ground is not drawn unless asked (`floor`, or `sedimentFloor` on a scene), so that what
+//     has gathered on the rock is easy to see. With it goes what lies on rock lower than the top of that pile within
+//     `near` of it: a foot of rock the pile has buried. That is a way of looking: it all settled the same.
+//   AS A SKIN (`skin: true`, set aside: close up it read as packed pebbles). Only the surface of the deposit is made, as the border between two sets of centres, the way the cliff hugs its fold layer:
 //     - one layer of centres just under the settled surface, many small and few large (`size`, `alpha`, `fill`,
 //       `apart`), largest first, each `depth` of its size under the surface, and a large one only where the deposit
 //       is deep enough for it (`fit`);
@@ -27,10 +43,7 @@
 //     a gap. `rise` and `lift` set how far a piece sits over the settled surface and how much that differs from
 //     piece to piece. Where the ground falls away beside a piece, a centre is put in that air (`guard`), so the skin
 //     ends at the edge. Deposit thinner than `thin` gets no skin. All one tone (`tone`), barely varied (`vary`).
-//   NOT ALONE. A piece with no other piece against it is left out (`strays`).
-//   LOOKING. The pile on the ground is not drawn unless asked (`floor`, or `sedimentFloor` on a scene), so that what
-//     has gathered on the rock is easy to see. With it goes what lies on rock lower than the top of that pile within
-//     `near` of it: a foot of rock the pile has buried. That is a way of looking: it all settled the same.
+//     A piece with no other piece against it is left out (`strays`).
 //   AS SEPARATE STONES (`stones: true`, rejected). Centres through the whole deposit and the air over it, each only
 //     where its piece lies wholly in or wholly out (`fit`); the pieces in the deposit are stones, flatter than wide
 //     (`flat`), cut off flat at the rock (`sink`), with wedges opened between them (`gape`, `bite`).
@@ -39,7 +52,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, PI = Math.PI;
-  const DEF = { amount: 6, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
+  const DEF = { amount: 12, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, skin: false, pieces: [0.05, 0.45], grade: 1.5, shard: 0.14, cover: 1, hold: 1, lump: 0.8, long: 1.6, thick: 0.4, broad: 0.8, tilt: 35, roll: 20, sunk: [-0.3, 0.6], facets: 9, even: 2, lip: 0.12, edge: 0.03, soft: true, mtone: 1.08, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
   const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // a solid's faces with their areas and outward normals
@@ -93,6 +106,60 @@
     const PF = new Uint8Array(NS); { const nc = Math.ceil(P.near / d), top = new Float64Array(nx * nz).fill(-1e9); for (let s = 0; s < NS; s++) if (FL[s] && H[s] >= un) { PF[s] = 1; const c = sc[s], i = c % nx, k = (c - i) / nx, tp = F[s] + H[s]; for (let a = -nc; a <= nc; a++) for (let b = -nc; b <= nc; b++) { const i2 = i + a, k2 = k + b; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz || a * a + b * b > nc * nc) continue; if (tp > top[k2 * nx + i2]) top[k2 * nx + i2] = tp; } }
       for (let s = 0; s < NS; s++) if (!FL[s] && H[s] >= un && F[s] < top[sc[s]] && s === cs[sc[s]]) PF[s] = 1; }
     const tSettle = Date.now() - t0;
+
+    // THE MASS (unless `stones` or `skin`). The deposit as one body: its settled top drawn as a single soft surface, and
+    // the pieces in it by size. A piece smaller than `shard` is under the surface and only raises it (`lump`); a larger
+    // one is a slab of its own, lying in the surface at a slant, part of it out.
+    if (!P.stones && !P.skin) { const hm = Math.max(un, P.thin), inD = new Uint8Array(NS), top = new Float64Array(NS), sitesD = [];
+      for (let s = 0; s < NS; s++) { top[s] = F[s] + H[s]; if (H[s] >= un && (P.floor || !PF[s])) { inD[s] = 1; sitesD.push(s); } }
+      const hid = (t) => PF[t] && !P.floor, level = (s, t) => t >= 0 && !inD[t] && !hid(t) && Math.abs(top[t] - top[s]) <= 3 * d && C[t] - Math.max(top[s], top[t]) >= un;
+      const over = (s, i2, k2) => (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz ? -1 : siteOf(k2 * nx + i2, top[s] + 0.5 * un)), same = (s, t) => t >= 0 && inD[t] && Math.abs(top[t] - top[s]) <= 3 * d;
+      // evened out: each height drawn part way to the mean of those beside it, bare rock at the same level among them, so the deposit thins out to nothing over it
+      // beside a drop (or beside the pile on the ground when that is not drawn) there is none: it has gone over
+      const pin = new Uint8Array(NS); for (const s of sitesD) { const c = sc[s], i = c % nx, k = (c - i) / nx; for (let e = 0; e < 8 && !pin[s]; e++) { const t = over(s, i + NB[e][0], k + NB[e][1]); if (t < 0 || (!same(s, t) && (hid(t) || (!level(s, t) && top[t] < top[s] - 3 * d)))) pin[s] = 1; } }
+      let y = Float64Array.from(top); for (const s of sitesD) if (pin[s]) y[s] = F[s];
+      for (let p = 0; p < P.even; p++) { const y2 = Float64Array.from(y); for (const s of sitesD) { if (pin[s]) continue; const c = sc[s], i = c % nx, k = (c - i) / nx; let a = 0, n = 0; for (let e = 0; e < 4; e++) { const t = over(s, i + NB[e][0], k + NB[e][1]); if (same(s, t)) { a += y[t]; n++; } else if (level(s, t)) { a += top[t]; n++; } } if (n) y2[s] = Math.max(F[s], 0.5 * y[s] + 0.5 * a / n); } y = y2; }
+      // where it is thinner than `thin` it is drawn lower, down to `edge` under the rock where there is none: its border is then where it comes out of the rock, not the border of the squares
+      const dy = (s) => { const h = y[s] - F[s], w = Math.min(1, h / hm); return y[s] - P.edge * (1 - w) + bump[s] * w; };
+      const slopeAt = (s, di, dk) => { const c = sc[s], i = c % nx, k = (c - i) / nx, a = over(s, i + di, k + dk), b = over(s, i - di, k - dk), ya = same(s, a) ? y[a] : null, yb = same(s, b) ? y[b] : null; return ya !== null && yb !== null ? (ya - yb) / (2 * d) : ya !== null ? (ya - y[s]) / d : yb !== null ? (y[s] - yb) / d : 0; };
+      // the pieces, many small and few large, largest first
+      const k0 = Math.pow(P.pieces[0] / P.pieces[1], P.grade), ra = []; for (let a = 0; a < P.cover * sitesD.length * d * d;) { const r = P.pieces[0] * Math.pow(1 - q() * (1 - k0), -1 / P.grade); ra.push(r); a += PI * r * r; } ra.sort((a, b) => b - a);
+      const bump = new Float64Array(NS), slabs = [], cells = []; let lumps = 0, notSet = 0;
+      if (sitesD.length) for (const r of ra) { if (r < P.shard) { const s = sitesD[(q() * sitesD.length) | 0], c = sc[s], i = c % nx, k = (c - i) / nx, x = (i + q()) * d, z = (k + q()) * d, R = 1.5 * r, m = Math.ceil(R / d); lumps++;
+          for (let a = -m; a <= m; a++) for (let b = -m; b <= m; b++) { const t = over(s, i + a, k + b); if (t < 0 || !inD[t] || Math.abs(top[t] - top[s]) > 2 * r + 3 * d) continue; const e = Math.hypot((i + a + 0.5) * d - x, (k + b + 0.5) * d - z) / R; if (e < 1) bump[t] += P.lump * r * (1 - e * e) * (1 - e * e); } continue; }
+        let ok = false; for (let tr = 0; tr < 30 && !ok; tr++) { const s = sitesD[(q() * sitesD.length) | 0]; if (y[s] - F[s] < Math.max(2 * hm, P.hold * P.thick * r)) continue; const c = sc[s], i = c % nx, k = (c - i) / nx, x0 = [-W + (i + q()) * d, y[s], zA + (k + q()) * d]; if (inRock(x0[0], x0[1] - 0.01, x0[2])) continue;
+          const sx = slopeAt(s, 1, 0), sz = slopeAt(s, 0, 1), ph = q() * 2 * PI, cp = Math.cos(ph), sp = Math.sin(ph); let n = [-sx, 1, -sz], t1 = [cp, sx * cp + sz * sp, sp]; const nl = Math.hypot(n[0], n[1], n[2]), tl = Math.hypot(t1[0], t1[1], t1[2]); n = n.map((v) => v / nl); t1 = t1.map((v) => v / tl);
+          const b0 = [n[1] * t1[2] - n[2] * t1[1], n[2] * t1[0] - n[0] * t1[2], n[0] * t1[1] - n[1] * t1[0]], th = P.tilt * rad * (2 * q() - 1), ro = P.roll * rad * (2 * q() - 1), sink = P.sunk[0] + (P.sunk[1] - P.sunk[0]) * q();
+          const ax = [0, 1, 2].map((j) => Math.cos(th) * t1[j] + Math.sin(th) * n[j]), n1 = [0, 1, 2].map((j) => -Math.sin(th) * t1[j] + Math.cos(th) * n[j]), up = [0, 1, 2].map((j) => Math.cos(ro) * n1[j] + Math.sin(ro) * b0[j]), sd = [0, 1, 2].map((j) => -Math.sin(ro) * n1[j] + Math.cos(ro) * b0[j]);
+          const L = P.long * r, Tk = P.thick * r, Br = P.broad * r, ce = [0, 1, 2].map((j) => x0[j] - n[j] * sink * Tk);
+          // not out over a drop: the ground under both its ends is not far below
+          let held = true; for (const e of [-0.7, 0.7]) { const px = ce[0] + e * L * ax[0], pz = ce[2] + e * L * ax[2], i2 = Math.floor((px + W) / d), k2 = Math.floor((pz - zA) / d), t = over(s, i2, k2); if (t < 0 || top[t] < x0[1] - 0.5 * L - 0.05) held = false; } if (!held) continue;
+          let clear = true; for (const o of slabs) { const m = P.apart * (o.r + r); if ((o.ce[0] - ce[0]) ** 2 + (o.ce[1] - ce[1]) ** 2 + (o.ce[2] - ce[2]) ** 2 < m * m) { clear = false; break; } } if (!clear) continue;
+          // its shape: the room of one centre among `facets` others about it, drawn out long and flat
+          const g = 1.4, Cn = (a, b, c) => [(2 * a - 1) * g, (2 * b - 1) * g, (2 * c - 1) * g];
+          let f = [{ pts: [Cn(0, 0, 1), Cn(1, 0, 1), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 1, 0), Cn(0, 1, 0)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(0, 1, 0), Cn(0, 1, 1), Cn(0, 0, 1)], nb: -1 }, { pts: [Cn(1, 0, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(1, 0, 1)], nb: -1 }, { pts: [Cn(0, 1, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 0, 1), Cn(0, 0, 1)], nb: -1 }];
+          for (let j = 0; j < P.facets && f.length >= 4; j++) { const u = 2 * q() - 1, an = q() * 2 * PI, h = Math.sqrt(1 - u * u); f = cut(f, [h * Math.cos(an), u, h * Math.sin(an)], 0.45 + 0.5 * q(), j); } if (f.length < 4) continue;
+          let far = 0; for (const fc of f) for (const p of fc.pts) far = Math.max(far, Math.hypot(p[0], p[1], p[2]));
+          const Fn = finish(f.map((fc) => ({ nb: fc.nb, pts: fc.pts.map((p) => [0, 1, 2].map((j) => ce[j] + (p[0] * L * ax[j] + p[1] * Tk * up[j] + p[2] * Br * sd[j]) / far)) }))); if (Fn.faces.length < 4) continue;
+          ok = true; const sl = { ce, r, id: slabs.length, c: PF[s] ? 3 : 2, x: ce }; slabs.push(sl); cells.push({ s: sl, faces: Fn.faces }); } if (!ok) notSet++; }
+      // the surface: a point over each square that holds deposit, and one square further out a point just under what is there
+      const vx = [], vy = [], vz = [], vD = new Int32Array(NS).fill(-1), rim = new Map(), rims = [];
+      for (const s of sitesD) { const c = sc[s], i = c % nx, k = (c - i) / nx; vD[s] = vx.length; vx.push(-W + (i + 0.5) * d); vy.push(dy(s)); vz.push(zA + (k + 0.5) * d); }
+      const at = (s, i2, k2) => { const t = over(s, i2, k2); if (t < 0) return -1; if (same(s, t)) return vD[t]; let L = rim.get(t); if (!L) { L = []; rim.set(t, L); } let r = L.find((o) => Math.abs(o.sum / o.n - y[s]) <= 4 * d); if (!r) { r = { v: vx.length, t, lowF: 1e9, sum: 0, n: 0 }; L.push(r); rims.push(r); vx.push(-W + (i2 + 0.5) * d); vy.push(0); vz.push(zA + (k2 + 0.5) * d); } r.lowF = Math.min(r.lowF, Math.max(F[s], y[s] - P.lip)); r.sum += y[s]; r.n++; return r.v; };
+      const quads = [], seen = new Set();
+      for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { const cc = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]]; for (let a = 0; a < 4; a++) { const c = cc[a][1] * nx + cc[a][0]; for (let s = cs[c]; s < cs[c + 1]; s++) { if (!inD[s]) continue; const v = [0, 0, 0, 0]; let bad = false; for (let b = 0; b < 4; b++) { v[b] = b === a ? vD[s] : at(s, cc[b][0], cc[b][1]); if (v[b] < 0) bad = true; } if (bad) continue; const key = v.slice().sort((p, r) => p - r).join(','); if (seen.has(key)) continue; seen.add(key); quads.push(v); } } }
+      for (const r of rims) vy[r.v] = hid(r.t) ? r.lowF - P.edge : Math.max(Math.min(top[r.t] - P.edge, r.sum / r.n), r.lowF - P.edge);
+      const out = new Uint8Array(vx.length); for (const s of sitesD) if (vy[vD[s]] > F[s] + 1e-4) out[vD[s]] = 1;
+      const pos = [], nrm = [], col = [], idx = [], tone = [0.37 * P.mtone, 0.385 * P.mtone, 0.42 * P.mtone]; let tris = 0;
+      const tl = []; for (const v of quads) { if (!(out[v[0]] || out[v[1]] || out[v[2]] || out[v[3]])) continue; if (Math.abs(vy[v[0]] - vy[v[2]]) <= Math.abs(vy[v[1]] - vy[v[3]])) tl.push([v[0], v[1], v[2]], [v[0], v[2], v[3]]); else tl.push([v[0], v[1], v[3]], [v[1], v[2], v[3]]); }
+      const fn = tl.map((t) => { const a = [vx[t[1]] - vx[t[0]], vy[t[1]] - vy[t[0]], vz[t[1]] - vz[t[0]]], b = [vx[t[2]] - vx[t[0]], vy[t[2]] - vy[t[0]], vz[t[2]] - vz[t[0]]]; let n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; if (n[1] < 0) { n = n.map((v) => -v); const w = t[1]; t[1] = t[2]; t[2] = w; } return n; });
+      if (P.soft) { const vn = new Float64Array(vx.length * 3); tl.forEach((t, j) => { for (const v of t) { vn[3 * v] += fn[j][0]; vn[3 * v + 1] += fn[j][1]; vn[3 * v + 2] += fn[j][2]; } });
+        for (let v = 0; v < vx.length; v++) { const l = Math.hypot(vn[3 * v], vn[3 * v + 1], vn[3 * v + 2]) || 1; pos.push(vx[v], vy[v], vz[v]); nrm.push(vn[3 * v] / l, vn[3 * v + 1] / l, vn[3 * v + 2] / l); col.push(tone[0], tone[1], tone[2]); } for (const t of tl) { idx.push(t[0], t[1], t[2]); tris++; } }
+      else tl.forEach((t, j) => { const l = Math.hypot(fn[j][0], fn[j][1], fn[j][2]) || 1, v0 = pos.length / 3; for (const v of t) { pos.push(vx[v], vy[v], vz[v]); nrm.push(fn[j][0] / l, fn[j][1] / l, fn[j][2] / l); col.push(tone[0], tone[1], tone[2]); } idx.push(v0, v0 + 1, v0 + 2); tris++; });
+      const mt = tris; for (const c of cells) { if (c.s.c === 3 && !P.floor) continue; const v = 0.94 + 0.16 * rng(seed * 9173 + c.s.id * 31 + 5)(), tn = [0.37 * v, 0.385 * v, 0.42 * v]; for (const g of c.faces) { const v0 = pos.length / 3; for (const p of g.pts) { pos.push(p[0], p[1], p[2]); nrm.push(g.n[0], g.n[1], g.n[2]); col.push(tn[0], tn[1], tn[2]); } for (let j = 1; j < g.pts.length - 1; j++) { idx.push(v0, v0 + j, v0 + j + 1); tris++; } } }
+      Object.assign(stat, { squares: sitesD.length, lumps, slabs: slabs.length, notSet, surfaceTris: mt, tris, msSettle: tSettle, ms: Date.now() - t0 });
+      const cls = (x, yy, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return yy > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, yy); if (yy > (inD[t] ? y[t] + bump[t] : top[t])) return 1; if (!inD[t]) return 4; return PF[t] ? 3 : 2; };
+      return { P, stat, mesh: () => ({ name: 'sediment', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }), cells, seeds: [], cls, inRock }; }
 
     const hmin = P.stones ? un : Math.max(un, P.thin);
     // what is at a place, by the grid: 1 open air, 2 sediment whose floor is rock, 3 sediment whose floor is the ground, 4 rock or ground

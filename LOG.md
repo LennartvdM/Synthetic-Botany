@@ -14988,3 +14988,74 @@ Coarse (0.05 to 0.35): 11 thousand. 24 units: 59 thousand, 2.3 s.
   nothing.
 - Still several times the rock's triangles.
 - Still banks against the ends of the box.
+
+## Sediment: one soft body with large slabs lying in it (`sediment.js`, default)
+
+**Set aside: the skin of facets** (the entry above; kept as
+`skin: true`). Ruling on it: "It's sediment, that means there's an
+infinite gradient of debris that has settled in the crevasses. So it
+should look like thick oatmeal with large shards embedded into it".
+The settling is again unchanged.
+
+**Prediction.** Debris of every size means most of it is too fine to
+be a thing. If the settled top is drawn as one smooth surface, and
+only the few large pieces of the same size range are made as bodies
+lying in that surface, it will read as a filled mass and not as
+stones; pieces a little too small to be bodies should show as swells
+in it.
+
+**The rule.** One point over every square that holds deposit, evened
+out with what is beside it; thinning to nothing over bare rock at the
+same level, running level into rock that stands higher, none beside a
+drop. Pieces by one size law (`pieces`, `grade`): one smaller than
+`shard` raises the surface over it (`lump`); a larger one is a flat
+long slab, set where the deposit is deep enough to hold it, at a slant
+in the surface, part of it out. Pictures: `runs/029-rocks/exp/mass01`
+to `mass08`.
+
+**What came out.**
+- A soft mass that fills hollows, gullies and shelves and thins out
+  cleanly on the rock; flat angular slabs lie in it at slants
+  (`mass04`, seed 7 most clearly; `mass05` for none, flat, steep, few,
+  many).
+- With the ground pile drawn it is an apron along the foot, not a band
+  of knobs (`mass07`).
+- Lumps twice as tall stand up as cones (`mass06`): the swell is one
+  smooth bump per piece, and tall it is a spike.
+- Flat-shaded, the same surface shows its triangles and reads as noise
+  (`mass06`).
+
+**What surprised.** Almost all the cost is the settling: the surface
+and slabs take about 70 ms and 14 to 19 thousand triangles; the stones
+were 83 thousand and the skin 47 thousand for the same deposit.
+
+**What broke, and what was done.**
+- Borders toothed along the squares. The surface is now carried on
+  under the rock, so the border is where the two cross.
+- Curtains hanging a metre down. One border point was shared by
+  deposits at different heights beside the same open column; each
+  level now has its own.
+- Flaps hanging over drops. The deposit is none beside a drop.
+- Slabs poking out of bare rock where the deposit was too thin to
+  show. A slab is set only where the deposit is twice `thin` deep and
+  the surface there is clear of rock.
+
+**Measures** (beside the pictures, not to judge by): six seeds at the
+default (12 units): 4.2 to 5.7 thousand squares, 52 to 78 slabs, 257
+to 339 lumps, 13.6 to 19.3 thousand triangles, 0.71 to 0.99 s, of
+which settling 0.64 to 0.90 s.
+
+**Weak, and open.**
+- The slabs are the same grey and the same kind of faceted body as the
+  cliff's rocks; a slab beside a rock can be taken for part of it.
+- They are flat tablets with blunt ends more than pointed pieces, and
+  on some cliffs few are in view (seed 34's shelves).
+- On steep rock a thin patch ends in a ragged lower border (`mass01`,
+  the cleft).
+- Under a low roof the border against the roof is stepped (`mass04`,
+  seed 55 first).
+- The lumps are faint from any distance.
+- Changing a slab number moves all slabs: they share one stream of
+  chance.
+- Settling is the cost and has not been made quicker.
+- Still banks against the ends of the box.

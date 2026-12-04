@@ -15265,3 +15265,65 @@ scene for that).
 - Blocks are now 0.34 to 0.7 across, the size of the cliff's smaller
   rocks, and where two lie nearly in the same place their edges double
   (`light01`, h).
+
+## Sediment: nothing faces down. Blocks as caps
+
+**Ruling.** "the sediment doesn't need undercutting, I think that
+should drastically simplify the topology".
+
+**Read as.** No part of the deposit faces down or hangs over. The soft
+surface never did; the blocks did, each a tilted box with an underside
+and one or two sides leaning out over the surface. (The deposit under
+overhanging rock is left as it is: that is the rock's undercut, not
+the deposit's.)
+
+**Prediction.** A block with no underside and no overhanging side is a
+top and a ring of sides: about half the triangles of a box with
+clipped edges. Sides that slope in do the clipping, so the separate
+clip cuts can go.
+
+**What changed.** A block is a cap (`cap`): a top, four or five sides
+sloping in from upright by 8 to 45 degrees (`sides`, `lean`), no
+underside, going 0.8 of its thickness into the body (`root`). A side
+that would lean out over the surface is stood upright. The slope a cap
+is set to is held to the rest angle. No separate clip cuts (`clip` 0).
+Hidden surface triangles are now also found at the border ring.
+
+**Tried on the way.** First caps came out nearly twice the size of the
+boxes (sides set at the box's full reach, then flaring): half as many
+blocks, and they read as more cliff. Brought back with `reach`.
+
+**What came out**, six seeds:
+
+| | boxes (before) | caps (now) | caps, no soft surface |
+|---|---|---|---|
+| triangles, whole deposit | 2.6 to 3.6 thousand | 1.4 to 1.9 thousand | 0.6 to 0.9 thousand |
+| of which the soft surface | 1.0 to 1.6 thousand | 0.7 to 1.1 thousand | none |
+| blocks | 76 to 104 | 67 to 88 | 61 to 87 |
+| triangles a block | about 20 | about 10 | about 10 |
+| faces looking down | 289 to 397 | 0 | 0 |
+| under a block, of what shows | 80 to 86% | 84 to 90% | 84 to 90% |
+
+Time is unchanged, 0.06 to 0.14 s. Pictures:
+`runs/029-rocks/exp/caps01` to `caps07`.
+
+**What surprised.**
+- The soft surface is now the larger part again, and most of what is
+  left of it is its border ring, which lies in the rock by design and
+  so is never inside a block. Without the ring (`rim: false`) the
+  surface is 150 triangles and the place looked at is hard to tell
+  apart (`caps07`, a against c).
+- With no soft surface at all (`body: false`, each cap run down to the
+  rock) the deposit is 600 to 900 triangles and still reads as a
+  deposit (`caps01`, right column; `caps05`). What goes is the fill
+  between blocks: the gaps show rock.
+
+**What broke, and is weak.**
+- No dark gaps under blocks any more: flatter to look at than the
+  tilted boxes (`caps01`, a against b).
+- Some caps come to a sharp point where two sloping sides meet at a
+  high corner (`caps01`, e, at the skyline).
+- Blocks only: a cap over deep deposit flares wide on its way down to
+  the rock and can come out as one very large flat face (`caps01`, f).
+- Not decided here: which of the three is kept. As set it is caps over
+  the soft surface.

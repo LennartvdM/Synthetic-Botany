@@ -1,0 +1,128 @@
+[
+ {
+  "n": "oc-s3-before",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "bodies": 0,
+    "sort": 0,
+    "plain": 0,
+    "turn": 1,
+    "press": 1,
+    "more": 0.5,
+    "morph": 1
+   }
+  }
+ },
+ {
+  "n": "oc-s3-bodies",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "sort": 0
+   }
+  }
+ },
+ {
+  "n": "oc-s3-sorted",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "oc-s3-rules",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "press": 1,
+    "more": 0.2,
+    "morph": 2
+   }
+  }
+ },
+ {
+  "n": "oc-s13-before",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "bodies": 0,
+    "sort": 0,
+    "plain": 0,
+    "turn": 1,
+    "press": 1,
+    "more": 0.5,
+    "morph": 1
+   }
+  }
+ },
+ {
+  "n": "oc-s13-bodies",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "sort": 0
+   }
+  }
+ },
+ {
+  "n": "oc-s13-sorted",
+  "o": {
+   "seed": 13,
+   "crag": {}
+  }
+ },
+ {
+  "n": "oc-s13-rules",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "press": 1,
+    "more": 0.2,
+    "morph": 2
+   }
+  }
+ },
+ {
+  "n": "oc-s7-before",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "bodies": 0,
+    "sort": 0,
+    "plain": 0,
+    "turn": 1,
+    "press": 1,
+    "more": 0.5,
+    "morph": 1
+   }
+  }
+ },
+ {
+  "n": "oc-s7-bodies",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "sort": 0
+   }
+  }
+ },
+ {
+  "n": "oc-s7-sorted",
+  "o": {
+   "seed": 7,
+   "crag": {}
+  }
+ },
+ {
+  "n": "oc-s7-rules",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "press": 1,
+    "more": 0.2,
+    "morph": 2
+   }
+  }
+ }
+]

@@ -25,11 +25,20 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, morph: 1, joints: 0.7, jointMin: 1.0, bendTurn: 6, fold: 0.07, taper: 0.06, jointSkew: 8, more: 0.5, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 0, passes: 4, rival: 0.35, turn: 0, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, plain: 0.55, bodies: 3, bodyTilt: 10, bodyStep: 0.4, faultLean: 30, sort: 1, band: 0.7, bigFrom: 1.0, morph: 0, joints: 0.7, jointMin: 1.0, bendTurn: 6, fold: 0.07, taper: 0.06, jointSkew: 8, more: 0, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [], qc = rng(seed * 211 + 17), setDirs = [(qc() < 0.5 ? -1 : 1) * (10 + 20 * qc()), (qc() < 0.5 ? -1 : 1) * (5 + 15 * qc())];
-    const make = (sc, tc, w, h, full, floor, at) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = at !== undefined ? at : (floor && P.gridAt !== null ? P.gridAt : P.proud * g) + P.rough * gs();
+    // OUTCROPS. The cliff is `bodies` bodies of rock, not one. `bodies` - 1 lines cross the face, each somewhere along it and
+    // leaning up to `faultLean` either way off upright; the ground on each side of a line is a different body. A body has
+    // one attitude that every block in it shares: how far its grain is turned in the face (`bodyTilt`), which way its
+    // fronts face, and how far it stands forward or back (`bodyStep`). A block belongs to the body its middle is in, and
+    // reaches over the line as far as it is long, so two bodies meet block against block, not along the line.
+    const faults = [], bodyOf = new Map(), qo = rng(seed * 839 + 29), qz = rng(seed * 353 + 41), go = (r) => Math.sqrt(-2 * Math.log(1 - r() * 0.999)) * Math.cos(2 * PI * r());
+    for (let i = 1; i < P.bodies; i++) { const al = clamp(P.faultLean * go(qo), -65, 65) * rad; faults.push({ s: -P.W + 2 * P.W * (i - 0.5 + 0.6 * (qo() - 0.5)) / (P.bodies - 1), t: (T0 + T1) / 2, n: [Math.cos(al), -Math.sin(al)] }); }
+    const body = (s, t) => { let m = 0; faults.forEach((F, i) => { if ((s - F.s) * F.n[0] + (t - F.t) * F.n[1] > 0) m |= 1 << i; });
+      if (!bodyOf.has(m)) { const r = rng(seed * 839 + m * 71 + 3); bodyOf.set(m, { id: m, turn: P.bodies > 1 ? (r() < 0.5 ? -1 : 1) : turn, rho: P.bodies > 1 ? clamp(P.bodyTilt * go(r), -25, 25) * rad : 0, step: P.bodies > 1 ? P.bodyStep * go(r) : 0, n: 0 }); } return bodyOf.get(m); };
+    const make = (sc, tc, w, h, full, floor, at) => { const BD = body(sc, full ? (T0 + T1) / 2 : tc), turn = BD.turn; const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = at !== undefined ? at : (floor && P.gridAt !== null ? P.gridAt : P.proud * g) + P.rough * gs() + BD.step;
       const ka = clamp(-Math.tan((turn * P.yaw + P.yawVar * gs()) * rad), -P.recede / w, P.recede / w), kp = clamp(Math.tan(P.pitchVar * gs() * rad), -0.5 / h, 0.5 / h);
       const f = [ka, kp, d0 - ka * sc - kp * tc], sL = sc - w / 2, sR = sc + w / 2, tB = full ? T0 - 2 : tc - h / 2, tT = full ? T1 + 0.4 * q() : Math.min(tc + h / 2, T1 + 0.4 * q());
       const end = (s0, k) => { const ln = Math.tan((P.lean * turn + P.leanVar * gs()) * rad); return [f[0] + k, f[1] - k * ln, f[2] - k * (s0 - ln * tc)]; };   // k>0: falls away to the left of the line
@@ -41,7 +50,7 @@
       // MORE FACES. A share of blocks (`more`) have one to three further planes: each starts on a line across the front at any
       // angle, `cutAt` of the way out from the block's middle to its edge, and beyond that line the front falls away, gently
       // or steeply (`cut`). So a front can have five corners or more, and a block more than five faces.
-      if (P.more > 0) { const q2 = rng(seed * 977 + blocks.length * 13 + 5); if (q2() < P.more) { const u = q2(), n = u < 0.6 ? 1 : u < 0.9 ? 2 : 3, lo = Math.max(tB, T0), tm = (lo + tT) / 2, hh = Math.max(0.2, (tT - lo) / 2), hw = w / 2, sz = Math.min(hw, hh);
+      if (P.more > 0 && g >= P.plain) { const q2 = rng(seed * 977 + blocks.length * 13 + 5); if (q2() < P.more) { const u = q2(), n = u < 0.6 ? 1 : u < 0.9 ? 2 : 3, lo = Math.max(tB, T0), tm = (lo + tT) / 2, hh = Math.max(0.2, (tT - lo) / 2), hw = w / 2, sz = Math.min(hw, hh);
           // `cutDir` 'set': the line follows one of two directions the whole cliff shares (`setDirs`: one a little off upright, one
           // a little off level, each block scattering `setVar` degrees) and must cross the front from one side to the OPPOSITE
           // side, between a quarter and three quarters of the way over; a line that would only take a corner is not made, since
@@ -52,9 +61,14 @@
               pl.push([f[0] - k * sgn * nn2[0], f[1] - k * sgn * nn2[1], f[2] + k * sgn * (off + nn2[0] * sc + nn2[1] * tm)]); } }
           else for (let i = 0; i < n; i++) { const ph = 2 * PI * q2(), cx = Math.cos(ph), cy = Math.sin(ph), c = (P.cutAt[0] + (P.cutAt[1] - P.cutAt[0]) * q2()) * (Math.abs(cx) + Math.abs(cy)), k = Math.exp(Math.log(P.cut[0]) + Math.log(P.cut[1] / P.cut[0]) * q2()) * sz;
             pl.push([f[0] - k * cx / hw, f[1] - k * cy / hh, f[2] + k * (c + cx * sc / hw + cy * tm / hh)]); } } }
-      blocks.push({ id: blocks.length, floor: !!floor, sc, tc, tB, tT, w, h, a, d0, full, pl, tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
+      if (BD.rho) { const co = Math.cos(BD.rho), si = Math.sin(BD.rho), cs = sc, ct = (Math.max(tB, T0) + tT) / 2; for (let i = 0; i < pl.length; i++) { const p = pl[i], pc = p[0] * cs + p[1] * ct + p[2], a2 = p[0] * co - p[1] * si, b2 = p[0] * si + p[1] * co; pl[i] = [a2, b2, pc - a2 * cs - b2 * ct]; } }
+      BD.n++; blocks.push({ id: blocks.length, floor: !!floor, g, body: BD.id, rho0: BD.rho, sc, tc, tB, tT, w, h, a, d0, full, pl, tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
     for (let sum = 0; sum < P.cover * tot;) { const a = Math.min(amx, P.amin * Math.pow(1 - q() * 0.9999, -1 / P.alpha)), asp = Math.exp(P.tall * gs()); let w = Math.sqrt(a / asp), h = Math.sqrt(a * asp); const full = h >= 0.85 * HH;
-      if (full) { h = HH; w = a / h; } w = Math.min(w, 1.8 * P.W); make(-P.W + 2 * P.W * q(), T0 + HH * q(), w, h, full); sum += a; }
+      if (full) { h = HH; w = a / h; } w = Math.min(w, 1.8 * P.W); const s0 = -P.W + 2 * P.W * q(), t0 = T0 + HH * q();
+      // SORTED. Where two bodies meet the rock is broken small; inside a body it is whole. Within `band` of a line between
+      // bodies a block of `bigFrom` or more is not thrown, and further in a smaller one is not (`sort` is how strictly).
+      if (P.sort > 0 && faults.length) { const near = Math.min(...faults.map((F) => Math.abs((s0 - F.s) * F.n[0] + (t0 - F.t) * F.n[1]))) < P.band; if ((near ? a >= P.bigFrom : a < P.bigFrom) && qz() < P.sort) continue; }
+      make(s0, t0, w, h, full); sum += a; }
     // so that nowhere is bare: one small block in every square of a grid, jostled
     for (let s = -P.W; s < P.W; s += P.grid) for (let t = T0; t < T1; t += P.grid) make(s + P.grid * (0.2 + 0.6 * q()), t + P.grid * (0.2 + 0.6 * q()), P.grid * (0.9 + 0.5 * q()), P.grid * (0.9 + 0.5 * q()), false, true);
     // PRESS. Thrown blocks that crowd each other are moved by it. Two blocks whose ground overlaps, and that stand at about the
@@ -64,7 +78,7 @@
     // than `maxLift`, nor by more than half of what its gentlest side falls away, or the block would have no end.
     // Worked out for all pairs at once and applied together, `passes` times, so the order of the blocks does not matter.
     // The grid underneath is not moved.
-    const Bs = blocks.filter((b) => !b.floor).map((b) => { const lo = Math.max(b.tB, T0), hi = Math.min(b.tT, TT); return { b, fall: Math.min(...b.pl.slice(1, 5).map((p) => Math.hypot(p[0], p[1]))), s: b.sc, t: (lo + hi) / 2, hw: b.w / 2, hh: Math.max(0.15, (hi - lo) / 2), ds: 0, dt: 0, rho: 0, gs: 0, gt: 0, hits: [] }; });
+    const Bs = blocks.filter((b) => !b.floor).map((b) => { const lo = Math.max(b.tB, T0), hi = Math.min(b.tT, TT); return { b, fall: Math.min(...b.pl.slice(1, 5).map((p) => Math.hypot(p[0], p[1]))), s: b.sc, t: (lo + hi) / 2, hw: b.w / 2, hh: Math.max(0.15, (hi - lo) / 2), ds: 0, dt: 0, rho: b.rho0, gs: 0, gt: 0, hits: [] }; });
     const meet = (X, Y) => { const xs = X.s + X.ds, xt = X.t + X.dt, ys = Y.s + Y.ds, yt = Y.t + Y.dt, l = Math.max(xs - X.hw, ys - Y.hw), r = Math.min(xs + X.hw, ys + Y.hw); if (r <= l) return null; const lo = Math.max(xt - X.hh, yt - Y.hh), hi = Math.min(xt + X.hh, yt + Y.hh); if (hi <= lo) return null;
       const wd = Math.exp(-Math.pow((X.b.d0 - Y.b.d0) / P.rival, 2)); if (wd < 0.02) return null; const aX = X.hw * X.hh, aY = Y.hw * Y.hh, alongS = r - l < hi - lo;
       return { xs, xt, ys, yt, alongS, pen: (alongS ? r - l : hi - lo) * wd, sg: (alongS ? xs - ys : xt - yt) >= 0 ? 1 : -1, cs: (l + r) / 2, ct: (lo + hi) / 2, shX: aY / (aX + aY), shY: aX / (aX + aY) }; };
@@ -76,8 +90,8 @@
           const on = (Z, k, zs, zt, m) => { const F = c.alongS ? [m, 0] : [0, m], rr = [c.cs - zs, c.ct - zt], r2 = Math.max(rr[0] * rr[0] + rr[1] * rr[1], Math.pow(0.3 * Math.min(Z.hw, Z.hh), 2)), am = Math.abs(m);
             acc[k][0] += F[0]; acc[k][1] += F[1]; acc[k][2] += P.turn * (rr[0] * F[1] - rr[1] * F[0]) / (Z.hw * Z.hw + Z.hh * Z.hh); acc[k][3] += P.lift * am * rr[0] / r2; acc[k][4] += P.lift * am * rr[1] / r2; };
           on(X, i, c.xs, c.xt, c.sg * pen * c.shX); on(Y, j, c.ys, c.yt, -c.sg * pen * c.shY); }
-        B.forEach((Z, k) => { const m = 0.6 * Math.min(Z.hw, Z.hh), mt = P.maxTurn * rad, mg = Math.min(0.5 / Math.max(Z.hw, Z.hh), P.maxLift, 0.5 * Z.fall); Z.ds += clamp(acc[k][0], -m, m); Z.dt += clamp(acc[k][1], -m, m); Z.rho = clamp(Z.rho + acc[k][2], -mt, mt); Z.gs += acc[k][3]; Z.gt += acc[k][4]; const gl = Math.hypot(Z.gs, Z.gt); if (gl > mg) { Z.gs *= mg / gl; Z.gt *= mg / gl; } }); }
-      for (const Z of B) { const co = Math.cos(Z.rho), si = Math.sin(Z.rho); Z.b.moved = [Z.ds, Z.dt, Z.rho / rad];
+        B.forEach((Z, k) => { const big = Z.b.g >= P.plain, m = 0.6 * Math.min(Z.hw, Z.hh), mt = big ? P.maxTurn * rad : 0, mg = big ? Math.min(0.5 / Math.max(Z.hw, Z.hh), P.maxLift, 0.5 * Z.fall) : 0; Z.ds += clamp(acc[k][0], -m, m); Z.dt += clamp(acc[k][1], -m, m); Z.rho = Z.b.rho0 + clamp(Z.rho - Z.b.rho0 + acc[k][2], -mt, mt); Z.gs += acc[k][3]; Z.gt += acc[k][4]; const gl = Math.hypot(Z.gs, Z.gt); if (gl > mg) { Z.gs *= mg / gl; Z.gt *= mg / gl; } }); }
+      for (const Z of B) { const dr = Z.rho - Z.b.rho0, co = Math.cos(dr), si = Math.sin(dr); Z.b.moved = [Z.ds, Z.dt, dr / rad];
         Z.b.pl = Z.b.pl.map((p) => { const pc = p[0] * Z.s + p[1] * Z.t + p[2], a = p[0] * co - p[1] * si + Z.gs, b = p[0] * si + p[1] * co + Z.gt; return [a, b, pc - a * (Z.s + Z.ds) - b * (Z.t + Z.dt)]; }); } }
     // GIVE WAY. An intrusion costs the block its plain front, and nothing else: no piece is cut off and none is added. For
     // each of its `breaks` heaviest intrusions (heavy enough: `minBreak`), the block's front gains one to three further
@@ -142,7 +156,7 @@
     // joint line (`fold`), and it is a little wider or narrower (`taper`); `morph` scales all three, 1 being subtle. The front
     // before a joint and the front after it agree all along the joint line, so the surface bends there without a step, a gap
     // or a crack: it is one body with a turn in it, not two pieces. (Made as two or three convex parts that end on the joint.)
-    if (P.morph > 0) for (const Z of Bs) { const q6 = rng(seed * 557 + Z.b.id * 17 + 9), tall = Z.hh >= Z.hw, L = 2 * (tall ? Z.hh : Z.hw); if (q6() >= P.joints || L < P.jointMin) continue;
+    if (P.morph > 0) for (const Z of Bs) { const q6 = rng(seed * 557 + Z.b.id * 17 + 9), tall = Z.hh >= Z.hw, L = 2 * (tall ? Z.hh : Z.hw); if (q6() >= P.joints || L < P.jointMin || Z.b.g < P.plain) continue;
       const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)], ax = rot(tall ? [0, 1] : [1, 0], Z.rho), tj = [-ax[1], ax[0]], c = [Z.s + Z.ds, Z.t + Z.dt], k = L >= 2.5 && q6() < 0.3 ? 2 : 1, K = 6;
       const segs = [{ base: Z.b.pl, walls: [] }]; let cur = Z.b.pl;
       for (let i = 0; i < k; i++) { const u = L * ((i + 1) / (k + 1) + 0.25 / (k + 1) * (2 * q6() - 1) - 0.5), H = [c[0] + ax[0] * u, c[1] + ax[1] * u], nj = rot(ax, P.jointSkew * rad * (2 * q6() - 1)), th = P.morph * P.bendTurn * rad * (2 * q6() - 1), ta = 1 + clamp(P.morph * P.taper * (2 * q6() - 1), -0.4, 0.4);

@@ -13032,3 +13032,84 @@ drawing only; the cut is unchanged.
   stay level across the joint.
 
 **Default now** `morph` 1. `morph: 0` gives rigid blocks.
+
+## rocks, crag: outcrops, and small rock only where they meet
+
+**Ruling.** "It's gotten too diffuse and noisy, we're not making clear
+choices."
+
+**Looked at first.** The first version beside the default of the entry
+above, and each added rule alone on the first version. The first
+version had one grain: every block upright, every ledge level, every
+front facing nearly the same way. Each rule added since acts on every
+block a little, each with its own random sign: a further face at any
+angle on half the blocks, a turn of 3 to 11 degrees on every pressed
+block, a bend on a quarter. Summed, every edge runs its own way and
+every front faces its own way. Six seeds, faces under 0.2% of the cliff
+each: 207 in the first version, 270 after the three rules; share of the
+cliff held by faces of 5% or more: 0.40 down to 0.29.
+
+So the fault is where the variation was put: in every block, a little.
+
+**Two rules, each a choice of where things differ.**
+
+1. `bodies` (3). The cliff is three bodies of rock. Two lines cross the
+   face, each leaning up to about 30 degrees off upright; a block
+   belongs to the body its middle lies in. A body has one attitude that
+   all its blocks share: how far its grain is turned in the face
+   (`bodyTilt`, about 10 degrees either way), which way its fronts
+   face, how far it stands forward or back (`bodyStep`). Blocks differ
+   between bodies, not within one.
+2. `sort` (1). Within `band` (0.7) of a line between bodies no block of
+   area `bigFrom` (1.0) or more is thrown, and further in none smaller.
+   Rock is broken small where bodies meet and whole inside them.
+
+`plain` (0.55) is also there: below that size a block gets no further
+face, no rise toward a contact and no bend. And `turn` is 0: pressing
+no longer turns a block, since the turn is now the body's.
+
+**Predicted:** a few bodies that can be told apart by the run of their
+ledges, calm inside, with a band of small blocks along each line where
+two meet. Feared: the band reading as a straight filled seam.
+
+**What came out** (`exp/crag21-outcrops.png`: seeds 3, 13, 7; before,
+outcrops alone, outcrops and sorted, and that with the three earlier
+rules back on the large blocks. `exp/crag22-outcrops-seeds.png`: six
+seeds at the new default).
+
+- Outcrops alone hardly read. Ten degrees between one body's ledges and
+  the next is lost among the small blocks, and the step in depth does
+  not show from in front. Prediction wrong for this rule by itself.
+- Sorting is what clears the picture. Six seeds: blocks seen 86 to 68,
+  faces under 0.2% each 270 to 169, share held by faces of 5% or more
+  0.29 to 0.45, pointed area 4.8% to 3.8%. Seed 13 is three masses and
+  little else; seeds 7 and 11 have calm slabs with a broken patch
+  beside them.
+- No straight seam: the small rock comes as patches, since the large
+  blocks reach over the lines from both sides.
+
+**Surprised:** how little the shared attitude does alone, and that once
+the small blocks are gone from inside a body its tilt does show (seed
+11, the leaning slabs at centre).
+
+**The three earlier rules on this base**, each alone, large blocks
+only: pressing without turn keeps the picture clear and deepens the
+shadow between masses; a bend at strength 2 is mild; further faces at
+any angle put a slanting crease across a mass and bring back pointed
+faces (seed 7, centre). All three together are less clear than none
+(fourth column).
+
+**Weak / open:**
+
+- Large fronts are now bare, and where several lie at about the same
+  depth they read as flat overlapping sheets (seed 19).
+- The broken rock is a patch, not yet something that follows the
+  meeting of two bodies.
+- Whether a cliff has two, three or four bodies is fixed at three.
+- Bodies differ in tilt by chance only; two neighbours can come out
+  nearly alike.
+
+**Default now:** `bodies` 3, `sort` 1; `more`, `press` and `morph` 0.
+The three are kept as switches, to come back one at a time. The
+defaults of the entry above are `bodies: 0, sort: 0, plain: 0, turn: 1,
+press: 1, more: 0.5, morph: 1`.

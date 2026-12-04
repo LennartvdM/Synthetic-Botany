@@ -1,0 +1,102 @@
+[
+ {
+  "n": "bench-s3",
+  "o": {
+   "seed": 3,
+   "stage": {
+    "front": 3,
+    "back": 0.7,
+    "steps": [
+     {
+      "run": 1.3,
+      "tilt": 0,
+      "rise": 0.5,
+      "ang": 85
+     },
+     {
+      "run": 1.6,
+      "tilt": 4,
+      "rise": 1.1,
+      "ang": 75
+     },
+     {
+      "run": 1.8,
+      "tilt": -3,
+      "rise": 2.2,
+      "ang": 88
+     },
+     {
+      "run": 2.0,
+      "tilt": 7,
+      "rise": 0.8,
+      "ang": 60
+     },
+     {
+      "run": 2.5,
+      "tilt": 0
+     }
+    ],
+    "W": 6,
+    "roll": 0.1,
+    "fade": 0.5,
+    "riseVar": 0.35
+   },
+   "cliff": {
+    "T": 0.55
+   },
+   "blocks": {
+    "T": 0.55
+   }
+  }
+ },
+ {
+  "n": "bench-s7",
+  "o": {
+   "seed": 7,
+   "stage": {
+    "front": 3,
+    "back": 0.7,
+    "steps": [
+     {
+      "run": 1.3,
+      "tilt": 0,
+      "rise": 0.5,
+      "ang": 85
+     },
+     {
+      "run": 1.6,
+      "tilt": 4,
+      "rise": 1.1,
+      "ang": 75
+     },
+     {
+      "run": 1.8,
+      "tilt": -3,
+      "rise": 2.2,
+      "ang": 88
+     },
+     {
+      "run": 2.0,
+      "tilt": 7,
+      "rise": 0.8,
+      "ang": 60
+     },
+     {
+      "run": 2.5,
+      "tilt": 0
+     }
+    ],
+    "W": 6,
+    "roll": 0.1,
+    "fade": 0.5,
+    "riseVar": 0.35
+   },
+   "cliff": {
+    "T": 0.55
+   },
+   "blocks": {
+    "T": 0.55
+   }
+  }
+ }
+]

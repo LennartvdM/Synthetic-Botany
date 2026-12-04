@@ -12241,3 +12241,69 @@ blocks, one or two standing proud on each.
 **Weak:** with blocks this large the ridge is lower and less of a long
 line; it reads more as an outcrop than a ridge. Height and length are
 the march's business and have not been retuned for thick slabs.
+
+## rocks: the block rules on a riser, master joints, clefts
+
+**The delta as the mass** (`Risers` in `facets.js`). Where the stage steps
+up, the mass is the ground itself: a few thick layers standing behind
+the riser's face and leaning as it leans, each shattered by the same
+rules. A block is there if it is behind the face and under the upper
+tread. The face used for that test is set back or forward along the
+riser, so in places the front layer is gone. One last layer stands half
+in the soil and is never gone, so a gap shows rock, not soil. Blocks are
+sized to the riser; a step under 0.9 high gets no rock.
+
+**Three rules added on the way:**
+
+- **Crop**: a block the top passes through may break there along a
+  floor, instead of being kept or lost whole by where its middle is.
+- **Master joints**: a few planes that go through the whole body at
+  their own angle and stand open. On a riser they hold the way out of
+  the face, so each is one straight line across it, well off upright.
+  On the ridge they stand across the bundle (`cleft`).
+- **No sliver is made**: a split that would leave a sliver or a long
+  point is tried again elsewhere, rather than made and the sliver
+  dropped. What a master joint leaves thin is still dropped.
+
+**Prediction for the riser:** a face of fitted blocks; the risk was a
+built wall.
+
+**What came out** (`exp/blocks5-cliff.png`, `exp/blocks6-cleft.png`):
+
+- Without master joints it *was* a built wall: even courses, flush.
+  With two per riser the courses are crossed by long oblique lines and
+  wedge-shaped blocks sit along them. That is the single change that
+  did most.
+- One riser 3.2 high: 44 to 50 blocks, the rock standing as a buttress
+  in the middle of the bank where the riser is tallest, soil either side
+  where it dies out.
+- Four risers: rock on the two tall ones only.
+- Ridge with two clefts: 65 to 79 blocks.
+
+**Broke, and why:**
+
+- Bare soil showing through the face. The second layer sat behind the
+  soil's own face. Fixed by the last layer rule and a deeper set-back.
+- The top lower than the tread. The top was read off the ground at the
+  block's middle, which for the front layer is part way up the face.
+  The face test and the top are now two tests.
+- Giant unsplit blocks on a riser leaning 30 degrees. How full a block
+  is was measured in a frame that is not square when the layer leans,
+  so every split looked like it left a point and was refused.
+- Long thin spikes beside clefts, before the thin leavings of master
+  joints were dropped.
+- A camera fault of mine: the names `wide`, `front`, `low` in `CAMJ` are
+  overridden by the tool's own, so several "framed whole" renders were
+  not. Sheets from `blocks5` on use other names.
+
+**Weak:**
+
+- Riser, seed 3: dropping what a fissure leaves thin opens a hole to
+  the soil and leaves a loose stack beside it.
+- The lower of the two rock bands on the four-riser stage is small
+  blocks in pieces; sizing blocks to the riser makes a low face fussy.
+- The ridge is less of a line than it was; with clefts it is close to a
+  jumble on seed 3.
+- Fallen blocks are few, lie flat, and none has broken.
+- All one grey. Faces differ only by tone of kind.
+- Sloped treads and risers at a batter have had one look each, no range.

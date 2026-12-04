@@ -1,0 +1,83 @@
+[
+ {
+  "n": "cliff-s3",
+  "o": {
+   "seed": 3,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 2.2,
+      "tilt": 0,
+      "rise": 3.2,
+      "ang": 80
+     },
+     {
+      "run": 3.5,
+      "tilt": 3
+     }
+    ],
+    "W": 6,
+    "roll": 0.1,
+    "fade": 0.5,
+    "riseVar": 0.3
+   },
+   "cliff": true,
+   "blocks": true
+  }
+ },
+ {
+  "n": "cliff-s7",
+  "o": {
+   "seed": 7,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 2.2,
+      "tilt": 0,
+      "rise": 3.2,
+      "ang": 80
+     },
+     {
+      "run": 3.5,
+      "tilt": 3
+     }
+    ],
+    "W": 6,
+    "roll": 0.1,
+    "fade": 0.5,
+    "riseVar": 0.3
+   },
+   "cliff": true,
+   "blocks": true
+  }
+ },
+ {
+  "n": "cliff-s11",
+  "o": {
+   "seed": 11,
+   "stage": {
+    "front": 3,
+    "steps": [
+     {
+      "run": 2.2,
+      "tilt": 0,
+      "rise": 3.2,
+      "ang": 80
+     },
+     {
+      "run": 3.5,
+      "tilt": 3
+     }
+    ],
+    "W": 6,
+    "roll": 0.1,
+    "fade": 0.5,
+    "riseVar": 0.3
+   },
+   "cliff": true,
+   "blocks": true
+  }
+ }
+]

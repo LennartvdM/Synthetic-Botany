@@ -16,7 +16,7 @@
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology, S = node ? require('./slate.js') : root.Slate;
-  const { rng, sstep, Stage } = G, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const { rng, sstep, fbm, Stage } = G, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -109,9 +109,9 @@
     for (const [n, d, tag] of cuts) { const r = cut(sol, n, d, tag); if (r.length >= 4) sol = r; } return sol; }
 
   function Shatter(st, rd, spec, seed) {
-    const P = Object.assign({ L: 2.6, T: 0.85, H: 2.0, fine: 0.3, coarse: 0.35, floor: 0.5, rakeVar: 14, skew: 7, floorVar: 12, at: [0.36, 0.64], minT: 0.16, slim: 0.16, minV: 0.004,
-      peel: 0.35, tooth: 0.5, toothLen: 1.7, endRake: 58, jog: 0.04, wear: 0.07, wearLean: 0.7, wearRun: 0.12, knock: 0.18, knockSize: [0.15, 0.4], prism: 2.2, bury: 0.5,
-      fall: 1, spill: 0.25, reach: 0.45, tilt: [12, 55], sink: [0.1, 0.3], share: 0.27, fallWear: 1.4 }, spec), R = rd.P, rad = PI / 180;
+    const P = Object.assign({ L: 2.6, T: 0.85, H: 2.0, fine: 0.3, coarse: 0.35, floor: 0.5, crop: 0.6, rakeVar: 14, skew: 7, floorVar: 12, at: [0.3, 0.7], minT: 0.16, slim: 0.16, minV: 0.004, fill: 0.3,
+      peel: 0.35, tooth: 0.5, toothLen: 1.7, endRake: 58, jog: 0.04, wear: 0.07, wearLean: 0.6, wearRun: 0.06, knock: 0.18, knockSize: [0.15, 0.4], prism: 2.2, bury: 0.5,
+      fall: 1, spill: 0.25, chunk: 0.3, reach: 0.45, tilt: [12, 55], sink: [0.1, 0.3], share: 0.27, fallWear: 1.4 }, spec), R = rd.P, rad = PI / 180;
     const pieces = [], loose = [], U = (q, r) => r[0] + (r[1] - r[0]) * q(), tn = (d) => Math.tan(d * rad); let made = 0;
     const vn = (x, s) => { const i = Math.floor(x), f = x - i, h = (k) => { const v = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); }, w = f * f * (3 - 2 * f); return h(i) * (1 - w) + h(i + 1) * w; };
     for (const o of rd.slabs) { const q = rng(o.s + 191), path = o.path; if (o.dead || o.a1 - o.a0 < 0.3) continue;
@@ -119,10 +119,10 @@
         const ux = L('ux'), uz = L('uz'), l = Math.hypot(ux, uz) || 1; return { x: L('x'), z: L('z'), th: L('th'), h: L('h'), lean: L('lean'), ux: ux / l, uz: uz / l }; };
       // the slab as a chain of straight thick runs, cut from each other by through-going joints
       const js = [o.a0]; for (let v = o.a0; ;) { v += P.prism * (0.7 + 0.6 * q()); if (v > o.a1 - 0.6) break; js.push(v); } js.push(o.a1); const nj = js.length;
-      const E = js.map(at), gE = E.map((e) => st.G(e.x, e.z)), rk = js.map(() => tn(R.rake + P.rakeVar * (2 * q() - 1))), cand = [];
+      const gnd = o.base || st.G, E = js.map(at), gE = E.map((e) => gnd(e.x, e.z)), rk = js.map(() => tn(R.rake + P.rakeVar * (2 * q() - 1))), cand = [];
       for (let k = 0; k < nj - 1; k++) { const E0 = E[k], E1 = E[k + 1], g0 = gE[k], g1 = gE[k + 1], len = Math.hypot(E1.x - E0.x, E1.z - E0.z); if (len < 0.05) continue;
         const u = [(E1.x - E0.x) / len, 0, (E1.z - E0.z) / len], nr = [-u[2], 0, u[0]], lean = (E0.lean + E1.lean) / 2, up = unit([nr[0] * lean, 1, nr[2] * lean]);
-        const mx = (E0.x + E1.x) / 2, mz = (E0.z + E1.z) / 2, gm = st.G(mx, mz), gl = Math.min(g0, g1, gm), M = [mx, gm, mz], hTop = Math.max(E0.h, E1.h, at((js[k] + js[k + 1]) / 2).h) * 1.15 + 0.2;
+        const mx = (E0.x + E1.x) / 2, mz = (E0.z + E1.z) / 2, gm = gnd(mx, mz), gl = Math.min(g0, g1, gm), M = [mx, gm, mz], hTop = Math.max(E0.h, E1.h, at((js[k] + js[k + 1]) / 2).h) * 1.15 + 0.2;
         let sol = box([mx, gm + o.hm * 0.5, mz], o.hm * 2 + len + 2); sol = cut(sol, [0, -1, 0], -(gl - P.bury), 'b'); sol = cut(sol, up, dot(up, M) + hTop, 't');
         const jn = (En, t) => unit([En.ux, -t, En.uz]), n0 = jn(E0, rk[k]), n1 = jn(E1, rk[k + 1]), pv0 = 0.4 * E0.h, pv1 = 0.4 * E1.h;
         sol = cut(sol, n0.map((v) => -v), -dot(n0, [E0.x, g0 + pv0, E0.z]), 'j'); sol = cut(sol, n1, dot(n1, [E1.x, g1 + pv1, E1.z]), 'j');
@@ -130,25 +130,37 @@
         for (const sgn of [-1, 1]) { const A0 = side(0.5 * sgn, E0, g0), A1 = side(0.5 * sgn, E1, g1); let pn = unit(cross(sub(A1, A0), up)); if (dot(pn, nr) < 0) pn = pn.map((v) => -v); sol = cut(sol, pn.map((v) => v * sgn), sgn * dot(pn, A0), 'c'); }
         if (sol.length < 4) continue;
         // SHATTER: split across whichever way the block is most over size, until none is
-        const tg = [P.L, P.T, P.H], ax3 = [u, nr, up], out = [], upM = dot(M, up);
+        const sc = o.scale || 1, tg = [P.L * sc, P.T, P.H * sc], ax3 = [u, nr, up], out = [], upM = dot(M, up);
+        // nothing thin: a sliver is not a block, nor is a long point. A split that would leave one is not made.
+        const ort = [u, unit(cross(u, up)), up];   // square to the lean, so a leaning block is not taken for a point
+        const bad = (b) => { let wmin = 1e9, wmax = 0; for (const fc of b) { const [lo, hi] = span(b, fc.n); wmin = Math.min(wmin, hi - lo); wmax = Math.max(wmax, hi - lo); } const ex = ort.map((ax) => { const [lo, hi] = span(b, ax); return hi - lo; }), vol = volume(b);
+          return wmin < P.minT || wmin < P.slim * wmax || vol < P.minV || vol < P.fill * ex[0] * ex[1] * ex[2]; };
         // what the slab still stands to where a block is: lower in a notch (`tooth`), lower toward the slab's two faces
         // (`peel`), and raked down to nothing at the slab's two ends
         const where = (b) => { const c = centre(b), rel = sub(c, M), a = js[k] + clamp(dot(rel, u) / len + 0.5, 0, 1) * (js[k + 1] - js[k]), Ea = at(a), f = dot(rel, nr) / Math.max(Ea.th, 0.05);
+          if (o.top) { const hh = dot(rel, up), Y = o.top(c); return Y === null ? { hh, env: -1e9, lean: Ea.lean, front: true } : { hh, env: hh + (Y - c[1]) * up[1], lean: Ea.lean }; }   // a mass under a surface: the surface says
           const env = Math.min(Ea.h * (1 - P.tooth * vn(a / P.toothLen, o.s)) * (1 - P.peel * Math.pow(Math.min(1, Math.abs(f) * 2), 2) * vn(a / P.toothLen + 31.7, o.s + (f > 0 ? 5 : 9))), (a - o.a0) * tn(P.endRake) + 0.25, (o.a1 - a) * tn(P.endRake) + 0.25);
           return { hh: dot(rel, up), env, lean: Ea.lean }; };
-        const rec = (b, depth) => { const ex = ax3.map((a) => { const [lo, hi] = span(b, a); return hi - lo; }), r = ex.map((e, i) => e / tg[i]); let ax = 0; if (r[1] > r[ax]) ax = 1; if (r[2] > r[ax]) ax = 2; const rm = r[ax];
+        const rec = (b, depth, done) => { const ex = ax3.map((a) => { const [lo, hi] = span(b, a); return hi - lo; }), r = ex.map((e, i) => e / tg[i]); let ax = 0; if (r[1] > r[ax]) ax = 1; if (r[2] > r[ax]) ax = 2; const rm = r[ax];
           const [y0, y1] = span(b, up), w = where(b), strad = y0 - upM < w.env && y1 - upM > w.env;   // a block the slab's top passes through is split on, not lost whole
-          if (y0 - upM > w.env + 0.3) return; if (depth > 14 || rm < 0.9 || (rm < 1.6 && q() > P.fine) || (!strad && rm < 3 && q() < P.coarse)) { out.push(b); return; }
-          const n = ax === 0 ? unit([u[0] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[0] + tn(P.skew * (2 * q() - 1)) * nr[0], -tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[1], u[2] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[2] + tn(P.skew * (2 * q() - 1)) * nr[2]])
+          if (!w.front && y0 - upM > w.env + 0.3) return;
+          // CROP: a block the top passes through may break there, along a floor, and lose what is above
+          if (strad && !done && y1 - y0 > 0.5 * P.H && w.env - (y0 - upM) > 0.3 * P.H && q() < P.crop) { const m = tn(R.slope * R.saw * P.floor + P.floorVar * (2 * q() - 1)), bv = tn(R.bevel * 0.5 * (2 * q() - 1)), n = unit([up[0] + m * u[0] + bv * nr[0], up[1], up[2] + m * u[2] + bv * nr[2]]);
+            const c = centre(b), pt = [c[0] + up[0] * (w.env - w.hh), c[1] + up[1] * (w.env - w.hh), c[2] + up[2] * (w.env - w.hh)], A = cut(b, n, dot(n, pt), 't'); if (A.length >= 4 && !bad(A)) { rec(A, depth + 1, true); return; } }
+          if (depth > 14 || rm < 0.9 || (rm < 1.6 && q() > P.fine) || (!strad && rm < 3 && q() < P.coarse)) { out.push(b); return; }
+          for (let tr = 0; tr < 6; tr++) { const n = ax === 0 ? unit([u[0] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[0] + tn(P.skew * (2 * q() - 1)) * nr[0], -tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[1], u[2] - tn(R.rake + P.rakeVar * (2 * q() - 1)) * up[2] + tn(P.skew * (2 * q() - 1)) * nr[2]])
             : ax === 1 ? unit([nr[0] + 0.04 * (2 * q() - 1) * u[0], 0.04 * (2 * q() - 1), nr[2] + 0.04 * (2 * q() - 1) * u[2]])
             : (() => { const m = tn(R.slope * R.saw * P.floor + P.floorVar * (2 * q() - 1)), bv = tn(R.bevel * 0.5 * (2 * q() - 1)); return unit([up[0] + m * u[0] + bv * nr[0], up[1], up[2] + m * u[2] + bv * nr[2]]); })();
-          const [lo, hi] = span(b, n), d = lo + U(q, P.at) * (hi - lo), tag = 'cjt'[ax], A = cut(b, n, d, tag), B = cut(b, n.map((v) => -v), -d, tag);
-          if (A.length < 4 || B.length < 4) { out.push(b); return; } rec(A, depth + 1); rec(B, depth + 1); };
-        rec(sol, 0);
+            const [lo, hi] = span(b, n), d = lo + U(q, P.at) * (hi - lo), tag = 'cjt'[ax], A = cut(b, n, d, tag), B = cut(b, n.map((v) => -v), -d, tag);
+            if (A.length >= 4 && B.length >= 4 && (tr === 5 || (!bad(A) && !bad(B)))) { rec(A, depth + 1, done); rec(B, depth + 1, done); return; } }
+          out.push(b); };
+        // MASTER joints: a few planes that go through the whole body at their own angle, whatever block they meet, and stand open
+        let parts = [sol]; for (const m of o.masters || []) { const nx = []; for (const s0 of parts) { const A = cut(s0, m.n, m.d - m.gap / 2, 'j'), B = cut(s0, m.n.map((v) => -v), -m.d - m.gap / 2, 'j'); if (A.length >= 4) nx.push(A); if (B.length >= 4) nx.push(B); } parts = nx; }
+        for (const s0 of parts) rec(s0, 0, false);
         for (const b of out) { made++; const w = where(b);
-          let wmin = 1e9, wmax = 0; for (const fc of b) { const [lo, hi] = span(b, fc.n); wmin = Math.min(wmin, hi - lo); wmax = Math.max(wmax, hi - lo); }   // nothing thin: a sliver is not a block
-          if (wmin < P.minT || wmin < P.slim * wmax || volume(b) < P.minV) continue;
-          const ex = ax3.map((ax) => { const [lo, hi] = span(b, ax); return hi - lo; }); let low = 1e9; for (const fc of b) for (const pt of fc.p) low = Math.min(low, pt[1] - gm);
+          let wmin = 1e9; for (const fc of b) { const [lo, hi] = span(b, fc.n); wmin = Math.min(wmin, hi - lo); }
+          const ex = ax3.map((ax) => { const [lo, hi] = span(b, ax); return hi - lo; }); if (bad(b)) continue;   // what a master joint leaves thin or pointed is gone
+          let low = 1e9; for (const fc of b) for (const pt of fc.p) low = Math.min(low, pt[1] - gm);
           cand.push({ b, c: centre(b), over: w.hh > w.env, lean: w.lean, ex, size: Math.min(ex[0], ex[1], ex[2]), u, nr, up, gm, k, low }); } }
       // SURVIVE: a block is there if its middle is under what the slab still stands to at that place, and (HOLD) if it stands
       // on the ground or on a block that is itself held. Taken from the bottom up.
@@ -168,7 +180,8 @@
     const stand = pieces.length, foot = (x, z) => rd.slabs.some((o) => !o.dead && o.path.some((pt) => pt.th > 0.05 && Math.hypot(pt.x - x, pt.z - z) < pt.th / 2 + 0.1));
     const shared = (A, B) => { let I = A; for (const fc of B) { I = cut(I, fc.n, dot(fc.n, fc.p[0]), 'x'); if (I.length < 4) return 0; } return volume(I); };
     const qf = rng(seed * 7 + 3); let moved = 0, worst = 0;
-    if (P.fall) for (const x of loose) { const sgn = Math.abs(x.lean - tn(R.dip)) > 0.02 ? Math.sign(x.lean - tn(R.dip)) : qf() < 0.5 ? -1 : 1; let px = x.c[0], pz = x.c[2], n = 0;
+    if (P.fall) for (const x of loose) { if (x.size < P.chunk * Math.max(x.ex[0], x.ex[1], x.ex[2])) continue;   // a thin piece does not come down whole
+      const sgn = x.slab.out ? x.slab.out : Math.abs(x.lean - tn(R.dip)) > 0.02 ? Math.sign(x.lean - tn(R.dip)) : qf() < 0.5 ? -1 : 1; let px = x.c[0], pz = x.c[2], n = 0;
       while (foot(px, pz) && n++ < 80) { px += x.nr[0] * sgn * 0.15; pz += x.nr[2] * sgn * 0.15; }
       let out = x.size * 0.3 - P.reach * Math.log(1 - 0.95 * qf()), along = P.reach * (2 * qf() - 1);
       const tau = U(qf, P.tilt) * rad, phi = 2 * PI * qf(), psi = 2 * PI * qf(), n2 = [Math.sin(tau) * Math.cos(phi), Math.cos(tau), Math.sin(tau) * Math.sin(phi)];
@@ -186,6 +199,31 @@
     return { P, pieces, made, stand, fell: pieces.length - stand, moved, worst };
   }
 
+  // ---- RISERS. The mass is the ground itself where the stage steps up: behind each riser's face, a few thick layers standing
+  // parallel to it and leaning as it leans, each a slab for Shatter. A block is there if its middle is under the ground;
+  // the face that test uses is set back or forward along the riser (`faceVar`), so in places the front layer is gone and
+  // the one behind shows. What is not held falls to the lower tread.
+  function Risers(st, spec, seed) {
+    const P = Object.assign({ T: 0.8, out: 0.1, depth: 0.5, faceVar: 0.3, faceLen: 2.2, proud: 0.5, ds: 0.2, full: 2.6, minRise: 0.9, fissure: 2, fissAng: [25, 60], fissGap: 0.1, rake: 6, slope: 12, saw: 1, bevel: 16, dip: 0 }, spec), slabs = [];
+    for (const r of st.R) { if (r.rise < P.minRise) continue;   // a low step is a bank of soil, not a face
+      const masters = [], sc = clamp(r.rise / P.full, 0.45, 1.25), q = rng(r.s + 41), lean = -1 / Math.tan(r.ang), front = Math.max(0.4, st.S.back + P.out - (P.T - P.depth)), nf = Math.max(1, Math.round(front / P.T)); let off = -P.out;
+      // the layers in front of the soil's own face share the room there; one more stands half in the soil and is never gone
+      const wt = []; let ws = 0; for (let k = 0; k < nf; k++) { wt.push(0.75 + 0.5 * q()); ws += wt[k]; }
+      for (let k = 0; k <= nf; k++) { const th = k < nf ? front * wt[k] / ws : P.T, path = []; let a = 0, hm = 0;
+        for (let x = st.xmin - 0.2; x <= st.xmax + 0.2; x += P.ds) { const rr = st.riser(r, x), z = st.zOf(rr.p + off + th / 2), h = Math.max(0.3, rr.top - rr.foot) + P.proud;
+          if (path.length) a += Math.hypot(x - path[path.length - 1].x, z - path[path.length - 1].z); path.push({ x, z, th, h, lean, a }); hm = Math.max(hm, h); }
+        for (let i = 0; i < path.length; i++) { const pa = path[Math.max(0, i - 2)], pb = path[Math.min(path.length - 1, i + 2)], l = Math.hypot(pb.x - pa.x, pb.z - pa.z) || 1; path[i].ux = (pb.x - pa.x) / l; path[i].uz = (pb.z - pa.z) / l; }
+        slabs.push({ s: r.s * 31 + k, path, a0: 0, a1: a, A: a, hm, hue: q(), riser: r, out: 1, masters, scale: sc, base: (x, z) => st.riser(r, x).foot,
+          // in front of the face (as set back or forward at that place) nothing stands; behind it, up to the upper tread
+          top: (c) => { const rr = st.riser(r, c[0]), rise = Math.max(0.05, rr.top - rr.foot), face = rr.p + r.w * clamp((c[1] - rr.foot) / rise, 0, 1) + P.faceVar * 2 * fbm(c[0] / P.faceLen, c[1] / P.faceLen, r.i * 1.7, r.s + 17);
+            return k < nf && st.S.front - c[2] < face ? null : rr.top - 0.04 + P.proud * sc * (fbm(c[0] / 1.3, 7.1, c[2] / 1.3, r.s + 23) - 0.15); } });
+        off += th; }
+      // fissures: each a plane that holds the way out of the face, so on the face it is one straight line, well off upright
+      for (let i = 0; i < P.fissure; i++) { const th = (q() < 0.5 ? -1 : 1) * (P.fissAng[0] + (P.fissAng[1] - P.fissAng[0]) * q()) * PI / 180, x0 = r.c + r.half * 0.8 * (2 * q() - 1), rr = st.riser(r, x0);
+        const n = unit([Math.cos(th), -Math.sin(th), 0.25 * (2 * q() - 1)]); masters.push({ n, d: dot(n, [x0, (rr.foot + rr.top) / 2, st.zOf(rr.p)]), gap: P.fissGap * (0.6 + 0.8 * q()) }); } }
+    return { slabs, P };
+  }
+
   // the faces as triangles, each face flat and its own colour by kind: split faces dark (the outer ones darkest), joints a
   // little greyer, breaks and chips pale (the tips)
   function build(st, sg, blocks) { const pos = [], nrm = [], col = [], idx = []; let nv = 0, nf = 0;
@@ -198,11 +236,19 @@
         for (let i = 1; i < P.length - 1; i++) { if (flip) idx.push(a0, a0 + i + 1, a0 + i); else idx.push(a0, a0 + i, a0 + i + 1); } nf++; } }
     return { name: 'ridge', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx), faces: nf }; }
 
-  function scene(o) { const seed = o.seed || 1, st = Stage(o.stage, seed), bl = !!o.blocks;
+  function scene(o) { const seed = o.seed || 1, st = Stage(o.cliff ? Object.assign({ back: 1.2 }, o.stage) : o.stage, seed), bl = !!o.blocks;
+    if (o.cliff) { const body = Risers(st, o.cliff === true ? {} : o.cliff, seed), sg = Shatter(st, body, Object.assign({ L: 1.6, T: 0.8, H: 1.0, crop: 0.85, jog: 0.09, endRake: 89 }, o.blocks === true ? {} : o.blocks), seed), m = build(st, sg, true);
+      let y0 = 1e9, y1 = -1e9; for (let z = st.zmin; z <= st.zmax; z += 0.25) { const g = st.G(0, z); y0 = Math.min(y0, g); y1 = Math.max(y1, g); }
+      return { stage: st, body, seg: sg, meshes: [m], ymin: y0, ymax: y1, boulders: { L: sg.pieces, worst: () => sg.worst || 0, passes: m.faces } }; }
     const rd = S.Ridge(st, Object.assign(bl ? { thin: 0.2, t: 0.6, tVar: 0.4, tMin: 0.35, tMax: 1.1, n: 5, stand: 1.6 } : { thin: 0.05, tMin: 0.14, joint: 1.2 }, o.slate), seed);
+    // CLEFTS: a few master joints stand across the bundle, well off square to it, open; every slab they meet is cut
+    if (bl) { const B = Object.assign({ cleft: 2, cleftAng: [18, 40], cleftGap: 0.22 }, o.blocks === true ? {} : o.blocks), qc = rng(seed * 11 + 5), live = rd.slabs.filter((x) => !x.dead), masters = [];
+      for (let i = 0; i < B.cleft && live.length; i++) { const sl = live[Math.floor(qc() * live.length)], pt = sl.path[Math.floor((0.2 + 0.6 * qc()) * sl.path.length)], a = (qc() < 0.5 ? -1 : 1) * (B.cleftAng[0] + (B.cleftAng[1] - B.cleftAng[0]) * qc()) * PI / 180;
+        const n = unit([pt.ux * Math.cos(a) - pt.uz * Math.sin(a), 0.2 * (2 * qc() - 1), pt.uz * Math.cos(a) + pt.ux * Math.sin(a)]); masters.push({ n, d: dot(n, [pt.x, st.G(pt.x, pt.z), pt.z]), gap: B.cleftGap * (0.6 + 0.8 * qc()) }); }
+      for (const x of rd.slabs) x.masters = masters; }
     const sg = bl ? Shatter(st, rd, o.blocks === true ? {} : o.blocks, seed) : Segment(st, rd, o.facets === true ? {} : o.facets, seed), m = build(st, sg, bl);
     const g = st.G(rd.centre[0], rd.centre[1]);
     return { stage: st, ridge: rd, seg: sg, meshes: [m], ymin: g, ymax: g + rd.top, look: [rd.centre[0], g, rd.centre[1]], boulders: { L: sg.pieces, worst: () => sg.worst || 0, passes: m.faces } }; }
-  const api = { box, cut, Segment, Shatter, wear, build, scene };
+  const api = { box, cut, Segment, Shatter, Risers, wear, build, scene };
   if (node) module.exports = api; else root.Facets = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,0 +1,82 @@
+[
+ {
+  "n": "three0-s3",
+  "o": {
+   "seed": 3,
+   "face": {
+    "again": 0.7,
+    "three": 0
+   }
+  }
+ },
+ {
+  "n": "three0.35-s3",
+  "o": {
+   "seed": 3,
+   "face": {
+    "again": 0.7,
+    "three": 0.35
+   }
+  }
+ },
+ {
+  "n": "three0.7-s3",
+  "o": {
+   "seed": 3,
+   "face": {
+    "again": 0.7,
+    "three": 0.7
+   }
+  }
+ },
+ {
+  "n": "three1-s3",
+  "o": {
+   "seed": 3,
+   "face": {
+    "again": 0.7,
+    "three": 1
+   }
+  }
+ },
+ {
+  "n": "three0-s7",
+  "o": {
+   "seed": 7,
+   "face": {
+    "again": 0.7,
+    "three": 0
+   }
+  }
+ },
+ {
+  "n": "three0.35-s7",
+  "o": {
+   "seed": 7,
+   "face": {
+    "again": 0.7,
+    "three": 0.35
+   }
+  }
+ },
+ {
+  "n": "three0.7-s7",
+  "o": {
+   "seed": 7,
+   "face": {
+    "again": 0.7,
+    "three": 0.7
+   }
+  }
+ },
+ {
+  "n": "three1-s7",
+  "o": {
+   "seed": 7,
+   "face": {
+    "again": 0.7,
+    "three": 1
+   }
+  }
+ }
+]

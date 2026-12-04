@@ -12402,3 +12402,56 @@ bends, or three that meet in a point).
 - Every crack still stops at the piece it is in.
 - The largest pieces shrink as `free` grows (0.44 of the face down to
   0.27), so freedom is paid for in big chunks.
+
+## rocks, face: four corners at least, and three cracks meeting
+
+The user, on the crack-direction sheet: "That's somehow worse, how about
+4 corners at least". The triangles and long points were what made it
+worse. The `free` sheet stands as a record; 60 and 90 are not a way on.
+
+**Two things, the first a ruling, the second the range looked at:**
+
+- **Every piece has at least four corners.** A corner counts only if
+  the sides either side of it are a real length (a quarter of the root
+  of the piece's area). A break that would leave a piece with fewer is
+  not made; another is tried, and if none will do the piece stays whole.
+- **`three`**: the share of breaks that are three cracks meeting at a
+  point inside the piece, about a third of a turn apart, instead of one
+  crack through. Needed because one crack through a four-cornered piece
+  that may not leave a triangle can only leave four-cornered pieces.
+
+`again` 0.7 and `free` 35 held.
+
+**Prediction:** at 0 all four-cornered and leaning, calmer than the
+35-degree sheet but back toward laid stone; with three-way breaks
+five- and six-cornered pieces and fewer long straight lines; at 1 an
+even net of cells.
+
+**What came out** (`exp/face3-corners.png`; shares over six seeds):
+
+| three | pieces    | 4 corners | 5   | 6  | face in the 3 largest | breaks refused |
+|-------|-----------|-----------|-----|----|-----------------------|----------------|
+| 0     | 39 to 63  | 100%      | 0%  | 0% | 0.32                  | 4              |
+| 0.35  | 51 to 90  | 82%       | 18% | 0% | 0.26                  | 5              |
+| 0.7   | 52 to 92  | 74%       | 26% | 0% | 0.30                  | 2              |
+| 1     | 55 to 93  | 72%       | 27% | 1% | 0.32                  | 0              |
+
+- 0: leaning four-siders, no points. Not laid stone: the 35 degrees of
+  turn is enough to keep courses from forming. Calmer, as predicted.
+- 0.7 and 1: a piece the height of the face beside mid-sized blocks and
+  nests of small five-cornered ones. Cracks end on each other at
+  three-way meetings rather than running on as lines.
+- 1 is not an even net. The size spread from `again` survives it.
+
+**Surprised:** six corners still almost never. Three cracks in a
+four-cornered piece give one five and two fours, and the fours then
+breed fours. And that the largest pieces do not shrink as `three` rises,
+unlike with `free`.
+
+**Weak / open:**
+
+- A few long thin four-cornered strips, mostly along the face's foot
+  and top (seed 7 at 1).
+- The nests of small pieces are close to a net of cells.
+- The piece count still swings with the seed (52 to 92 at one setting).
+- Every crack still stops at the piece it is in.

@@ -13189,3 +13189,62 @@ longer one (seed 11). At 8 it passes.
 
 **Default now** `sway` 8, `bow` 8. `sway: 0, bow: 0` gives the cliff
 of the entry above, drawn exactly as before.
+
+## rocks, crag: each outcrop carries its own piece of the curve (`slip`)
+
+**Ruling.** "give each outcrop its own displaced piece of the curve".
+
+**Rule.** The rock was bent first and broke into its bodies afterwards,
+and each body has since turned and slid. So a body does not carry the
+stretch of the curve that lies where it now stands but another one:
+the stretch `slip` further along (half to one and a half times that,
+in any direction), turned as far as the body's grain is turned. Each
+body is left standing where the whole cliff's curve puts its middle,
+facing as that curve turns it there; what differs from body to body is
+how it is bent about its own middle. Each body is worked out whole, as
+if the others were not there, bent its own way, and where two then
+overlap the one in front shows.
+
+**First attempt, broken.** Shifting the curve under a body without
+holding the body's middle in place moved whole bodies by several
+units: one cliff sank to a third of its height, another flew apart
+(not kept as a picture). The curve's far reaches turn and move things
+much more than the stretch the wall sits on. Hence the rule above: the
+body keeps its place and takes only the shape.
+
+**Predicted:** across a meeting of two bodies the long edges stop
+running on in one arc: one side bends one way, the other the other way
+or hardly. At 8 degrees, slight. Feared: gaps opening between bodies.
+
+**What came out** (`exp/crag26-slip.png`: seeds 13, 11, 7, bend 8 and
+15, one shared curve beside each body its own;
+`exp/crag27-slip-seeds.png`: six seeds at the default).
+
+- At 8 the difference from the shared curve is found only by
+  comparing: a long slab's top edge runs straighter or leans the other
+  way, a set of leaning slabs fans a little more.
+- At 15 it shows: seed 13's long slab sags where under the shared curve
+  it arched, while the mass beside it keeps its own lean; seed 11's
+  left body swells apart from the rest.
+- No gap between bodies in six seeds at 8, from in front or from the
+  side.
+
+**What it costs:** the one sweep across the whole wall. Under the
+shared curve seed 7's top outline at 15 is a single arch; with each
+body its own it is three shorter, flatter runs. Bodies gain character
+and the wall loses some of its flow.
+
+**What broke, at 15 only:** on seed 11 a sliver of a slab stands above
+the wall's top at the left, where a body bent up past its neighbour.
+
+**Weak / open:**
+
+- At the strength asked for (a few degrees) this rule changes little.
+  It would need a stronger bend, or longer bodies, to be seen without
+  comparing.
+- A body's piece of the curve is held at the body's middle, so two
+  bodies still agree where their middles are and differ most at their
+  far ends, not at their meeting.
+
+**Default now** `slip` 4. `slip: 0` gives the one shared curve of the
+entry above.

@@ -14823,3 +14823,98 @@ are 106 thousand triangles against about 3 thousand for the rock.
 - Only on a cliff built `under` a fold layer.
 - The amount: 3000 is kept as the default; 8000 reads as gathered
   rather than scattered, at three times the cost.
+
+## Sediment: the deposit first, then the same division as the cliff, finer (`sediment.js`)
+
+**Retracted: the loose stones of the entry above** (`debris.js`,
+`exp/debris0*.jpg`). The user on seeing them: "It looks pretty
+terrible, like polysterene pebble garnish. they have no weight so they
+balance large stacks rather than settle deeply". Looked at very close,
+that was right: strings of stones wedged up steep seams, stones on
+their corners with daylight under them, loose airy heaps, single stones
+perched on small facets. `debris.js` stays as a record and is not a
+starting point. A rewrite that gave each stone weight (looking further
+for lower ground, nestling, tipping to the slope) was begun and dropped
+unrendered when the user gave the direction below.
+
+**The direction (the user's):** "The solution is simple actually, you
+apply the same voronoi foam you have in the cliffs, but apply it as
+sediment."
+
+**Predicted before running:** a deposit that is first a filled body
+(where it lies and how deep) and only then divided into fitted pieces
+cannot balance or show daylight, because no piece is ever placed. It
+should sit deep in clefts and against the back of shelves, and read as
+packed.
+
+**The rule, two parts.**
+- *Where it lies.* Material comes off bare steep faces the weather can
+  reach, as before. Each little of it drops to the floor under it and
+  moves to the lowest side for as long as that is lower than `rest`
+  allows. Kept as depths over a level grid (`grid` 0.06), with several
+  floors in a column under overhangs. It fills from the bottom.
+- *What it is made of.* Centres through the deposit and the air just
+  over it, many small and few large, largest first, each only where its
+  piece lies wholly in the deposit or wholly out of it (`fit`). Each
+  takes the room nearer to it than to any other, by size, as the
+  cliff's rocks do. Pieces centred in the deposit are the stones; the
+  top of the deposit is the walls they had against the air pieces. A
+  stone that would reach into a rock is cut off flat at that rock's
+  face. Walls between stones open as wedges at the surface, the cliff's
+  own rule.
+
+**What came out** (`exp/sediment01` to `12`, each numbered in its
+title; `exp-sediment.json`):
+- Packed banks in gullies, clefts and at the back of shelves, on all
+  six seeds (`sediment01`, `02`, `03`). Stones lie with a whole side on
+  the rock. Against the rejected stones at the same places:
+  `sediment04`.
+- More material fills a cleft from the bottom and then runs over onto
+  the slope below (`sediment05`, `06`).
+- A steeper resting slope keeps more on the rock: 2.8, 3.5, 3.9 of 6
+  units at 25, 38, 50 degrees (`sediment07`).
+- In cut (`sediment12`): stones cover most of what settled; a thin pale
+  skin is left where the deposit is too shallow for any piece.
+
+**What surprised.**
+- Coarse pieces nearly empty the picture (`sediment08`): 2117 stones at
+  the default size, 489 at 0.05 to 0.35, 104 at 0.08 to 0.5, from the
+  same deposit. Large pieces only fit where the deposit is deep, and on
+  a cliff it rarely is. The deposit decides the stone size, not the
+  other way round.
+- Flat pieces read as settled; pieces as thick as wide, or in the
+  cliff's own upright grain, stand up like shards (`sediment09`).
+
+**What broke, and what was done.**
+- Stones strung up steep narrow clefts again. Cause: a cleft narrower
+  than a grid square showed as a row of pits. A square is now open at a
+  height if it is open there at its middle or towards any corner
+  (`wide`).
+- With the ground pile left out, stones on a rock foot buried in that
+  pile stood as a sheer wall. They now count with the ground pile
+  (rock lower than the top of the pile within `near`).
+- Lone stones on thin patches. A stone with no other stone against it
+  is left out (`strays` keeps them; `sediment10`).
+
+**A way of looking, not a rule.** The pile on the ground is left out
+unless `sedimentFloor` is set (`sediment11`). It settles all the same.
+Asking for it sets more centres, so the stones on the rock are then
+divided differently, though they lie in the same places.
+
+**Measures** (beside the pictures, not to judge by): at the default (6
+units) 1.3 to 2.1 s per cliff in the page, 1600 to 2100 stones drawn,
+34 to 45 thousand triangles against about 6 thousand for the rock. 24
+units: 6 s, 150 thousand triangles. About half of what comes off
+reaches the ground.
+
+**Weak, and open.**
+- Cost. Slower than the rock it lies on, and several times its
+  triangles.
+- Small groups of two or three stones still lie on slopes where the
+  deposit is thin.
+- At the cliff's two ends material banks against the end of the box.
+- The amount is one number for the whole cliff; nothing ties it to how
+  broken the rock above a place is.
+- Stones are cut flat against one rock face each; next to a rock's
+  corner a small gap can show.
+- Only on a cliff built `under` a fold layer.

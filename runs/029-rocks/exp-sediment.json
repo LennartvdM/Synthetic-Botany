@@ -1,0 +1,74 @@
+[
+ {
+  "n": "s3-sediment",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ },
+ {
+  "n": "s7-sediment",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ },
+ {
+  "n": "s13-sediment",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ },
+ {
+  "n": "s21-sediment",
+  "o": {
+   "seed": 21,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ },
+ {
+  "n": "s34-sediment",
+  "o": {
+   "seed": 34,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ },
+ {
+  "n": "s55-sediment",
+  "o": {
+   "seed": 55,
+   "mass": {
+    "under": {
+     "by": "shear"
+    }
+   },
+   "sediment": true
+  }
+ }
+]

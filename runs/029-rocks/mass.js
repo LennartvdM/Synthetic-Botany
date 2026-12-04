@@ -188,7 +188,8 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // DEBRIS (`debris` on a scene): the small stones come off the standing rock and lie where they stop (see debris.js).
     // The ones that lie on the floor are not drawn unless `debrisFloor` is set: a way of looking, not a rule.
     let debris = null; if (o.debris && B.under) { const D = (node ? require('./debris.js') : root.Debris).Build(B, o.debris === true ? {} : o.debris, seed); meshes.push(D.mesh(o.debrisFloor ? null : (e) => !e.floor)); debris = D.stat; }
-    return { stage: st, mass: B, meshes, debris, ymin: 0, ymax: P.H, look: [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
+    let sediment = null; if (o.sediment && B.under) { const D = (node ? require('./sediment.js') : root.Sediment).Build(B, Object.assign({ floor: !!o.sedimentFloor }, o.sediment === true ? {} : o.sediment), seed); meshes.push(D.mesh()); sediment = D.stat; }
+    return { stage: st, mass: B, meshes, debris, sediment, ymin: 0, ymax: P.H, look: [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
   const api = { Build, scene, Nooks, cut };
   if (node) module.exports = api; else root.Mass = api;

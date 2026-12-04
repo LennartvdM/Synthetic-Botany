@@ -12138,3 +12138,71 @@ read as slate.
 - Every face is a plain flat; nothing yet answers "nothing that reads as
   a clean primitive".
 - Not yet on slopes or risers.
+
+## rocks: a thick mass shattered into fitted blocks (`Shatter` in `runs/029-rocks/facets.js`)
+
+After the first faceted sheet the user sent four pictures and no words.
+Read by their geometry, not as things to copy:
+
+- blocks thick in all three directions, not blades;
+- neighbours meeting along tight cracks, so the whole reads as one mass
+  that has been segmented;
+- few large faces per block, the arrises cut back into narrow bevels and
+  some corners gone whole;
+- cracks that stop at other cracks;
+- sizes running from large blocks down to rubble lying at the foot.
+
+The pointed sheets of the entry above (`Segment`) fail the first two.
+They are **set aside** as the default; the code stays.
+
+**The rules now.** The bundle is the same but its slabs are thick (about
+0.35 to 1.1). Each slab is:
+
+- **Shattered**: split again and again by a plane of one of three sets
+  (the split of the slate, joints across it, floors between), always
+  across whichever way the block is most over size, each split stopping
+  at the block it is in. `L`, `T`, `H` are the size at which splitting
+  stops; `fine` and `coarse` let some go one further or stop early.
+- **Survive**: a block is there if its middle is under what the slab
+  still stands to at that place. A block the top passes through is split
+  on instead of lost whole.
+- **Hold**: taken from the bottom up, a block stays only if it is on the
+  ground or on a block that is held.
+- **Jog**: each held block is shifted a few centimetres off its place.
+- **Knock** and **wear**: some corners go; every arris is cut back by a
+  narrow face that leans to one side and runs out toward one end.
+- **Fall**: a block that is not held, and a share of those the slab has
+  lost, lie at the foot on their own side: on the split face, tilted,
+  part sunk. The volume two blocks share is measured exactly (one is cut
+  by the other's faces); one that would share more than 27% moves out.
+
+**Prediction:** a jointed mass with a stepped top; the risk was a heap.
+
+**What came out** (`exp/blocks1-first.png`, seeds 3, 7, 11):
+
+- First try, blocks 0.95 x 0.5 x 0.75: the predicted heap, and low,
+  because any large block whose middle was above the top was lost whole.
+  Then, with the top splitting blocks, an even cobble wall.
+- With blocks 1.7 x 0.55 x 1.3 and floors tilted with the saw: stacked
+  tilted plates-as-blocks, raked one way, the split faces large on the
+  flanks. 140 to 190 standing blocks, 9 to 24 fallen, worst shared
+  volume 0.26.
+
+**Surprised:** the floors. Tilting the third set by the same angle the
+old breaks used turns the whole ridge into inclined courses, and the
+skyline's teeth are the upper ends of courses. That was not asked of it.
+
+**Broke:** floating blocks, before the hold rule. Thin slivers where two
+floors of different tilt cross; anything under 0.16 of its own length
+across is now not a block.
+
+**Weak:**
+
+- The skyline is raked but not yet jagged: no block stands well proud.
+- Slabs of different lean cross below ground; the 27% rule is checked
+  for fallen blocks only, not between standing ones.
+- Fallen plates are few and all of one size; none has broken on landing.
+- Still only on rolling ground. Nothing on a riser yet.
+- The plate-length experiment for the pointed sheets
+  (`exp/facets2-plate.png`) was rendered but not read before the
+  pictures arrived.

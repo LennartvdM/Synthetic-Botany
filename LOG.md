@@ -13113,3 +13113,79 @@ faces (seed 7, centre). All three together are less clear than none
 The three are kept as switches, to come back one at a time. The
 defaults of the entry above are `bodies: 0, sort: 0, plain: 0, turn: 1,
 press: 1, more: 0.5, morph: 1`.
+
+## rocks, crag: the whole cliff bent along very long curves (`sway`, `bow`)
+
+**Ruling.** "What I would like now is very large curves, so in reality
+it only means a few degrees curvature across the current wall you
+have. [...] a long time ago, when things were cooling, things were
+swaying and sagging tectonically [...] The curves can run in any
+direction but this is the opportunity to add character and cohesion
+and flow to it."
+
+**Rule.** The finished cliff is bent, all of it together, along two
+folds, each in a direction drawn at random and each 1.2 to 3 times the
+wall's diagonal long, so the wall holds a fifth of a wave to most of
+one.
+
+- `sway`: in the face. Along the fold's direction everything is turned
+  a little more the further along it lies; every line across the wall
+  runs in one shallow arc or a slow S. The figure is the difference in
+  turn between the two ends of the wall, in degrees.
+- `bow`: in depth. Along another direction the face swells out and
+  sinks in; the figure is the difference in slope end to end.
+
+It is done to the finished surface, not to the blocks one by one, so
+nothing moves against anything else: no new gap, overlap or face.
+Edges are drawn in short steps so that they can curve, and each point
+of a front is lit as the bent surface faces there, so a large front is
+very slightly curved, with its edges still sharp. The wall is let down
+by as much as the bend raised its foot.
+
+**Predicted:** at a few degrees, nothing seen on any one block, but
+ledges at one end of the wall running at a different angle from those
+at the other; at fifteen, long edges visibly curved. Feared: lost
+among the blocks' own scatter of directions, which is larger than the
+bend.
+
+**What came out** (`exp/crag23-sway.png`: seeds 13, 11, 7 at 0, 8 and
+15 degrees of both; `exp/crag24-sway-parts.png`: from the side, each
+fold alone at 15; `exp/crag25-sway-seeds.png`: six seeds at 8).
+
+- 5 degrees: there, but found only by comparing.
+- 8: the long edges show it. The top edge of a slab that runs most of
+  the wall's width is an arc; the sides of a mass the height of the
+  face lean and curve together; the top outline of the wall rises and
+  falls once. Large fronts shade slightly from one end to the other.
+- 15: plain. Everything leans along one curve, and it reads as one
+  body of rock that was bent before it broke.
+- The fear did not hold where it mattered: the sorted cliff's large
+  blocks have long edges, and a long edge shows a curve that no number
+  of short ones would.
+- The fold in depth is the weaker of the two from in front; it shows
+  as the change of shade over large fronts and, from the side, in the
+  outline.
+
+**Surprised:** how much the fold's direction decides. Across a long
+level slab (seed 13) it makes a sagging beam; along a set of leaning
+slabs (seed 11) it fans them.
+
+**What broke:** the outline of the wall bends with the rock, since the
+wall is a patch with ends. At 15 the top corners drop and the ends
+lean, and the wall reads as a bent slab of cliff, not a stretch of a
+longer one (seed 11). At 8 it passes.
+
+**Weak / open:**
+
+- One fold of each kind. Two in the face, crossing, might be the
+  "sway" over the "sag".
+- The bend is the same for all three bodies. If the bodies broke and
+  tilted after the bending, each could carry its own piece of the
+  curve, displaced; not tried.
+- Fold directions (degrees from level, share of a wave across the
+  wall), in face / in depth: seed 3: 173, 0.45 / 90, 0.19; 7: 77, 0.2 /
+  117, 0.3; 11: 99, 0.32 / 65, 0.4; 13: 130, 0.3 / 70, 0.29; 17: 164,
+  0.44 / 100, 0.2; 19: 6, 0.33 / 37, 0.8.
+
+**Default now** `sway` 8, `bow` 8. `sway: 0, bow: 0` gives the cliff
+of the entry above, drawn exactly as before.

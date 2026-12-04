@@ -13663,3 +13663,66 @@ that walls are few directions and not all directions; let standing
 bodies shift once their neighbours have gone, which opens the seams
 between them; then what the falling rule should listen to (weight and
 what is underneath, not only bare surface).
+
+## Mass: borders that open as wedges (`gape`, `rain`)
+
+**Ruling** on the first look: "I love it already but you're right,
+this looks like a beautifully crumpled piece of paper and now the
+challenge is to make the individual rocks look distinct without
+letting go of the overal aesthetic. So overhangs and curve-arounds and
+cracks but not ontological cracks imposed buy simply wedges within the
+borders".
+
+**Rule.** Nothing new is cut. Where the wall between two standing
+bodies comes out into the open air, each body draws back from that
+wall about a line lying in the wall, `bite` (0.35 to 0.8) of the way
+in from the open edge, by up to `gape` degrees (22; each body its own
+0.4 to 1.0 of that). The gap is a wedge: widest at the surface, shut
+at the line. `rain` (1): a body gives most where the wall is on top of
+it and only 15% of that where the wall is beneath it, so the body
+above keeps its edge and the one below slopes away under it.
+
+**Prediction.** Every rock gets a dark line round it and shows its own
+side turning in from its front; a lit sloping shoulder under a dark
+edge wherever one body sits on another; the faces stay as they were.
+
+**What happened** (six seeds; `exp/mass04-wedges.png` shut beside
+open, `exp/mass05-wedges-front.png` from in front,
+`exp/mass06-wedge-range-near.png` near at 0, 12, 22 all alike, 22 tops
+give most, 34):
+
+- 1546 wedges over 968 standing bodies. They take about 3% of the
+  standing rock (5.0 of 186 on seed 3 at 14 degrees).
+- Each rock now reads as its own solid: a dark V along every border
+  that reaches the air, and a narrow face turning in from the front.
+- Corners per face, six seeds: three 135, four 438, five 443, six 263,
+  seven and more 126, of 1405. Pointed area 10.8% (shut 11.3%).
+- 12 degrees: hairlines. 22: clear lines, bevels just visible. 34:
+  borders become faces in their own right and small bodies start to
+  look like loose stones.
+- `rain` 1 against 0 at 22 degrees: the difference is slight. Under
+  edges are a little crisper; it is not yet an overhang.
+
+**What broke on the way.**
+
+- With the ends and top of the box counted as open air, wedges ran in
+  from the ends and daylight showed through the cliff. Only the front
+  and fallen bodies count now.
+- Gaps between bodies that reach into the hill can open deeper than
+  the soil behind, and soil showed through (seed 3, upper right; 54
+  to 167 of 10800 rays). A dark sheet now stands at the hill line.
+  The hole is still there, dark instead of pale, with a ragged edge.
+
+**Surprised:** how little rock has to go (3%) for the sheet to become
+separate stones.
+
+**Weak:**
+
+- Every border opens, and by much the same amount, so the face has
+  the evenness of a dry-laid wall. The first look had borders you
+  could not see at all, and that was part of what was liked.
+- Overhangs are not here yet. A wedge is at most a notch under an
+  edge; no body stands out over the one below.
+- Seed 3's dark ragged hole. Soil shows in the gaps at the foot.
+- Slivers at the left end of seed 17 and the top corners of 3 and 19
+  are still there.

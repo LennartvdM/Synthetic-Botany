@@ -97,6 +97,41 @@
     const top = [...by.values()].sort((a, b) => b - a), standing = live.filter((b) => !b.fell);
     return { P, bodies, live, shown, T0, T1, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, fellBy: [1, 2, 3, 4].map((k) => live.filter((b) => b.fell === k).length), hill: live.filter((b) => b.held).length, standing: standing.length, wedges, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
 
+  // NOOKS. A way of looking, not a rule: where could a body the size of a player get IN or BEHIND the rock?
+  // The air round the standing rock is cut into small cells (`cell`). A ball `fit` across (the player, crawling) is
+  // moved through it from the open air in front of the cliff and above it, wherever it fits between rock, the ground and
+  // the two ends (the rock is taken to go on past the ends). Every cell the ball can cover is a place the player can be.
+  // Where the ball's centre has rock in the way looking straight out from the cliff, level, the cells it covers count as
+  // BEHIND (2); where not, but there is rock straight overhead, and still rock overhead one ball's width further out, as
+  // UNDER (1). All else is 0: open ground, open face, and whatever is above the old top. (The ball is not held to the
+  // ground: a pocket high on the face counts, though it would have to be climbed to.)
+  function Nooks(B, o) { o = o || {}; const P = B.P, th = P.ang * rad, h = o.cell || 0.075, R = (o.fit || 0.6) / 2, m = 0.75, x0 = -P.W, y0 = B.T0, z0 = P.back;
+    const nx = Math.ceil(2 * P.W / h), ny = Math.ceil((B.T1 + m - y0) / h), nz = Math.ceil((P.front + m - z0) / h), N = nx * ny * nz, sy = nx, sz = nx * ny, rock = new Uint8Array(N), s = Math.sin(th), c = Math.cos(th);
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) if (s * (y0 + (j + 0.5) * h) + c * (z0 + (k + 0.5) * h) < 0) rock.fill(2, (k * ny + j) * nx, (k * ny + j) * nx + nx);
+    for (const b of B.live) { if (b.fell) continue; const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], pl = b.faces.map((g) => [g.n[0], g.n[1], g.n[2], dot(g.n, g.pts[0]) + 1e-9]); for (const g of b.faces) for (const p of g.pts) for (let a = 0; a < 3; a++) { if (p[a] < lo[a]) lo[a] = p[a]; if (p[a] > hi[a]) hi[a] = p[a]; }
+      const i0 = Math.max(0, Math.floor((lo[0] - x0) / h)), i1 = Math.min(nx - 1, Math.floor((hi[0] - x0) / h)), j0 = Math.max(0, Math.floor((lo[1] - y0) / h)), j1 = Math.min(ny - 1, Math.floor((hi[1] - y0) / h)), k0 = Math.max(0, Math.floor((lo[2] - z0) / h)), k1 = Math.min(nz - 1, Math.floor((hi[2] - z0) / h));
+      for (let k = k0; k <= k1; k++) for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = x0 + (i + 0.5) * h, y = y0 + (j + 0.5) * h, z = z0 + (k + 0.5) * h; let ins = true; for (const f of pl) if (f[0] * x + f[1] * y + f[2] * z > f[3]) { ins = false; break; } if (ins) rock[(k * ny + j) * nx + i] = 1; } }
+    // where the ball's centre cannot be: within its radius of rock, ground, the ends, the bottom or the back
+    const rc = Math.ceil(R / h), off = []; for (let dk = -rc; dk <= rc; dk++) for (let dj = -rc; dj <= rc; dj++) for (let di = -rc; di <= rc; di++) if (di * di + dj * dj + dk * dk <= (R / h) * (R / h)) off.push([di, dj, dk]);
+    const tight = new Uint8Array(N), each = (v, fn) => { const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); for (const [di, dj, dk] of off) { const a = i + di, b = j + dj, e = k + dk; if (a < 0 || b < 0 || e < 0 || a >= nx || b >= ny || e >= nz) continue; fn((e * ny + b) * nx + a); } };
+    const edge = (v, A) => { const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); return (i > 0 && !A[v - 1]) || (i < nx - 1 && !A[v + 1]) || (j > 0 && !A[v - sy]) || (j < ny - 1 && !A[v + sy]) || (k > 0 && !A[v - sz]) || (k < nz - 1 && !A[v + sz]); };
+    for (let v = 0; v < N; v++) { if (rock[v]) { if (edge(v, rock)) each(v, (u) => { tight[u] = 1; }); continue; } const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); if ((i + 0.5) * h < R || (nx - i - 0.5) * h < R || (j + 0.5) * h < R || (k + 0.5) * h < R) tight[v] = 1; }
+    // the ball's centre, moved in from outside
+    const reach = new Uint8Array(N), Q = new Int32Array(N); let qh = 0, qt = 0; const kF = Math.ceil((P.front - z0) / h), jT = Math.ceil((B.T1 - y0) / h), ok = (v) => !rock[v] && !tight[v] && !reach[v];
+    for (let v = 0; v < N; v++) { const j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); if ((k >= kF || j >= jT) && ok(v)) { reach[v] = 1; Q[qt++] = v; } }
+    while (qh < qt) { const v = Q[qh++], i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); if (i > 0 && ok(v - 1)) { reach[v - 1] = 1; Q[qt++] = v - 1; } if (i < nx - 1 && ok(v + 1)) { reach[v + 1] = 1; Q[qt++] = v + 1; } if (j > 0 && ok(v - sy)) { reach[v - sy] = 1; Q[qt++] = v - sy; } if (j < ny - 1 && ok(v + sy)) { reach[v + sy] = 1; Q[qt++] = v + sy; } if (k > 0 && ok(v - sz)) { reach[v - sz] = 1; Q[qt++] = v - sz; } if (k < nz - 1 && ok(v + sz)) { reach[v + sz] = 1; Q[qt++] = v + sz; } }
+    // where the ball's centre has rock in front of it, or over it; and all the cells the ball covers there
+    const val = new Uint8Array(N), hit = (i, y, z, dy, dz, far) => { for (let t = h; t < far; t += h) { const j = Math.floor((y + t * dy - y0) / h), k = Math.floor((z + t * dz - z0) / h); if (j < 0 || k < 0 || j >= ny || k >= nz) return false; if (rock[(k * ny + j) * nx + i] === 1) return true; } return false; };
+    for (let v = 0; v < N; v++) { if (!reach[v]) continue; const i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz); if (j >= jT || k >= kF) continue; const y = y0 + (j + 0.5) * h, z = z0 + (k + 0.5) * h, w = hit(i, y, z, -c, s, 1e9) ? 2 : hit(i, y, z, s, c, 1e9) && hit(i, y - 2 * R * c, z + 2 * R * s, s, c, 1e9) ? 1 : 0; if (w) each(v, (u) => { if (!rock[u] && val[u] < w) val[u] = w; }); }
+    let nb = 0, nu = 0; for (let v = 0; v < N; v++) { if (val[v] === 2) nb++; else if (val[v] === 1) nu++; }
+    // the separate places behind rock, largest first: volume, and how far each runs along the cliff, up, and in depth
+    const seen = new Uint8Array(N), places = []; for (let v0 = 0; v0 < N; v0++) { if (val[v0] !== 2 || seen[v0]) continue; let n = 0, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; qh = qt = 0; Q[qt++] = v0; seen[v0] = 1;
+      while (qh < qt) { const v = Q[qh++], i = v % nx, j = Math.floor(v / nx) % ny, k = Math.floor(v / sz), w = [i, s * (y0 + j * h) + c * (z0 + k * h), -c * (y0 + j * h) + s * (z0 + k * h)]; n++; w[0] = i * h; for (let a = 0; a < 3; a++) { if (w[a] < lo[a]) lo[a] = w[a]; if (w[a] > hi[a]) hi[a] = w[a]; }
+        for (const u of [i > 0 ? v - 1 : -1, i < nx - 1 ? v + 1 : -1, j > 0 ? v - sy : -1, j < ny - 1 ? v + sy : -1, k > 0 ? v - sz : -1, k < nz - 1 ? v + sz : -1]) if (u >= 0 && val[u] === 2 && !seen[u]) { seen[u] = 1; Q[qt++] = u; } }
+      if (n * h * h * h >= 0.05) places.push({ vol: +(n * h * h * h).toFixed(2), along: +(hi[0] - lo[0] + h).toFixed(1), up: +(hi[1] - lo[1] + h).toFixed(1), deep: +(hi[2] - lo[2] + h).toFixed(1) }); }
+    places.sort((a, b) => b.vol - a.vol);
+    return { h, nx, ny, nz, x0, y0, z0, val, rock, stat: { behind: +(nb * h * h * h).toFixed(2), under: +(nu * h * h * h).toFixed(2), places: places.length, largest: places.slice(0, 3) } }; }
+
   function scene(o) { const seed = o.seed || 1, B = Build(o.mass === true ? {} : o.mass, seed), P = B.P, th = P.ang * rad;
     const st = Stage({ front: 3, steps: [{ run: 2.5, rise: P.H, ang: P.ang }, { run: 3 }], W: P.W, roll: 0.03, wob: 0, back: 1.0 }, seed), z0 = st.zOf(st.R[0].p) + 0.15;
     const e2 = [0, Math.sin(th), -Math.cos(th)], nn = [0, Math.cos(th), Math.sin(th)], at = (p) => [p[0], e2[1] * p[1] + nn[1] * p[2], z0 + e2[2] * p[1] + nn[2] * p[2]], dir = (n) => [n[0], e2[1] * n[1] + nn[1] * n[2], e2[2] * n[1] + nn[2] * n[2]];
@@ -105,19 +140,18 @@
     // a dark sheet at the hill line, so that a gap that opens as deep as that shows rock behind it and not soil
     { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.T1 - P.rise - 0.1], [-P.W, B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
     const meshes = [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }];
-    // BEHIND. For one line of sight (from world point O along D, D not unit): how much OPEN ROOM lies shut in between rock
-    // and more rock behind it. Every standing body is a solid; the line is followed through them all, and the air between
-    // one piece of rock and the next is added up. Air in front of the first rock and after the last does not count, and
-    // nothing below the ground does. Returns [where the first rock is met, room behind in world lengths, number of gaps].
-    const sol = B.live.filter((b) => !b.fell).map((b) => { const pl = b.faces.map((g) => [g.n[0], g.n[1], g.n[2], dot(g.n, g.pts[0])]); let r = 0; for (const g of b.faces) for (const q of g.pts) r = Math.max(r, Math.hypot(q[0] - b.c[0], q[1] - b.c[1], q[2] - b.c[2])); return { pl, c: b.c, r2: r * r }; });
-    const room = (O, D) => { const o = [O[0], e2[1] * O[1] + e2[2] * (O[2] - z0), nn[1] * O[1] + nn[2] * (O[2] - z0)], d = [D[0], e2[1] * D[1] + e2[2] * D[2], nn[1] * D[1] + nn[2] * D[2]], dd = dot(d, d), tG = D[1] < 0 ? -O[1] / D[1] : Infinity, iv = [];
-      for (const S of sol) { const m = sub(S.c, o), tm = dot(m, d) / dd, q = dot(m, m) - tm * tm * dd; if (q > S.r2) continue; let t0 = 0, t1 = tG, ok = true;
-        for (const f of S.pl) { const dn = f[0] * d[0] + f[1] * d[1] + f[2] * d[2], h = f[3] - (f[0] * o[0] + f[1] * o[1] + f[2] * o[2]); if (Math.abs(dn) < 1e-12) { if (h < 0) { ok = false; break; } continue; } const t = h / dn; if (dn < 0) { if (t > t0) t0 = t; } else if (t < t1) t1 = t; if (t0 >= t1) { ok = false; break; } }
-        if (ok && t1 - t0 > 1e-9) iv.push([t0, t1]); }
-      if (!iv.length) return null; iv.sort((a, b) => a[0] - b[0]); let end = iv[0][1], air = 0, gaps = 0; const L = Math.sqrt(dd); for (let i = 1; i < iv.length; i++) { const g = iv[i][0] - end; if (g * L > 1e-4) { air += g * L; gaps++; } if (iv[i][1] > end) end = iv[i][1]; }
-      return [iv[0][0], air, gaps]; };
-    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, room,
+    // BEHIND (`o.behind`: the size of the player, 0.6 if only `true`). Along one line of sight (from world point O along D,
+    // D not unit), the length that runs through places a player could get in or behind (see Nooks). Also a post 1.8 tall
+    // in front of the cliff, for scale.
+    let nook = null; if (o.behind) { const K = Nooks(B, { fit: typeof o.behind === 'number' ? o.behind : 0.6 }), lo = [-P.W, B.T0, P.back], hi = [lo[0] + K.nx * K.h, lo[1] + K.ny * K.h, lo[2] + K.nz * K.h];
+      nook = (O, D) => { const q = [O[0], e2[1] * O[1] + e2[2] * (O[2] - z0), nn[1] * O[1] + nn[2] * (O[2] - z0)], d = [D[0], e2[1] * D[1] + e2[2] * D[2], nn[1] * D[1] + nn[2] * D[2]], L = Math.hypot(d[0], d[1], d[2]); let t0 = 0, t1 = D[1] < 0 ? -O[1] / D[1] : 1e9;
+        for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < 1e-12) { if (q[a] < lo[a] || q[a] > hi[a]) return 0; continue; } let u = (lo[a] - q[a]) / d[a], v = (hi[a] - q[a]) / d[a]; if (u > v) { const w = u; u = v; v = w; } if (u > t0) t0 = u; if (v < t1) t1 = v; } if (t0 >= t1) return 0;
+        const dt = 0.7 * K.h / L; let sum = 0; for (let t = t0 + dt / 2; t < t1; t += dt) { const i = Math.floor((q[0] + t * d[0] - lo[0]) / K.h), jj = Math.floor((q[1] + t * d[1] - lo[1]) / K.h), k = Math.floor((q[2] + t * d[2] - lo[2]) / K.h); if (i < 0 || jj < 0 || k < 0 || i >= K.nx || jj >= K.ny || k >= K.nz) continue; const v = K.val[(k * K.ny + jj) * K.nx + i]; if (v) sum += v === 2 ? 1 : 0.35; } return sum * dt * L; };
+      nook.stat = K.stat;
+      const c = [0.16, 0.15, 0.14], bx = -P.W + 1, bz = z0 + P.front + 0.9, w = 0.09, v0 = nv, cs = [[-w, -w], [w, -w], [w, w], [-w, w]]; for (let a = 0; a < 4; a++) { const u = cs[a], v = cs[(a + 1) % 4], n = [(u[0] + v[0]) / 2 / w, 0, (u[1] + v[1]) / 2 / w], b0 = nv; for (const [cc, y] of [[u, 0], [v, 0], [v, 1.8], [u, 1.8]]) { pos.push(bx + cc[0], y, bz + cc[1]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); }
+      meshes[0] = { name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }; }
+    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
-  const api = { Build, scene };
+  const api = { Build, scene, Nooks };
   if (node) module.exports = api; else root.Mass = api;
 })(typeof self !== 'undefined' ? self : this);

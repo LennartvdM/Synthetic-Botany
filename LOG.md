@@ -13936,6 +13936,12 @@ surface is hidden, not how much room there is behind a rock.
 
 ## Mass: red for the room behind (`behind`, second form)
 
+**[RETRACTED as a view, see "Mass: where a player could get in or
+behind". It measured air along the line of sight, which is mostly
+joints half a unit wide. Ruling: "What I mean is that I'm not seeing
+anything I'd anticipate a player crawling in or behind". The code for
+it is gone; sheet mass15 is what it drew.]**
+
 **Ruling:** "The red viewer registers the wrong thing. It doesn't
 register layering but artefacts".
 
@@ -13992,3 +13998,86 @@ cliff the same slot behind its rim.
 
 `exp-mass-behind-of.json` now draws this view too (`behindOf` is
 ignored).
+
+## Mass: where a player could get in or behind (`Nooks`, `behind` third form)
+
+**Ruling:** "What I mean is that I'm not seeing anything I'd anticipate
+a player crawling in or behind".
+
+So the thing to look for is not hidden surface and not air, but room
+for a body. **Assumed, not given:** one unit is a metre, a crawling
+player is a ball 0.6 across. A post 1.8 tall now stands in front of
+the cliff in these pictures to show that scale.
+
+**The view** (`Mass.Nooks`, a way of looking, not a rule). The air
+round the standing rock is cut into cells of 0.075. A ball 0.6 across
+is moved in from the open air in front and above, wherever it fits
+between rock, ground and the two ends (the rock is taken to go on past
+the ends). Where the ball's centre has rock in the way looking
+straight out from the cliff, what it covers is BEHIND; where not, but
+there is rock overhead and still rock overhead one ball further out,
+it is UNDER. Pictures: red through the rock where the line of sight
+passes through BEHIND, a third as much for UNDER. Cuts
+(`tools/slices.cjs`): red and pale red. Numbers: volume behind, and
+each separate place with its extent along the cliff, up, and in depth.
+The ball is not held to the ground, so a pocket high on the face
+counts.
+
+**The cliffs as they were** (six seeds): volume behind 0 to 2.0, in 0
+to 3 places, none more than 1.7 along or 1.6 up. Two of six have
+nothing at all. The ruling is right, and the number agrees with the
+cuts: one mass standing clear of the wall at the foot of seed 3, and
+little else.
+
+**Why.** A hollow is as large as what went, and what goes is a whole
+lump, about 2.4 across, when the air reaches it. For rock to be left
+standing in front of a hollow there must be room for two lumps in
+front of the hill. There was room for about one and a third.
+
+**One rule changed: how much rock lies in front of the hill**
+(`front`). Prediction before running: with room for two or three lumps
+in depth, weak lumps behind strong ones go when the air reaches them
+from the top, leaving clefts and rooms a lump wide, more rooms than
+crawlways. (`exp-mass-front.json`; `exp/mass16-front.png` from the
+side, `mass17-front-ff.png` from in front, `mass18-front-cuts.png`
+upright cuts of seed 3 at each depth.)
+
+Volume behind / places, seeds 3, 7, 11, 13, 17, 19:
+
+| front | 3 | 7 | 11 | 13 | 17 | 19 |
+|---|---|---|---|---|---|---|
+| 3.4 | 2.0 / 2 | 0.9 / 2 | 0 / 0 | 1.6 / 3 | 1.2 / 1 | 0 / 0 |
+| 4.6 | 0 / 0 | 7.0 / 2 | 1.6 / 2 | 2.5 / 3 | 0.6 / 1 | 10.0 / 5 |
+| 5.8 | 48.5 / 2 | 32.6 / 4 | 42.3 / 3 | 22.6 / 5 | 2.2 / 3 | 29.9 / 4 |
+| 7 | 22.3 / 6 | 38.8 / 4 | 18.5 / 2 | 3.8 / 5 | 37.7 / 2 | 29.4 / 4 |
+
+**What appears at 5.8 and 7** (from the cuts of seed 3):
+
+- A cleft the full height of the cliff behind a standing mass, open to
+  the sky, about one unit wide (cut 6 at 5.8; cut 5 at 7).
+- Rooms about 2 across at the foot with rock in front and overhead
+  (cuts 7 to 10 at 5.8). In the cut they are closed all round; the way
+  in is from along the cliff or down the cleft.
+- Troughs behind the rim, open to the sky (cut 1 at 5.8).
+- The largest connected place on seed 3 at 5.8 runs 7 along, 6 up and
+  4.3 in depth.
+
+**Surprised:** the jump between 4.6 and 5.8 is far larger than the
+step before it, and it is not steady: seed 3 has nothing at 4.6 and
+the most at 5.8; seed 13 falls back to 3.8 at 7; seed 17 has almost
+nothing until 7.
+
+**Weak / broke:**
+
+- The red shows through rock. From outside most of these places are
+  behind a closed wall: the pictures at 5.8 and 7 show few dark mouths.
+  Nothing here measures whether the way in can be seen.
+- The places are large: rooms and shafts, not crawlways. Their size is
+  the size of a lump.
+- The deeper cliffs have flatter, more closed fronts and larger flat
+  cut ends.
+- Which seed gets a place, and how much, is erratic.
+- The scale is my assumption.
+
+`front` is left at 3.4. `exp-mass-behind.json` and
+`exp-mass-behind-of.json` now draw this view.

@@ -13303,3 +13303,59 @@ and one front stands off the other in depth. Feared again: gaps.
 **Weak / open:** still slight at 8 on cliffs with no long edge near a
 meeting (seed 7). The other points above are not acted on; each is a
 rule of its own.
+
+## rocks, crag: making the small rock follow the meeting of two bodies; three forms, none kept on
+
+**Ruling.** "do the sorting fix, then the stepped layers". The fix, from
+the review above: sorting goes by a block's middle, so a large block
+lies over the line between two bodies and buries it; make large blocks
+respect the line.
+
+**Predicted:** a strip of small rock along each line, with the masses
+of the two bodies facing each other across it. Feared: masses shrink,
+since three bodies in this wall are each only about four wide.
+
+**Three forms.**
+
+1. `fit` (graded): a block's reach toward the nearest line must lie
+   between `least` and `fit` times its middle's distance from it.
+   Blocks small at the line, larger away from it.
+   `exp/crag32-fit-graded.png`. **Broke the picture:** most of what is
+   accepted sits near the lower bound, so the wall fills with middling
+   blocks and the masses go (seed 11: the three largest hold 0.11 of
+   the face, from 0.40). Off, kept as a record.
+2. Cut at the line: a large block got one more plane, a wall along the
+   line. Not kept in the code. The strip showed, but a mass crossed by
+   a leaning line became a large three-cornered or wedge face (seed 13,
+   lower right), and the straight slanting edges read as sawn. Pointed
+   area on seed 11 rose from 2.9% to 6.5%.
+3. `stop` (trim): the side of a large block that faces the line is
+   moved in, its upright side or its top or foot, whichever costs
+   less, until the block is `stop` clear of the line (negative: it may
+   reach that far over). It stays four-sided. One that would lose more
+   than half is not thrown. `exp/crag30-stop.png`: seeds 13, 11, 7, 3
+   at off, -0.4, 0, 0.4.
+
+**What the third form does.** The strip is there: at 0 a run of small
+blocks follows the line between masses (seed 13 centre, seed 7 left of
+centre). No pointed faces added. But six seeds, off / -0.4 / 0 / 0.4:
+blocks seen 68 / 82 / 102 / 118; share of the three largest 0.44 /
+0.33 / 0.30 / 0.28. Seed 13 loses the mass that held a third of its
+face; seed 11 loses its run of leaning slabs. The fear held.
+
+**Why:** the lines lean, so a block the height of the face cannot
+stand beside one without being cut short or narrowed; and a body four
+wide cannot hold a mass five wide. The masses that made the approved
+picture are exactly the ones that lay over the lines.
+
+**With two bodies** (`exp/crag31-stop-two-bodies.png`) the same rule
+costs little (blocks seen 73 to 81 at `stop` 0) and seed 11 comes out
+as one body of small level slabs against one of large leaning ones,
+with a plain meeting. So the fix and the three-bay skeleton are at
+odds; it is the skeleton that would have to give.
+
+**Default:** `stop` off (`null`). The approved picture is kept.
+`stop: 0` turns the third form on.
+
+**Open:** fewer, wider bodies, or lines that lean more so bodies lie
+over and under each other; then `stop` again.

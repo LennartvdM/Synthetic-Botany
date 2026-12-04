@@ -15,7 +15,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5, fit: 0.7 };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5, fit: 0.7, hug: true };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -41,7 +41,7 @@
     // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
     // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
     let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, plates: 0, cell: 0.7, thick: 1, more: 1.5, stiff: 0.5 }, P.under === true ? {} : P.under), seed);
-      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - 1; P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; }
+      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - 1; P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
     const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth
     const ct = Math.cos(P.tilt * rad), st = Math.sin(P.tilt * rad), cd = Math.cos(P.dip * rad), sd = Math.sin(P.dip * rad), S = [1, P.tall, P.thin];
@@ -51,7 +51,23 @@
     const vol = (box[0][1] - box[0][0]) * (box[1][1] - box[1][0]) * (box[2][1] - box[2][0]) / (S[0] * S[1] * S[2]), rs = []; for (let v = 0; v < P.fill * vol;) { const r = Math.min(P.rmax, P.rmin * Math.pow(1 - q() * 0.9999, -1 / P.alpha)); rs.push(r); v += 4 / 3 * PI * r * r * r; } rs.sort((a, b) => b - a);
 const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
     const whole = (x, u, r) => { const side = Un.rock(x[0], Math.max(x[1], 0.02), x[2]), h = P.fit * r; for (const d of DIRS) { const p = toX([u[0] + d[0] * h, u[1] + d[1] * h, u[2] + d[2] * h]); if (Un.rock(p[0], Math.max(p[1], 0.02), p[2]) !== side) return false; } return true; };
-    const seeds = []; let failed = 0; for (const r of rs) { let ok = false; for (let k = 0; k < (Un ? 80 : 40) && !ok; k++) { const x = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q()), u = toU(x); ok = seeds.every((s) => Math.hypot(u[0] - s.u[0], u[1] - s.u[1], u[2] - s.u[2]) >= P.apart * s.r + 0.3 * r) && (!Un || !(P.fit > 0) || whole(x, u, r)); if (ok) seeds.push({ u, r, w: r * r, uu: dot(u, u) }); } if (!ok) failed++; }
+    // HUG (`hug`). Strongest first, and each as close under the sheet as it will go. A centre that would have fallen in
+    // the rock is brought straight to the nearest place on the sheet and then back along that line, a little at a time,
+    // until its core clears the sheet and no stronger body's core is in the way. So the large bodies stand at the face and
+    // the small ones take what is left between them and behind. A centre that falls in the air is set down where it falls,
+    // as before: the air has to be full of bodies of its own, or the rock runs out into it as spikes.
+    // And each body under the sheet has its TWIN in the air, straight across the sheet from it, set so that the wall
+    // between the two stands on the sheet and lies flat against it: as far out as the body is in if it is as strong, nearer
+    // if it has to be weaker to keep its own core clear of rock across a narrow cleft. No twin where none will go.
+    const seeds = []; let failed = 0; const twins = [], clear = (L, u, r, k) => L.every((s) => Math.hypot(u[0] - s.u[0], u[1] - s.u[1], u[2] - s.u[2]) >= k * (P.apart * s.r + 0.3 * r)), free = (u, r) => clear(seeds, u, r, 1);
+    if (Un && P.hug && P.fit > 0) { for (const r of rs) { let ok = false; for (let k = 0; k < 80 && !ok; k++) { const x0 = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q());
+          if (!Un.rock(x0[0], Math.max(x0[1], 0.02), x0[2])) { const u0 = toU(x0); if (whole(x0, u0, r) && free(u0, r) && clear(twins, u0, r, 0.5)) { ok = true; seeds.push({ u: u0, r, w: r * r, uu: dot(u0, u0) }); } continue; }
+          const p = Un.near(x0[0], Math.max(x0[1], 0.02), x0[2]), d = sub(x0, p), L = Math.hypot(d[0], d[1], d[2]), step = Math.max(0.06, 0.12 * r);
+          for (let a = step; a <= L + step && !ok; a += step) { const x = [p[0] + d[0] * a / L, p[1] + d[1] * a / L, p[2] + d[2] * a / L], u = toU(x); if (!whole(x, u, r) || !free(u, r)) continue; ok = true; seeds.push({ u, r, w: r * r, uu: dot(u, u) });
+            const up = toU(p), e = sub(up, u), A = Math.hypot(e[0], e[1], e[2]); for (let rt = r; rt > 0.3 * r; rt *= 0.85) { const d2 = A * A - r * r + rt * rt; if (d2 <= 0) break; const f = Math.sqrt(d2) / A, m = [up[0] + e[0] * f, up[1] + e[1] * f, up[2] + e[2] * f], xm = toX(m);
+              if (Un.rock(xm[0], Math.max(xm[1], 0.02), xm[2]) || !whole(xm, m, rt)) continue; twins.push({ u: m, r: rt, w: rt * rt, uu: dot(m, m), air: true }); break; } } }
+        if (!ok) failed++; } for (const t of twins) seeds.push(t); }
+    else for (const r of rs) { let ok = false; for (let k = 0; k < (Un ? 80 : 40) && !ok; k++) { const x = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q()), u = toU(x); ok = seeds.every((s) => Math.hypot(u[0] - s.u[0], u[1] - s.u[1], u[2] - s.u[2]) >= P.apart * s.r + 0.3 * r) && (!Un || !(P.fit > 0) || whole(x, u, r)); if (ok) seeds.push({ u, r, w: r * r, uu: dot(u, u) }); } if (!ok) failed++; }
     // the box, in the grain's own measure, and each body as what is left of it once every neighbour has had its say
     const C = (i, j, k) => toU([box[0][i], box[1][j], box[2][k]]), box0 = [{ pts: [C(0, 0, 1), C(1, 0, 1), C(1, 1, 1), C(0, 1, 1)], nb: -1 }, { pts: [C(0, 0, 0), C(1, 0, 0), C(1, 1, 0), C(0, 1, 0)], nb: -2 }, { pts: [C(0, 0, 0), C(0, 1, 0), C(0, 1, 1), C(0, 0, 1)], nb: -3 }, { pts: [C(1, 0, 0), C(1, 1, 0), C(1, 1, 1), C(1, 0, 1)], nb: -4 }, { pts: [C(0, 1, 0), C(1, 1, 0), C(1, 1, 1), C(0, 1, 1)], nb: -5 }, { pts: [C(0, 0, 0), C(1, 0, 0), C(1, 0, 1), C(0, 0, 1)], nb: -6 }];
     const finish = (raw) => { const faces = raw.map((g) => { const a = farea(g.pts); return { pts: g.pts, nb: g.nb, area: Math.hypot(a[0], a[1], a[2]) / 2 }; }).filter((g) => g.area > 1e-7);
@@ -60,7 +76,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     const bodies = []; seeds.forEach((s, i) => { const order = seeds.map((t, j) => [j, (t.u[0] - s.u[0]) ** 2 + (t.u[1] - s.u[1]) ** 2 + (t.u[2] - s.u[2]) ** 2 - t.w]).filter((o) => o[0] !== i).sort((a, b) => a[1] - b[1]); let f = box0;
       for (const [j] of order) { const t = seeds[j]; f = cut(f, [2 * (t.u[0] - s.u[0]), 2 * (t.u[1] - s.u[1]), 2 * (t.u[2] - s.u[2])], t.uu - s.uu - t.w + s.w, j); if (f.length < 4) break; }
       if (f.length < 4) { bodies.push(null); return; } const F = finish(f.map((g) => ({ pts: g.pts.map(toX), nb: g.nb })));
-      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: P.heldBy === 'reach' ? F.lo < P.hill : F.c[2] < P.hill, front: F.faces.some((g) => g.nb === -1), top: F.faces.some((g) => g.nb === -5), bottom: F.faces.some((g) => g.nb === -6), tone: 0.86 + 0.24 * q(), fell: 0 }); });
+      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: P.heldBy === 'reach' ? F.lo < P.hill : F.c[2] < P.hill, front: F.faces.some((g) => g.nb === -1), top: F.faces.some((g) => g.nb === -5), bottom: F.faces.some((g) => g.nb === -6), tone: 0.86 + 0.24 * q(), fell: 0, air: !!s.air }); });
     // WELDED. Not every border is a break. A body is welded to the strongest body pressing on it, if that one is at least
     // `cling` times as strong as itself; the strongest in a neighbourhood is welded to nothing and is the core of a LUMP:
     // itself and everything welded on to it, directly or through others. Inside a lump the borders stay shut for good
@@ -81,7 +97,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     //  4. A body left with more than `loose` of its surface bare falls.
     // 2 to 4 again until nothing changes. Nothing is cut anywhere.
     const live = bodies.filter(Boolean), gone = (k) => k >= 0 && bodies[k] && bodies[k].fell, open0 = (k) => k === -1 || (P.top && k === -5) || gone(k);
-    for (const b of live) if (Un ? !Un.rock(b.c[0], Math.max(b.c[1], 0.02), b.c[2]) : b.front && !b.held) b.fell = 1;
+    for (const b of live) if (Un ? b.air || !Un.rock(b.c[0], Math.max(b.c[1], 0.02), b.c[2]) : b.front && !b.held) b.fell = 1;
     const weakLump = new Set(cores.slice(0, Math.round(P.weak * cores.length))), members = new Map(); for (const b of live) { if (!members.has(b.lump)) members.set(b.lump, []); members.get(b.lump).push(b); }
     for (let pass = 2, ch = true; ch && pass < 300; pass++) { ch = false;
       for (const b of live) { if (b.fell || b.held || !weakLump.has(b.lump) || !b.faces.some((g) => open0(g.nb))) continue; for (const m of members.get(b.lump)) if (!m.fell && !m.held) m.fell = 2; ch = true; }

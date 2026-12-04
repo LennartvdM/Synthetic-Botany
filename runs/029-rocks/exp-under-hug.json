@@ -1,0 +1,188 @@
+[
+ {
+  "n": "s3-off",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true,
+    "hug": false,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s3-hug-1.6",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s3-hug-2.2",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s3-hug-2.8",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true,
+    "rmax": 2.8
+   }
+  }
+ },
+ {
+  "n": "s3-tol-1.6-fit.35",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true,
+    "rmax": 1.6,
+    "fit": 0.35
+   }
+  }
+ },
+ {
+  "n": "s3-tol-2.8-fit.5",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true,
+    "rmax": 2.8,
+    "fit": 0.5
+   }
+  }
+ },
+ {
+  "n": "s7-off",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true,
+    "hug": false,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s7-hug-1.6",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s7-hug-2.2",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s7-hug-2.8",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true,
+    "rmax": 2.8
+   }
+  }
+ },
+ {
+  "n": "s7-tol-1.6-fit.35",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true,
+    "rmax": 1.6,
+    "fit": 0.35
+   }
+  }
+ },
+ {
+  "n": "s7-tol-2.8-fit.5",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true,
+    "rmax": 2.8,
+    "fit": 0.5
+   }
+  }
+ },
+ {
+  "n": "s13-off",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true,
+    "hug": false,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s13-hug-1.6",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true,
+    "rmax": 1.6
+   }
+  }
+ },
+ {
+  "n": "s13-hug-2.2",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s13-hug-2.8",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true,
+    "rmax": 2.8
+   }
+  }
+ },
+ {
+  "n": "s13-tol-1.6-fit.35",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true,
+    "rmax": 1.6,
+    "fit": 0.35
+   }
+  }
+ },
+ {
+  "n": "s13-tol-2.8-fit.5",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true,
+    "rmax": 2.8,
+    "fit": 0.5
+   }
+  }
+ }
+]

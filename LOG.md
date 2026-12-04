@@ -14302,3 +14302,89 @@ rectangle above the cliff (the dark backing rose with the taller box).
 - The red is no longer telling anything: the layer lies just behind
   the rock nearly everywhere, so nearly everything is red.
 - The fold layer is as it was: broad swells, few turned over.
+
+## Under: largest first, close under the mesh (`hug`)
+
+**Ruling:** "yes, largest first, close under the mesh", to the proposal
+to place rocks largest first, each as close under the mesh as it will
+go, so that the big ones come to the face and the small ones fill what
+is left between them.
+
+**Prediction:** the large bodies, which only rarely landed just inside
+the sheet, will now stand at the face, and the face will read as a few
+large rocks with small ones between them.
+
+**The rule** (`hug` on a mass spec with `under`, on):
+
+- Strongest first. A centre that would have fallen in the rock is
+  brought straight to the nearest place on the sheet (`Fold.near`) and
+  then back along that line until its core clears the sheet and no
+  stronger body's core is in the way.
+- Each such body has a twin in the air, straight across the sheet from
+  it, set so that the wall between the two stands on the sheet and lies
+  flat against it. When the twin goes, that wall is the body's outer
+  face. A twin whose own core would touch rock across a narrow cleft is
+  made weaker and brought nearer, which keeps the wall where it was.
+- A centre that falls in the air is set down where it falls, as before.
+
+**Two versions that broke first.**
+
+1. Bodies hugging the sheet from both sides, no twins: the rock ran out
+   between the air's bodies as spikes and pillars.
+2. Twins, and nothing else in the air: no rock outside the sheet (0.03
+   on all three seeds) but the sheet a third empty (0.32 to 0.36), holes
+   inside the rock where a twin could not be got out of it, and tall
+   blades above the top, where the open air had no bodies at all. The
+   measure of rock outside had never been better and the pictures had
+   never been worse.
+
+**Measured** (`tools/fitcheck.cjs`, seeds 3, 7, 13; `top3` is the share
+of the seen face taken by its three largest bodies):
+
+| | outside | unfilled | top3 |
+|---|---|---|---|
+| hug off, rocks to 1.6 | 0.10, 0.06, 0.08 | 0.11, 0.16, 0.13 | 0.14, 0.13, 0.11 |
+| hug, rocks to 1.6 | 0.08, 0.08, 0.08 | 0.15, 0.15, 0.15 | 0.16, 0.12, 0.14 |
+| hug, rocks to 2.2 | 0.10, 0.09, 0.08 | 0.16, 0.18, 0.15 | 0.22, 0.21, 0.14 |
+| hug, rocks to 2.8 | 0.12, 0.13, 0.11 | 0.13, 0.19, 0.11 | 0.21, 0.21, 0.34 |
+
+**What it does** (`exp/under05-hug.png` from the side,
+`exp/under05-hug-ff.png` from in front; hug off, then hug with rocks to
+1.6, 2.2, 2.8; `exp/under06-hug-cuts.png`, seed 13, the sheet in red):
+
+- The prediction held only in part. At the old size the hug by itself
+  changes little that can be seen: the faces at the front are somewhat
+  more upright and flat-on, no larger. A body's face on the sheet can be
+  no wider than the body, and its centre has to stand most of its own
+  strength behind the sheet, so its face comes out near 0.7 of that.
+  Where a body stands was not what kept the faces small; their size was.
+- With larger bodies allowed (`rmax`), it does what was asked. In the
+  cuts at 2.8 a single body fills a whole section from foot to top, its
+  outline running along the sheet and going straight across the
+  sheet's small jogs, with one or two small bodies in the corners it
+  leaves. From the side, seed 13 at 2.8 has one broad rounded mass in
+  the middle of the face, about a third of its width, with small
+  bodies around it.
+- 2.2 is now what `under` uses if nothing is said: at 2.8 a cliff this
+  size has room for only a handful of bodies (59 to 79 seen, 4 to 13
+  lumps).
+
+**Tolerance** (`exp/under07-tol.png`): letting the core be smaller
+(`fit` 0.35 at 1.6, 0.5 at 2.8), so that a body may stand nearer the
+sheet and show a wider face, breaks. A strong body with a small core
+finds room in a thin place, above the top or in a narrow fold, and
+its cell then stands far out of the sheet: a block as wide as a third
+of the cliff standing above its top (seed 7 at 0.35, seed 3 at 2.8
+and 0.5). `fit` stays 0.7.
+
+**Weak:**
+
+- Still a wall of stacked stones at 1.6 and 2.2; only at 2.8 does a
+  rock become large against the cliff, and then there are few others.
+- The top is still a row of points, at every size.
+- A small stone hangs in the air in front of the face in one cut
+  (seed 13, 1.6): nothing under `under` asks whether a body is held.
+- Small white gaps inside the rock in the cuts at 1.6: cells of the
+  air's bodies reaching in.
+- Slower again: the nearest place on the sheet is found by trying
+  every triangle.

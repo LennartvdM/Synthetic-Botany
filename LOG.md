@@ -13726,3 +13726,57 @@ separate stones.
 - Seed 3's dark ragged hole. Soil shows in the gaps at the foot.
 - Slivers at the left end of seed 17 and the top corners of 3 and 19
   are still there.
+
+## Mass: welded lumps (`cling`), and a rule that did little (`crumble`)
+
+**Ruling** on the wedges: "It already looks good initially but if you
+keep staring at long enough it looks like one of those fake slate
+facades you see in tacky bathrooms."
+
+**Diagnosis.** Two things make cladding: every stone outlined by the
+same groove, and all of them lying in one flat layer. This entry takes
+the first.
+
+**Rule (`cling`).** A body is welded to the strongest body pressing on
+it, if that one is at least `cling` (1.5) times as strong. The
+strongest in a neighbourhood is welded to nothing and is the core of a
+lump: itself and all welded to it, directly or through others. Borders
+inside a lump stay shut; only a border between two lumps can open as a
+wedge. A lump has one tone, each body within 2.5% of it. `cling` 0 is
+the entry above.
+
+**Prediction.** Fewer and larger rocks, each a crumpled many-faced
+mass, with open joints only between them; the joints not straight,
+since they follow the borders of many small bodies.
+
+**What happened** (`exp/mass07-welded-range.png`: nothing welded,
+2.5, 1.5, any stronger; `exp/mass08-welded-seeds.png`: six seeds at
+1.5, from the side and from in front):
+
+- Six seeds at 1.5: 968 standing bodies in 126 lumps, 85 of them seen
+  (14 a cliff, against 56 separate bodies before). The largest lump
+  of each cliff holds 15 to 44 bodies. Wedges 1546 to 838.
+- 1.5 is a mixture: broad masses with creases in them, clusters of
+  small separate stones, joints that turn corners. At "any stronger"
+  a cliff has 4 to 11 lumps and is nearly the crumpled sheet again
+  with a few lines in it. At 2.5 it is close to every stone apart.
+- Pointed area unchanged (11.2%).
+
+**Tried and left off (`crumble`).** Weak lumps lose bodies more
+easily than strong ones (the weakest falls at `crumble` of its
+surface bare, the strongest at `loose`). Predicted: weak lumps draw
+back, strong ones stand out, relief at the scale of lumps. What
+happened (`exp/mass09-crumble.png`, 0.5 to 0.12): 5 to 24 more bodies
+fall a cliff and the face hardly changes. The rock is only about two
+bodies deep in front of the hill and most bodies reach the hill and
+are held, so there is nothing more to lose. Default 0.5, which is off.
+
+**Weak:**
+
+- It is still one flat layer: the second half of the diagnosis is
+  untouched. Nothing stands far out and nothing lies far back,
+  because the rock in front of the hill is two bodies deep.
+- A lump's joint is a thin line (22 degrees); with fewer of them they
+  could open wider.
+- Seed 3's dark hole, the soil at the foot and the slivers at the
+  box's ends, as before.

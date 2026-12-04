@@ -15,7 +15,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 1.4, hill: -0.9, back: -2.4, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8] };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 1.4, hill: -0.9, back: -2.4, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -46,9 +46,19 @@
       for (const [j] of order) { const t = seeds[j]; f = cut(f, [2 * (t.u[0] - s.u[0]), 2 * (t.u[1] - s.u[1]), 2 * (t.u[2] - s.u[2])], t.uu - s.uu - t.w + s.w, j); if (f.length < 4) break; }
       if (f.length < 4) { bodies.push(null); return; } const F = finish(f.map((g) => ({ pts: g.pts.map(toX), nb: g.nb })));
       bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: F.lo < P.hill, front: F.faces.some((g) => g.nb === -1), tone: 0.86 + 0.24 * q(), fell: 0 }); });
+    // WELDED. Not every border is a break. A body is welded to the strongest body pressing on it, if that one is at least
+    // `cling` times as strong as itself; the strongest in a neighbourhood is welded to nothing and is the core of a LUMP:
+    // itself and everything welded on to it, directly or through others. Inside a lump the borders stay shut for good
+    // (the creases of the first look). Only borders between two lumps can open. (`cling` 0: nothing is welded.)
+    const live0 = bodies.filter(Boolean); for (const b of live0) { b.up = null; if (P.cling > 0) { let best = null; for (const g of b.faces) if (g.nb >= 0 && bodies[g.nb] && (!best || bodies[g.nb].r > best.r)) best = bodies[g.nb]; if (best && best.r > b.r && best.r >= P.cling * b.r) b.up = best; } }
+    for (const b of live0) { let c = b; while (c.up) c = c.up; b.lump = c.id; } { const lt = new Map(); for (const b of live0) { if (!lt.has(b.lump)) lt.set(b.lump, 0.86 + 0.24 * rng(seed * 743 + b.lump * 13 + 3)()); if (P.cling > 0) b.tone = lt.get(b.lump) * (0.975 + 0.05 * rng(seed * 743 + b.id * 17 + 9)()); } }
+    // STRONG ROCK STANDS. How easily a body falls goes by the strength of its lump's core: in the strongest lump a body
+    // falls only when `loose` of it is bare, in the weakest already at `crumble`, the others in between by rank. So after
+    // the front has gone, weak lumps go on losing bodies and draw back toward the hill while strong ones stay out.
+    { const cores = [...new Set(live0.map((b) => b.lump))].sort((x, y) => bodies[x].r - bodies[y].r || x - y), rank = new Map(cores.map((id, i) => [id, cores.length > 1 ? i / (cores.length - 1) : 1])); for (const b of live0) b.loose = P.crumble + (P.loose - P.crumble) * rank.get(b.lump); }
     // THE FRONT FELL OFF
     const live = bodies.filter(Boolean); for (const b of live) if (b.front && !b.held) b.fell = 1;
-    for (let pass = 2, ch = true; ch && pass < 60; pass++) { ch = false; const go = []; for (const b of live) { if (b.fell || b.held) continue; let bare = 0; for (const g of b.faces) if (g.nb === -1 || (g.nb >= 0 && bodies[g.nb] && bodies[g.nb].fell)) bare += g.area; if (bare > P.loose * b.surf) go.push(b); } for (const b of go) { b.fell = pass; ch = true; } }
+    for (let pass = 2, ch = true; ch && pass < 60; pass++) { ch = false; const go = []; for (const b of live) { if (b.fell || b.held) continue; let bare = 0; for (const g of b.faces) if (g.nb === -1 || (g.nb >= 0 && bodies[g.nb] && bodies[g.nb].fell)) bare += g.area; if (bare > b.loose * b.surf) go.push(b); } for (const b of go) { b.fell = pass; ch = true; } }
     // WEDGES. Two bodies left standing side by side do not stay shut. Where the wall between them comes out into the open
     // air, it opens: each body draws back from the wall about a line that lies IN the wall, `bite` of the way in from the
     // open edge, by up to `gape` degrees (each its own amount). So the gap is a wedge, widest at the surface and closed at
@@ -59,7 +69,7 @@
     const stands = (k) => k >= 0 && bodies[k] && !bodies[k].fell, air = (k) => k === -1 || k <= -100 || (k >= 0 && bodies[k] && bodies[k].fell);
     let wedges = 0; if (P.gape > 0) { const key = (p) => Math.round(p[0] * 1e5) + ',' + Math.round(p[1] * 1e5) + ',' + Math.round(p[2] * 1e5), ek = (u, v) => { const a = key(u), c = key(v); return a < c ? a + '|' + c : c + '|' + a; };
       for (const b of live) { if (b.fell) continue; const em = new Map(); for (const g of b.faces) for (let i = 0; i < g.pts.length; i++) { const k = ek(g.pts[i], g.pts[(i + 1) % g.pts.length]); if (!em.has(k)) em.set(k, []); em.get(k).push(g); }
-        b.cuts = []; for (const g of b.faces) { if (!stands(g.nb)) continue; const ex = []; let m = [0, 0, 0]; for (let i = 0; i < g.pts.length; i++) { const u = g.pts[i], v = g.pts[(i + 1) % g.pts.length]; if (em.get(ek(u, v)).some((x) => x !== g && air(x.nb))) { ex.push(u, v); m = [m[0] + u[0] + v[0], m[1] + u[1] + v[1], m[2] + u[2] + v[2]]; } } if (!ex.length) continue;
+        b.cuts = []; for (const g of b.faces) { if (!stands(g.nb) || bodies[g.nb].lump === b.lump) continue; const ex = []; let m = [0, 0, 0]; for (let i = 0; i < g.pts.length; i++) { const u = g.pts[i], v = g.pts[(i + 1) % g.pts.length]; if (em.get(ek(u, v)).some((x) => x !== g && air(x.nb))) { ex.push(u, v); m = [m[0] + u[0] + v[0], m[1] + u[1] + v[1], m[2] + u[2] + v[2]]; } } if (!ex.length) continue;
           const cg = [0, 1, 2].map((i) => g.pts.reduce((o, p) => o + p[i], 0) / g.pts.length), n = g.n; let d = sub(m.map((x) => x / ex.length), cg), dn = dot(d, n); d = [d[0] - dn * n[0], d[1] - dn * n[1], d[2] - dn * n[2]]; if (Math.hypot(...d) < 0.02) d = [-n[2] * n[0], -n[2] * n[1], 1 - n[2] * n[2]]; const dl = Math.hypot(...d); if (dl < 1e-3) continue; d = d.map((x) => x / dl);
           const sOut = Math.max(...ex.map((p) => dot(d, p))), sMin = Math.min(...g.pts.map((p) => dot(d, p))); if (sOut - sMin < 0.05) continue; const r = rng(seed * 1297 + Math.min(b.id, g.nb) * 3571 + Math.max(b.id, g.nb) * 31 + (b.id < g.nb ? 5 : 11));
           const bite = P.bite[0] + (P.bite[1] - P.bite[0]) * r(), a = P.gape * (0.4 + 0.6 * r()) * (1 - 0.85 * P.rain * (1 - n[1]) / 2) * rad, sh = sOut - bite * (sOut - sMin), h = [0, 1, 2].map((i) => cg[i] + (sh - dot(d, cg)) * d[i]), n2 = [0, 1, 2].map((i) => Math.cos(a) * n[i] + Math.sin(a) * d[i]); b.cuts.push({ n: n2, c: dot(n2, h), j: g.nb }); } }
@@ -72,7 +82,7 @@
     const fr = shown.filter((x) => x.g.open && x.g.n[2] > 0.1), all = fr.reduce((o, x) => o + x.g.area * x.g.n[2], 0), by = new Map(); let ptA = 0, tri = 0, nf = 0; const cn = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (const x of fr) { const a = x.g.area * x.g.n[2]; by.set(x.b.id, (by.get(x.b.id) || 0) + a); if (x.g.area < 0.03) continue; nf++; const c = corner(x.g); cn[Math.min(c[0], 8)]++; if (c[0] === 3) tri++; if (c[1] < 45) ptA += a; }
     const top = [...by.values()].sort((a, b) => b - a), standing = live.filter((b) => !b.fell);
-    return { P, bodies, live, shown, T0, T1, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, firstFall: live.filter((b) => b.fell === 1).length, standing: standing.length, wedges, seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
+    return { P, bodies, live, shown, T0, T1, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, firstFall: live.filter((b) => b.fell === 1).length, standing: standing.length, wedges, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.mass === true ? {} : o.mass, seed), P = B.P, th = P.ang * rad;
     const st = Stage({ front: 3, steps: [{ run: 2.5, rise: P.H, ang: P.ang }, { run: 3 }], W: P.W, roll: 0.03, wob: 0, back: 1.0 }, seed), z0 = st.zOf(st.R[0].p) + 0.15;

@@ -13864,6 +13864,12 @@ strong ones held.
 
 ## Mass: a way of looking behind (`behind`)
 
+**[RETRACTED as a view, see "Mass: red for the room behind". It drew
+hidden faces, and nearly all of those are the sides of joints. Ruling:
+"The red viewer registers the wrong thing. It doesn't register
+layering but artefacts". The code for it is gone; sheet mass13 is what
+it drew.]**
+
 **Ruling:** "You need to be able to see behind rocks so create an
 effect where anything curving behind the visible surface is a red
 colour blend".
@@ -13899,6 +13905,9 @@ hollow are the same red; only the width of the patch tells them apart.
 
 ## Mass: what the red is made of (`behindOf`)
 
+**[`behindOf` is gone with the view it split; sheet mass14 is what it
+drew. The finding stands: that view was showing joint faces.]**
+
 The entry above read the red by eye and got two things wrong. Checked
 by drawing the red in two parts (`"behindOf": "wedge"` for the faces a
 joint opened, anything else for the faces left where rock went;
@@ -13924,3 +13933,62 @@ behind a hanging mass do not occur).
 **Weak, restated:** the red makes a slot a few degrees wide look as
 large as the wall it runs along. The amount of red says how much joint
 surface is hidden, not how much room there is behind a rock.
+
+## Mass: red for the room behind (`behind`, second form)
+
+**Ruling:** "The red viewer registers the wrong thing. It doesn't
+register layering but artefacts".
+
+The first form drew hidden faces. A face is hidden whether there is a
+hand's width of air in front of it or a room, so what it showed was
+the construction (joint sides), not rock standing in front of rock.
+
+**What it is now.** Still a way of looking, not a rule. For every
+point of the picture the line of sight is followed through all the
+standing bodies, and the open air shut in between one piece of rock
+and the next piece behind it is added up. Air in front of the first
+rock and beyond the last does not count, nor anything below the
+ground. The picture is reddened by that length: a gap of 0.5 (or the
+number given as `behind`) is 63% red, a shut joint is none.
+(`room` in `mass.js` scene, `behind()` in `rocks.html`; the renderer
+prints a `ROOM` line per picture.)
+
+`exp/mass15-room.png`: six seeds from one side, from in front, from
+the other side.
+
+**What it shows:**
+
+- Share of the rock in a picture with more than 0.1 of room behind
+  it: 13% to 27%. Mean room 0.04 to 0.12; the most on one line 1.3 to
+  3.6.
+- A band at the top of every cliff, strongest at the rim and fading
+  downward. Checked on seed 3, centre: one gap on each line, 0.10 wide
+  at height 3, 0.24 at 3.5, 0.47 at 4.3, and the upright cuts there
+  (6 and 7 of 12) show a long narrow V between the rim mass and the
+  hill, open at the top. These are the joints opened from the top
+  surface. Real room, but narrow, and the same on every cliff.
+- Separate strong patches lower down, where a mass stands or hangs
+  with air behind it: seed 3 lower left from in front (the cut there
+  shows a low mass standing clear of the wall), seed 7 lower left from
+  the far side, the foot of seed 17, seed 19 lower right. Not each
+  checked in a cut.
+- The side views are redder than the front view on most seeds: a mass
+  standing out hides the recess next to it.
+
+**Surprised:** how regular the top band is. Opening the joints from
+the top was meant to let the rim masses lean apart; it gives every
+cliff the same slot behind its rim.
+
+**Weak:**
+
+- It is a measure along the line of sight, so it changes with where
+  you stand: a narrow room seen along its length is redder than a wide
+  one seen across.
+- Several gaps on one line are added into one number. It does not say
+  how thick the rock in front is.
+- Soil is not counted as anything: a gap that the soil behind partly
+  fills still reads as room.
+- Two to three seconds a picture.
+
+`exp-mass-behind-of.json` now draws this view too (`behindOf` is
+ignored).

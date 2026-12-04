@@ -36,11 +36,17 @@ function resize() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setS
 function geo(m) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(m.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(m.nrm, 3));
   const c = new Float32Array(m.col.length); for (let i = 0; i < c.length; i++) c[i] = Math.pow(m.col[i], 2.2); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setIndex(new T.BufferAttribute(m.idx, 1)); return g; }
 const rockMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.93 });
-// BEHIND: rock that lies behind the surface you see is drawn over it in red, each hidden layer adding to the red. It is
-// drawn only where it is further away than what is already there, only above the ground, and it casts no shadow.
-renderer.localClippingEnabled = true;
-const behindMat = new T.MeshStandardMaterial({ color: 0xe0281c, emissive: 0x7a0c06, roughness: 1, transparent: true, opacity: 0.4, side: T.DoubleSide, depthFunc: T.GreaterDepth, depthWrite: false,
-  polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8, clippingPlanes: [new T.Plane(new T.Vector3(0, 1, 0), -0.02)] });
+// BEHIND (`behind` on a scene): the picture is laid over with red wherever there is open room shut in behind the rock you
+// see, between it and more rock further along the same line of sight. The more room, the redder: a gap as wide as the
+// number given (0.5 if only `true`) is 63% red. A shut joint is none; a hair-wide one is next to none.
+const red = document.createElement('canvas'); red.id = 'red'; red.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; document.getElementById('stage').insertBefore(red, document.getElementById('tag'));
+let roomOf = null, roomScale = 0.5;
+function behind() { const w = cv.width, h = cv.height; red.width = w; red.height = h; const cx = red.getContext('2d'); cx.clearRect(0, 0, w, h); window.__room = null; if (!roomOf) return;
+  cam.updateMatrixWorld(); const O = cam.position.toArray(), at = (x, y) => new T.Vector3(x, y, 0.5).unproject(cam).sub(cam.position).toArray(), a = at(-1, 1), b = at(1, 1), c = at(-1, -1);
+  const im = cx.createImageData(w, h), px = im.data, D = [0, 0, 0]; let seen = 0, some = 0, sum = 0, most = 0;
+  for (let y = 0; y < h; y++) { const v = (y + 0.5) / h; for (let x = 0; x < w; x++) { const u = (x + 0.5) / w; for (let i = 0; i < 3; i++) D[i] = a[i] + u * (b[i] - a[i]) + v * (c[i] - a[i]);
+    const r = roomOf(O, D); if (!r) continue; seen++; if (r[1] <= 0) continue; if (r[1] > 0.1) some++; sum += r[1]; if (r[1] > most) most = r[1]; const q = (y * w + x) * 4; px[q] = 232; px[q + 1] = 30; px[q + 2] = 22; px[q + 3] = Math.round(235 * (1 - Math.exp(-r[1] / roomScale))); } }
+  cx.putImageData(im, 0, 0); window.__room = { rockPx: seen, over01: +(some / seen).toFixed(3), mean: +(sum / seen).toFixed(3), most: +most.toFixed(2) }; }
 // the stage: a plain heightfield, the ground the rocks sit in
 function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) / dx) + 1, nz = Math.ceil((st.zmax - st.zmin + 6) / dx) + 1, x0 = st.xmin - 3, z0 = st.zmin - 3;
   const pos = new Float32Array(nx * nz * 3), idx = [];
@@ -50,13 +56,14 @@ function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) /
   const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: GROUND, roughness: 1 })); m.receiveShadow = true; m.castShadow = true; return m; }
 window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; if (o.sb !== undefined) sun.shadow.bias = o.sb; if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = o.mass ? Mass.scene(o) : o.crag ? Crag.scene(o) : o.wall ? Wall.scene(o) : o.face ? Face.scene(o) : o.facets || o.blocks ? Facets.scene(o) : o.slate ? Slate.scene(o) : Geology.scene(o);
   if (!o.noGround) group.add(ground(s.stage));
-  let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), m.behind ? behindMat : rockMat); if (m.behind) { behindMat.opacity = typeof o.behind === 'number' ? o.behind : 0.4; mm.renderOrder = 5; } else { mm.castShadow = true; mm.receiveShadow = true; } group.add(mm); tris += m.idx.length / 3; }
+  let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), rockMat); mm.castShadow = true; mm.receiveShadow = true; group.add(mm); tris += m.idx.length / 3; }
+  roomOf = o.behind && s.room ? s.room : null; roomScale = typeof o.behind === 'number' ? o.behind : 0.5;
   scene.add(group); look = s.look ? [s.look[0], (s.ymin + s.ymax) / 2, s.look[2]] : [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
   window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes };
   return window.__stat; };
 // [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]
 window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, t = [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];
-  cam.position.set(t[0] + di * Math.sin(po) * Math.sin(az), t[1] + di * Math.cos(po), t[2] + di * Math.sin(po) * Math.cos(az)); cam.lookAt(...t); renderer.render(scene, cam); };
+  cam.position.set(t[0] + di * Math.sin(po) * Math.sin(az), t[1] + di * Math.cos(po), t[2] + di * Math.sin(po) * Math.cos(az)); cam.lookAt(...t); renderer.render(scene, cam); behind(); return window.__room; };
 resize(); window.addEventListener('resize', resize); window.__ready = true;
 </script>

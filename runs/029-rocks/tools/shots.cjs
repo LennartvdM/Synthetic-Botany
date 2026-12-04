@@ -21,7 +21,7 @@ const CAM = Object.assign(JSON.parse(process.env.CAMJ || '{}'), { wide: [0.45, 1
   await p.goto('http://local/', { timeout: 600000 }); await p.waitForFunction(() => window.__ready, null, { timeout: 600000 });
   for (const s of scenes) {
     const st = await p.evaluate((o) => window.__scene(o), Object.assign({ tag: s.n }, s.o)); console.log('STAT ' + s.n + ' ' + JSON.stringify(st));
-    for (const cm of (process.env.CAM || 'wide').split(',')) { await p.evaluate((c) => window.__cam(c), CAM[cm]); await p.waitForTimeout(150);
+    for (const cm of (process.env.CAM || 'wide').split(',')) { const rm = await p.evaluate((c) => window.__cam(c), CAM[cm]); if (rm) console.log('ROOM ' + s.n + '-' + cm + ' ' + JSON.stringify(rm)); await p.waitForTimeout(150);
       await p.locator('#stage').screenshot({ path: prefix + '_' + s.n + '-' + cm + '.png', timeout: 300000 }); } }
   await b.close();
 })();

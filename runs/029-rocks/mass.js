@@ -105,12 +105,18 @@
     // a dark sheet at the hill line, so that a gap that opens as deep as that shows rock behind it and not soil
     { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.T1 - P.rise - 0.1], [-P.W, B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
     const meshes = [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }];
-    // BEHIND (`o.behind`). A second copy of every face that stands in the open air, for the viewer to draw in red wherever
-    // it lies behind what is seen: the backs of rocks, hollows, clefts, the wall behind a standing mass. A way of looking, not a rule.
-    // (The box's own top and ends are left out.)
-    if (o.behind) { const p2 = [], n2 = [], c2 = [], i2 = []; let m = 0; for (const { g } of B.shown) { if (!g.open || (g.nb < 0 && g.nb > -100)) continue; if (o.behindOf && (o.behindOf === 'wedge') !== (g.nb <= -100)) continue; const n = dir(g.n), v0 = m; for (const p of g.pts) { const w = at(p); p2.push(w[0], w[1], w[2]); n2.push(n[0], n[1], n[2]); c2.push(1, 1, 1); m++; } for (let i = 1; i < g.pts.length - 1; i++) i2.push(v0, v0 + i, v0 + i + 1); }
-      meshes.push({ name: 'behind', behind: true, pos: new Float32Array(p2), nrm: new Float32Array(n2), col: new Float32Array(c2), idx: new Uint32Array(i2) }); }
-    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at,
+    // BEHIND. For one line of sight (from world point O along D, D not unit): how much OPEN ROOM lies shut in between rock
+    // and more rock behind it. Every standing body is a solid; the line is followed through them all, and the air between
+    // one piece of rock and the next is added up. Air in front of the first rock and after the last does not count, and
+    // nothing below the ground does. Returns [where the first rock is met, room behind in world lengths, number of gaps].
+    const sol = B.live.filter((b) => !b.fell).map((b) => { const pl = b.faces.map((g) => [g.n[0], g.n[1], g.n[2], dot(g.n, g.pts[0])]); let r = 0; for (const g of b.faces) for (const q of g.pts) r = Math.max(r, Math.hypot(q[0] - b.c[0], q[1] - b.c[1], q[2] - b.c[2])); return { pl, c: b.c, r2: r * r }; });
+    const room = (O, D) => { const o = [O[0], e2[1] * O[1] + e2[2] * (O[2] - z0), nn[1] * O[1] + nn[2] * (O[2] - z0)], d = [D[0], e2[1] * D[1] + e2[2] * D[2], nn[1] * D[1] + nn[2] * D[2]], dd = dot(d, d), tG = D[1] < 0 ? -O[1] / D[1] : Infinity, iv = [];
+      for (const S of sol) { const m = sub(S.c, o), tm = dot(m, d) / dd, q = dot(m, m) - tm * tm * dd; if (q > S.r2) continue; let t0 = 0, t1 = tG, ok = true;
+        for (const f of S.pl) { const dn = f[0] * d[0] + f[1] * d[1] + f[2] * d[2], h = f[3] - (f[0] * o[0] + f[1] * o[1] + f[2] * o[2]); if (Math.abs(dn) < 1e-12) { if (h < 0) { ok = false; break; } continue; } const t = h / dn; if (dn < 0) { if (t > t0) t0 = t; } else if (t < t1) t1 = t; if (t0 >= t1) { ok = false; break; } }
+        if (ok && t1 - t0 > 1e-9) iv.push([t0, t1]); }
+      if (!iv.length) return null; iv.sort((a, b) => a[0] - b[0]); let end = iv[0][1], air = 0, gaps = 0; const L = Math.sqrt(dd); for (let i = 1; i < iv.length; i++) { const g = iv[i][0] - end; if (g * L > 1e-4) { air += g * L; gaps++; } if (iv[i][1] > end) end = iv[i][1]; }
+      return [iv[0][0], air, gaps]; };
+    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, room,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
   const api = { Build, scene };
   if (node) module.exports = api; else root.Mass = api;

@@ -1,0 +1,30 @@
+[
+ {
+  "n": "wall-s3",
+  "o": {
+   "seed": 3,
+   "wall": true
+  }
+ },
+ {
+  "n": "wall-s7",
+  "o": {
+   "seed": 7,
+   "wall": true
+  }
+ },
+ {
+  "n": "wall-s11",
+  "o": {
+   "seed": 11,
+   "wall": true
+  }
+ },
+ {
+  "n": "wall-s13",
+  "o": {
+   "seed": 13,
+   "wall": true
+  }
+ }
+]

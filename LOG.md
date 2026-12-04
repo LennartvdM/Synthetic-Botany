@@ -12455,3 +12455,92 @@ unlike with `free`.
 - The nests of small pieces are close to a net of cells.
 - The piece count still swings with the seed (52 to 92 at one setting).
 - Every crack still stops at the piece it is in.
+
+## Rocks: a segment is a facet, not a tile (`runs/029-rocks/crag.js`)
+
+**Ruling.** After the four-corner sheet: "you know what a cliff looks
+like, clearly a whole slew of requirements that I'm not aware I even
+asked are limiting you". The requirements were mine: straight cracks
+only, convex pieces, cutting in two, and above all a flat panel whose
+pieces all face the same way.
+
+**First try, kept as a record** (`wall.js`, `exp/wall1-first.png`).
+Bedding lines across the face, joints per bed, cells merged into chunks
+with a long-tailed size spread, each chunk one flat front standing out
+further the bigger it is. Outlines stepped and were no longer convex,
+and three chunks held 0.5 to 0.7 of the face. It still read as plates
+on a panel: every front parallel to the face, every step square to it,
+so no two surfaces caught the light differently. The fault was not in
+how the face was divided but in what a piece was.
+
+**Rule now.** A piece is a block with several faces, and the face of
+the cliff is whatever stands furthest out.
+
+- Blocks of every size, areas from a long-tailed spread (`alpha`),
+  thrown anywhere on the face; a block may be as tall as the face. A
+  grid of small ones underneath so nowhere is bare.
+- Every block is bounded by the same sets of planes, each scattered: a
+  front turned `yaw` off the face, a side where the front turns into
+  the hill, a steep drop at the far end, a ledge on top, an underside.
+- A block stands out further the bigger it is (`proud`), give or take a
+  share of its own size (`rough`).
+- At each point the surface is the block furthest out. Cut exactly:
+  each plane kept where it is its block's lowest and no block is
+  higher. Nothing else: no noise, no wear, no rubble.
+
+**Predicted:** broad faces at a shared turn where the big blocks stand,
+small blocks seen only in the seams between them. Feared: an even
+speckle of small blocks over everything, and slivers where two big
+blocks cross.
+
+**What came out** (`exp/crag1-seeds.png`, six seeds and two side views;
+430 to 500 blocks thrown, 88 to 161 seen):
+
+- Broad faces with a side face and a ledge each, dark undersides, and
+  nests of small blocks in the hollows between and under them. The
+  small ones do gather in the seams; no even speckle.
+- `alpha` (`exp/crag2-alpha.png`, seed 13; other seeds agree):
+
+| alpha | blocks seen | face in the 3 largest | as tall as the face | seen area in blocks under 0.5 |
+|-------|-------------|-----------------------|---------------------|-------------------------------|
+| 0.6   | 11 to 55    | 0.48 to 0.83          | 2 to 4              | 0 to 0.07                     |
+| 0.8   | 46 to 67    | 0.39 to 0.56          | 1 to 3              | 0.07 to 0.11                  |
+| 1.0   | 63 to 77    | 0.39 to 0.54          | 1 to 4              | 0.09 to 0.12                  |
+| 1.3   | 104 to 133  | 0.37 to 0.44          | 1                   | 0.16 to 0.20                  |
+| 1.8   | 169 to 215  | 0.20 to 0.30          | 0                   | 0.26 to 0.36                  |
+| 2.6   | 251 to 270  | 0.10 to 0.11          | 0                   | 0.30 to 0.40                  |
+
+  0.6 is a few slabs and nothing between. 1.0 to 1.3 has one mass the
+  height of the face, hanging slabs beside it and nests below them. At
+  1.8 one face stands in a field of small blocks; at 2.6 the field is
+  all there is. Default 1.2.
+- `proud` (`exp/crag3-proud-yaw.png`): at 0 size no longer decides who
+  is in front and small blocks break up every broad face. 1.0 kept.
+- `yaw`: 0 to 16 differ little from the front. 30 broke: one front
+  runs the whole right half of the face as a single plane.
+
+**Surprised:** how much comes from so little. Throwing blocks with no
+regard for each other and keeping the front gives seams, nests and
+hanging slabs without a rule for any of them. And the order blocks are
+thrown in does not matter.
+
+**Broke / fixed:** small blocks poking through the middle of a broad
+face when their scatter was a fixed amount; scatter is now a share of
+the block's own size. Hair gaps between pieces of one facet showed
+daylight as dots; a dark sheet behind hides most, some remain at a
+distance.
+
+**Weak / open:**
+
+- Mid-sized blocks still sit in the middle of a broad face like a plate
+  laid on it (seeds 3, 13).
+- Large slabs hang with a hollow under their whole width; nothing asks
+  a block to rest on anything.
+- Shallow diagonal creases where two broad fronts cross at nearly the
+  same depth.
+- The foot is one straight line and the top nearly level.
+- It is a relief over the face: from the side the depth is about one
+  unit and the ends are flat cuts. No true overhang.
+- Whether a mass spans the face depends on the seed (none in four of
+  six seeds at 1.2).
+- All faces are close in tone under this light.

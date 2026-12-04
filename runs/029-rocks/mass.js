@@ -41,7 +41,7 @@
     // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
     // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
     let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, plates: 0, cell: 0.7, thick: 1, more: 1.5, stiff: 0.5 }, P.under === true ? {} : P.under), seed);
-      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - 1; P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
+      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - (P.behind == null ? 0 : P.behind); P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
     const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth
     const ct = Math.cos(P.tilt * rad), st = Math.sin(P.tilt * rad), cd = Math.cos(P.dip * rad), sd = Math.sin(P.dip * rad), S = [1, P.tall, P.thin];
@@ -56,6 +56,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // until its core clears the sheet and no stronger body's core is in the way. So the large bodies stand at the face and
     // the small ones take what is left between them and behind. A centre that falls in the air is set down where it falls,
     // as before: the air has to be full of bodies of its own, or the rock runs out into it as spikes.
+    // (Back along the line that, in the grain's measure, stands square to the sheet: only then does the wall lie on it.)
     // And each body under the sheet has its TWIN in the air, straight across the sheet from it, set so that the wall
     // between the two stands on the sheet and lies flat against it: as far out as the body is in if it is as strong, nearer
     // if it has to be weaker to keep its own core clear of rock across a narrow cleft. No twin where none will go.
@@ -63,7 +64,8 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     if (Un && P.hug && P.fit > 0) { for (const r of rs) { let ok = false; for (let k = 0; k < 80 && !ok; k++) { const x0 = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q());
           if (!Un.rock(x0[0], Math.max(x0[1], 0.02), x0[2])) { const u0 = toU(x0); if (whole(x0, u0, r) && free(u0, r) && clear(twins, u0, r, 0.5)) { ok = true; seeds.push({ u: u0, r, w: r * r, uu: dot(u0, u0) }); } continue; }
           const p = Un.near(x0[0], Math.max(x0[1], 0.02), x0[2]), d = sub(x0, p), L = Math.hypot(d[0], d[1], d[2]), step = Math.max(0.06, 0.12 * r);
-          for (let a = step; a <= L + step && !ok; a += step) { const x = [p[0] + d[0] * a / L, p[1] + d[1] * a / L, p[2] + d[2] * a / L], u = toU(x); if (!whole(x, u, r) || !free(u, r)) continue; ok = true; seeds.push({ u, r, w: r * r, uu: dot(u, u) });
+          const g0 = [0, 1, 2].map((j) => S[j] * (R[0][j] * d[0] + R[1][j] * d[1] + R[2][j] * d[2])), gl = Math.hypot(g0[0], g0[1], g0[2]), up0 = toU(p);
+          for (let a = step; a <= 1.5 * L + step && !ok; a += step) { const u = [up0[0] + g0[0] * a / gl, up0[1] + g0[1] * a / gl, up0[2] + g0[2] * a / gl], x = toX(u); if (!whole(x, u, r) || !free(u, r)) continue; ok = true; seeds.push({ u, r, w: r * r, uu: dot(u, u) });
             const up = toU(p), e = sub(up, u), A = Math.hypot(e[0], e[1], e[2]); for (let rt = r; rt > 0.3 * r; rt *= 0.85) { const d2 = A * A - r * r + rt * rt; if (d2 <= 0) break; const f = Math.sqrt(d2) / A, m = [up[0] + e[0] * f, up[1] + e[1] * f, up[2] + e[2] * f], xm = toX(m);
               if (Un.rock(xm[0], Math.max(xm[1], 0.02), xm[2]) || !whole(xm, m, rt)) continue; twins.push({ u: m, r: rt, w: rt * rt, uu: dot(m, m), air: true }); break; } } }
         if (!ok) failed++; } for (const t of twins) seeds.push(t); }

@@ -14388,3 +14388,51 @@ and 0.5). `fit` stays 0.7.
   air's bodies reaching in.
 - Slower again: the nearest place on the sheet is found by trying
   every triangle.
+
+## Under: a second reading asked for, and two faults it found
+
+The user had four questions put to Gemini (a riff, not a ruling):
+whether dividing space into cells can ever stop looking like stacked
+stones; whether fitting has flattened the folds away; whether a larger
+cliff is a dodge; what should decide the top. Its claims about the code
+were checked against the code before anything was done.
+
+**Found to be true, and mended:**
+
+- The wall between a body and its twin did not lie on the sheet. The
+  twin was set straight across the sheet as the eye sees it, but walls
+  stand where bodies balance in the grain's measure, which is half
+  again as long up the grain and a fifth shorter in depth; on a sloping
+  part of the sheet the wall stood up to some 35 degrees off it. A body
+  is now brought back along the line that stands square to the sheet in
+  the grain's measure.
+- The box ran a whole unit behind the sheet's pinned back edge, all of
+  it counted as rock up to the top. Bodies there reached up into thinly
+  filled air: the slab at the right of every cut in the last entry,
+  rising above the red line's end. The box now ends at the sheet
+  (`behind`, 0).
+
+`exp/under08-fixes.png` (three seeds: before; wall mended; and no slab),
+`exp/under09-fixes-cut.png` (seed 13). The slab is gone from the cuts
+and the top stands lower and less toothed on seeds 7 and 13; seed 3
+keeps two blades at one end. Measured (default, seeds 3, 7, 13):
+outside 0.08, 0.06, 0.08; unfilled 0.12, 0.16, 0.12.
+
+**Found to be true, not mended:**
+
+- A strong body's core is taller than the cliff (0.7 x 2.8 x 1.5 up the
+  grain is 2.9 either way, on a cliff 4.5 high); it passes only because
+  the ground below counts as rock. So the strongest bodies can only
+  stand low, half in the ground.
+- Strengths are dealt out by volume before any is set down, and one that
+  finds no room is not replaced.
+- The fold layer's bending rule draws a cell toward the middle of its
+  neighbours; with no plates it is equally stiff everywhere, and with
+  cells of 0.7 a face 4.5 high is seven cells: too few to turn a fold
+  over. Its lines in every cut are outward swells with small jogs. None
+  of the four sketched forms is there to be flattened.
+
+**Its larger argument, not acted on yet:** that cells cannot crease or
+wrap, and that rocks should be grown instead as closed coarse skins of
+flat faces, swelling inside the sheet until they meet it and each
+other, both giving way. Open.

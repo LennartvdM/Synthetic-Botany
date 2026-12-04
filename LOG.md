@@ -15199,3 +15199,69 @@ is to be made lighter, that is where it is, not the blocks.
 - Little of the soft body shows where blocks lie close.
 - Sunk deeper, three times as many blocks are needed for the same
   cover (`blocks05`).
+
+## Sediment: made light. Coarse body, fewer and larger blocks, edges clipped
+
+**Ruling.** "Don't worry about the colours. You're right on the cut,
+the edges need clipping but that can be relatively simple. Soft body
+should be largely hidden. We need to decimate it and find much simpler
+topology, I'm willing to make drastic compromises on the realism and
+detail because I know how heavy this is performance wise".
+
+**Prediction.** The soft surface was most of the triangles and is to be
+mostly out of sight, so it can be made of squares three times as wide
+at a ninth of the triangles without the picture changing much; the
+settling, run on the same squares, gets quicker by about as much. To
+hide it the blocks have to cover more, which costs blocks unless they
+are larger.
+
+**What changed**, one after another, each measured before the next:
+1. `grid` 0.06 to 0.18, for the settling and the surface alike.
+2. Edges clipped: after the six sides, two to four of the eight edges
+   that are not underneath are cut back across the corner (`clip`,
+   `chamfer`). The three random corner cuts are dropped (`facets` 6).
+3. What cannot be seen is not made (`cull`): a surface triangle with
+   all three corners inside one block; a side of a block wholly under
+   the surface or in the rock. Compared against the same views without
+   it: at most 25 pixels in a million differ, in 5 of 12 views.
+4. `cover` 0.6 to 0.9, and only the largest tenth of the pieces
+   (`keep` 0.1, sizes 0.34 to 0.7) so that this does not cost blocks.
+5. A block that would hide less bare surface than 0.3 of its own
+   breadth is not made (`gain`): such a one is mostly in the rock or
+   over others. Placing gives up after 20 misses in a row (`misses`).
+
+**What came out**, six seeds (3, 7, 13, 21, 34, 55):
+
+| | before | now |
+|---|---|---|
+| triangles, whole deposit | 14.5 to 20.7 thousand | 2.6 to 3.6 thousand |
+| of which the soft surface | 12 to 17 thousand | 1.0 to 1.6 thousand |
+| blocks | 107 to 167 | 76 to 104 |
+| under a block, of what shows | 60% | 80 to 86% |
+| time | 0.61 to 0.81 s | 0.10 to 0.15 s |
+
+The cliffs themselves are 3.1 to 8.9 thousand triangles, so the
+deposit was two to five times its cliff and is now a third to four
+fifths of it. Pictures: `runs/029-rocks/exp/light01` to `light06`
+(`light02` draws the triangles as lines; the viewer takes `wire` on a
+scene for that).
+
+**What surprised.**
+- On its own the coarse surface is hard to tell from the fine one: a
+  plain smooth sheet either way. Its detail was never seen.
+- Without rule 5 one cliff (seed 55) needed 232 blocks for 90%: most
+  went into narrow clefts, each hiding one square. With it, 83.
+- Clipping no edges at all saves another 700 triangles and reads as
+  boxes (`light06`, d); five or six clipped reads least as cut (f) at
+  450 more than as set.
+
+**What broke, and is weak.**
+- The stated 90% is not reached with rule 5: 80 to 86%. The rest is
+  narrow clefts where the soft body shows bare.
+- The coarse squares hold less: 3.3 to 5.3 cubic metres stay on the
+  rock where 4.5 to 6.3 did; more goes over the edge.
+- A block may stick a corner out through a thin wall of rock, away
+  from its deposit (`light05`, f: a wedge and a chip on bare rock).
+- Blocks are now 0.34 to 0.7 across, the size of the cliff's smaller
+  rocks, and where two lie nearly in the same place their edges double
+  (`light01`, h).

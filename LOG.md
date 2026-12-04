@@ -12544,3 +12544,32 @@ distance.
 - Whether a mass spans the face depends on the seed (none in four of
   six seeds at 1.2).
 - All faces are close in tone under this light.
+
+## rocks, crag: the first attempt restored (two changes retracted)
+
+**Ruling.** Shown the first crag picture (seed 3, before any tuning):
+"Your first attempt was the best one actually".
+
+**Retracted**, both from the entry above:
+
+- *Scatter as a share of the block's own size.* It was brought in to
+  stop small blocks poking through a broad face. It also flattened the
+  nests: small blocks all came to sit at nearly one depth, and the big
+  ones wandered more. Scatter is again one amount (`rough` 0.25) for
+  every block.
+- *Default `alpha` 1.2.* Back to 1.0. At 1.2 most seeds had no mass
+  the height of the face (four of six); at 1.0 four of six do.
+
+The picture is the same as the first to within 310 of 784,000 pixels;
+the difference is the dark sheet behind, which stays.
+
+**What the two changes had cost** (`exp/crag4-first.png`, six seeds at
+the restored setting, beside `exp/crag1-seeds.png`): fewer and broader
+faces, more of them the full height, and seams whose small blocks stand
+at visibly different depths, so the hollows have depth of their own.
+Both changes had been made to remove a fault seen in one place, and
+each took something from the whole face to do it.
+
+**Still weak at this setting:** seed 7's broad fronts cross in long
+shallow diagonals; seed 11 has one front running out past the foot at
+the right; seed 3 keeps a low flat shelf along the foot at the left.

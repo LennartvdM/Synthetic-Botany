@@ -5,7 +5,7 @@
 //   SETS. Every block is bounded by the same few sets of planes, each with its own scatter: a FRONT turned `yaw` degrees
 //     off the face, a SIDE where the front's near end turns into the hill, a steep DROP at its far end, a LEDGE on top
 //     following the bedding `dip`, and an UNDERSIDE. So a block shows two or three faces, never one.
-//   OUT FRONT. A block stands out further the bigger it is (`proud`), give or take a share of its own size (`rough`). At every point of the face
+//   OUT FRONT. A block stands out further the bigger it is (`proud`), give or take (`rough`), the same for a small block as a big one. At every point of the face
 //     you see whichever block stands furthest out there, and nothing else. Big blocks own their ground as broad faces;
 //     small ones are seen only where no big one stands, so they gather in the seams.
 // The surface is cut exactly: each plane of each block is kept where it is the block's own lowest and no other block is
@@ -21,13 +21,13 @@
   const KIND = ['front', 'side', 'drop', 'ledge', 'under'];
 
   function Build(spec, seed) {
-    const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.2, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
+    const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.3, deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [];
-    const make = (sc, tc, w, h, full) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = P.proud * g + P.rough * clamp(Math.min(w, h), 0.3, 1.5) * gs();
+    const make = (sc, tc, w, h, full) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = P.proud * g + P.rough * gs();
       const ka = clamp(-Math.tan((turn * P.yaw + P.yawVar * gs()) * rad), -P.recede / w, P.recede / w), kp = clamp(Math.tan(P.pitchVar * gs() * rad), -0.5 / h, 0.5 / h);
       const f = [ka, kp, d0 - ka * sc - kp * tc], sL = sc - w / 2, sR = sc + w / 2, tB = full ? T0 - 2 : tc - h / 2, tT = full ? T1 + 0.4 * q() : Math.min(tc + h / 2, T1 + 0.4 * q());
       const end = (s0, k) => { const ln = Math.tan((P.lean * turn + P.leanVar * gs()) * rad); return [f[0] + k, f[1] - k * ln, f[2] - k * (s0 - ln * tc)]; };   // k>0: falls away to the left of the line

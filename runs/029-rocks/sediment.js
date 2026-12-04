@@ -1,7 +1,7 @@
-// SEDIMENT. What comes off a cliff and gathers on it, as a deposit: first where it lies and how deep, then what it is
-// made of. (It takes the place of the loose stones of debris.js, which lay on the rock like garnish: each one a
-// separate thing with no weight, balancing in stacks. Here nothing balances. The deposit is a filled body of ground,
-// and its stones are the pieces that body is divided into, as the cliff's rocks are the pieces of the cliff.)
+// SEDIMENT. What comes off a cliff and gathers on it, as a deposit: first where it lies and how deep, then its
+// surface. (It takes the place of the loose stones of debris.js, which lay on the rock like garnish: each one a
+// separate thing with no weight, balancing in stacks. Here nothing balances. The deposit is a filled body of ground
+// that has settled, and what is drawn of it is its surface, broken into facets the way the cliff's face is.)
 //
 //   WHERE IT COMES FROM. Off the standing rock, anywhere the bare face is too steep to hold it (steeper than `rest`)
 //     and the weather can get at it (from there the way is clear straight out to the front, or straight up, or between
@@ -14,29 +14,32 @@
 //     its own depth. A square is open at a height if it is open there at its middle or `wide` of the way out to any
 //     corner, so a cleft narrower than a square is still a way down and not a row of pits. `unit`: how much depth
 //     one little adds.)
-//   WHAT IT IS MADE OF. The same division the cliff is made of, finer. Centres are set through the deposit and through
-//     the air just over it, many small and few large (`size`, `alpha`, `fill`, `apart`), largest first, and a centre
-//     is only set where its piece would lie wholly in the deposit or wholly out of it (`fit` of its size to every
-//     side): large pieces only where the deposit is deep. Every centre takes the room nearer to it than to any other
-//     (by size). The pieces whose centres are in the deposit are its stones; the ones in the air are left out, so the
-//     top of the deposit is the walls the stones had against them. Stones are flatter than wide (`flat`), or take the
-//     cliff's own grain (`grain: 'cliff'`).
-//   AGAINST THE ROCK. A stone that would reach into a rock is cut off flat at the face of that rock that lies between
-//     the two (let `sink` of its size into it). It lies on the rock with a whole side, not on a corner.
-//   NOT ALONE. A stone with no other stone against it is left out (`strays`): one stone on a face is not a deposit.
-//   BETWEEN STONES. As in the cliff: where the wall between two stones comes to the surface it opens as a wedge, up to
-//     `gape` degrees, `bite` of the way down.
+//   WHAT IS DRAWN OF IT: ONE SKIN. Not stones. (Dividing the whole deposit into separate stones was tried first and
+//     rejected: individual pebbles again. It is kept as `stones: true`, described at the end.) Only the surface of
+//     the deposit is made, as the border between two sets of centres, the way the cliff hugs its fold layer:
+//     - one layer of centres just under the settled surface, many small and few large (`size`, `alpha`, `fill`,
+//       `apart`), largest first, each `depth` of its size under the surface, and a large one only where the deposit
+//       is deep enough for it (`fit`);
+//     - over each of them `caps` centres in the air, as far over the surface as it is under, spread about it
+//       (`spread`). `caps: 1` puts one straight over it and its top is a single flat plate.
+//     Every centre takes the room nearer to it than to any other. The room of the centres underneath, where it
+//     faces the air, is the skin: each piece shows a faceted cap, and where two pieces meet there is a crease, not
+//     a gap. `rise` and `lift` set how far a piece sits over the settled surface and how much that differs from
+//     piece to piece. Where the ground falls away beside a piece, a centre is put in that air (`guard`), so the skin
+//     ends at the edge. Deposit thinner than `thin` gets no skin. All one tone (`tone`), barely varied (`vary`).
+//   NOT ALONE. A piece with no other piece against it is left out (`strays`).
 //   LOOKING. The pile on the ground is not drawn unless asked (`floor`, or `sedimentFloor` on a scene), so that what
 //     has gathered on the rock is easy to see. With it goes what lies on rock lower than the top of that pile within
-//     `near` of it: a foot of rock the pile has buried. That is a way of looking: it all settled the same, and what
-//     is drawn beside it is cut against it. (Asking for it sets more centres, so the stones on the rock are then
-//     divided differently, though they lie in the same places.)
+//     `near` of it: a foot of rock the pile has buried. That is a way of looking: it all settled the same.
+//   AS SEPARATE STONES (`stones: true`, rejected). Centres through the whole deposit and the air over it, each only
+//     where its piece lies wholly in or wholly out (`fit`); the pieces in the deposit are stones, flatter than wide
+//     (`flat`), cut off flat at the rock (`sink`), with wedges opened between them (`gape`, `bite`).
 // Works on a cliff built `under` a fold layer (there the rock's own measure is the world's).
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, PI = Math.PI;
-  const DEF = { amount: 6, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false };
+  const DEF = { amount: 6, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
   const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // a solid's faces with their areas and outward normals
@@ -91,21 +94,40 @@
       for (let s = 0; s < NS; s++) if (!FL[s] && H[s] >= un && F[s] < top[sc[s]] && s === cs[sc[s]]) PF[s] = 1; }
     const tSettle = Date.now() - t0;
 
+    const hmin = P.stones ? un : Math.max(un, P.thin);
     // what is at a place, by the grid: 1 open air, 2 sediment whose floor is rock, 3 sediment whose floor is the ground, 4 rock or ground
-    const cls = (x, y, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return y > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, y); if (y > F[t] + H[t]) return 1; if (H[t] < un) return 4; return PF[t] ? 3 : 2; };
+    const cls = (x, y, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return y > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, y); if (y > F[t] + H[t]) return 1; if (H[t] < hmin) return 4; return PF[t] ? 3 : 2; };
     // THE CENTRES. Through the sediment that is to be drawn, and through whatever is within `air` large pieces of it.
-    const Sg = P.grain === 'cliff' ? [1, M.tall, M.thin] : [1, P.flat, 1], ct = P.grain === 'cliff' ? Math.cos(M.tilt * rad) : 1, sn = P.grain === 'cliff' ? Math.sin(M.tilt * rad) : 0, R = [[ct, -sn, 0], [sn, ct, 0], [0, 0, 1]];
+    const Sg = P.grain === 'cliff' ? [1, M.tall, M.thin] : P.stones ? [1, P.flat, 1] : [1, 1, 1], ct = P.grain === 'cliff' ? Math.cos(M.tilt * rad) : 1, sn = P.grain === 'cliff' ? Math.sin(M.tilt * rad) : 0, R = [[ct, -sn, 0], [sn, ct, 0], [0, 0, 1]];
     const toX = (u) => [0, 1, 2].map((i) => R[i][0] * Sg[0] * u[0] + R[i][1] * Sg[1] * u[1] + R[i][2] * Sg[2] * u[2]), toU = (x) => [0, 1, 2].map((j) => (R[0][j] * x[0] + R[1][j] * x[1] + R[2][j] * x[2]) / Sg[j]);
-    const mg = P.air * rmax, mc = Math.ceil(mg / d), lo = new Float64Array(NS).fill(1e9), hi = new Float64Array(NS).fill(-1e9), drawn = (s) => H[s] >= un && (P.floor || !PF[s]);
-    for (let s = 0; s < NS; s++) { if (!drawn(s)) continue; const c = sc[s], i = c % nx, k = (c - i) / nx, tp = F[s] + H[s]; for (let a = -mc; a <= mc; a++) for (let b = -mc; b <= mc; b++) { if (a * a + b * b > mc * mc) continue; const i2 = i + a, k2 = k + b; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteOf(k2 * nx + i2, tp); if (F[s] - mg < lo[t]) lo[t] = F[s] - mg; if (tp + mg > hi[t]) hi[t] = tp + mg; } }
-    const rs = [], wc = [], ws = []; let vol = 0; for (let s = 0; s < NS; s++) { if (hi[s] < lo[s]) continue; lo[s] = Math.max(lo[s], F[s]); hi[s] = Math.min(hi[s], C[s]); if (hi[s] <= lo[s]) continue; vol += hi[s] - lo[s]; wc.push(vol); ws.push(s); }
+    const mg = P.air * rmax, mv = mg * Math.max(Sg[1], 0.5), mc = Math.ceil(mg / d), lo = new Float64Array(NS).fill(1e9), hi = new Float64Array(NS).fill(-1e9), drawn = (s) => H[s] >= hmin && (P.floor || !PF[s]);
+    for (let s = 0; s < NS; s++) { if (!drawn(s)) continue; const c = sc[s], i = c % nx, k = (c - i) / nx, tp = F[s] + H[s]; for (let a = -mc; a <= mc; a++) for (let b = -mc; b <= mc; b++) { if (a * a + b * b > mc * mc) continue; const i2 = i + a, k2 = k + b; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteOf(k2 * nx + i2, tp); const bt = P.stones ? F[s] - mg : tp - mv; if (bt < lo[t]) lo[t] = bt; if (tp + (P.stones ? mg : mv) > hi[t]) hi[t] = tp + (P.stones ? mg : mv); } }
+    const rs = [], wc = [], ws = []; let vol = 0; for (let s = 0; s < NS; s++) { if (hi[s] < lo[s]) continue; lo[s] = P.stones || H[s] < hmin ? Math.max(lo[s], F[s]) : Math.max(Math.min(lo[s], F[s] + H[s] - mv), s > cs[sc[s]] ? C[s - 1] : -1e9); hi[s] = Math.min(hi[s], C[s]); if (hi[s] <= lo[s]) continue; vol += hi[s] - lo[s]; wc.push(vol); ws.push(s); }
     const volU = vol * d * d / (Sg[0] * Sg[1] * Sg[2]), k0 = Math.pow(P.size[0] / rmax, P.alpha); for (let v = 0; v < P.fill * volU;) { const r = P.size[0] * Math.pow(1 - q() * (1 - k0), -1 / P.alpha); rs.push(r); v += 4 / 3 * PI * r * r * r; } rs.sort((a, b) => b - a);
     const hb = 0.25, hash = new Map(), hk = (i, j, k) => (i + 4096) + (j + 4096) * 8192 + (k + 4096) * 67108864, seeds = []; let failed = 0;
-    const clear = (u, r) => { const i0 = Math.floor(u[0] / hb), j0 = Math.floor(u[1] / hb), k0 = Math.floor(u[2] / hb); for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (let k = k0 - 1; k <= k0 + 1; k++) { const L = hash.get(hk(i, j, k)); if (!L) continue; for (const s of L) { const m = P.apart * s.r + 0.3 * r, a = u[0] - s.u[0], b = u[1] - s.u[1], c = u[2] - s.u[2]; if (a * a + b * b + c * c < m * m) return false; } } return true; };
-    if (ws.length) for (const r of rs) { let ok = false; for (let k = 0; k < 30 && !ok; k++) { let a = 0, b = ws.length - 1; const t = q() * vol; while (a < b) { const m = (a + b) >> 1; if (wc[m] < t) a = m + 1; else b = m; } const s = ws[a], c = sc[s], i = c % nx, kk = (c - i) / nx;
-        const x = [-W + (i + q()) * d, lo[s] + q() * (hi[s] - lo[s]), zA + (kk + q()) * d], c0 = cls(x[0], x[1], x[2]); if (c0 === 4 || inRock(x[0], x[1], x[2])) continue; const u = toU(x), h = P.fit * r; let whole = true;
+    const clear = (u, r) => { const i0 = Math.floor(u[0] / hb), j0 = Math.floor(u[1] / hb), k0 = Math.floor(u[2] / hb); for (let i = i0 - 1; i <= i0 + 1; i++) for (let j = j0 - 1; j <= j0 + 1; j++) for (let k = k0 - 1; k <= k0 + 1; k++) { const L = hash.get(hk(i, j, k)); if (!L) continue; for (const s of L) { if (!P.stones && s.c === 1) continue; const m = P.apart * s.r + 0.3 * r, a = u[0] - s.u[0], b = u[1] - s.u[1], c = u[2] - s.u[2]; if (a * a + b * b + c * c < m * m) return false; } } return true; };
+    if (P.stones && ws.length) for (const r of rs) { let ok = false; for (let k = 0; k < 30 && !ok; k++) { let a = 0, b = ws.length - 1; const t = q() * vol; while (a < b) { const m = (a + b) >> 1; if (wc[m] < t) a = m + 1; else b = m; } const s = ws[a], c = sc[s], i = c % nx, kk = (c - i) / nx;
+        const x = [-W + (i + q()) * d, lo[s] + q() * (hi[s] - lo[s]), zA + (kk + q()) * d], c0 = cls(x[0], x[1], x[2]); if (c0 === 4 || (P.stones && inRock(x[0], x[1], x[2]))) continue; const u = toU(x), h = P.fit * r; let whole = true;
         for (const e of DIRS) { const p = toX([u[0] + e[0] * h, u[1] + e[1] * h, u[2] + e[2] * h]), c1 = cls(p[0], p[1], p[2]); if (c0 === 1 ? (c1 === 2 || c1 === 3) : c1 === 1) { whole = false; break; } } if (!whole || !clear(u, r)) continue;
         ok = true; const sd = { u, x, r, w: r * r, uu: dot(u, u), c: c0, id: seeds.length }; seeds.push(sd); const key = hk(Math.floor(u[0] / hb), Math.floor(u[1] / hb), Math.floor(u[2] / hb)); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(sd); } if (!ok) failed++; }
+    // THE SKIN (unless `stones`). One layer of centres just under the settled surface, each with a twin as far over it,
+    // so the wall between the two lies on the surface there. `rough`: how far each pair leans off the surface's own
+    // upright; `lift`: how far it sits over or under the surface, of its size; `depth`: how far apart the two are.
+    if (!P.stones) { const sites = []; for (let s = 0; s < NS; s++) if (H[s] >= hmin && hi[s] > -1e8) sites.push(s);
+      const put = (sd) => { sd.id = seeds.length; sd.w = sd.r * sd.r; sd.uu = dot(sd.u, sd.u); seeds.push(sd); const key = hk(Math.floor(sd.u[0] / hb), Math.floor(sd.u[1] / hb), Math.floor(sd.u[2] / hb)); if (!hash.has(key)) hash.set(key, []); hash.get(key).push(sd); };
+      const ra = []; for (let a = 0; a < P.fill * sites.length * d * d;) { const r = P.size[0] * Math.pow(1 - q() * (1 - k0), -1 / P.alpha); ra.push(r); a += PI * r * r; } ra.sort((a, b) => b - a);
+      if (sites.length) for (const r of ra) { let ok = false; for (let k = 0; k < 30 && !ok; k++) { const s = sites[(q() * sites.length) | 0], c = sc[s], i = c % nx, kk = (c - i) / nx, y = F[s] + H[s]; if (P.fit * r > H[s]) continue;
+          const slope = (di, dk) => { let hp = null, hm = null, dp = 0, dm = 0; for (const e of [2, 1]) for (const sg of [1, -1]) { if ((sg > 0 ? hp : hm) !== null) continue; const i2 = i + sg * di * e, k2 = kk + sg * dk * e; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteOf(k2 * nx + i2, y), v = F[t] + H[t]; if (Math.abs(v - y) > 2 * e * d * tanR) continue; if (sg > 0) { hp = v; dp = e * d; } else { hm = v; dm = e * d; } }
+            return hp !== null && hm !== null ? (hp - hm) / (dp + dm) : hp !== null ? (hp - y) / dp : hm !== null ? (y - hm) / dm : 0; };
+          let n = [-slope(1, 0) + P.rough * (2 * q() - 1), 1 + P.rough * (2 * q() - 1), -slope(0, 1) + P.rough * (2 * q() - 1)]; const nl = Math.hypot(n[0], n[1], n[2]); n = n.map((v) => v / nl);
+          const x0 = [-W + (i + q()) * d, y + r * (P.rise + P.lift * (2 * q() - 1)), zA + (kk + q()) * d], an = toU(n).map((v, j) => v * Sg[j] * Sg[j]); let m = toX(an); const ml = Math.hypot(m[0], m[1], m[2]); m = m.map((v) => v / ml);
+          const dl = P.depth * r, xu = [x0[0] - dl * m[0], x0[1] - dl * m[1], x0[2] - dl * m[2]], u = toU(xu); if (!clear(u, r)) continue; ok = true;
+          put({ u, x: xu, r, c: PF[s] ? 3 : 2 }); const rf = Math.abs(m[0]) < 0.9 ? [1, 0, 0] : [0, 0, 1], dm = dot(rf, m); let t1 = [rf[0] - dm * m[0], rf[1] - dm * m[1], rf[2] - dm * m[2]]; const tl = Math.hypot(t1[0], t1[1], t1[2]); t1 = t1.map((v) => v / tl); const t2 = [m[1] * t1[2] - m[2] * t1[1], m[2] * t1[0] - m[0] * t1[2], m[0] * t1[1] - m[1] * t1[0]], a0 = q() * 2 * PI;
+          for (let j = 0; j < P.caps; j++) { const an = a0 + (j + q()) * 2 * PI / P.caps, ro = P.caps > 1 ? P.spread * r * Math.sqrt(q()) : 0, ca = ro * Math.cos(an), sa = ro * Math.sin(an), xa = [x0[0] + dl * m[0] + ca * t1[0] + sa * t2[0], x0[1] + dl * m[1] + ca * t1[1] + sa * t2[1], x0[2] + dl * m[2] + ca * t1[2] + sa * t2[2]]; put({ u: toU(xa), x: xa, r, c: 1 }); }
+          // where the ground falls away beside it, or under it, a centre in that air: the skin ends at the edge and does not stand out over it
+          const gd = P.guard * r, open = (p) => cls(p[0], p[1] - 1.2 * r, p[2]) === 1 && !inRock(p[0], p[1], p[2]) && !inRock(p[0], p[1] - 1.2 * r, p[2]);
+          for (let e = 0; e < 8; e++) { const pg = [xu[0] + gd * Math.cos(e * PI / 4), xu[1], xu[2] + gd * Math.sin(e * PI / 4)]; if (open(pg)) put({ u: toU(pg), x: pg, r, c: 1 }); }
+          { const pg = [xu[0], xu[1] - gd, xu[2]]; if (cls(pg[0], pg[1], pg[2]) === 1 && !inRock(pg[0], pg[1], pg[2])) put({ u: toU(pg), x: pg, r, c: 1 }); } } if (!ok) failed++; } }
     const tSeed = Date.now() - t0 - tSettle;
 
     // THE STONES. Each centre in the drawn sediment takes its room from its neighbours, is cut off at the rock, and opens against the stones beside it.
@@ -114,21 +136,22 @@
       let f = [{ pts: [Cn(0, 0, 1), Cn(1, 0, 1), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 1, 0), Cn(0, 1, 0)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(0, 1, 0), Cn(0, 1, 1), Cn(0, 0, 1)], nb: -1 }, { pts: [Cn(1, 0, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(1, 0, 1)], nb: -1 }, { pts: [Cn(0, 1, 0), Cn(1, 1, 0), Cn(1, 1, 1), Cn(0, 1, 1)], nb: -1 }, { pts: [Cn(0, 0, 0), Cn(1, 0, 0), Cn(1, 0, 1), Cn(0, 0, 1)], nb: -1 }];
       let rho = L * Math.sqrt(3); const Dm = rho + Math.sqrt(rho * rho + Math.max(0, rmaxw - s.w)), nbn = Math.ceil(Dm / hb), i0 = Math.floor(u[0] / hb), j0 = Math.floor(u[1] / hb), kk0 = Math.floor(u[2] / hb), cand = [];
       for (let i = i0 - nbn; i <= i0 + nbn; i++) for (let j = j0 - nbn; j <= j0 + nbn; j++) for (let k = kk0 - nbn; k <= kk0 + nbn; k++) { const Lh = hash.get(hk(i, j, k)); if (!Lh) continue; for (const t of Lh) { if (t === s) continue; const D2 = (t.u[0] - u[0]) ** 2 + (t.u[1] - u[1]) ** 2 + (t.u[2] - u[2]) ** 2, w = (D2 + s.w - t.w) / (2 * Math.sqrt(D2)); if (w < rho) cand.push([w, t]); } }
+      if (!P.stones && !cand.some((o) => o[1].c === 1 || (o[1].c === 3 && !P.floor))) continue;
       cand.sort((a, b) => a[0] - b[0]);
       for (const [w, t] of cand) { if (w > rho) break; const f2 = cut(f, [2 * (t.u[0] - u[0]), 2 * (t.u[1] - u[1]), 2 * (t.u[2] - u[2])], t.uu - s.uu - t.w + s.w, t.id); if (f2 === f) continue; f = f2; if (f.length < 4) break; rho = 0; for (const g of f) for (const p of g.pts) { const e = Math.hypot(p[0] - u[0], p[1] - u[1], p[2] - u[2]); if (e > rho) rho = e; } }
       if (f.length < 4) continue; f = f.map((g) => ({ pts: g.pts.map(toX), nb: g.nb }));
       // off at the rock: at the face of that rock which lies furthest between the stone's centre and the rock
-      const x = s.x, near = nearRocks(x[0], x[1], x[2]) || []; let dead = false;
+      const x = s.x, near = P.stones ? nearRocks(x[0], x[1], x[2]) || [] : []; let dead = false;
       for (const o of near) { const pl = o.pl; let bd = -1e9, bj = -1; for (let j = 0; j < pl.length; j += 4) { const e = pl[j] * x[0] + pl[j + 1] * x[1] + pl[j + 2] * x[2] - pl[j + 3]; if (e > bd) { bd = e; bj = j; } } if (bd <= 0) { dead = true; break; }
         let f2 = f; for (let j = 0; j < pl.length && f2.length >= 4; j += 4) f2 = cut(f2, [pl[j], pl[j + 1], pl[j + 2]], pl[j + 3], -9); if (f2.length < 4) continue;
         f = cut(f, [-pl[bj], -pl[bj + 1], -pl[bj + 2]], -(pl[bj + 3] - Math.min(P.sink * s.r, 0.8 * bd)), -7); if (f.length < 4) break; }
-      if (dead || f.length < 4) continue; f = cut(f, [0, -1, 0], -(ground(x[2]) - P.sink * s.r), -8); if (f.length < 4) continue;
+      if (dead || f.length < 4) continue; if (P.stones) { f = cut(f, [0, -1, 0], -(ground(x[2]) - P.sink * s.r), -8); if (f.length < 4) continue; }
       cells.push({ s, raw: f }); }
     // open: a side with nothing drawn against it. A stone with no open side is buried and is not drawn.
     const isOpen = (nb) => nb === -1 || (nb >= 0 && !built(seeds[nb])), key = (p) => Math.round(p[0] * 1e5) + ',' + Math.round(p[1] * 1e5) + ',' + Math.round(p[2] * 1e5), ek = (a, b) => { const p = key(a), r = key(b); return p < r ? p + '|' + r : r + '|' + p; };
     let wedges = 0, buried = 0; const out = [];
     for (const c of cells) { let Fn = finish(c.raw); if (Fn.faces.length < 4) continue; if (!Fn.faces.some((g) => isOpen(g.nb))) { buried++; c.buried = true; c.faces = Fn.faces; continue; }
-      if (P.gape > 0) { const em = new Map(); for (const g of Fn.faces) for (let i = 0; i < g.pts.length; i++) { const k = ek(g.pts[i], g.pts[(i + 1) % g.pts.length]); if (!em.has(k)) em.set(k, []); em.get(k).push(g); } const cuts = [];
+      if (P.stones && P.gape > 0) { const em = new Map(); for (const g of Fn.faces) for (let i = 0; i < g.pts.length; i++) { const k = ek(g.pts[i], g.pts[(i + 1) % g.pts.length]); if (!em.has(k)) em.set(k, []); em.get(k).push(g); } const cuts = [];
         for (const g of Fn.faces) { if (g.nb < 0 || isOpen(g.nb)) continue; const ex = []; let m = [0, 0, 0]; for (let i = 0; i < g.pts.length; i++) { const a = g.pts[i], b = g.pts[(i + 1) % g.pts.length]; if (em.get(ek(a, b)).some((o) => o !== g && isOpen(o.nb))) { ex.push(a, b); m = [m[0] + a[0] + b[0], m[1] + a[1] + b[1], m[2] + a[2] + b[2]]; } } if (!ex.length) continue;
           const cg = [0, 1, 2].map((i) => g.pts.reduce((o, p) => o + p[i], 0) / g.pts.length), n = g.n; let e = sub(m.map((v) => v / ex.length), cg); const dn = dot(e, n); e = [e[0] - dn * n[0], e[1] - dn * n[1], e[2] - dn * n[2]]; const el = Math.hypot(e[0], e[1], e[2]); if (el < 0.05 * c.s.r) continue; e = e.map((v) => v / el);
           const sOut = Math.max(...ex.map((p) => dot(e, p))), sMin = Math.min(...g.pts.map((p) => dot(e, p))); if (sOut - sMin < 0.15 * c.s.r) continue; const a0 = Math.min(c.s.id, g.nb), a1 = Math.max(c.s.id, g.nb), r = rng(seed * 1297 + a0 * 3571 + a1 * 31 + (c.s.id < g.nb ? 5 : 11));
@@ -139,7 +162,8 @@
     let strays = 0; const shown = P.strays ? out : out.filter((c) => { if (c.faces.some((g) => g.nb >= 0 && built(seeds[g.nb]) || g.nb <= -100)) return true; strays++; c.stray = true; return false; });
     // the picture: open sides and the sides of the wedges
     const pos = [], nrm = [], col = [], idx = []; let nv = 0, tris = 0;
-    for (const c of shown) { const v = 0.92 + 0.22 * rng(seed * 9173 + c.s.id * 31 + 5)(), tone = [0.37 * v, 0.385 * v, 0.42 * v]; for (const g of c.faces) { if (!(isOpen(g.nb) || g.nb <= -100)) continue; const v0 = nv; for (const p of g.pts) { pos.push(p[0], p[1], p[2]); nrm.push(g.n[0], g.n[1], g.n[2]); col.push(tone[0], tone[1], tone[2]); nv++; } for (let i = 1; i < g.pts.length - 1; i++) { idx.push(v0, v0 + i, v0 + i + 1); tris++; } } }
+    const isShown = new Set(shown.map((c) => c.s.id)), inAir = (g) => { const m = [0, 0, 0]; for (const p of g.pts) { m[0] += p[0]; m[1] += p[1]; m[2] += p[2]; } const k = 1 / g.pts.length; return cls(m[0] * k, m[1] * k, m[2] * k) === 1 && !inRock(m[0] * k, m[1] * k, m[2] * k); };
+    for (const c of shown) { const rv = rng(seed * 9173 + c.s.id * 31 + 5)(), v = P.stones ? 0.92 + 0.22 * rv : P.tone * (1 - P.vary + 2 * P.vary * rv), tone = [0.37 * v, 0.385 * v, 0.42 * v]; for (const g of c.faces) { if (P.stones ? !(isOpen(g.nb) || g.nb <= -100) : g.nb >= 0 && isOpen(g.nb) ? false : g.nb >= 0 && isShown.has(g.nb) ? true : !inAir(g)) continue; const v0 = nv; for (const p of g.pts) { pos.push(p[0], p[1], p[2]); nrm.push(g.n[0], g.n[1], g.n[2]); col.push(tone[0], tone[1], tone[2]); nv++; } for (let i = 1; i < g.pts.length - 1; i++) { idx.push(v0, v0 + i, v0 + i + 1); tris++; } } }
     Object.assign(stat, { centres: seeds.length, notSet: failed, stones: cells.length, buried, strays, drawn: shown.length, wedges, tris, msSettle: tSettle, msCentres: tSeed, ms: Date.now() - t0 });
     const mesh = () => ({ name: 'sediment', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) });
     return { P, stat, mesh, cells, seeds, cls, inRock }; }

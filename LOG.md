@@ -14918,3 +14918,73 @@ reaches the ground.
 - Stones are cut flat against one rock face each; next to a rock's
   corner a small gap can show.
 - Only on a cliff built `under` a fold layer.
+
+## Sediment: only its surface, as one skin (`sediment.js`, default)
+
+**Retracted: the deposit divided into separate stones** (the entry
+above; kept as `stones: true`). Ruling: "doesn't look good because
+we're generating individual pebbles. It's sediment so we only need the
+surface foam that implies rubble lies there." The settling is not
+retracted: where the material lies and how deep is the same.
+
+**Prediction.** If only the surface of the settled deposit is made, as
+the border between a layer of centres just under it and centres in the
+air over it, it will read as ground with a broken top: creases between
+pieces, no gaps, no stone standing free. It should also cost less, as
+nothing under the surface is built.
+
+**The rule.** One layer of centres under the settled surface, largest
+first, a large one only where the deposit is deep enough (`fit`). Over
+each, `caps` centres in the air at the mirrored height, spread about
+it. Where the ground falls away beside a piece, a centre in that air
+(`guard`). Each centre takes the room nearest it; the room of the
+under centres, where it faces air, is the skin. Pictures:
+`runs/029-rocks/exp/skin01` to `skin07`.
+
+**What came out.**
+- One surface. Pieces meet in creases; in cut (`skin07`) the skin lies
+  on the settled surface and nothing is built beneath it.
+- `caps: 1` gives flat tilted facets joined edge to edge, with small
+  steps between them: the nearest thing to the cliff's own face at a
+  finer size. 3 to 12 give each piece a domed, faceted top with deep
+  creases between (`skin04`).
+- Putting the under centres deeper (`depth` 0.8) makes the creases
+  shallow and the surface calmer (`skin05`).
+
+**What surprised.** The prediction held only in part. With several
+caps the tops dome, the creases between them go dark, and close up the
+skin reads as closely packed small stones after all (`skin03`, seed 7
+most). It is one surface in the geometry and a field of knobs to the
+eye. From the whole-cliff distance less shows than with the stones
+(`skin02`).
+
+**What broke, and what was done.**
+- Centres were set inside bare rock: 80 thousand of them, 10 s. Now
+  only over columns that hold deposit.
+- Holes and flying slivers: 798 faces against the box or against
+  unbuilt room, in open air, were not drawn. They are drawn now, and
+  deposit thinner than `thin` gets no skin.
+- With nothing holding it, the skin bulged into lumps. Centres are now
+  paired across the settled surface, as the cliff's are across its
+  fold layer.
+- Paired one to one it read as separate flat plates with slabs
+  floating at the edges; hence `guard` and `caps`.
+- On thin deposit the caps sank the skin into the rock; hence `fit`
+  and `rise`.
+
+**Measures** (beside the pictures, not to judge by): six seeds at the
+default, 729 to 953 pieces, 24 to 33 thousand triangles, 0.72 to 1.0 s
+in the page; the stones were 2117 pieces, 45 thousand, 2.2 s on seed
+34. `caps: 1`: 14 thousand, 0.55 s. Fine (0.02 to 0.12): 83 thousand.
+Coarse (0.05 to 0.35): 11 thousand. 24 units: 59 thousand, 2.3 s.
+
+**Weak, and open.**
+- Close up the default still reads as pebbles (above). Whether flat
+  facets (`caps: 1`) or a shallower relief is the surface meant is not
+  settled.
+- With the ground pile drawn (`skin06`) it is a band of knobs along
+  the foot.
+- 69 to 196 lone pieces are left out per cliff, so thin patches show
+  nothing.
+- Still several times the rock's triangles.
+- Still banks against the ends of the box.

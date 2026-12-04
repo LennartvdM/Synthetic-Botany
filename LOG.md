@@ -12307,3 +12307,51 @@ built wall.
 - Fallen blocks are few, lie flat, and none has broken.
 - All one grey. Faces differ only by tone of kind.
 - Sloped treads and risers at a batter have had one look each, no range.
+
+## rocks: back to one face and segmentation only (`runs/029-rocks/face.js`)
+
+The user's ruling: "You're doing too much at once. Think a semi vertical
+cliff face. [...] What makes cliffs interesting is the distribution
+between large chunks that may span the whole face and smaller segments.
+So segmentation is the game, and only segmentation." Cracks, ridges and
+how rubble distributes come after that is understood.
+
+The ridge, risers, hold, fall, wear, master joints and clefts of the three
+entries above are **parked**, not retracted. Nothing here uses them.
+
+**The whole rule.** The face (12 wide, 4.5 high, leaning back 10 degrees)
+is one piece. A piece is cut in two by a straight crack across its longer
+way. A piece wider than the face is high is always cut again. Any other
+piece is cut again with probability `again`, whatever its size. Nothing
+under about 0.7 across is cut. Each piece stands a few centimetres in or
+out with a narrow gap round it, only so it can be seen.
+
+**Prediction:** low `again` gives a few big panels and nothing small;
+high gives everything small; about 0.6 to 0.75 gives big pieces beside
+nests of small ones. And that with every crack near upright or level it
+would read as laid stone at any value.
+
+**What came out** (`exp/face1-again.png`; six seeds counted, two shown):
+
+| again | pieces     | share of face in the 3 largest | pieces of full height |
+|-------|------------|--------------------------------|-----------------------|
+| 0.3   | 4 to 12    | 0.44 to 0.86                   | 2 to 4                |
+| 0.5   | 4 to 28    | 0.40 to 0.83                   | 1 to 4                |
+| 0.7   | 29 to 59   | 0.40 to 0.63                   | 0 to 2                |
+| 0.85  | 27 to 111  | 0.11 to 0.78                   | 0 to 2                |
+
+- 0.7 is the one with large pieces and small together: one or two
+  panels the height of the face, and the small pieces gathered in nests
+  beside them, because they all come from one parent.
+- Both halves of the prediction held. It does read as laid stone.
+
+**Surprised:** how much one seed differs from the next at the same
+number. At 0.5 one seed gives 4 pieces and another 27; at 0.85 one gives
+27 and another 111. Whether the first few pieces crack decides nearly
+everything, so the number alone does not set the look.
+
+**Weak / open:**
+
+- Every crack is near upright or level, so pieces are near rectangles.
+- A crack always stops at the piece it is in; none runs through several.
+- The count swings too much with the seed.

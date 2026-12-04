@@ -14650,3 +14650,66 @@ leaning out along most of its length.
   the nearest one.
 
 `under: true` still builds the sheet, which is what was approved.
+
+## Shear: more variation from one cross-section to the next
+
+**Ruling:** "I like the idea but more variation on the cross-sections
+then."
+
+With four shears acting all along the cliff, every cut of one cliff was
+the same figure at another phase: the same waves, shifted. Three rules
+changed, in this order.
+
+1. **A shear acts along a stretch of the cliff, not all of it**
+   (`vary` 1: each is at its strongest along one stretch and nothing
+   along another, by a slow wave of its own), and there are eight of
+   them instead of four (`order` `zyzyzyzy`). Predicted: different
+   stretches are made by different shears, so cuts differ in kind and
+   not only in phase. Held (`exp/shear05-stretches-cuts.png`, seed 7,
+   ten cuts a row; row 1 as it was, row 2 this): along one cliff, a
+   plain leaning face, a face with two lobes one above the other, a
+   shelf standing out over a foot, a notch cut down into the top
+   behind a standing front.
+   First tried as a strength that only dipped (to 0.15 of itself):
+   that made the cuts differ by going plain, most of seed 3 a bare
+   bulge. A shear has to be stronger where it acts, not only weaker
+   where it does not.
+2. **Wave shapes** (`shapes`): plain; straight limbs with sharp turns;
+   flats with quick steps. And wavelengths from 2 to 7 instead of 3 to
+   6, changing along the cliff every 4 to 10 instead of 6 to 14 (rows
+   3 and 4). Adds straight slopes, corners and small ledges to the
+   outlines. Also drew the rock out into blades and wisps, worse with a
+   shear along the cliff or more strength (rows 5 and 6: ribbons a
+   tenth of a unit thick).
+3. **Every wave about as steep as every other** (`steep`, in place of
+   one size for all): a long wave moves things far, a short one a
+   little. It was the short waves moving things as far as the long
+   ones that made blades. `exp/shear06-steep-cuts.png`, seed 3: 0.7,
+   1, 1.3, then 1 with six shears and with wavelengths 3 to 8. At 0.7
+   nearly everything is thick; at 1.3 wisps again. 0.85 taken.
+
+**As it now is** (`exp/shear07-varied-seeds-cuts.png`, seeds 3, 7, 13,
+ten cuts each): no two neighbouring cuts of a cliff are the same
+figure. In one cliff: a slope with a beak at its top, a plain upright
+face, a top with a V cut into it, a mass with a prow standing a unit
+and a half out at mid height, a lobe hanging from the top over a
+second lobe rising from the foot.
+
+**With rocks** (`exp/shear08-varied-rocks.png`, six seeds): the cliffs
+now change along their length. Seed 34 has, at one end, a mass
+standing in front of a hollow that runs in under the top, and a plain
+wall at the other; seed 3 two large rounded masses with a recess
+between. Fewer stones lying loose in front than in the last entry.
+Still 0.3 to 1.2 s a cliff, the folds 0.05 s of it.
+
+**Weak:**
+
+- Thin parts are fewer, not gone: two tongues at the foot (seed 13
+  cut 6), ribbons above the top (seed 13 cut 10); with rocks, blades
+  above the top at one end of seeds 7 and 34, a flat skirt on the
+  ground on seed 3, one loose stone on seed 21.
+- A shear along the cliff (`x`) still only makes things worse.
+
+The shear pictures of the last entry (`shear01` to `shear04`) were made
+with four shears of one size (`amp`), which is gone; they cannot be
+made again exactly.

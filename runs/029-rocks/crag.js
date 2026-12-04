@@ -25,7 +25,7 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, more: 0.5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, shatter: 0.3, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, more: 0.5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [];
@@ -53,20 +53,42 @@
     // same depth (`rival`), part along the shorter way out of each other, the smaller giving more. The shove lands where they
     // overlap, off a block's middle, so it also TURNS the block in the face, ledge, sides and all; and each block's front
     // rises toward the contact (`lift`), so two that meet both tip up at the meeting; never by more
-    // than `maxLift`, nor by more than half of what its gentlest side falls away, or the block would have no end. Worked out for all pairs at once and
-    // applied together, `passes` times, so the order of the blocks does not matter. The grid underneath is not moved.
-    if (P.press > 0) { const B = blocks.filter((b) => !b.floor).map((b) => { const lo = Math.max(b.tB, T0), hi = Math.min(b.tT, TT); return { b, fall: Math.min(...b.pl.slice(1, 5).map((p) => Math.hypot(p[0], p[1]))), s: b.sc, t: (lo + hi) / 2, hw: b.w / 2, hh: Math.max(0.15, (hi - lo) / 2), ds: 0, dt: 0, rho: 0, gs: 0, gt: 0 }; });
+    // than `maxLift`, nor by more than half of what its gentlest side falls away, or the block would have no end.
+    // Worked out for all pairs at once and applied together, `passes` times, so the order of the blocks does not matter.
+    // The grid underneath is not moved.
+    const Bs = blocks.filter((b) => !b.floor).map((b) => { const lo = Math.max(b.tB, T0), hi = Math.min(b.tT, TT); return { b, fall: Math.min(...b.pl.slice(1, 5).map((p) => Math.hypot(p[0], p[1]))), s: b.sc, t: (lo + hi) / 2, hw: b.w / 2, hh: Math.max(0.15, (hi - lo) / 2), ds: 0, dt: 0, rho: 0, gs: 0, gt: 0, hits: [] }; });
+    const meet = (X, Y) => { const xs = X.s + X.ds, xt = X.t + X.dt, ys = Y.s + Y.ds, yt = Y.t + Y.dt, l = Math.max(xs - X.hw, ys - Y.hw), r = Math.min(xs + X.hw, ys + Y.hw); if (r <= l) return null; const lo = Math.max(xt - X.hh, yt - Y.hh), hi = Math.min(xt + X.hh, yt + Y.hh); if (hi <= lo) return null;
+      const wd = Math.exp(-Math.pow((X.b.d0 - Y.b.d0) / P.rival, 2)); if (wd < 0.02) return null; const aX = X.hw * X.hh, aY = Y.hw * Y.hh, alongS = r - l < hi - lo;
+      return { xs, xt, ys, yt, alongS, pen: (alongS ? r - l : hi - lo) * wd, sg: (alongS ? xs - ys : xt - yt) >= 0 ? 1 : -1, cs: (l + r) / 2, ct: (lo + hi) / 2, shX: aY / (aX + aY), shY: aX / (aX + aY) }; };
+    // what each intrusion will cost, measured as the blocks were thrown: how far in, and the smaller pays the larger share
+    if (P.shatter > 0) for (let i = 0; i < Bs.length; i++) for (let j = i + 1; j < Bs.length; j++) { const c = meet(Bs[i], Bs[j]); if (!c) continue; Bs[i].hits.push({ o: Bs[j], c: c.pen * c.shX }); Bs[j].hits.push({ o: Bs[i], c: c.pen * c.shY }); }
+    if (P.press > 0) { const B = Bs;
       for (let pass = 0; pass < P.passes; pass++) { const acc = B.map(() => [0, 0, 0, 0, 0]);
-        for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const X = B[i], Y = B[j], xs = X.s + X.ds, xt = X.t + X.dt, ys = Y.s + Y.ds, yt = Y.t + Y.dt;
-          const l = Math.max(xs - X.hw, ys - Y.hw), r = Math.min(xs + X.hw, ys + Y.hw); if (r <= l) continue; const lo = Math.max(xt - X.hh, yt - Y.hh), hi = Math.min(xt + X.hh, yt + Y.hh); if (hi <= lo) continue;
-          const wd = Math.exp(-Math.pow((X.b.d0 - Y.b.d0) / P.rival, 2)); if (wd < 0.02) continue;
-          const aX = X.hw * X.hh, aY = Y.hw * Y.hh, alongS = r - l < hi - lo, pen = (alongS ? r - l : hi - lo) * wd * P.press * 0.5, sg = (alongS ? xs - ys : xt - yt) >= 0 ? 1 : -1, cs = (l + r) / 2, ct = (lo + hi) / 2;
-          const on = (Z, k, zs, zt, m) => { const F = alongS ? [m, 0] : [0, m], rr = [cs - zs, ct - zt], r2 = Math.max(rr[0] * rr[0] + rr[1] * rr[1], Math.pow(0.3 * Math.min(Z.hw, Z.hh), 2)), am = Math.abs(m);
+        for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const X = B[i], Y = B[j], c = meet(X, Y); if (!c) continue; const pen = c.pen * P.press * 0.5;
+          const on = (Z, k, zs, zt, m) => { const F = c.alongS ? [m, 0] : [0, m], rr = [c.cs - zs, c.ct - zt], r2 = Math.max(rr[0] * rr[0] + rr[1] * rr[1], Math.pow(0.3 * Math.min(Z.hw, Z.hh), 2)), am = Math.abs(m);
             acc[k][0] += F[0]; acc[k][1] += F[1]; acc[k][2] += P.turn * (rr[0] * F[1] - rr[1] * F[0]) / (Z.hw * Z.hw + Z.hh * Z.hh); acc[k][3] += P.lift * am * rr[0] / r2; acc[k][4] += P.lift * am * rr[1] / r2; };
-          on(X, i, xs, xt, sg * pen * aY / (aX + aY)); on(Y, j, ys, yt, -sg * pen * aX / (aX + aY)); }
+          on(X, i, c.xs, c.xt, c.sg * pen * c.shX); on(Y, j, c.ys, c.yt, -c.sg * pen * c.shY); }
         B.forEach((Z, k) => { const m = 0.6 * Math.min(Z.hw, Z.hh), mt = P.maxTurn * rad, mg = Math.min(0.5 / Math.max(Z.hw, Z.hh), P.maxLift, 0.5 * Z.fall); Z.ds += clamp(acc[k][0], -m, m); Z.dt += clamp(acc[k][1], -m, m); Z.rho = clamp(Z.rho + acc[k][2], -mt, mt); Z.gs += acc[k][3]; Z.gt += acc[k][4]; const gl = Math.hypot(Z.gs, Z.gt); if (gl > mg) { Z.gs *= mg / gl; Z.gt *= mg / gl; } }); }
       for (const Z of B) { const co = Math.cos(Z.rho), si = Math.sin(Z.rho); Z.b.moved = [Z.ds, Z.dt, Z.rho / rad];
         Z.b.pl = Z.b.pl.map((p) => { const pc = p[0] * Z.s + p[1] * Z.t + p[2], a = p[0] * co - p[1] * si + Z.gs, b = p[0] * si + p[1] * co + Z.gt; return [a, b, pc - a * (Z.s + Z.ds) - b * (Z.t + Z.dt)]; }); } }
+    // SHATTER. An intrusion costs. For its `breaks` heaviest intrusions (if heavy enough: `minBreak`), a block loses a strip
+    // along the side that faces the intruder, as deep as the cost (`shatter`). The strip is broken crosswise into two to five
+    // FRAGMENTS (`grain`), each sunk a little (`sink`), tipped toward the intruder (`drag`) and jostled; between the block and
+    // its fragments, and between fragment and fragment, a crack stands open (`crack` wide, its walls falling at `wall`).
+    if (P.shatter > 0) for (const X of Bs) { const hits = X.hits.filter((h) => P.shatter * h.c >= P.minBreak).sort((a, b) => b.c - a.c).slice(0, P.breaks); if (!hits.length) continue;
+      const q3 = rng(seed * 613 + X.b.id * 7 + 3), cx = X.s + X.ds, ct = X.t + X.dt, K = P.wall, hg = P.crack / 2, rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+      for (const h of hits) { const Y = h.o; let nx = Y.s + Y.ds - cx, ny = Y.t + Y.dt - ct; const dist = Math.hypot(nx, ny); if (dist < 1e-6) continue;
+        const n = rot([nx / dist, ny / dist], P.skew * rad * (2 * q3() - 1)), tau = [-n[1], n[0]], supX = X.hw * Math.abs(n[0]) + X.hh * Math.abs(n[1]), supY = Y.hw * Math.abs(n[0]) + Y.hh * Math.abs(n[1]);
+        const e = Math.min(P.shatter * h.c, 0.6 * supX), D = Math.max(Math.min(supX, dist - supY) - e, 0.25 * supX), nc = n[0] * cx + n[1] * ct, supT = X.hw * Math.abs(tau[0]) + X.hh * Math.abs(tau[1]);
+        const nf = clamp(Math.round(2 * supT / (e * P.grain)), 2, 5), cuts = []; for (let i = 1; i < nf; i++) cuts.push({ u: -supT + 2 * supT * (i + 0.5 * (q3() - 0.5)) / nf, w: rot(tau, 1.5 * P.skew * rad * (2 * q3() - 1)) });
+        for (let i = 0; i < nf; i++) { const dd = -P.sink * e * (0.2 + 0.8 * q3()); let tg = [-n[0] * P.drag * q3() + P.jostle * (2 * q3() - 1), -n[1] * P.drag * q3() + P.jostle * (2 * q3() - 1)]; const tl = Math.hypot(tg[0], tg[1]), tm = 0.2 * X.fall; if (tl > tm) tg = [tg[0] * tm / tl, tg[1] * tm / tl];
+          const um = ((i === 0 ? -supT : cuts[i - 1].u) + (i === nf - 1 ? supT : cuts[i].u)) / 2, x0 = [cx + n[0] * (D + e / 2) + tau[0] * um, ct + n[1] * (D + e / 2) + tau[1] * um];
+          const pl = X.b.pl.map((p) => [p[0] + tg[0], p[1] + tg[1], p[2] + dd - tg[0] * x0[0] - tg[1] * x0[1]]), ff = pl[0];
+          pl.push([ff[0] + K * n[0], ff[1] + K * n[1], ff[2] - K * (D + hg + nc)]);
+          if (i > 0) { const c = cuts[i - 1]; pl.push([ff[0] + K * c.w[0], ff[1] + K * c.w[1], ff[2] - K * (c.w[0] * cx + c.w[1] * ct + c.u + hg)]); }
+          if (i < nf - 1) { const c = cuts[i]; pl.push([ff[0] - K * c.w[0], ff[1] - K * c.w[1], ff[2] + K * (c.w[0] * cx + c.w[1] * ct + c.u - hg)]); }
+          blocks.push({ id: blocks.length, floor: false, frag: true, of: X.b.id, sc: x0[0], tc: x0[1], w: 2 * supT / nf, h: e, a: 2 * supT * e / nf, d0: X.b.d0 + dd, full: false, pl, tone: X.b.tone * (0.93 + 0.1 * q3()), seen: 0, t0: 1e9, t1: -1e9, moved: X.b.moved }); }
+        const f = X.b.pl[0]; X.b.pl.push([f[0] - K * n[0], f[1] - K * n[1], f[2] + K * (D - hg + nc)]); X.b.broken = (X.b.broken || 0) + 1; } }
     // what of each block can be seen: where it is still above the back of the rock
     const dom = [[-P.W, T0], [P.W, T0], [P.W, TT], [-P.W, TT]];
     for (const b of blocks) { let r = dom; for (const p of b.pl) { r = clip(r, -p[0], -p[1], p[2] + P.deep); if (r.length < 3) break; } b.box = r.length < 3 ? null : r.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [1e9, -1e9, 1e9, -1e9]); }
@@ -87,7 +109,7 @@
       const o = []; for (const v of r) if (!o.length || Math.hypot(v[0] - o[o.length - 1][0], v[1] - o[o.length - 1][1]) > 0.03) o.push(v); if (o.length > 1 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) <= 0.03) o.pop(); return o.length; };
     const vis = live.filter((b) => b.seen > 1e-4), by = vis.map((b) => b.seen).sort((x, y) => y - x), all = by.reduce((x, y) => x + y, 0);
     return { P, blocks, pieces, T0, T1, TT, stat: { thrown: blocks.length, seen: vis.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / all).toFixed(2), tall: vis.filter((b) => b.t1 - b.t0 >= 0.8 * HH).length,
-      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
+      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), broken: vis.filter((b) => b.broken).length, fragSeen: vis.filter((b) => b.frag).length, fragShare: +(vis.filter((b) => b.frag).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
   }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.crag === true ? {} : o.crag, seed), P = B.P, th = P.ang * rad;

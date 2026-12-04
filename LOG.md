@@ -12780,3 +12780,62 @@ that was not seen before).
   them a shared direction is not yet tried.
 
 **Default now** `press` 1. `press: 0` gives the face as it was.
+
+## rocks, crag: an intrusion costs a broken strip (`shatter`)
+
+**Ruling.** "I think the points where one face intrudes on another
+should come at a cost. like sub fractures or something."
+
+**Rule.** For each pair of thrown blocks on the same ground at about
+the same depth, the cost is how far one stands into the other, and the
+smaller block bears the larger share of it. For its two heaviest costs
+(if heavy enough) a block loses a strip along the side facing that
+intruder, as deep as the cost times `shatter`. The strip is broken
+crosswise into two to five fragments, each sunk a little, tipped toward
+the intruder and jostled. Between the block and its fragments, and
+between fragment and fragment, a crack 0.05 wide stands open. Costs are
+measured as the blocks were thrown; the strip is placed where the
+blocks stand after pressing.
+
+**Predicted:** the largest masses stay whole; mid-sized blocks get a
+broken edge of a few fragments facing what bore into them; cracks read
+as dark lines running away from a contact. Feared: every block edged
+with the same row of teeth.
+
+**What came out** (`exp/crag12-shatter.png`, seeds 3 and 13, `shatter`
+0, 0.15, 0.3, 0.6; `exp/crag13-shattered.png`, six seeds at 0.3):
+
+| shatter | blocks seen | blocks broken | fragments seen | face held by fragments | face in the 3 largest |
+|---------|-------------|---------------|----------------|------------------------|-----------------------|
+| 0       | 54 to 102   | 0             | 0              | 0                      | 0.32 to 0.57          |
+| 0.3     | 127 to 165  | 11 to 25      | 39 to 81       | 0.08 to 0.37           | 0.24 to 0.43          |
+
+- Where it shows it reads as rock that has broken under load: a net of
+  open cracks across the middle of the face, wedge and trapezoid
+  fragments at slightly different depths and tips (seeds 7, 11, 13).
+- The prediction that the largest stay whole was wrong. Two large
+  blocks on the same ground are near equals, so they split the cost
+  and both break. On seeds 7 and 13 the share of the three largest
+  falls by about 0.2, and seed 13 loses one of its two masses the
+  height of the face.
+- Seeds 3 and 19 hardly change: their fragments are mostly behind
+  other blocks.
+
+**Broke:** nothing ran away this time; fragments carry the same cap on
+tipping as the pressed blocks.
+
+**Weak / open:**
+
+- Rows of teeth, as feared, where a long strip is cut into near-equal
+  pieces (seed 7, the slab across the middle: five tiles in a row).
+- A break can show with no intruder in sight. The cost is counted
+  between blocks as thrown, and the intruder may since have been
+  shoved aside or be hidden, so some cracks cross a broad front with
+  nothing bearing on it.
+- Every crack is the same width and every fragment is broken once;
+  nothing is finer close to the contact than away from it.
+- How much breaks swings with the seed (0.08 to 0.37 of the face).
+- Near-equal large blocks breaking each other costs the face its
+  largest masses, which is the contrast this whole exercise is about.
+
+**Default now** `shatter` 0.3. `shatter: 0` gives the face as it was.

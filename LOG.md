@@ -12084,3 +12084,57 @@ every end, parting into spurs, with tips at different heights.
 - Arrises are slightly soft at the mesh size.
 - A long ridge takes 66 to 82 s to build.
 - Not yet tried on slopes or terrace risers.
+
+## rocks: the slate is cut, not filled (`runs/029-rocks/facets.js`)
+
+The user's ruling on the distance-field slate: "you're building rocks with
+clay but rocks have faces more than just volume so we have to think in
+segmentation and not with voxel like volumes". The distance-field slabs in
+`slate.js` (`sd`, `color`, the surface-net meshing) are **set aside** as a
+way to make the rock. The bundle rules in the same file (march, stand,
+part, splay) are kept: they still say where each slab runs, how thick it
+is and how high it stands.
+
+**What replaces the filling.** A solid is a list of flat faces. It starts
+as a box and is only ever cut by planes (`cut`); each cut leaves one new
+face, tagged with the kind of cut it was. A slab is segmented:
+
+- **Joints** cut it across, each plane raked along the slab at its own
+  angle; the two ends are raked hard inward.
+- **Sheets** split it through its thickness, the same share along the
+  whole slab. An outer sheet may have peeled lower than the inner ones.
+- **Break**: each piece of each sheet ends above on two planes that meet
+  in a point, one steep and one shallow.
+- **Chip**: part way down the shallow side the break may turn steep.
+
+Faces are kept by kind (split, joint, break, chip) and toned by it.
+
+**Prediction, stated before the first render:** flat faces and true
+arrises; the stepped sheets would read on the big faces; the risk was a
+clean primitive placed on a clean primitive.
+
+**What came out** (`exp/facets1-first.png`, seeds 3, 7, 11):
+
+- The first version, with one flat slanted top per piece and all joints
+  raked alike, was a row of flat-topped towers. That was the predicted
+  risk and it was real. Varied rakes and the two-plane point removed it.
+- Now: pointed plates standing in a row, leaning apart across the
+  bundle, with pale stepped break edges where a sheet has peeled. About
+  200 pieces and 2000 triangles for an 11.5 long ridge; it builds in a
+  quarter of a second, against 66 to 82 s for the filled one.
+
+**Surprised:** how much of the earlier trouble was the filling itself.
+Ribbing, hatching, soft arrises and perforation all have no counterpart
+here. And that the peeled sheets do most of the work of making a face
+read as slate.
+
+**Weak:**
+
+- The pieces are too alike: nearly every one is a triangle or a
+  five-sided point of about the same size, so a slab reads as a row of
+  separate points more than as one long plate broken across.
+- The foot is a clean line on bare ground. No skirt, no fallen plates.
+- Seen along the strike the bundle is a fan of thin blades.
+- Every face is a plain flat; nothing yet answers "nothing that reads as
+  a clean primitive".
+- Not yet on slopes or risers.

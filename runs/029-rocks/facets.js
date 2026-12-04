@@ -1,0 +1,107 @@
+// FACETS. Rock made by cutting, not by filling: every piece is a solid bounded by flat faces, each face a cut of a known
+// kind, every edge where two cuts meet. Nothing here is a volume sampled on a grid.
+//
+// The bundle is slate.js's (march, stand, part, splay): a row of slabs along a strike, each with its line on the ground,
+// its thickness and its height along that line. This file SEGMENTS it:
+//
+//   1. PIECES. A slab is cut across at its joints (all raked one way). Between two joints it is one straight piece: the
+//      slab's line is a chain of straight runs, kinked at the joints.
+//   2. SHEETS. A slab is split through its thickness into sheets (`sheet`, about how thick one is). The sheets run the
+//      slab's whole length. Those nearer the slab's two faces have peeled lower than those inside (`peel`), so a slab's
+//      face is stepped, and its top is a row of thin tips.
+//   3. BREAK. Each piece of each sheet ends above on one plane, slanted along the slab and across it.
+//   4. CHIP. A top corner of a piece may have gone along one more plane (`chip`), which leaves a point.
+//
+// Faces are kept by kind: split (the slate's own cleavage, the big flats), joint, break, chip.
+(function (root) {
+  const node = typeof module !== 'undefined' && module.exports;
+  const G = node ? require('./geology.js') : root.Geology, S = node ? require('./slate.js') : root.Slate;
+  const { rng, sstep, Stage } = G, PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const EPS = 1e-7;
+
+  // a solid: a list of flat faces { p: corners, n: outward normal, tag }. It starts as a box and is only ever cut.
+  function box(c, r) { const F = [], ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    for (let a = 0; a < 3; a++) for (const s of [-1, 1]) { const u = ax[(a + 1) % 3], v = ax[(a + 2) % 3], n = ax[a].map((q) => q * s), p = [];
+      for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) p.push([0, 1, 2].map((k) => c[k] + r * (n[k] + i * u[k] + j * v[k])));
+      F.push({ p, n, tag: 'x' }); } return F; }
+  // cut it by a plane, keeping the side where n.p <= d; the new face takes `tag`
+  function cut(sol, n, d, tag) { const out = [], cap = [];
+    for (const f of sol) { const P = f.p, m = P.length, q = [];
+      for (let i = 0; i < m; i++) { const a = P[i], b = P[(i + 1) % m], da = dot(n, a) - d, db = dot(n, b) - d;
+        if (da <= EPS) q.push(a); if (Math.abs(da) <= EPS) cap.push(a);
+        if ((da < -EPS && db > EPS) || (da > EPS && db < -EPS)) { const t = da / (da - db), x = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; q.push(x); cap.push(x); } }
+      if (q.length >= 3) out.push({ p: q, n: f.n, tag: f.tag }); }
+    const u = []; for (const p of cap) if (!u.some((q) => Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]) + Math.abs(q[2] - p[2]) < 1e-6)) u.push(p);
+    if (u.length >= 3 && out.length) { const c = [0, 0, 0]; for (const p of u) for (let k = 0; k < 3; k++) c[k] += p[k] / u.length;
+      const e1 = unit(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), e2 = cross(n, e1);
+      u.sort((a, b) => Math.atan2(dot(sub(a, c), e2), dot(sub(a, c), e1)) - Math.atan2(dot(sub(b, c), e2), dot(sub(b, c), e1)));
+      out.push({ p: u, n: n.slice(), tag }); }
+    return out; }
+
+  function Segment(st, rd, spec, seed) {
+    const P = Object.assign({ sheet: 0.17, sheetMax: 3, peel: 0.42, peelP: 0.55, inner: 0.3, rakeVar: 22, rakeSheet: 5, endRake: [32, 55], steep: [58, 76], peak: [0.6, 0.92], peakVar: 0.1,
+      chip: 0.35, chipAt: [0.3, 0.8], chipAng: [50, 72], minLen: 0.06, bury: 0.5 }, spec), R = rd.P, rad = PI / 180;
+    const pieces = [], U = (q, r) => r[0] + (r[1] - r[0]) * q();
+    for (const o of rd.slabs) { const q = rng(o.s + 91), path = o.path;
+      const at = (a) => { let i = 0; while (i < path.length - 2 && path[i + 1].a < a) i++; const p = path[i], p2 = path[i + 1], t = clamp((a - p.a) / ((p2.a - p.a) || 1), 0, 1), L = (k) => p[k] + (p2[k] - p[k]) * t;
+        const ux = L('ux'), uz = L('uz'), l = Math.hypot(ux, uz) || 1; return { x: L('x'), z: L('z'), th: L('th'), h: L('h'), lean: L('lean'), ux: ux / l, uz: uz / l }; };
+      // SHEETS: how the slab's thickness is shared out, the same along its whole length; and how far each has peeled
+      const ns = clamp(Math.round(o.t / P.sheet), 1, P.sheetMax), w = []; let ws = 0; for (let i = 0; i < ns; i++) { w.push(0.4 + 1.2 * q()); ws += w[i]; }
+      const fr = [-0.5]; for (let i = 0; i < ns; i++) fr.push(fr[i] + w[i] / ws); fr[ns] = 0.5;
+      const peel = w.map((_, i) => (q() < P.peelP ? P.peel * (0.3 + 0.7 * q()) : 0) * (i === 0 || i === ns - 1 ? 1 : P.inner) * (ns > 1 ? 1 : 0));
+      // JOINTS: where the slab is cut across. Each is a plane that holds the slab's across direction and is raked along it,
+      // every one at its own angle; the slab's two ends are raked hard inward, so a slab starts and ends on a point.
+      const js = [o.a0]; for (const v of o.J) if (v > o.a0 + 0.25 && v < o.a1 - 0.25) js.push(v); js.push(o.a1); const nj = js.length; if (o.a1 - o.a0 < P.minLen) continue;
+      const E = js.map(at), gE = E.map((e) => st.G(e.x, e.z));
+      const rk = js.map((_, k) => k === 0 ? Math.tan(U(q, P.endRake) * rad) : k === nj - 1 ? -Math.tan(U(q, P.endRake) * rad) : Math.tan((R.rake + P.rakeVar * (2 * q() - 1)) * rad));
+      const pv = js.map((_, k) => k === 0 || k === nj - 1 ? 0 : 0.4 * E[k].h);
+      for (let k = 0; k < nj - 1; k++) { const E0 = E[k], E1 = E[k + 1], g0 = gE[k], g1 = gE[k + 1], len = Math.hypot(E1.x - E0.x, E1.z - E0.z); if (len < P.minLen) continue;
+        const u = [(E1.x - E0.x) / len, 0, (E1.z - E0.z) / len], nr = [-u[2], 0, u[0]], lean = (E0.lean + E1.lean) / 2, up = unit([nr[0] * lean, 1, nr[2] * lean]);
+        const mx = (E0.x + E1.x) / 2, mz = (E0.z + E1.z) / 2, gm = st.G(mx, mz), gl = Math.min(g0, g1, gm), hTop = Math.max(E0.h, E1.h) * 1.1;
+        // the piece as a whole: which way its point leans, where the point is, what it has lost. Its sheets vary on that.
+        const e = q() < 0.5 + 0.5 * R.saw ? 1 : -1, f0 = U(q, P.peak), loss = R.loss * Math.pow(q(), R.lossPow), ms0 = Math.tan(R.slope * rad) * (0.5 + q()), mt0 = Math.tan(U(q, P.steep) * rad);
+        const chip = q() < P.chip ? { at: U(q, P.chipAt), th: U(q, P.chipAng) * rad } : null;
+        for (let i = 0; i < ns; i++) { const side = (f, En, g) => [En.x - En.uz * f * En.th, g, En.z + En.ux * f * En.th];
+          let sol = box([mx, gm + o.hm * 0.5, mz], o.hm * 2 + len + 2);
+          sol = cut(sol, [0, -1, 0], -(gl - P.bury), 'b');
+          // its two joints; neighbours along the sheet share them. Two joints of one piece may not cross inside it.
+          let t0 = rk[k] + (k ? Math.tan(P.rakeSheet * rad) * (2 * q() - 1) : 0.25 * (2 * q() - 1)), t1 = rk[k + 1] + (k + 1 < nj - 1 ? Math.tan(P.rakeSheet * rad) * (2 * q() - 1) : 0.25 * (2 * q() - 1));
+          if (k > 0 && k + 1 < nj - 1) for (const y of [-P.bury, hTop]) { const wd = len + t1 * (y - pv[k + 1]) - t0 * (y - pv[k]); if (wd < 0.3 * len) t1 += (0.3 * len - wd) / ((y - pv[k + 1]) || 1); }
+          const jn = (En, t) => unit([En.ux, -t, En.uz]), n0 = jn(E0, t0), n1 = jn(E1, t1), p0 = [E0.x, g0 + pv[k], E0.z], p1 = [E1.x, g1 + pv[k + 1], E1.z];
+          sol = cut(sol, n0.map((v) => -v), -dot(n0, p0), k === 0 ? 'e' : 'j'); sol = cut(sol, n1, dot(n1, p1), k === nj - 2 ? 'e' : 'j');
+          // the sheet's two split faces: each through its line on the ground at the two joints, and up the slab's lean
+          for (const [f, sgn] of [[fr[i], -1], [fr[i + 1], 1]]) { const A0 = side(f, E0, g0), A1 = side(f, E1, g1); let pn = unit(cross(sub(A1, A0), up)); if (dot(pn, nr) < 0) pn = pn.map((v) => -v);
+            sol = cut(sol, pn.map((v) => v * sgn), sgn * dot(pn, A0), Math.abs(f) > 0.499 ? 'c' : 's'); }
+          // BREAK: two planes meeting in a point, one steep and one shallow; a peeled sheet's point is lower
+          const f = clamp(f0 + P.peakVar * (2 * q() - 1), 0.08, 0.92), fa = e > 0 ? f : 1 - f, ap = js[k] + fa * (js[k + 1] - js[k]), Ep = at(ap);
+          const H = Ep.h * (1 - loss) * (1 - peel[i] * (0.5 + q())), ms = ms0 * (0.85 + 0.3 * q()), mt = mt0 * (0.85 + 0.3 * q()), mL = e > 0 ? ms : mt, mR = e > 0 ? mt : ms;
+          const bv = () => Math.tan(R.bevel * rad) * (2 * q() - 1) * 0.7, sx = (fa - 0.5) * len, T = [mx + u[0] * sx + up[0] * H, gm + up[1] * H, mz + u[2] * sx + up[2] * H];
+          for (const [m, sg] of [[mL, -1], [mR, 1]]) { const b = bv(), tn = unit([up[0] + sg * m * u[0] + b * nr[0], up[1], up[2] + sg * m * u[2] + b * nr[2]]); sol = cut(sol, tn, dot(tn, T), 't'); }
+          // CHIP: part way down the shallow side the break turns steep
+          if (chip) { const run = (e > 0 ? fa : 1 - fa) * len * chip.at, C = [T[0] - e * u[0] * run - up[0] * ms * run, T[1] - up[1] * ms * run, T[2] - e * u[2] * run - up[2] * ms * run];
+            const cn = unit([-e * u[0] * Math.sin(chip.th) + up[0] * Math.cos(chip.th), up[1] * Math.cos(chip.th), -e * u[2] * Math.sin(chip.th) + up[2] * Math.cos(chip.th)]); sol = cut(sol, cn, dot(cn, C), 'k'); }
+          if (sol.length >= 4) pieces.push({ slab: o, sheet: i, k, faces: sol, ground: gm, shade: q() }); } } }
+    return { P, pieces };
+  }
+
+  // the faces as triangles, each face flat and its own colour by kind: split faces dark (the outer ones darkest), joints a
+  // little greyer, breaks and chips pale (the tips)
+  function build(st, sg) { const pos = [], nrm = [], col = [], idx = []; let nv = 0, nf = 0;
+    const KIND = { c: [1, 0], s: [1.07, 0.08], j: [1.12, 0.18], e: [1.1, 0.2], t: [1, 0.62], k: [1, 0.5] }, pale = [0.7, 0.7, 0.67];
+    const fq = rng(77); for (const pc of sg.pieces) { const o = pc.slab, warm = sstep(0.78, 0.95, o.hue), v = (0.82 + 0.3 * o.hue) * (0.94 + 0.12 * pc.shade), base = [(0.33 + 0.035 * warm) * v, 0.36 * v, (0.42 - 0.04 * warm) * v];
+      for (const f of pc.faces) { const K = KIND[f.tag]; if (!K) continue; const P = f.p, a0 = nv, n = f.n, kp = K[1] * (0.55 + 0.6 * fq());
+        const tri = cross(sub(P[1], P[0]), sub(P[2], P[0])), flip = dot(tri, n) < 0;
+        for (const p of P) { pos.push(p[0], p[1], p[2]); nrm.push(n[0], n[1], n[2]);
+          const foot = 0.72 + 0.28 * sstep(-0.05, 0.9, p[1] - pc.ground); for (let c = 0; c < 3; c++) col.push((base[c] * K[0] * (1 - kp) + pale[c] * kp) * foot); nv++; }
+        for (let i = 1; i < P.length - 1; i++) { if (flip) idx.push(a0, a0 + i + 1, a0 + i); else idx.push(a0, a0 + i, a0 + i + 1); } nf++; } }
+    return { name: 'ridge', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx), faces: nf }; }
+
+  function scene(o) { const seed = o.seed || 1, st = Stage(o.stage, seed), rd = S.Ridge(st, Object.assign({ thin: 0.05, tMin: 0.14, joint: 1.2 }, o.slate), seed), sg = Segment(st, rd, o.facets === true ? {} : o.facets, seed), m = build(st, sg);
+    const g = st.G(rd.centre[0], rd.centre[1]);
+    return { stage: st, ridge: rd, seg: sg, meshes: [m], ymin: g, ymax: g + rd.top, look: [rd.centre[0], g, rd.centre[1]], boulders: { L: sg.pieces, worst: () => 0, passes: m.faces } }; }
+  const api = { box, cut, Segment, build, scene };
+  if (node) module.exports = api; else root.Facets = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

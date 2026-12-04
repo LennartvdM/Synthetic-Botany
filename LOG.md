@@ -12003,3 +12003,84 @@ With both off, they change nothing.
 **Merge check:** dome and candles, s91, are pixel-identical between the
 merge and the branch. `rooted` differs only by the proto's round-4b
 dials, which the branch predates.
+
+## rocks: the cliffs and tors are set aside; slate ridges on the wood's topology (`slate.js`)
+
+**The user's ruling:**
+
+> The rocks are terrible to start from but I might have instructed you
+> poorly. Rounded boulders are fine in some Mesa valley but not
+> versatile. I want ridges jagged, coarse large slate but with the
+> topology sensibility we use for the trees
+
+So the bedded cliffs (`Cliff`) and the pillowed tors (`Tor`) in
+`geology.js` are **set aside as a starting point**. They stay in the
+file as a record. What carries over is the stage, the mesher and the
+viewer.
+
+**The new rule set** (`runs/029-rocks/slate.js`). It reads the wood rule
+across: one kind of part, packed side by side along one axis, pointed at
+every end, parting into spurs, with tips at different heights.
+
+1. **March.** A bundle is marched along its strike, holding an ordered
+   row of slabs. Each slab is a lens along the strike: it is born with
+   no thickness, swells to its own, and pinches out. The row is packed,
+   so a slab that swells pushes its neighbours aside and none shares
+   another's room.
+2. **Stand.** A slab stands as high as its own thickness lets it, plus a
+   share of what its two neighbours stand (`hold`). Nothing else sets a
+   height.
+3. **Part.** The row may split between two slabs into two bundles that
+   turn away from each other, each fed its share.
+4. **Splay.** The row dips one way; slabs further from its middle lean
+   further out.
+5. **Break.** Each slab has its own cross joints, all raked one way. Each
+   piece between two joints has lost some height and ends on one slanted
+   plane.
+
+**Seen, one rule at a time** (sheets in `runs/029-rocks/exp/`):
+
+- **Hold** (`slate1-hold`: 0.5, 0.8, 0.92; drawn with the first version
+  of the rules).
+  - Predicted: separate low fins, then a stepped crest with a skirt,
+    then a level massif.
+  - Got: one low packed bundle; a stepped crest with short flank slabs;
+    and a tall fan of blades. High hold amplifies the thick slabs' lead
+    instead of levelling it.
+- **A slab's outline was an arch.** Its height followed its lens, so the
+  ridge was a row of rounded headstones. Three changes:
+  - a slab now holds most of its height to its ends (`shoulder`);
+  - it ends on a raked break face where it gets too thin to stand,
+    instead of feathering out;
+  - each piece takes one height, the slab's at the piece's middle, so
+    its top is a plane.
+- **Saw** (`slate2-saw`: 0, 0.5, 1): how far the pieces' slants are
+  biased one way. At 0 the tops slant either way; at 1 they are a row of
+  raked teeth, as predicted.
+- **Long ridges with one parting** (`slate3-ridge`, three seeds): 34 to
+  38 slabs, crest about 3.8 to 4.0. The parting shows from above as two
+  rows turning apart.
+
+**Faults that were mine, not the rules':**
+
+- **Ribbing on the faces.** Distance off a slab was measured against a
+  kinked polyline. It is now measured in each station's own smooth
+  frame, the two answers mixed.
+- **Perforated thin slabs.** Nothing is thinner than 0.14 now.
+- **Hatched break faces.** I blamed, in turn, the along-slab coordinate
+  flipping between stations, shadow acne, and the occlusion. All three
+  were wrong. The distance jumped across a joint where a tall piece
+  meets a short one. Each piece is now bounded by its own joints as well
+  as by its break.
+
+**Weak:**
+
+- No rooting yet. The slabs stand in bare ground, with no skirt of
+  shortened, splayed parts at the base beyond the short flank slabs, and
+  no fallen plates.
+- Faces are plain flats with a few broad steps and pale joint lines.
+  There is no difference yet between a cleavage face and a break face
+  beyond a paler tone at the tips.
+- Arrises are slightly soft at the mesh size.
+- A long ridge takes 66 to 82 s to build.
+- Not yet tried on slopes or terrace risers.

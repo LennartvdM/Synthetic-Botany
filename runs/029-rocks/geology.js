@@ -200,7 +200,7 @@
   }
 
   // SURFACE NETS over a box, cell `h`. `keep(x,y,z)` may drop faces (those buried under the ground).
-  function mesh(f, box, h, color, keep) {
+  function mesh(f, box, h, color, keep, fo) { // `fo`: what shades it (itself and its neighbours), when that is more than itself
     const [x0, y0, z0, x1, y1, z1] = box, nx = Math.ceil((x1 - x0) / h) + 1, ny = Math.ceil((y1 - y0) / h) + 1, nz = Math.ceil((z1 - z0) / h) + 1, nxy = nx * ny, d = new Float32Array(nx * ny * nz);
     for (let k = 0; k < nz; k += 4) for (let j = 0; j < ny; j += 4) for (let a = 0; a < nx; a += 4) {
       const c = f(x0 + (a + 1.5) * h, y0 + (j + 1.5) * h, z0 + (k + 1.5) * h), far = Math.abs(c) > 5.9 * h;
@@ -228,7 +228,7 @@
     for (let q = 0; q < nv; q++) { const x = pos[q * 3], y = pos[q * 3 + 1], z = pos[q * 3 + 2];
       let gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e); const l = H(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
       nrm[q * 3] = gx; nrm[q * 3 + 1] = gy; nrm[q * 3 + 2] = gz;
-      let occ = 0; for (const t of [0.02, 0.05, 0.1, 0.2]) occ += 1 - clamp(f(x + gx * t, y + gy * t, z + gz * t) / t, 0, 1);
+      let occ = 0; const fa = fo || f; for (const t of [0.02, 0.05, 0.1, 0.2]) occ += 1 - clamp(fa(x + gx * t, y + gy * t, z + gz * t) / t, 0, 1);
       const tone = (1 - 0.2 * occ) * (0.92 + 0.12 * Math.max(0, gy)), c = color(x, y, z); col[q * 3] = c[0] * tone; col[q * 3 + 1] = c[1] * tone; col[q * 3 + 2] = c[2] * tone; }
     return { pos: Float32Array.from(pos), idx: Uint32Array.from(idx), nrm, col };
   }

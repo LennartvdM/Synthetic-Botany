@@ -12650,3 +12650,58 @@ move (75 to 89 blocks seen on seed 3 across the range).
 **So:** the turn of the fronts is what hides one block on another, by
 giving the two different light and a slanting line where they cross. A
 plate shows where two fronts are nearly parallel. Default left at 1.2.
+
+## rocks, crag: more than five faces to a block (`more`, `cutAt`, `cut`)
+
+**Ruling.** "I'd say the main problem is that the 4 corners is still
+strongly enforced, whereas if you allowed more faces, even occasionally
+you'd get something more interesting." True of the code: every block
+was front, side, drop, ledge, underside, so every front had four
+corners. Measured before the change: all of 57 to 83 fronts seen, four
+corners.
+
+**Rule.** A share of blocks (`more`) have one to three further planes
+(six in ten have one, three in ten two, one in ten three). Each starts
+on a line across the front at any angle, some way out from the block's
+middle toward its edge (`cutAt`, as a share of that way), and beyond
+the line the front falls away, anywhere from gently to steeply (`cut`,
+0.3 to 4). The blocks themselves are unchanged by it: the same seed
+gives the same blocks with or without.
+
+**Predicted:** corners cut off the fronts; some fronts split in two
+along a slanting ridge. Feared: broad faces lost to a scatter of
+slanting chips.
+
+**What came out.**
+
+- `more` with the line near the edge (`exp/crag7-more.png`, 0, 0.25,
+  0.5, 1; line at 0.45 to 0.9): fronts with five corners go from none
+  to about a third at 0.5 and two thirds at 1, six corners to about
+  one in eight. To the eye it is slight: corners nicked, a slab's lower
+  edge now slanting. The big masses still read as upright rectangles.
+- Where the line sits (`exp/crag8-cutat.png`, `more` 0.6): moved in
+  to 0.2 to 0.8, a cut takes a real share of a front. A block the
+  height of the face gets a slanting top; a broad front gains a second
+  large face turned another way and a ridge between them. Through the
+  middle (0 to 0.6) broad faces break up into slanting pieces and the
+  three largest blocks' share falls (0.47 to 0.32 on seed 3).
+- Six seeds at `more` 0.5, line 0.2 to 0.8 (`exp/crag9-faces.png`):
+  faces seen rise from 196-385 to 231-436; the three largest blocks'
+  share holds on five seeds of six (seed 3: 0.47 to 0.36); blocks the
+  height of the face unchanged on all six.
+
+**Surprised:** counting corners of the front misleads. Moving the line
+inward gives FEWER five-cornered fronts (41 to 34 of the seen blocks on
+seed 3), because a deep cut leaves a four-cornered remainder, yet the
+face is plainly more varied: the gain is in the new face, not in the
+old one's corner count. Also more blocks are seen (75 to 102 on seed
+3): a cut front uncovers what stood behind it.
+
+**Default now** `more` 0.5, line 0.2 to 0.8. `more: 0` gives the face
+as it was.
+
+**Weak / open:** seeds 11 and 17 change little, since their cuts fall
+on blocks that are mostly hidden. The cut lines take any angle, unlike
+every other plane here, which belongs to a shared set; nothing has been
+tried on giving them a set of their own. Some cuts leave a thin
+slanting sliver beside a ledge (seed 19, upper right).

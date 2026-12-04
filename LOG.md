@@ -13359,3 +13359,66 @@ odds; it is the skeleton that would have to give.
 
 **Open:** fewer, wider bodies, or lines that lean more so bodies lie
 over and under each other; then `stop` again.
+
+## rocks, crag: large blocks in two layers (`layers`)
+
+**Ruling.** "do the sorting fix, then the stepped layers". From the
+review: large fronts read as flat overlapping sheets because each is
+one plane and all stand at about one depth; let a large block come in
+stepped layers, each stopping short of the one behind. It answers "the
+front fell off".
+
+(Correction to the entry above: blocks seen at `stop` 0.4 is 120, not
+118.)
+
+**Rule.** Half of the large blocks (`layers` 0.5; large as for `plain`)
+stand in two layers. The outer layer has the block's own front and
+covers 35% to 70% of it (`keep`); it ends on a line parallel to one of
+the block's own four sides, any of them, with a wall sloped as that
+side is. The rest of the block is the same front `shelf` (0.3) further
+back. One body with a step in its face: nothing is parted from it and
+nothing new is added beside it.
+
+**Predicted:** a large front becomes two panels with a step between,
+lit or in shadow as the step faces. Feared: plates stuck on a panel,
+as the first wall of this run was; and a look of boarding where steps
+repeat.
+
+**What came out** (`exp/crag33-layers.png`: seeds 13, 7, 19, 11, 3;
+off, half set back, half standing forward, all standing forward.
+`exp/crag34-layers-seeds.png`: six seeds at the default;
+`exp/crag35-layers-side.png`: the same from the side).
+
+- First run, every large block, up to three layers: the boarding
+  feared. Two steps on one side of a block make narrow parallel bands
+  (seed 13, the mass at the right: two upright ribs; the long slab:
+  three boards). Six seeds: faces 123 to 174. Kept as `threeFrom`
+  (now 99: never three).
+- One step, with the block as thrown as the OUTER layer and the rest
+  set back: the lowered part lets the corners of the blocks behind
+  come through as pointed pieces (seed 3, the mass at the right).
+  Pointed area 3.8% to 5.9%. Kept as `proudLayer: false`.
+- One step, with the block as thrown as the layer at the BACK and the
+  outer layer standing forward of it: nothing behind is uncovered.
+  Pointed area 4.7%; blocks seen 68 to 67; the three largest 0.44 to
+  0.46 of the face; faces 123 to 137. This is the default.
+- What it does to the picture: the large fronts are no longer bare
+  single planes. Seed 19's sheets now have steps and one panel plainly
+  in front; seed 7 has a dark slab standing out at centre; seed 13's
+  tall mass has an upright step down its face.
+
+**Surprised:** which layer is called the block matters more than the
+depth of the step. Setting back uncovers; standing forward covers.
+
+**What broke / weak:**
+
+- Seed 7: the panel standing forward at centre is large, square and
+  flat, and reads close to a plate stuck on.
+- A step is always straight and parallel to a side of its own block,
+  so on an upright block it is an upright or level line. With all
+  large blocks layered the steps start to look ruled.
+- The step is the same kind wherever it falls: no difference between
+  one that faces down (in shadow) and one that faces up.
+
+**Default now** `layers` 0.5, one step, standing forward. `layers: 0`
+gives the cliff of the entries above.

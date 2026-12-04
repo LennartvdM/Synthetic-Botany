@@ -1,0 +1,74 @@
+[
+ {
+  "n": "morph-s3-0",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "morph": 0
+   }
+  }
+ },
+ {
+  "n": "morph-s3-1",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "morph": 1
+   }
+  }
+ },
+ {
+  "n": "morph-s3-2",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "morph": 2
+   }
+  }
+ },
+ {
+  "n": "morph-s3-4",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "morph": 4
+   }
+  }
+ },
+ {
+  "n": "morph-s13-0",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "morph": 0
+   }
+  }
+ },
+ {
+  "n": "morph-s13-1",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "morph": 1
+   }
+  }
+ },
+ {
+  "n": "morph-s13-2",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "morph": 2
+   }
+  }
+ },
+ {
+  "n": "morph-s13-4",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "morph": 4
+   }
+  }
+ }
+]

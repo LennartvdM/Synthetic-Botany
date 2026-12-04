@@ -25,7 +25,7 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, more: 0.5, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, morph: 1, joints: 0.7, jointMin: 1.0, bendTurn: 6, fold: 0.07, taper: 0.06, jointSkew: 8, more: 0.5, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [], qc = rng(seed * 211 + 17), setDirs = [(qc() < 0.5 ? -1 : 1) * (10 + 20 * qc()), (qc() < 0.5 ? -1 : 1) * (5 + 15 * qc())];
@@ -137,27 +137,42 @@
           if (i < nf - 1) { const c = cuts[i]; pl.push([ff[0] - K * c.w[0], ff[1] - K * c.w[1], ff[2] + K * (c.w[0] * cx + c.w[1] * ct + c.u - hg)]); }
           blocks.push({ id: blocks.length, floor: false, frag: true, of: X.b.id, sc: x0[0], tc: x0[1], w: 2 * supT / nf, h: e, a: 2 * supT * e / nf, d0: X.b.d0 + dd, full: false, pl, tone: X.b.tone * (0.93 + 0.1 * q3()), seen: 0, t0: 1e9, t1: -1e9, moved: X.b.moved }); }
         const f = X.b.pl[0]; X.b.pl.push([f[0] - K * n[0], f[1] - K * n[1], f[2] + K * (D - hg + nc)]); X.b.broken = (X.b.broken || 0) + 1; } }
+    // MORPH. A block is not one rigid crate. A share of the longer blocks (`joints`) bend at one or two JOINTS across their
+    // length. Beyond a joint the block is turned a little in the face (`bendTurn`), its front is folded a little about the
+    // joint line (`fold`), and it is a little wider or narrower (`taper`); `morph` scales all three, 1 being subtle. The front
+    // before a joint and the front after it agree all along the joint line, so the surface bends there without a step, a gap
+    // or a crack: it is one body with a turn in it, not two pieces. (Made as two or three convex parts that end on the joint.)
+    if (P.morph > 0) for (const Z of Bs) { const q6 = rng(seed * 557 + Z.b.id * 17 + 9), tall = Z.hh >= Z.hw, L = 2 * (tall ? Z.hh : Z.hw); if (q6() >= P.joints || L < P.jointMin) continue;
+      const rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)], ax = rot(tall ? [0, 1] : [1, 0], Z.rho), tj = [-ax[1], ax[0]], c = [Z.s + Z.ds, Z.t + Z.dt], k = L >= 2.5 && q6() < 0.3 ? 2 : 1, K = 6;
+      const segs = [{ base: Z.b.pl, walls: [] }]; let cur = Z.b.pl;
+      for (let i = 0; i < k; i++) { const u = L * ((i + 1) / (k + 1) + 0.25 / (k + 1) * (2 * q6() - 1) - 0.5), H = [c[0] + ax[0] * u, c[1] + ax[1] * u], nj = rot(ax, P.jointSkew * rad * (2 * q6() - 1)), th = P.morph * P.bendTurn * rad * (2 * q6() - 1), ta = 1 + clamp(P.morph * P.taper * (2 * q6() - 1), -0.4, 0.4);
+        const de = clamp(P.morph * P.fold * (2 * q6() - 1), -0.2 * Z.fall, 0.2 * Z.fall), f = cur[0], nH = nj[0] * H[0] + nj[1] * H[1], fB = [f[0] + de * nj[0], f[1] + de * nj[1], f[2] - de * nH];
+        const next = cur.map((p, j) => { if (j === 0) return fB; const g = [p[0] - f[0], p[1] - f[1]], c0 = p[2] - f[2]; if (j >= 5) return [fB[0] + g[0], fB[1] + g[1], fB[2] + c0];   // further faces fold with the front and do not turn, so they too agree on the joint
+          const sc2 = (1 / ta - 1) * (tj[0] * g[0] + tj[1] * g[1]), g2 = rot([g[0] + sc2 * tj[0], g[1] + sc2 * tj[1]], th); return [fB[0] + g2[0], fB[1] + g2[1], fB[2] + g[0] * H[0] + g[1] * H[1] + c0 - g2[0] * H[0] - g2[1] * H[1]]; });
+        segs[segs.length - 1].walls.push([f[0] - K * nj[0], f[1] - K * nj[1], f[2] + K * nH]); segs.push({ base: next, walls: [[fB[0] + K * nj[0], fB[1] + K * nj[1], fB[2] - K * nH]] }); cur = next; }
+      Z.b.segs = segs.map((g) => g.base.concat(g.walls)); Z.b.bent = k; }
     // what of each block can be seen: where it is still above the back of the rock
     const dom = [[-P.W, T0], [P.W, T0], [P.W, TT], [-P.W, TT]];
-    for (const b of blocks) { let r = dom; for (const p of b.pl) { r = clip(r, -p[0], -p[1], p[2] + P.deep); if (r.length < 3) break; } b.box = r.length < 3 ? null : r.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [1e9, -1e9, 1e9, -1e9]); }
-    const live = blocks.filter((b) => b.box).sort((x, y) => y.a - x.a), pieces = [], E = 1e-7;
-    for (const b of live) for (let j = 0; j < b.pl.length; j++) { const p = b.pl[j]; let r = clip(dom, -p[0], -p[1], p[2] + P.deep);
-      for (let k = 0; k < b.pl.length && r.length >= 3; k++) if (k !== j) { const o = b.pl[k]; r = clip(r, p[0] - o[0], p[1] - o[1], o[2] - p[2]); }
+    const parts = []; for (const b of blocks) for (const pl of b.segs || [b.pl]) parts.push({ b, pl, pid: parts.length, a: b.a });
+    for (const b of parts) { let r = dom; for (const p of b.pl) { r = clip(r, -p[0], -p[1], p[2] + P.deep); if (r.length < 3) break; } b.box = r.length < 3 ? null : r.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [1e9, -1e9, 1e9, -1e9]); }
+    const liveP = parts.filter((b) => b.box).sort((x, y) => y.a - x.a), live = blocks, pieces = [], E = 1e-7;
+    for (const pt of liveP) for (let j = 0; j < pt.pl.length; j++) { const b = pt.b; const p = pt.pl[j]; let r = clip(dom, -p[0], -p[1], p[2] + P.deep);
+      for (let k = 0; k < pt.pl.length && r.length >= 3; k++) if (k !== j) { const o = pt.pl[k]; r = clip(r, p[0] - o[0], p[1] - o[1], o[2] - p[2]); }
       if (r.length < 3 || area(r) < E) continue; let list = [r];
-      for (const m of live) { if (m === b) continue; const next = [];
+      for (const m of liveP) { if (m === pt) continue; const next = [];
         for (const Q of list) { let s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9; for (const v of Q) { s0 = Math.min(s0, v[0]); s1 = Math.max(s1, v[0]); t0 = Math.min(t0, v[1]); t1 = Math.max(t1, v[1]); }
           if (s1 < m.box[0] || s0 > m.box[1] || t1 < m.box[2] || t0 > m.box[3]) { next.push(Q); continue; }
           let I = Q; for (let k = 0; k < m.pl.length && I.length >= 3; k++) { const o = m.pl[k]; I = clip(I, p[0] - o[0], p[1] - o[1], o[2] - p[2]); }   // where m is higher
           if (I.length < 3 || area(I) < E) { next.push(Q); continue; }
           let rem = Q; for (let k = 0; k < m.pl.length && rem.length >= 3; k++) { const o = m.pl[k], out = clip(rem, o[0] - p[0], o[1] - p[1], p[2] - o[2]); if (out.length >= 3 && area(out) > E) next.push(out); rem = clip(rem, p[0] - o[0], p[1] - o[1], o[2] - p[2]); } }
         list = next; if (!list.length) break; }
-      for (const Q of list) { const a = area(Q); b.seen += a; for (const v of Q) { b.t0 = Math.min(b.t0, v[1]); b.t1 = Math.max(b.t1, v[1]); } pieces.push({ b, j, p, Q }); } }
+      for (const Q of list) { const a = area(Q); b.seen += a; for (const v of Q) { b.t0 = Math.min(b.t0, v[1]); b.t1 = Math.max(b.t1, v[1]); } pieces.push({ b, j, p, Q, pt }); } }
     // a block's own front, before any other block hides part of it: how many corners
     const own = (b) => { let r = [[-99, -99], [99, -99], [99, 99], [-99, 99]]; const p = b.pl[0]; for (let k = 1; k < b.pl.length && r.length >= 3; k++) { const o = b.pl[k]; r = clip(r, p[0] - o[0], p[1] - o[1], o[2] - p[2]); }
       const o = []; for (const v of r) if (!o.length || Math.hypot(v[0] - o[o.length - 1][0], v[1] - o[o.length - 1][1]) > 0.03) o.push(v); if (o.length > 1 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) <= 0.03) o.pop(); return o.length; };
     // how many corners each face has AS SEEN: the pieces of one plane of one block taken together. If they fill their own
     // hull the face is convex and its corners are the hull's (near-straight corners and very short sides do not count).
-    const faces = new Map(); for (const c of pieces) { const k = c.b.id * 16 + c.j; if (!faces.has(k)) faces.set(k, { pts: [], a: 0, b: c.b, j: c.j }); const f = faces.get(k); f.a += area(c.Q); for (const v of c.Q) f.pts.push(v); }
+    const faces = new Map(); for (const c of pieces) { const k = c.pt.pid * 32 + c.j; if (!faces.has(k)) faces.set(k, { pts: [], a: 0, b: c.b, j: c.j }); const f = faces.get(k); f.a += area(c.Q); for (const v of c.Q) f.pts.push(v); }
     const hull = (pts) => { const P2 = pts.slice().sort((x, y) => x[0] - y[0] || x[1] - y[1]), cr = (o, x, y) => (x[0] - o[0]) * (y[1] - o[1]) - (x[1] - o[1]) * (y[0] - o[0]), lo = [], up = [];
       for (const v of P2) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], v) <= 0) lo.pop(); lo.push(v); } for (let i = P2.length - 1; i >= 0; i--) { const v = P2[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], v) <= 0) up.pop(); up.push(v); } return lo.slice(0, -1).concat(up.slice(0, -1)); };
     const cornersOf = (h, a) => { let o = h.slice(), ch = true; const m = 0.12 * Math.sqrt(a); while (ch && o.length > 3) { ch = false; for (let i = 0; i < o.length; i++) { const u = o[(i + o.length - 1) % o.length], v = o[i], w = o[(i + 1) % o.length], e1 = [v[0] - u[0], v[1] - u[1]], e2 = [w[0] - v[0], w[1] - v[1]], l1 = Math.hypot(e1[0], e1[1]), l2 = Math.hypot(e2[0], e2[1]);
@@ -167,7 +182,7 @@
       if (f.tri) { fc.tri++; fc.triA += f.a; } if (f.pointed) { fc.pt++; fc.ptA += f.a; fc.kinds[f.b.frag ? 6 : Math.min(f.j, 5)]++; } }
     const vis = live.filter((b) => b.seen > 1e-4), by = vis.map((b) => b.seen).sort((x, y) => y - x), all = by.reduce((x, y) => x + y, 0);
     return { P, blocks, pieces, faces, T0, T1, TT, stat: { thrown: blocks.length, seen: vis.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / all).toFixed(2), tall: vis.filter((b) => b.t1 - b.t0 >= 0.8 * HH).length,
-      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), faces: fc.n, tri: fc.tri, triShare: +(fc.triA / fc.a).toFixed(3), pointed: fc.pt, pointedShare: +(fc.ptA / fc.a).toFixed(3), pointedBy: fc.kinds, chipped: vis.filter((b) => b.chipped).length, kids: blocks.filter((b) => b.kid).length, kidsSeen: vis.filter((b) => b.kid).length, kidShare: +(vis.filter((b) => b.kid).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), broken: vis.filter((b) => b.broken).length, fragSeen: vis.filter((b) => b.frag).length, fragShare: +(vis.filter((b) => b.frag).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
+      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), faces: fc.n, tri: fc.tri, triShare: +(fc.triA / fc.a).toFixed(3), pointed: fc.pt, pointedShare: +(fc.ptA / fc.a).toFixed(3), pointedBy: fc.kinds, bent: vis.filter((b) => b.bent).length, chipped: vis.filter((b) => b.chipped).length, kids: blocks.filter((b) => b.kid).length, kidsSeen: vis.filter((b) => b.kid).length, kidShare: +(vis.filter((b) => b.kid).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), broken: vis.filter((b) => b.broken).length, fragSeen: vis.filter((b) => b.frag).length, fragShare: +(vis.filter((b) => b.frag).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
   }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.crag === true ? {} : o.crag, seed), P = B.P, th = P.ang * rad;
@@ -176,7 +191,10 @@
     const pos = [], nrm = [], col = [], idx = []; let nv = 0;
     const put = (pts, n, c) => { const v0 = nv; for (const p of pts) { pos.push(p[0], p[1], p[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } for (let i = 1; i < pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); };
     for (const c of B.pieces) { const p = c.p, v = c.b.tone, tone = [0.37 * v, 0.385 * v, 0.42 * v]; let n = [-p[0], -p[1] * e2[1] + nn[1], -p[1] * e2[2] + nn[2]]; const l = Math.hypot(n[0], n[1], n[2]); n = n.map((x) => x / l);
-      const dq = (w) => p[0] * w[0] + p[1] * w[1] + p[2]; put(c.Q.map((w) => at(w, dq(w))), n, tone);
+      const dq = (w) => p[0] * w[0] + p[1] * w[1] + p[2];
+      // drawn a hair larger than it is, in its own plane, so that two pieces of one face overlap instead of leaving a hair's gap
+      let gs2 = 0, gt2 = 0; for (const w of c.Q) { gs2 += w[0] / c.Q.length; gt2 += w[1] / c.Q.length; } const fat = c.Q.map((w) => { const l = Math.hypot(w[0] - gs2, w[1] - gt2) || 1; return [w[0] + 0.004 * (w[0] - gs2) / l, w[1] + 0.004 * (w[1] - gt2) / l]; });
+      put(fat.map((w) => at(w, dq(w))), n, tone);
       // at the ends and the top of the face, back into the hill
       for (let i = 0; i < c.Q.length; i++) { const u = c.Q[i], w = c.Q[(i + 1) % c.Q.length], onS = Math.abs(u[0]) > P.W - 1e-6 && Math.abs(u[0] - w[0]) < 1e-6, onT = u[1] > B.TT - 1e-6 && w[1] > B.TT - 1e-6; if (!onS && !onT) continue;
         const q4 = [at(u, dq(u)), at(u, -P.deep), at(w, -P.deep), at(w, dq(w))], nw = onT ? e2 : [Math.sign(u[0]), 0, 0], dk = tone.map((x) => x * 0.8); put(q4, nw, dk); put(q4.slice().reverse(), nw, dk); } }

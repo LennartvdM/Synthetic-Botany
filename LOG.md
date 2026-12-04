@@ -12969,3 +12969,66 @@ mostly small.
   not taper; not yet tried.
 
 **Default:** `chip` 0 until looked at.
+
+## rocks, crag: blocks that bend (`morph`)
+
+**Ruling.** "Now let's see if we can morph the blocks themselves.
+giving them turns and articulation but only subtle."
+
+Until now a block was one rigid crate: one front plane, straight sides,
+whatever was done to it afterwards.
+
+**Rule.** Seven in ten of the blocks at least 1.0 long bend at one
+joint across their length (three in ten of those over 2.5 long, at
+two). Beyond a joint the block is turned in the face (up to 6 degrees),
+its front is folded about the joint line (slope up to 0.07, about 4
+degrees), and it is up to 6% wider or narrower. `morph` scales the
+three together; 1 is those figures. The front before a joint and the
+front after it are the same height all along the joint line, so the
+surface bends there with no step, gap or crack. It is made as two or
+three convex parts that end on the joint, but it is one body, moved,
+pressed and counted as one.
+
+**Predicted:** at 1, sides with a slight kink and broad fronts in two
+tones across a shallow crease, hardly noticed from the usual distance;
+exaggerated, crooked columns. Feared: creases reading as cracks, and
+small steps where a turned part no longer lines up with the one before.
+
+**What came out** (`exp/crag19-morph.png`, seeds 3 and 13, `morph` 0,
+1, 2, 4; `exp/crag20-morph-near.png`, nearer view at 0 and 2). Six
+seeds: 124 to 133 of about 520 blocks seen are bent at every setting;
+the three largest blocks' share (0.43) and the count of blocks the
+height of the face (9) do not move from 0 to 2.
+
+- 1: as predicted, close to invisible at the usual distance. Outlines
+  of the larger blocks are no longer made of two straight parallel
+  sides; a few upper corners have moved.
+- 2: seen without looking for it. A tall block's upper half stands a
+  little off its lower half; a large mass's edge changes direction
+  part way down (seed 3, right); a slab's upper outline tips (seed 13,
+  upper right).
+- 4: no longer subtle. Blocks narrow visibly toward one end and the
+  joints show as lines.
+- The creases do not read as cracks: across a joint the front only
+  changes tone slightly.
+
+**What broke, small:** where a part beyond a joint is narrower or
+turned, its side no longer meets the side before it, and a shoulder or
+a notch a few hundredths deep shows at the joint (near view, seed 13,
+the tall block at centre). It is the feared step. It reads as a joint
+in the block, but it is a small dark mark that was not asked for.
+
+**Also fixed here:** the dots along the joins between pieces of one
+face. Each piece is now drawn a hair larger in its own plane. This is
+drawing only; the cut is unchanged.
+
+**Weak / open:**
+
+- "Subtle" may be too subtle at 1 to be worth having; 2 is the least
+  that shows from the usual distance.
+- A joint always runs across the block's longer way. A block never
+  bends about its length, and never twists.
+- Further faces do not turn with the part they are on, so that they
+  stay level across the joint.
+
+**Default now** `morph` 1. `morph: 0` gives rigid blocks.

@@ -12898,3 +12898,74 @@ which is what was last looked at and let stand.
 came from the aimed strips. The small tapering steps were always there
 and are a consequence of fronts turned against each other, which is
 also what makes the face read as rock.
+
+## rocks, crag: the cost of an intrusion is not a subdivision
+
+**Ruling.** On the strips broken along a block's own directions and the
+shared-direction faces: "These are strong regressions. The subfractures
+clearly can't be subdivisions in that sense."
+
+**Retracted:** the strip broken along the block's own directions, as a
+thing to build on (entry above, "Tried"). It has four-cornered pieces
+and is still wrong, so corners were never the whole of it: dividing a
+block by lines and standing the pieces apart is cut polystyrene whatever
+the pieces' shape. It is the same fault as the tiled face this work
+began with. `shatter` stays in the code, off, marked retracted.
+
+**Tried and dropped: the cost paid in thrown blocks** (`crush`,
+`exp/crag16-crush.png`). Nothing divided; smaller blocks thrown where
+two blocks meet, more the deeper the intrusion. Predicted nests that
+hide the line where one plane crosses another; feared plates along
+edges. First run: the small blocks fell anywhere on the ground two
+large blocks share, which is most of a broad face, and sat on it as
+plates. Second run: each had to straddle the line where one front gives
+way to the other. They then stood in a row along that line, like studs
+on a seam. Dropped, off, left in the code as a record. What it shows:
+adding separate pieces at a contact reads as things put there, however
+they are placed.
+
+**Rule now: the block gives way** (`chip`). An intrusion costs the
+block its plain front and nothing else; nothing is cut off and nothing
+added. For its two heaviest intrusions, a block's front gains one to
+three further faces along its own side that most faces the intruder.
+Each starts on a line along that side (within 8 degrees), set in from
+where the intruder's edge now is by up to the cost, and falls away
+toward the intruder. This is the earlier "more faces" rule given a
+cause and a direction: the same kind of plane, placed by what bears on
+the block.
+
+**Predicted:** blocks with shoulders turned toward their neighbours;
+steps between blocks softened into two or three faces; large masses
+unchanged in extent. Feared: every block rounded the same way, and
+thin tapering strips.
+
+**What came out** (`exp/crag17-giveway.png`, seeds 3 and 13, `chip` 0,
+0.4, 0.8, 1.6; `exp/crag18-givenway.png`, six seeds at 0.4):
+
+- Blocks read as bodies of several faces that have yielded on the side
+  where another stands: a mass leaning on its neighbour now turns a
+  shoulder to it (seed 3, right; seed 13, left). No cracks, no pieces.
+- 23 to 38 of the 86 to 112 blocks seen have given way at 0.4. Three
+  largest hold 0.33 to 0.46 of the face against 0.32 to 0.57 before;
+  blocks the height of the face 11 against 9 over six seeds, so the
+  large masses stand.
+- Above 0.8 nothing more changes: the cost is capped at half the block.
+
+**The pointed measure disagrees with the eye, and is reported as is:**
+pointed share of area rises from 4.3% to 6.4% at 0.4 (8.2% at 0.8).
+The new pointed faces are the further faces themselves (25 to 65):
+strips that taper where their line, turned a few degrees, runs out
+against the block's edge. Large pointed faces (over 0.5 in area) go
+from 5 to 7 over six seeds. So the feared tapering strips are real and
+mostly small.
+
+**Weak / open:**
+
+- Seed 19, lower left: one long wedge along the foot. Seed 11, right:
+  two long tapering faces. These are large enough to see.
+- A block that gives way on a side where it is hidden pays nothing
+  that shows; a third of the faces added are not seen.
+- The lines are within 8 degrees of the block's side. At 0 they could
+  not taper; not yet tried.
+
+**Default:** `chip` 0 until looked at.

@@ -25,11 +25,11 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, more: 0.5, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, more: 0.5, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [], qc = rng(seed * 211 + 17), setDirs = [(qc() < 0.5 ? -1 : 1) * (10 + 20 * qc()), (qc() < 0.5 ? -1 : 1) * (5 + 15 * qc())];
-    const make = (sc, tc, w, h, full, floor) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = (floor && P.gridAt !== null ? P.gridAt : P.proud * g) + P.rough * gs();
+    const make = (sc, tc, w, h, full, floor, at) => { const a = w * h, g = clamp(Math.log(a / P.amin) / Math.log(amx / P.amin), 0, 1), d0 = at !== undefined ? at : (floor && P.gridAt !== null ? P.gridAt : P.proud * g) + P.rough * gs();
       const ka = clamp(-Math.tan((turn * P.yaw + P.yawVar * gs()) * rad), -P.recede / w, P.recede / w), kp = clamp(Math.tan(P.pitchVar * gs() * rad), -0.5 / h, 0.5 / h);
       const f = [ka, kp, d0 - ka * sc - kp * tc], sL = sc - w / 2, sR = sc + w / 2, tB = full ? T0 - 2 : tc - h / 2, tT = full ? T1 + 0.4 * q() : Math.min(tc + h / 2, T1 + 0.4 * q());
       const end = (s0, k) => { const ln = Math.tan((P.lean * turn + P.leanVar * gs()) * rad); return [f[0] + k, f[1] - k * ln, f[2] - k * (s0 - ln * tc)]; };   // k>0: falls away to the left of the line
@@ -69,7 +69,7 @@
       const wd = Math.exp(-Math.pow((X.b.d0 - Y.b.d0) / P.rival, 2)); if (wd < 0.02) return null; const aX = X.hw * X.hh, aY = Y.hw * Y.hh, alongS = r - l < hi - lo;
       return { xs, xt, ys, yt, alongS, pen: (alongS ? r - l : hi - lo) * wd, sg: (alongS ? xs - ys : xt - yt) >= 0 ? 1 : -1, cs: (l + r) / 2, ct: (lo + hi) / 2, shX: aY / (aX + aY), shY: aX / (aX + aY) }; };
     // what each intrusion will cost, measured as the blocks were thrown: how far in, and the smaller pays the larger share
-    if (P.shatter > 0) for (let i = 0; i < Bs.length; i++) for (let j = i + 1; j < Bs.length; j++) { const c = meet(Bs[i], Bs[j]); if (!c) continue; Bs[i].hits.push({ o: Bs[j], c: c.pen * c.shX }); Bs[j].hits.push({ o: Bs[i], c: c.pen * c.shY }); }
+    if (P.shatter > 0 || P.crush > 0 || P.chip > 0) for (let i = 0; i < Bs.length; i++) for (let j = i + 1; j < Bs.length; j++) { const c = meet(Bs[i], Bs[j]); if (!c) continue; Bs[i].hits.push({ o: Bs[j], c: c.pen * c.shX, pen: c.pen, i, j }); Bs[j].hits.push({ o: Bs[i], c: c.pen * c.shY, pen: c.pen, i, j }); }
     if (P.press > 0) { const B = Bs;
       for (let pass = 0; pass < P.passes; pass++) { const acc = B.map(() => [0, 0, 0, 0, 0]);
         for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const X = B[i], Y = B[j], c = meet(X, Y); if (!c) continue; const pen = c.pen * P.press * 0.5;
@@ -79,7 +79,42 @@
         B.forEach((Z, k) => { const m = 0.6 * Math.min(Z.hw, Z.hh), mt = P.maxTurn * rad, mg = Math.min(0.5 / Math.max(Z.hw, Z.hh), P.maxLift, 0.5 * Z.fall); Z.ds += clamp(acc[k][0], -m, m); Z.dt += clamp(acc[k][1], -m, m); Z.rho = clamp(Z.rho + acc[k][2], -mt, mt); Z.gs += acc[k][3]; Z.gt += acc[k][4]; const gl = Math.hypot(Z.gs, Z.gt); if (gl > mg) { Z.gs *= mg / gl; Z.gt *= mg / gl; } }); }
       for (const Z of B) { const co = Math.cos(Z.rho), si = Math.sin(Z.rho); Z.b.moved = [Z.ds, Z.dt, Z.rho / rad];
         Z.b.pl = Z.b.pl.map((p) => { const pc = p[0] * Z.s + p[1] * Z.t + p[2], a = p[0] * co - p[1] * si + Z.gs, b = p[0] * si + p[1] * co + Z.gt; return [a, b, pc - a * (Z.s + Z.ds) - b * (Z.t + Z.dt)]; }); } }
-    // SHATTER. An intrusion costs. For its `breaks` heaviest intrusions (if heavy enough: `minBreak`), a block loses a strip
+    // GIVE WAY. An intrusion costs the block its plain front, and nothing else: no piece is cut off and none is added. For
+    // each of its `breaks` heaviest intrusions (heavy enough: `minBreak`), the block's front gains one to three further
+    // faces along its own side that most faces the intruder. Each starts on a line along that side (give or take `chipSkew`
+    // degrees), set in from where the intruder's edge now is by up to the cost (`chip`), and from the line the front falls
+    // away toward the intruder (`chipFall`). The lines run from one side of the block to the opposite side, so the new
+    // faces are four-cornered; two lines at slightly different angles leave a ridge between two such faces.
+    if (P.chip > 0) for (const X of Bs) { const hits = X.hits.filter((h) => P.chip * h.c >= P.minBreak).sort((a, b) => b.c - a.c).slice(0, P.breaks); if (!hits.length) continue;
+      const q5 = rng(seed * 733 + X.b.id * 11 + 1), cx = X.s + X.ds, ct = X.t + X.dt, rot = (v, a) => [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)];
+      for (const h of hits) { const Y = h.o; let nx = Y.s + Y.ds - cx, ny = Y.t + Y.dt - ct; const dist = Math.hypot(nx, ny); if (dist < 1e-6) continue; nx /= dist; ny /= dist;
+        const ax = rot([1, 0], X.rho), ay = rot([0, 1], X.rho), dx = (nx * ax[0] + ny * ax[1]) / X.hw, dy = (nx * ay[0] + ny * ay[1]) / X.hh, alongS = Math.abs(dx) >= Math.abs(dy), n = alongS ? (dx >= 0 ? ax : [-ax[0], -ax[1]]) : (dy >= 0 ? ay : [-ay[0], -ay[1]]), supX = alongS ? X.hw : X.hh;
+        const supY = Y.hw * Math.abs(nx) + Y.hh * Math.abs(ny), e = Math.min(P.chip * h.c, 0.5 * supX), D0 = Math.min(supX, dist - supY), m = 1 + (q5() < 0.5 ? 1 : 0) + (q5() < 0.2 ? 1 : 0);
+        for (let i = 0; i < m; i++) { const n3 = rot(n, P.chipSkew * rad * (2 * q5() - 1)), D = Math.max(D0 - e * (0.3 + 0.7 * q5()), 0.2 * supX), k = Math.exp(Math.log(P.chipFall[0]) + Math.log(P.chipFall[1] / P.chipFall[0]) * q5()), f = X.b.pl[0];
+          X.b.pl.push([f[0] - k * n3[0], f[1] - k * n3[1], f[2] + k * (D + n3[0] * cx + n3[1] * ct)]); } X.b.chipped = (X.b.chipped || 0) + m; } }
+    // CRUSH (tried, off: the small blocks read as studs set along a seam). An intrusion costs, and the cost is paid in blocks, not in cuts. Nothing is divided. For each block's `breaks`
+    // deepest intrusions, smaller blocks are thrown where the two now meet, more of them the deeper the intrusion and the
+    // longer the meeting (`crush`). They are blocks like any other, of the same sets, turned as the smaller of the two is
+    // turned (give or take `kidTurn`), no larger than `kidMax` of the smaller one's ground. Each must STRADDLE the line where one of
+    // the two fronts gives way to the other, and stands out from that line by a share of its own size (`stand`): so at a step
+    // it sits on the lower block against the higher one's side, and at a crossing of two fronts it sits over the crossing.
+    if (P.crush > 0) { const env = (Z, x) => Math.min(...Z.b.pl.map((p) => p[0] * x[0] + p[1] * x[1] + p[2])), seenPair = new Set(), list = [];
+      Bs.forEach((X, i) => { for (const h of X.hits.slice().sort((a, b) => b.pen - a.pen).slice(0, P.breaks)) { const k = h.i * 100000 + h.j; if (seenPair.has(k)) continue; seenPair.add(k); list.push(h); } });
+      const jobs = []; let want = 0; for (const h of list) { const X = Bs[h.i], Y = Bs[h.j], xs = X.s + X.ds, xt = X.t + X.dt, ys = Y.s + Y.ds, yt = Y.t + Y.dt;
+        // where they meet now: the ground they still share, or if they have parted, the gap between them
+        let l = Math.max(xs - X.hw, ys - Y.hw), r = Math.min(xs + X.hw, ys + Y.hw), lo = Math.max(xt - X.hh, yt - Y.hh), hi = Math.min(xt + X.hh, yt + Y.hh); if (r < l) [l, r] = [r, l]; if (hi < lo) [lo, hi] = [hi, lo]; l = Math.max(l, -P.W); r = Math.min(r, P.W); lo = Math.max(lo, T0); hi = Math.min(hi, T1); if (r <= l || hi <= lo) continue;
+        const small = X.hw * X.hh <= Y.hw * Y.hh ? X : Y, cap = P.kidMax * 4 * small.hw * small.hh; if (cap < 1.5 * P.kidMin) continue;
+        const n = P.crush * h.pen * Math.min(Math.max(r - l, hi - lo), 3) / 0.5; jobs.push({ X, Y, small, l, r, lo, hi, cap, n }); want += n; }
+      const scale = Math.min(1, P.maxKids / Math.max(want, 1e-9)), q4 = rng(seed * 419 + 23), g4 = () => Math.sqrt(-2 * Math.log(1 - q4() * 0.999)) * Math.cos(2 * PI * q4());
+      for (const J of jobs) { const n = Math.min(8, Math.floor(J.n * scale + q4()));
+        for (let i = 0; i < n; i++) { const a = Math.min(J.cap, P.kidMin * Math.pow(1 - q4() * 0.9999, -1 / P.alpha)), asp = Math.exp(0.5 * g4()), w = Math.sqrt(a / asp), h = Math.sqrt(a * asp), md = Math.min(w, h);
+          // it must STRADDLE the line where one front gives way to the other: tried up to `kidTries` times, else it is not made
+          let x = null, eX = 0, eY = 0; for (let tr = 0; tr < P.kidTries && !x; tr++) { const c = [J.l + (J.r - J.l) * q4(), J.lo + (J.hi - J.lo) * q4()], dl = (v) => env(J.X, v) - env(J.Y, v), d0 = dl(c), gx = (dl([c[0] + 0.05, c[1]]) - d0) / 0.05, gy = (dl([c[0], c[1] + 0.05]) - d0) / 0.05;
+            if (Math.abs(d0) <= 0.45 * md * Math.hypot(gx, gy) && Math.max(env(J.X, c), env(J.Y, c)) > -0.6) { x = c; eX = env(J.X, c); eY = env(J.Y, c); } }
+          if (!x) continue; const d = Math.max(eX, eY) + P.stand * md * (0.2 + 0.8 * q4());
+          make(x[0], x[1], w, h, false, false, d); const b = blocks[blocks.length - 1], rho = J.small.rho + P.kidTurn * rad * (2 * q4() - 1), co = Math.cos(rho), si = Math.sin(rho); b.kid = true;
+          b.pl = b.pl.map((p) => { const pc = p[0] * x[0] + p[1] * x[1] + p[2], aa = p[0] * co - p[1] * si, bb = p[0] * si + p[1] * co; return [aa, bb, pc - aa * x[0] - bb * x[1]]; }); } } }
+    // SHATTER (retracted, off: it divides a block, and a divided block is cut polystyrene). An intrusion costs. For its `breaks` heaviest intrusions (if heavy enough: `minBreak`), a block loses a strip
     // along the side that faces the intruder, as deep as the cost (`shatter`). The strip is broken crosswise into two to five
     // FRAGMENTS (`grain`), each sunk a little (`sink`), tipped toward the intruder (`drag`) and jostled; between the block and
     // its fragments, and between fragment and fragment, a crack stands open (`crack` wide, its walls falling at `wall`).
@@ -132,7 +167,7 @@
       if (f.tri) { fc.tri++; fc.triA += f.a; } if (f.pointed) { fc.pt++; fc.ptA += f.a; fc.kinds[f.b.frag ? 6 : Math.min(f.j, 5)]++; } }
     const vis = live.filter((b) => b.seen > 1e-4), by = vis.map((b) => b.seen).sort((x, y) => y - x), all = by.reduce((x, y) => x + y, 0);
     return { P, blocks, pieces, faces, T0, T1, TT, stat: { thrown: blocks.length, seen: vis.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / all).toFixed(2), tall: vis.filter((b) => b.t1 - b.t0 >= 0.8 * HH).length,
-      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), faces: fc.n, tri: fc.tri, triShare: +(fc.triA / fc.a).toFixed(3), pointed: fc.pt, pointedShare: +(fc.ptA / fc.a).toFixed(3), pointedBy: fc.kinds, broken: vis.filter((b) => b.broken).length, fragSeen: vis.filter((b) => b.frag).length, fragShare: +(vis.filter((b) => b.frag).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
+      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), faces: fc.n, tri: fc.tri, triShare: +(fc.triA / fc.a).toFixed(3), pointed: fc.pt, pointedShare: +(fc.ptA / fc.a).toFixed(3), pointedBy: fc.kinds, chipped: vis.filter((b) => b.chipped).length, kids: blocks.filter((b) => b.kid).length, kidsSeen: vis.filter((b) => b.kid).length, kidShare: +(vis.filter((b) => b.kid).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), broken: vis.filter((b) => b.broken).length, fragSeen: vis.filter((b) => b.frag).length, fragShare: +(vis.filter((b) => b.frag).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
   }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.crag === true ? {} : o.crag, seed), P = B.P, th = P.ang * rad;

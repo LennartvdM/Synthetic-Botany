@@ -15108,3 +15108,51 @@ settling.
 - Thin deposits still carry few (seed 34's shelf, `shards01`).
 - Slabs are still the rock's grey and kind of body.
 - Changing any slab number moves all of them.
+
+## Sediment: only the largest fifth of the pieces, set until they cover
+
+**Ruling.** "It's too detailed. Because the smooth putty does most of
+the work you can cut the 80% smallest debris and make sure the
+remaining 20% covers most of the surface".
+
+**Prediction.** Keeping the largest fifth of the size law and setting
+them one after another on surface no slab lies over yet, until most of
+it is covered, will give far fewer pieces and a calmer deposit.
+
+**What happened first, and broke.** Taken to the letter (the largest
+fifth of last time's sizes, lying as they did, until 70% was covered)
+it took 733 to 1052 pieces a cliff: more than before, not fewer. A
+slanted, half-sunk slab covers little of the surface it lies in, and
+much of a slab in a narrow deposit lies over rock. The count only
+comes down if the pieces are larger and lie on the surface.
+
+**The rule now.** Sizes 0.06 to 0.7, graded coarser (`grade` 1); only
+the largest `keep` 0.2 by number are made, so the smallest is 0.22.
+Each is set on a square that no slab lies over yet; after each, every
+square whose upright line runs through the slab over the surface
+counts as covered; it stops when `cover` 0.6 of what shows of the
+deposit is covered. They lie flatter (`tilt` 25, `roll` 15) and
+higher in the surface (`sunk` -0.5 to 0.1). No lumps are left: the
+pieces that made them are among those cut. Pictures:
+`runs/029-rocks/exp/fewer01` to `fewer05`.
+
+**What came out.** 158 to 213 pieces a cliff (were 606 to 801), 17 to
+23 thousand triangles (were 30 to 40), 0.62 to 0.90 s, still nearly
+all settling. Deposits read as a few large plates lying across each
+other with the soft body between and under them (`fewer04`, seed 7).
+
+**What surprised.** How much the lie decides the count: sunk deeper,
+the same sizes need 394 pieces for the same cover; lying flatter, 145
+(`fewer05`).
+
+**Weak, and open.**
+- The pieces are now the size of the cliff's smaller rocks and the
+  same grey, and on some deposits they read as more rock, not as
+  debris lying in something (`fewer04`, seeds 3 and 21).
+- At 60% covered, with pieces this large, less of the soft body shows
+  than before; at 30% it shows well but the pieces are sparse
+  (`fewer05`).
+- A long piece can stick out of a cleft like a shelf (`fewer01`, the
+  cleft).
+- `cover` is a count of squares by the grid, and it stops the
+  setting; it is not a measure of how the result looks.

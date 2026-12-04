@@ -23,8 +23,10 @@
 //       where it comes out of the rock and not the border of the squares. Against rock that stands higher it runs
 //       level into it. Beside a drop there is none: it has gone over. Shaded smooth (`soft`), a little lighter than
 //       the rock (`mtone`).
-//     - THE PIECES, many small and few large (`pieces`, `grade`), enough to cover `cover` of the deposit. One smaller
-//       than `shard` is under the surface and only raises it, by `lump` of its size. A larger one is a slab of its
+//     - THE PIECES, many small and few large (`pieces`, `grade`). Only the largest `keep` of them by number are
+//       made; the rest are part of the soft body. They are set one after another, each where no slab lies over the
+//       surface yet, until `cover` of what shows of the deposit lies under one. (With `keep: 1`, one smaller than
+//       `shard` is under the surface and only raises it, by `lump` of its size.) Each is a slab of its
 //       own: the room of one centre among `facets` others about it, drawn out long (`long`), flat (`thick`) and
 //       broad (`broad`), each its own proportions; set where the deposit is at least `hold` of its thickness deep,
 //       lying in the surface at a slant (`tilt`, `roll`), its middle between a little over the surface and a
@@ -55,7 +57,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, PI = Math.PI;
-  const DEF = { amount: 12, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, skin: false, pieces: [0.04, 0.5], grade: 1.3, shard: 0.07, cover: 4, hold: 0.5, clear: 0, lump: 0.8, long: [1.2, 2.2], thick: [0.25, 0.55], broad: [0.5, 1], tilt: 45, roll: 25, sunk: [-0.3, 0.6], facets: 9, even: 2, lip: 0.12, edge: 0.03, soft: true, mtone: 1.08, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
+  const DEF = { amount: 12, rest: 38, grid: 0.06, wide: 0.7, unit: 0.02, near: 0.3, parcel: 4, moves: 600, size: [0.03, 0.22], alpha: 2.2, fill: 0.9, apart: 0.8, fit: 0.7, flat: 0.6, grain: 'flat', air: 1.5, box: 2, sink: 0.15, gape: 22, bite: [0.35, 0.8], strays: false, floor: false, stones: false, skin: false, pieces: [0.06, 0.7], grade: 1, shard: 0.07, keep: 0.2, cover: 0.6, hold: 0.5, clear: 0, lump: 0.8, long: [1.2, 2.2], thick: [0.25, 0.55], broad: [0.5, 1], tilt: 25, roll: 15, sunk: [-0.5, 0.1], facets: 9, even: 2, lip: 0.12, edge: 0.03, soft: true, mtone: 1.08, thin: 0.06, rough: 0, rise: 0.1, lift: 0.15, depth: 0.4, caps: 7, spread: 1, guard: 1.3, tone: 1, vary: 0.02 };
   const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   // a solid's faces with their areas and outward normals
@@ -126,11 +128,13 @@
       const dy = (s) => { const h = y[s] - F[s], w = Math.min(1, h / hm); return y[s] - P.edge * (1 - w) + bump[s] * w; };
       const slopeAt = (s, di, dk) => { const c = sc[s], i = c % nx, k = (c - i) / nx, a = over(s, i + di, k + dk), b = over(s, i - di, k - dk), ya = same(s, a) ? y[a] : null, yb = same(s, b) ? y[b] : null; return ya !== null && yb !== null ? (ya - yb) / (2 * d) : ya !== null ? (ya - y[s]) / d : yb !== null ? (y[s] - yb) / d : 0; };
       // the pieces, many small and few large, largest first
-      const k0 = Math.pow(P.pieces[0] / P.pieces[1], P.grade), ra = []; for (let a = 0; a < P.cover * sitesD.length * d * d;) { const r = P.pieces[0] * Math.pow(1 - q() * (1 - k0), -1 / P.grade); ra.push(r); a += PI * r * r; } ra.sort((a, b) => b - a);
+      // Only the largest `keep` of them by number are made; the rest are part of the soft body. They are set one after another, each where no slab lies over the surface yet, until `cover` of what shows of the deposit lies under one.
+      const k0 = Math.pow(P.pieces[0] / P.pieces[1], P.grade), draw = () => P.pieces[0] * Math.pow(1 - (1 - P.keep + P.keep * q()) * (1 - k0), -1 / P.grade);
+      const shows = new Uint8Array(NS), covd = new Uint8Array(NS), bare = []; for (const s of sitesD) { const h = y[s] - F[s]; if (!pin[s] && h - P.edge * (1 - Math.min(1, h / hm)) > 0) { shows[s] = 1; bare.push(s); } } const showN = bare.length; let cov = 0, miss = 0, drawn = 0;
       const bump = new Float64Array(NS), slabs = [], cells = [], rg = (v) => (Array.isArray(v) ? v[0] + (v[1] - v[0]) * q() : v); let lumps = 0, notSet = 0;
-      if (sitesD.length) for (const r of ra) { if (r < P.shard) { const s = sitesD[(q() * sitesD.length) | 0], c = sc[s], i = c % nx, k = (c - i) / nx, x = (i + q()) * d, z = (k + q()) * d, R = 1.5 * r, m = Math.ceil(R / d); lumps++;
+      if (showN) while (cov < P.cover * showN && miss < 200 && drawn < 20000 && bare.length) { const r = draw(); drawn++; if (r < P.shard) { const s = sitesD[(q() * sitesD.length) | 0], c = sc[s], i = c % nx, k = (c - i) / nx, x = (i + q()) * d, z = (k + q()) * d, R = 1.5 * r, m = Math.ceil(R / d); lumps++;
           for (let a = -m; a <= m; a++) for (let b = -m; b <= m; b++) { const t = over(s, i + a, k + b); if (t < 0 || !inD[t] || Math.abs(top[t] - top[s]) > 2 * r + 3 * d) continue; const e = Math.hypot((i + a + 0.5) * d - x, (k + b + 0.5) * d - z) / R; if (e < 1) bump[t] += P.lump * r * (1 - e * e) * (1 - e * e); } continue; }
-        let ok = false; for (let tr = 0; tr < 30 && !ok; tr++) { const s = sitesD[(q() * sitesD.length) | 0]; const L = rg(P.long) * r, Tk = rg(P.thick) * r, Br = rg(P.broad) * r; if (y[s] - F[s] < Math.max(hm, P.hold * Tk)) continue; const c = sc[s], i = c % nx, k = (c - i) / nx, x0 = [-W + (i + q()) * d, y[s], zA + (k + q()) * d]; if (inRock(x0[0], x0[1] - 0.01, x0[2])) continue;
+        let ok = false; for (let tr = 0; tr < 30 && !ok && bare.length; tr++) { const bi = (q() * bare.length) | 0, s = bare[bi]; if (covd[s]) { bare[bi] = bare[bare.length - 1]; bare.pop(); tr--; continue; } const L = rg(P.long) * r, Tk = rg(P.thick) * r, Br = rg(P.broad) * r; if (y[s] - F[s] < Math.max(hm, P.hold * Tk)) continue; const c = sc[s], i = c % nx, k = (c - i) / nx, x0 = [-W + (i + q()) * d, y[s], zA + (k + q()) * d]; if (inRock(x0[0], x0[1] - 0.01, x0[2])) continue;
           const sx = slopeAt(s, 1, 0), sz = slopeAt(s, 0, 1), ph = q() * 2 * PI, cp = Math.cos(ph), sp = Math.sin(ph); let n = [-sx, 1, -sz], t1 = [cp, sx * cp + sz * sp, sp]; const nl = Math.hypot(n[0], n[1], n[2]), tl = Math.hypot(t1[0], t1[1], t1[2]); n = n.map((v) => v / nl); t1 = t1.map((v) => v / tl);
           const b0 = [n[1] * t1[2] - n[2] * t1[1], n[2] * t1[0] - n[0] * t1[2], n[0] * t1[1] - n[1] * t1[0]], th = P.tilt * rad * (2 * q() - 1), ro = P.roll * rad * (2 * q() - 1), sink = P.sunk[0] + (P.sunk[1] - P.sunk[0]) * q();
           const ax = [0, 1, 2].map((j) => Math.cos(th) * t1[j] + Math.sin(th) * n[j]), n1 = [0, 1, 2].map((j) => -Math.sin(th) * t1[j] + Math.cos(th) * n[j]), up = [0, 1, 2].map((j) => Math.cos(ro) * n1[j] + Math.sin(ro) * b0[j]), sd = [0, 1, 2].map((j) => -Math.sin(ro) * n1[j] + Math.cos(ro) * b0[j]);
@@ -144,7 +148,12 @@
           for (let j = 0; j < P.facets && f.length >= 4; j++) { const u = 2 * q() - 1, an = q() * 2 * PI, h = Math.sqrt(1 - u * u); f = cut(f, [h * Math.cos(an), u, h * Math.sin(an)], 0.45 + 0.5 * q(), j); } if (f.length < 4) continue;
           let far = 0; for (const fc of f) for (const p of fc.pts) far = Math.max(far, Math.hypot(p[0], p[1], p[2]));
           const Fn = finish(f.map((fc) => ({ nb: fc.nb, pts: fc.pts.map((p) => [0, 1, 2].map((j) => ce[j] + (p[0] * L * ax[j] + p[1] * Tk * up[j] + p[2] * Br * sd[j]) / far)) }))); if (Fn.faces.length < 4) continue;
-          ok = true; const sl = { ce, r, id: slabs.length, c: PF[s] ? 3 : 2, x: ce }; slabs.push(sl); cells.push({ s: sl, faces: Fn.faces }); } if (!ok) notSet++; }
+          ok = true; const sl = { ce, r, id: slabs.length, c: PF[s] ? 3 : 2, x: ce }; slabs.push(sl); cells.push({ s: sl, faces: Fn.faces });
+          // what of the surface now lies under it: every square whose upright line runs through the slab over the surface
+          let xa = 1e9, xb = -1e9, za = 1e9, zb = -1e9; for (const g of Fn.faces) for (const pt of g.pts) { if (pt[0] < xa) xa = pt[0]; if (pt[0] > xb) xb = pt[0]; if (pt[2] < za) za = pt[2]; if (pt[2] > zb) zb = pt[2]; }
+          for (let i2 = Math.floor((xa + W) / d); i2 <= Math.floor((xb + W) / d); i2++) for (let k2 = Math.floor((za - zA) / d); k2 <= Math.floor((zb - zA) / d); k2++) { const t = over(s, i2, k2); if (t < 0 || !inD[t] || covd[t]) continue; const px = -W + (i2 + 0.5) * d, pz = zA + (k2 + 0.5) * d; let lo = -1e9, hi = 1e9;
+            for (const g of Fn.faces) { const e = dot(g.n, g.pts[0]) - g.n[0] * px - g.n[2] * pz; if (g.n[1] > 1e-9) hi = Math.min(hi, e / g.n[1]); else if (g.n[1] < -1e-9) lo = Math.max(lo, e / g.n[1]); else if (e < 0) { hi = -1e9; break; } }
+            if (hi > lo && hi > y[t] + 0.005) { covd[t] = 1; if (shows[t]) cov++; } } } if (ok) miss = 0; else { miss++; notSet++; } }
       // the surface: a point over each square that holds deposit, and one square further out a point just under what is there
       const vx = [], vy = [], vz = [], vD = new Int32Array(NS).fill(-1), rim = new Map(), rims = [];
       for (const s of sitesD) { const c = sc[s], i = c % nx, k = (c - i) / nx; vD[s] = vx.length; vx.push(-W + (i + 0.5) * d); vy.push(dy(s)); vz.push(zA + (k + 0.5) * d); }
@@ -160,7 +169,7 @@
         for (let v = 0; v < vx.length; v++) { const l = Math.hypot(vn[3 * v], vn[3 * v + 1], vn[3 * v + 2]) || 1; pos.push(vx[v], vy[v], vz[v]); nrm.push(vn[3 * v] / l, vn[3 * v + 1] / l, vn[3 * v + 2] / l); col.push(tone[0], tone[1], tone[2]); } for (const t of tl) { idx.push(t[0], t[1], t[2]); tris++; } }
       else tl.forEach((t, j) => { const l = Math.hypot(fn[j][0], fn[j][1], fn[j][2]) || 1, v0 = pos.length / 3; for (const v of t) { pos.push(vx[v], vy[v], vz[v]); nrm.push(fn[j][0] / l, fn[j][1] / l, fn[j][2] / l); col.push(tone[0], tone[1], tone[2]); } idx.push(v0, v0 + 1, v0 + 2); tris++; });
       const mt = tris; for (const c of cells) { if (c.s.c === 3 && !P.floor) continue; const v = 0.94 + 0.16 * rng(seed * 9173 + c.s.id * 31 + 5)(), tn = [0.37 * v, 0.385 * v, 0.42 * v]; for (const g of c.faces) { const v0 = pos.length / 3; for (const p of g.pts) { pos.push(p[0], p[1], p[2]); nrm.push(g.n[0], g.n[1], g.n[2]); col.push(tn[0], tn[1], tn[2]); } for (let j = 1; j < g.pts.length - 1; j++) { idx.push(v0, v0 + j, v0 + j + 1); tris++; } } }
-      Object.assign(stat, { squares: sitesD.length, lumps, slabs: slabs.length, notSet, surfaceTris: mt, tris, msSettle: tSettle, ms: Date.now() - t0 });
+      Object.assign(stat, { squares: sitesD.length, shows: showN, under: showN ? +(cov / showN).toFixed(2) : 0, lumps, slabs: slabs.length, notSet, surfaceTris: mt, tris, msSettle: tSettle, ms: Date.now() - t0 });
       const cls = (x, yy, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return yy > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, yy); if (yy > (inD[t] ? y[t] + bump[t] : top[t])) return 1; if (!inD[t]) return 4; return PF[t] ? 3 : 2; };
       return { P, stat, mesh: () => ({ name: 'sediment', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }), cells, seeds: [], cls, inRock }; }
 

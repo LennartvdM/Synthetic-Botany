@@ -14189,3 +14189,58 @@ creases along plate borders; too much tangles.
 - Slow: about ten seconds a cliff.
 
 The mass cliff and its viewer are left as they are.
+
+## Under: the folds as a layer of their own, the rocks built round it
+
+**Ruling:** "I think you need a meta layer for just the folds, around
+which you then build the rocks. If you try to make the rocks the fold
+it becomes a mess".
+
+The fold sheet with plates (last entry) asked one thing to be both the
+fold and the rock, and was soft and tangled. Now they are two things.
+
+**The rule** (`mass.js`, `under` on a mass spec):
+
+- The folds come first: one smooth sheet with more of itself than it
+  needs (`fold.js`, no plates). It has no rocks in it and is never
+  drawn.
+- The rock is the box of bodies as before, upright, large enough to
+  hold the sheet. What went is every body whose middle lies in front
+  of the sheet. Nothing is cut: the face is the walls of the bodies
+  left standing. Joints between lumps open as before. The weak-lump
+  and loose-body rules are off.
+- The red (`behind`) draws the fold layer itself where it lies behind
+  the rocks that are seen.
+
+**Broke first:** with cells of 0.22 the fold layer did not fold. It
+crinkled at the scale of two cells and stayed 3% to 16% squeezed,
+whatever the stiffness (0.03 to 1) or thickness. A sheet of small
+cells puts its extra surface into small wrinkles and stays there.
+**What worked:** cells the size of a rock (0.7), so that it cannot
+fold finer than that; `more` 1.5, `stiff` 0.5. Then the upright cuts
+show bellies standing out over an undercut foot, a brow, a notch
+behind the rim.
+
+**Seeds 3, 7, 13** (`exp-under.json`; `exp/under01.png` from the side,
+`under02-ff.png` from in front; left the fold layer alone, middle the
+rocks round it, right the same with the layer in red):
+
+- The mass of rock follows the layer: where the layer bellies out the
+  rocks stand out, where it draws in they are set back. The cliff is no
+  longer one flat front.
+- The rocks themselves look as they did: flat-faced, distinct.
+
+**Weak:**
+
+- The rocks blur the folds. A body stays if its middle is behind the
+  sheet, so it stands out in front of the sheet by half its size, and
+  the bodies are about as large as the folds. In the red pictures most
+  of the layer is hidden behind rock. The fold can be felt in the bulk
+  but not read as a fold.
+- Thin pointed bodies lie at the foot.
+- Black gaps along the top where the layer dips behind the rim and the
+  dark backing shows.
+- Flat slabs at the two ends.
+- The layer's own folds are broad swells and hollows. Few turn over,
+  and one cut in eight shows the layer crossing itself.
+- Slow in the page: about a minute for nine pictures.

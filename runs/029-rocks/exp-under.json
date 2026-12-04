@@ -1,0 +1,98 @@
+[
+ {
+  "n": "s3-a",
+  "o": {
+   "seed": 3,
+   "fold": {
+    "plates": 0,
+    "cell": 0.7,
+    "thick": 1,
+    "more": 1.5,
+    "stiff": 0.5
+   }
+  }
+ },
+ {
+  "n": "s3-b",
+  "o": {
+   "seed": 3,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s3-c",
+  "o": {
+   "seed": 3,
+   "behind": true,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s7-a",
+  "o": {
+   "seed": 7,
+   "fold": {
+    "plates": 0,
+    "cell": 0.7,
+    "thick": 1,
+    "more": 1.5,
+    "stiff": 0.5
+   }
+  }
+ },
+ {
+  "n": "s7-b",
+  "o": {
+   "seed": 7,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s7-c",
+  "o": {
+   "seed": 7,
+   "behind": true,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s13-a",
+  "o": {
+   "seed": 13,
+   "fold": {
+    "plates": 0,
+    "cell": 0.7,
+    "thick": 1,
+    "more": 1.5,
+    "stiff": 0.5
+   }
+  }
+ },
+ {
+  "n": "s13-b",
+  "o": {
+   "seed": 13,
+   "mass": {
+    "under": true
+   }
+  }
+ },
+ {
+  "n": "s13-c",
+  "o": {
+   "seed": 13,
+   "behind": true,
+   "mass": {
+    "under": true
+   }
+  }
+ }
+]

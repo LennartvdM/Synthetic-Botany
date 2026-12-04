@@ -13861,3 +13861,35 @@ strong ones held.
   leaning slab.
 - All of this is depth in upright cuts. Nothing yet makes a fold that
   runs upright (a buttress, a chimney) on purpose.
+
+## Mass: a way of looking behind (`behind`)
+
+**Ruling:** "You need to be able to see behind rocks so create an
+effect where anything curving behind the visible surface is a red
+colour blend".
+
+Not a growth rule; a way of looking. With `"behind": true` on a scene
+(or a number for its strength, 0.4 by default) the viewer draws every
+open-air face of the rock a second time, in red, only where it lies
+further away than what is already seen there. Each hidden layer adds
+to the red. Left out: the box's own top and ends, and anything below
+the ground. It casts no shadow and changes nothing in the picture
+without it. (`rocks.html`, `mass.js` scene; `exp/mass13-behind.png`:
+six seeds from the side, from in front and from the other side.)
+
+**What it shows that the plain pictures did not:**
+
+- A red band just behind the upper edge of nearly every cliff: weak
+  rock has gone from the top behind the masses at the front, so there
+  is a trough open to the sky behind the rim (widest on seeds 7 and
+  11).
+- Broad single red faces behind standing masses: seed 3 upper centre,
+  seed 7 at the right behind the dark mass, seed 13 lower left. These
+  are the back walls of hollows that the mass in front hides.
+- Thin red lines along joints: the wedges, as expected.
+- Seed 17: a red ring all round one body, which is a body with open
+  wedges on every side and held only at its back.
+
+**Weak:** where three or four layers lie behind each other the red
+saturates and the layers cannot be told apart. A thin wedge and a wide
+hollow are the same red; only the width of the patch tells them apart.

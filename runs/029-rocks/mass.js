@@ -104,7 +104,13 @@
     for (const { b, g } of B.shown) { const v = b.tone, tone = [0.37 * v, 0.385 * v, 0.42 * v], n = dir(g.n), v0 = nv; for (const p of g.pts) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(tone[0], tone[1], tone[2]); nv++; } for (let i = 1; i < g.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
     // a dark sheet at the hill line, so that a gap that opens as deep as that shows rock behind it and not soil
     { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.T1 - P.rise - 0.1], [-P.W, B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
-    return { stage: st, mass: B, meshes: [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }], ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at,
+    const meshes = [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }];
+    // BEHIND (`o.behind`). A second copy of every face that stands in the open air, for the viewer to draw in red wherever
+    // it lies behind what is seen: the backs of rocks, hollows, clefts, the wall behind a standing mass. A way of looking, not a rule.
+    // (The box's own top and ends are left out.)
+    if (o.behind) { const p2 = [], n2 = [], c2 = [], i2 = []; let m = 0; for (const { g } of B.shown) { if (!g.open || (g.nb < 0 && g.nb > -100)) continue; const n = dir(g.n), v0 = m; for (const p of g.pts) { const w = at(p); p2.push(w[0], w[1], w[2]); n2.push(n[0], n[1], n[2]); c2.push(1, 1, 1); m++; } for (let i = 1; i < g.pts.length - 1; i++) i2.push(v0, v0 + i, v0 + i + 1); }
+      meshes.push({ name: 'behind', behind: true, pos: new Float32Array(p2), nrm: new Float32Array(n2), col: new Float32Array(c2), idx: new Uint32Array(i2) }); }
+    return { stage: st, mass: B, meshes, ymin: 0, ymax: P.H, look: [0, 0, z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
   const api = { Build, scene };
   if (node) module.exports = api; else root.Mass = api;

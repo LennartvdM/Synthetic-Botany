@@ -15060,3 +15060,51 @@ which settling 0.64 to 0.90 s.
   chance.
 - Settling is the cost and has not been made quicker.
 - Still banks against the ends of the box.
+
+## Sediment: many more slabs, of mixed sizes, free to pass through anything
+
+**Ruling.** "This works but I want way more shards of various sizes,
+they're allowed to intersect with anything as well, that's the beauty
+of this putty it resolves that you have to abide by physics".
+
+This sets aside, for the slabs in the sediment only, the rule that
+bodies give way to each other: a slab may pass through another slab,
+through the soft body and into the rock under it. The soft body is
+what they are stuck in. The cliff's own rocks are not changed.
+
+**Prediction.** With the spacing dropped and the smaller pieces of
+the size law also made as slabs, each with its own proportions, a
+deposit will read as a mass with broken pieces of every size stuck in
+it at all angles, and crossings will read as pieces jammed together,
+not as errors.
+
+**What changed.** Pieces 0.04 to 0.5 (were 0.05 to 0.45), graded a
+little coarser; a piece is a slab from 0.07 up (was 0.14); four times
+the cover (`cover` 4, was 1); no spacing (`clear` 0; `clear` 0.8 gives
+the old spacing); a slab needs the deposit only half its thickness
+deep (was all of it); length, thickness and breadth each drawn from a
+range per slab; slant up to 45 degrees (was 35). Pictures:
+`runs/029-rocks/exp/shards01` to `shards06`.
+
+**What came out.** 606 to 801 slabs a cliff (were 52 to 78). Deep
+deposits read as a jam of flat pieces at all angles with the soft
+body showing between them (`shards04`, seed 7). Crossings are not
+seen as such: two slabs through each other read as one broken piece.
+From the front the deposits now show at whole-cliff distance as
+rough patches (`shards02`).
+
+**What surprised.** At eight times the cover (`shards05`) the soft
+body is nearly gone from view and the deposit is a heap of plates;
+the mass needs to show between the pieces for them to look stuck in
+something.
+
+**Measures** (beside the pictures): 30 to 40 thousand triangles for
+the sediment (were 14 to 19), 0.74 to 0.79 s, still nearly all
+settling.
+
+**Weak, and open.**
+- A slab on a steep part of the surface can stand almost on end: one
+  upright post at the top of seed 3 (`shards04`, first).
+- Thin deposits still carry few (seed 34's shelf, `shards01`).
+- Slabs are still the rock's grey and kind of body.
+- Changing any slab number moves all of them.

@@ -1,0 +1,50 @@
+[
+ {
+  "n": "cn-s3-bare",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cn-s3-creased",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cn-s17-bare",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cn-s17-creased",
+  "o": {
+   "seed": 17,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cn-s19-bare",
+  "o": {
+   "seed": 19,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cn-s19-creased",
+  "o": {
+   "seed": 19,
+   "crag": {}
+  }
+ }
+]

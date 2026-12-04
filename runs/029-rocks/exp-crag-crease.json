@@ -1,0 +1,212 @@
+[
+ {
+  "n": "cr-s3-bare",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s3-stepped",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s3-held",
+  "o": {
+   "seed": 3,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s3-creased",
+  "o": {
+   "seed": 3,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cr-s7-bare",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s7-stepped",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s7-held",
+  "o": {
+   "seed": 7,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s7-creased",
+  "o": {
+   "seed": 7,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cr-s11-bare",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s11-stepped",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s11-held",
+  "o": {
+   "seed": 11,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s11-creased",
+  "o": {
+   "seed": 11,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cr-s13-bare",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s13-stepped",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s13-held",
+  "o": {
+   "seed": 13,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s13-creased",
+  "o": {
+   "seed": 13,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cr-s17-bare",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s17-stepped",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s17-held",
+  "o": {
+   "seed": 17,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s17-creased",
+  "o": {
+   "seed": 17,
+   "crag": {}
+  }
+ },
+ {
+  "n": "cr-s19-bare",
+  "o": {
+   "seed": 19,
+   "crag": {
+    "crease": 0
+   }
+  }
+ },
+ {
+  "n": "cr-s19-stepped",
+  "o": {
+   "seed": 19,
+   "crag": {
+    "crease": 0,
+    "layers": 0.5
+   }
+  }
+ },
+ {
+  "n": "cr-s19-held",
+  "o": {
+   "seed": 19,
+   "crag": {
+    "creaseSkirt": true
+   }
+  }
+ },
+ {
+  "n": "cr-s19-creased",
+  "o": {
+   "seed": 19,
+   "crag": {}
+  }
+ }
+]

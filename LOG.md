@@ -13504,3 +13504,83 @@ and not blocks. With crossings gone, 169 blocks read as fewer still.
   left out.
 
 **Default now** `pack: true`.
+
+## Rocks: large blocks fold where they are borne on (`crease`)
+
+**Ruling:** "I feel the large blocks should crease, but not crack".
+
+**Reading of it.** A large block answers the blocks against it by
+folding: its surface turns along a line and stays one surface. No
+step, no gap, no piece standing apart. The stepped layers of two
+entries back put a step across a large front, which is a break in it,
+so `layers` is now 0 by default (0.5 gives them back).
+
+**Rule.** For each neighbour a large block shares ground with (largest
+meetings first, at most `creases` 2 to a block) a line is laid across
+its front, square to the way from the block's middle to the meeting
+and `creaseAt` (0.25 to 0.6) of the way in from the meeting. From the
+line toward the neighbour the whole block, sides and top with the
+front, is turned about the line by up to `crease` degrees (16, each
+fold 0.6 to 1.4 of that): back if the neighbour lies on it, forward if
+it lies over the neighbour. Both sides agree all along the line. The
+turn is held to what keeps the block's front wholly in front of or
+wholly behind every neighbour's front, as packing left it. Not laid: a
+line that only takes a corner; a second line that crosses the first
+inside the block; a line that leaves under `creaseShow` (6%) of the
+front showing on a side, or leaves what shows coming to a point.
+
+**Prediction.** Large fronts become two or three broad facets that
+catch the light differently; block outlines kink where they fold;
+still no front crossing another; pointed area no worse.
+
+**What happened** (six seeds; `exp/crag39-crease.png` from in front,
+`exp/crag40-crease-near.png` near, `exp/crag41-crease-angle.png` at
+0, 8, 16 and 26 degrees from the side):
+
+- 46 of 56 large blocks seen are folded, 61 folds, median 11 degrees,
+  the top quarter 16 and over. Fronts crossing: still 0. Pointed area
+  4.5% (no folds 4.3%; stepped 8.1%).
+- Seed 3: the long low block along the foot bows forward at one end
+  and its lower edge kinks. Seed 13: the tall mass turns about an
+  upright line. Seed 19: the block at the foot has a folded top and
+  the mass behind it a broad slanting facet. Seed 7: the slab at
+  centre folds along its length.
+
+**What broke on the way, in order:**
+
+1. Only the front turned, by at most 0.45, with two folds free to
+   cross. Seen as faint patches of tone, and two crossed folds made a
+   two-by-two patchwork. Pointed area 11.2%.
+2. Whole block turns, lines askew, second fold may not cross the
+   first. Folds show in outlines. But a front's seen part came to a
+   point where a fold fell under a neighbour (seed 17, a block
+   tapering to its foot). Fixed by the test on what shows.
+3. Turning only the front and holding the sides still: the top and
+   side faces become wedges; pointed area 9.9%. Kept as
+   `creaseSides: false`.
+
+**Surprised, and unresolved.** There is almost no room to fold.
+Packing leaves 0.06 between fronts, and a block's sloping sides reach
+out over its neighbours' ground. If a fold is held to what ALL of a
+neighbour allows, sloping sides included (`creaseSkirt: true`), 38
+folds remain with a median of 6 degrees and they cannot be seen; 8, 16
+and 26 degrees give the same picture. With the fold held only by
+fronts (the default), the folded block's sloping sides rise with it
+and spread: 10.7% of the front area of the blocks that did not fold is
+covered by neighbours that did. So the visible folds are bought by
+letting a folded block lie further over its neighbours. That is still
+one body ignoring another, at the sides instead of the fronts.
+
+**Weak:**
+
+- The above. The honest form would fold the block BEFORE its depth is
+  settled, so that packing makes room for the folded body.
+- Many lines still run within a few degrees of the block's own sides
+  (the askew line often only takes a corner and the square one is
+  used instead).
+- At 26 degrees pieces swing wide and spikes appear at the upper left
+  of seeds 3 and 13.
+- Folds follow from meetings, so a large front with no neighbour on
+  it stays one flat plane (seed 7's left mass, seed 19's left mass).
+
+**Default now** `crease` 16, `layers` 0.

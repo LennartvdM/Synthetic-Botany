@@ -25,7 +25,7 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, more: 0.5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 1, passes: 4, rival: 0.35, turn: 1, lift: 0.6, maxLift: 0.3, maxTurn: 30, more: 0.5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [];
@@ -44,11 +44,29 @@
       if (P.more > 0) { const q2 = rng(seed * 977 + blocks.length * 13 + 5); if (q2() < P.more) { const u = q2(), n = u < 0.6 ? 1 : u < 0.9 ? 2 : 3, lo = Math.max(tB, T0), tm = (lo + tT) / 2, hh = Math.max(0.2, (tT - lo) / 2), hw = w / 2, sz = Math.min(hw, hh);
           for (let i = 0; i < n; i++) { const ph = 2 * PI * q2(), cx = Math.cos(ph), cy = Math.sin(ph), c = (P.cutAt[0] + (P.cutAt[1] - P.cutAt[0]) * q2()) * (Math.abs(cx) + Math.abs(cy)), k = Math.exp(Math.log(P.cut[0]) + Math.log(P.cut[1] / P.cut[0]) * q2()) * sz;
             pl.push([f[0] - k * cx / hw, f[1] - k * cy / hh, f[2] + k * (c + cx * sc / hw + cy * tm / hh)]); } } }
-      blocks.push({ id: blocks.length, floor: !!floor, sc, tc, w, h, a, d0, full, pl, tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
+      blocks.push({ id: blocks.length, floor: !!floor, sc, tc, tB, tT, w, h, a, d0, full, pl, tone: 0.88 + 0.2 * q(), seen: 0, t0: 1e9, t1: -1e9 }); };
     for (let sum = 0; sum < P.cover * tot;) { const a = Math.min(amx, P.amin * Math.pow(1 - q() * 0.9999, -1 / P.alpha)), asp = Math.exp(P.tall * gs()); let w = Math.sqrt(a / asp), h = Math.sqrt(a * asp); const full = h >= 0.85 * HH;
       if (full) { h = HH; w = a / h; } w = Math.min(w, 1.8 * P.W); make(-P.W + 2 * P.W * q(), T0 + HH * q(), w, h, full); sum += a; }
     // so that nowhere is bare: one small block in every square of a grid, jostled
     for (let s = -P.W; s < P.W; s += P.grid) for (let t = T0; t < T1; t += P.grid) make(s + P.grid * (0.2 + 0.6 * q()), t + P.grid * (0.2 + 0.6 * q()), P.grid * (0.9 + 0.5 * q()), P.grid * (0.9 + 0.5 * q()), false, true);
+    // PRESS. Thrown blocks that crowd each other are moved by it. Two blocks whose ground overlaps, and that stand at about the
+    // same depth (`rival`), part along the shorter way out of each other, the smaller giving more. The shove lands where they
+    // overlap, off a block's middle, so it also TURNS the block in the face, ledge, sides and all; and each block's front
+    // rises toward the contact (`lift`), so two that meet both tip up at the meeting; never by more
+    // than `maxLift`, nor by more than half of what its gentlest side falls away, or the block would have no end. Worked out for all pairs at once and
+    // applied together, `passes` times, so the order of the blocks does not matter. The grid underneath is not moved.
+    if (P.press > 0) { const B = blocks.filter((b) => !b.floor).map((b) => { const lo = Math.max(b.tB, T0), hi = Math.min(b.tT, TT); return { b, fall: Math.min(...b.pl.slice(1, 5).map((p) => Math.hypot(p[0], p[1]))), s: b.sc, t: (lo + hi) / 2, hw: b.w / 2, hh: Math.max(0.15, (hi - lo) / 2), ds: 0, dt: 0, rho: 0, gs: 0, gt: 0 }; });
+      for (let pass = 0; pass < P.passes; pass++) { const acc = B.map(() => [0, 0, 0, 0, 0]);
+        for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const X = B[i], Y = B[j], xs = X.s + X.ds, xt = X.t + X.dt, ys = Y.s + Y.ds, yt = Y.t + Y.dt;
+          const l = Math.max(xs - X.hw, ys - Y.hw), r = Math.min(xs + X.hw, ys + Y.hw); if (r <= l) continue; const lo = Math.max(xt - X.hh, yt - Y.hh), hi = Math.min(xt + X.hh, yt + Y.hh); if (hi <= lo) continue;
+          const wd = Math.exp(-Math.pow((X.b.d0 - Y.b.d0) / P.rival, 2)); if (wd < 0.02) continue;
+          const aX = X.hw * X.hh, aY = Y.hw * Y.hh, alongS = r - l < hi - lo, pen = (alongS ? r - l : hi - lo) * wd * P.press * 0.5, sg = (alongS ? xs - ys : xt - yt) >= 0 ? 1 : -1, cs = (l + r) / 2, ct = (lo + hi) / 2;
+          const on = (Z, k, zs, zt, m) => { const F = alongS ? [m, 0] : [0, m], rr = [cs - zs, ct - zt], r2 = Math.max(rr[0] * rr[0] + rr[1] * rr[1], Math.pow(0.3 * Math.min(Z.hw, Z.hh), 2)), am = Math.abs(m);
+            acc[k][0] += F[0]; acc[k][1] += F[1]; acc[k][2] += P.turn * (rr[0] * F[1] - rr[1] * F[0]) / (Z.hw * Z.hw + Z.hh * Z.hh); acc[k][3] += P.lift * am * rr[0] / r2; acc[k][4] += P.lift * am * rr[1] / r2; };
+          on(X, i, xs, xt, sg * pen * aY / (aX + aY)); on(Y, j, ys, yt, -sg * pen * aX / (aX + aY)); }
+        B.forEach((Z, k) => { const m = 0.6 * Math.min(Z.hw, Z.hh), mt = P.maxTurn * rad, mg = Math.min(0.5 / Math.max(Z.hw, Z.hh), P.maxLift, 0.5 * Z.fall); Z.ds += clamp(acc[k][0], -m, m); Z.dt += clamp(acc[k][1], -m, m); Z.rho = clamp(Z.rho + acc[k][2], -mt, mt); Z.gs += acc[k][3]; Z.gt += acc[k][4]; const gl = Math.hypot(Z.gs, Z.gt); if (gl > mg) { Z.gs *= mg / gl; Z.gt *= mg / gl; } }); }
+      for (const Z of B) { const co = Math.cos(Z.rho), si = Math.sin(Z.rho); Z.b.moved = [Z.ds, Z.dt, Z.rho / rad];
+        Z.b.pl = Z.b.pl.map((p) => { const pc = p[0] * Z.s + p[1] * Z.t + p[2], a = p[0] * co - p[1] * si + Z.gs, b = p[0] * si + p[1] * co + Z.gt; return [a, b, pc - a * (Z.s + Z.ds) - b * (Z.t + Z.dt)]; }); } }
     // what of each block can be seen: where it is still above the back of the rock
     const dom = [[-P.W, T0], [P.W, T0], [P.W, TT], [-P.W, TT]];
     for (const b of blocks) { let r = dom; for (const p of b.pl) { r = clip(r, -p[0], -p[1], p[2] + P.deep); if (r.length < 3) break; } b.box = r.length < 3 ? null : r.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [1e9, -1e9, 1e9, -1e9]); }
@@ -69,7 +87,7 @@
       const o = []; for (const v of r) if (!o.length || Math.hypot(v[0] - o[o.length - 1][0], v[1] - o[o.length - 1][1]) > 0.03) o.push(v); if (o.length > 1 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) <= 0.03) o.pop(); return o.length; };
     const vis = live.filter((b) => b.seen > 1e-4), by = vis.map((b) => b.seen).sort((x, y) => y - x), all = by.reduce((x, y) => x + y, 0);
     return { P, blocks, pieces, T0, T1, TT, stat: { thrown: blocks.length, seen: vis.length, top3: +((by[0] + (by[1] || 0) + (by[2] || 0)) / all).toFixed(2), tall: vis.filter((b) => b.t1 - b.t0 >= 0.8 * HH).length,
-      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
+      small: vis.filter((b) => b.seen < 0.5).length, smallShare: +(vis.filter((b) => b.seen < 0.5).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), turned: (() => { const v = vis.filter((b) => b.moved).map((b) => Math.abs(b.moved[2])).sort((x, y) => x - y); return v.length ? [+v[v.length >> 1].toFixed(1), +v[Math.floor(v.length * 0.9)].toFixed(1)] : [0, 0]; })(), corners: [3, 4, 5, 6, 7].map((n) => vis.filter((b) => { const c = own(b); return n < 7 ? c === n : c >= 7; }).length), floorSeen: vis.filter((b) => b.floor).length, floorShare: +(vis.filter((b) => b.floor).reduce((x, b) => x + b.seen, 0) / all).toFixed(2), tris: pieces.reduce((x, c) => x + c.Q.length - 2, 0) } };
   }
 
   function scene(o) { const seed = o.seed || 1, B = Build(o.crag === true ? {} : o.crag, seed), P = B.P, th = P.ang * rad;

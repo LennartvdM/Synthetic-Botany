@@ -12705,3 +12705,78 @@ on blocks that are mostly hidden. The cut lines take any angle, unlike
 every other plane here, which belongs to a shared set; nothing has been
 tried on giving them a set of their own. Some cuts leave a thin
 slanting sliver beside a ledge (seed 19, upper right).
+
+## rocks, crag: blocks that crowd each other are moved by it (`press`)
+
+**Ruling.** "even more urgent is to make it feel like the different
+outcrops are shirking up against each other rather than the idea that a
+thin laser cut through polystyrene arbitrarily. These are geological
+forces that have been fighting each other for millions of years, and
+... the front fell off showing us the silent mayhem underneath."
+
+Until now a block was thrown and never answered its neighbours; the
+face only kept whichever was in front. That is the brief's second rule
+left unkept: where two bodies meet, both are moved.
+
+**Rule.** Two thrown blocks whose ground overlaps, and that stand at
+about the same depth (`rival` 0.35), part along the shorter way out of
+each other; the smaller gives more. The shove lands where they overlap,
+which is off each block's middle, so it also turns the block in the
+face, ledge and sides and all (`turn`, never past 30 degrees), and each
+front rises toward the contact (`lift`). All pairs are worked out at
+once and applied together, four times, so the order of the blocks does
+not matter. The fill-in grid is not moved. `press` scales the whole.
+
+**Predicted:** big masses hardly move and stay upright; the mid and
+small blocks on their flanks are turned so ledges no longer lie level;
+a raised lip where two meet. Feared: a heap of tilted crates.
+
+**What came out** (`exp/crag10-press.png`, seeds 3 and 13, `press` 0,
+0.5, 1, 2; `exp/crag11-pressed.png`, six seeds at 1 with two side
+views). Turn of the blocks seen, median and nine-in-ten, six seeds:
+
+| press | median turn | nine in ten under | blocks seen | face in the 3 largest |
+|-------|-------------|-------------------|-------------|-----------------------|
+| 0     | 0           | 0                 | 64 to 109   | 0.34 to 0.52          |
+| 0.5   | 1 to 3      | 6 to 9            | 60 to 107   | 0.34 to 0.53          |
+| 1     | 2 to 5      | 8 to 17           | 54 to 102   | 0.32 to 0.57          |
+| 2     | 4 to 8      | 20 to 30          | 54 to 113   | 0.32 to 0.61          |
+
+- At 1 the largest masses lean a few degrees and one against another;
+  slabs beside them are turned 10 to 17 degrees, so their ledges and
+  undersides run at slants that differ from block to block; wedge-shaped
+  dark gaps open between two that have turned apart (seeds 3, 11, 17).
+- At 2 the small blocks reach the 30 degree stop and the seams become a
+  heap; the large masses still stand.
+- Not a heap of crates at 1: turn is small where blocks are big, and
+  large where they are small and crowded.
+
+**Broke, twice, both the same fault.** The rise toward a contact is
+added to every plane of a block alike. A block whose gentlest side fell
+away more slowly than the rise then had no end on that side and ran
+across the whole face (first sheet: 25 blocks seen of 102, one holding
+0.8 of the face). Capped first at a fixed slope, which missed blocks
+whose side was already nearly level with the front as thrown (one in
+seed 13 had a side falling only 0.2); now capped at half of what the
+block's own gentlest side falls. That such nearly endless blocks exist
+unpressed is a fault of the throw (side slope is set against the front,
+and its scatter has a long low tail), left as it is.
+
+**Surprised:** how much pressing changes which block is in front. Two
+large blocks that stood on the same ground part, and a third that was
+hidden behind both shows (seed 13: a square slab at the lower right
+that was not seen before).
+
+**Weak / open:**
+
+- Where two blocks meet is still a knife line where one plane crosses
+  another. They have moved because of each other, but nothing at the
+  meeting itself shows it: no shared plane, nothing crushed between.
+- The raised lip is too slight to see from the front.
+- Seed 19: one broad front runs out past the left end and the foot.
+- Seed 7 stays flat: three broad fronts nearly parallel, hardly turned.
+- A square plate still sits on a broad front (seed 3, centre).
+- The further faces from the last entry still take any angle; giving
+  them a shared direction is not yet tried.
+
+**Default now** `press` 1. `press: 0` gives the face as it was.

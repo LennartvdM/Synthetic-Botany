@@ -13879,11 +13879,14 @@ six seeds from the side, from in front and from the other side.)
 
 **What it shows that the plain pictures did not:**
 
-- A red band just behind the upper edge of nearly every cliff: weak
+- **[RETRACTED, see the next entry: the band is joints, not a trough.]**
+  A red band just behind the upper edge of nearly every cliff: weak
   rock has gone from the top behind the masses at the front, so there
   is a trough open to the sky behind the rim (widest on seeds 7 and
   11).
-- Broad single red faces behind standing masses: seed 3 upper centre,
+- **[RETRACTED, see the next entry: these are joint faces, not the
+  back walls of hollows.]**
+  Broad single red faces behind standing masses: seed 3 upper centre,
   seed 7 at the right behind the dark mass, seed 13 lower left. These
   are the back walls of hollows that the mass in front hides.
 - Thin red lines along joints: the wedges, as expected.
@@ -13893,3 +13896,31 @@ six seeds from the side, from in front and from the other side.)
 **Weak:** where three or four layers lie behind each other the red
 saturates and the layers cannot be told apart. A thin wedge and a wide
 hollow are the same red; only the width of the patch tells them apart.
+
+## Mass: what the red is made of (`behindOf`)
+
+The entry above read the red by eye and got two things wrong. Checked
+by drawing the red in two parts (`"behindOf": "wedge"` for the faces a
+joint opened, anything else for the faces left where rock went;
+`exp/mass14-behind-of.png`, seeds 7, 11, 17 from in front: all, joints
+only, gone rock only).
+
+- Nearly all the red is joint faces. With the joints taken out, each
+  cliff keeps only a few small red patches.
+- The band along the top is joints opened downward from the top
+  surface, between the rim masses and the rock behind them. In the top
+  fifth of the six cliffs the joint faces have 25 to 47 units of area;
+  the faces left by weak rock that went have 3 to 8. There is no
+  trough.
+- The broad red faces behind front masses (seed 7 upper centre and
+  right) are also joint faces: a wall lying roughly along the cliff,
+  opened a few degrees. A slot, not a hollow.
+
+So from in front almost nothing that fell is hidden: every hollow is
+seen straight on, and no rock stands in front of one. This agrees with
+the upright cuts (a wide cleft behind a standing mass and a hollow
+behind a hanging mass do not occur).
+
+**Weak, restated:** the red makes a slot a few degrees wide look as
+large as the wall it runs along. The amount of red says how much joint
+surface is hidden, not how much room there is behind a rock.

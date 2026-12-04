@@ -1,0 +1,80 @@
+[
+ {
+  "n": "s7-all",
+  "o": {
+   "seed": 7,
+   "behind": true,
+   "mass": {}
+  }
+ },
+ {
+  "n": "s7-wedge",
+  "o": {
+   "seed": 7,
+   "behind": true,
+   "mass": {},
+   "behindOf": "wedge"
+  }
+ },
+ {
+  "n": "s7-gone",
+  "o": {
+   "seed": 7,
+   "behind": true,
+   "mass": {},
+   "behindOf": "gone"
+  }
+ },
+ {
+  "n": "s11-all",
+  "o": {
+   "seed": 11,
+   "behind": true,
+   "mass": {}
+  }
+ },
+ {
+  "n": "s11-wedge",
+  "o": {
+   "seed": 11,
+   "behind": true,
+   "mass": {},
+   "behindOf": "wedge"
+  }
+ },
+ {
+  "n": "s11-gone",
+  "o": {
+   "seed": 11,
+   "behind": true,
+   "mass": {},
+   "behindOf": "gone"
+  }
+ },
+ {
+  "n": "s17-all",
+  "o": {
+   "seed": 17,
+   "behind": true,
+   "mass": {}
+  }
+ },
+ {
+  "n": "s17-wedge",
+  "o": {
+   "seed": 17,
+   "behind": true,
+   "mass": {},
+   "behindOf": "wedge"
+  }
+ },
+ {
+  "n": "s17-gone",
+  "o": {
+   "seed": 17,
+   "behind": true,
+   "mass": {},
+   "behindOf": "gone"
+  }
+ }
+]

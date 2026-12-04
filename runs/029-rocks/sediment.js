@@ -32,7 +32,8 @@
 //   LOOKING. The pile on the ground is not drawn unless asked (`floor`, or `sedimentFloor` on a scene), so that what
 //     has gathered on the rock is easy to see. With it goes what lies on rock lower than the top of that pile within
 //     `near` of it: a foot of rock the pile has buried. That is a way of looking: it all settled the same.
-//   AS A SKIN (`skin: true`, set aside: close up it read as packed pebbles). Only the surface of the deposit is made, as the border between two sets of centres, the way the cliff hugs its fold layer:
+//   AS A SKIN (`skin: true`, set aside: close up it read as packed pebbles). Only the surface of the deposit is
+//     made, as the border between two sets of centres, the way the cliff hugs its fold layer:
 //     - one layer of centres just under the settled surface, many small and few large (`size`, `alpha`, `fill`,
 //       `apart`), largest first, each `depth` of its size under the surface, and a large one only where the deposit
 //       is deep enough for it (`fit`);

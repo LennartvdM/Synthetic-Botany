@@ -15,7 +15,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5 };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5, fit: 0.7 };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -32,18 +32,26 @@
     // UNDER (`under`: a fold spec, or true). The folds come first, as a layer of their own with no rocks in it: one smooth
     // sheet with more of itself than it needs (fold.js with no plates, and with cells as large as a rock, so that it
     // cannot fold any finer than that). The rock is then a box filled with bodies as
-    // before, upright, large enough to hold that sheet; and WHAT WENT is simply every body whose middle lies in front of
-    // the sheet. The sheet itself is never drawn and cuts nothing: the face is the walls of the bodies left standing.
+    // before, upright, large enough to hold that sheet with room to spare in front and above; and WHAT WENT is simply every
+    // body whose middle lies in front of the sheet. The sheet itself is never drawn and cuts nothing: the face is the walls
+    // of the bodies left standing.
+    // FIT (`fit`). The sheet is the OUTSIDE of the rock, not something the rock hangs on. So no body may sit astride it:
+    // a centre is only set down where its core (`fit` of its strength, in the grain's measure) lies wholly on one side of
+    // the sheet, in the rock or in the air. Bodies on the two sides then press on each other across the sheet, and the
+    // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
+    // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
     let Un = null; if (P.under) { Un = (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, plates: 0, cell: 0.7, thick: 1, more: 1.5, stiff: 0.5 }, P.under === true ? {} : P.under), seed);
-      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - 1; P.front = Un.zmax + 0.4; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; }
-    const T0 = -0.6, T1 = Un ? Un.ymax + 0.4 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
+      P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - 1; P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; }
+    const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
     // the grain: bodies are `tall` times longer up the grain and `thin` times as deep as they are wide; the grain leans `tilt` degrees in the face and `dip` degrees in depth
     const ct = Math.cos(P.tilt * rad), st = Math.sin(P.tilt * rad), cd = Math.cos(P.dip * rad), sd = Math.sin(P.dip * rad), S = [1, P.tall, P.thin];
     const R = [[ct, -st * cd, st * sd], [st, ct * cd, -ct * sd], [0, sd, cd]];   // columns: across, along the grain, into the rock
     const toX = (u) => [0, 1, 2].map((i) => R[i][0] * S[0] * u[0] + R[i][1] * S[1] * u[1] + R[i][2] * S[2] * u[2]), toU = (x) => [0, 1, 2].map((j) => (R[0][j] * x[0] + R[1][j] * x[1] + R[2][j] * x[2]) / S[j]);
     // strengths, strongest first; each centre set down where no stronger body's core already is
     const vol = (box[0][1] - box[0][0]) * (box[1][1] - box[1][0]) * (box[2][1] - box[2][0]) / (S[0] * S[1] * S[2]), rs = []; for (let v = 0; v < P.fill * vol;) { const r = Math.min(P.rmax, P.rmin * Math.pow(1 - q() * 0.9999, -1 / P.alpha)); rs.push(r); v += 4 / 3 * PI * r * r * r; } rs.sort((a, b) => b - a);
-    const seeds = []; let failed = 0; for (const r of rs) { let ok = false; for (let k = 0; k < 40 && !ok; k++) { const x = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q()), u = toU(x); ok = seeds.every((s) => Math.hypot(u[0] - s.u[0], u[1] - s.u[1], u[2] - s.u[2]) >= P.apart * s.r + 0.3 * r); if (ok) seeds.push({ u, r, w: r * r, uu: dot(u, u) }); } if (!ok) failed++; }
+const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [k3, k3, k3], [k3, k3, -k3], [k3, -k3, k3], [k3, -k3, -k3], [-k3, k3, k3], [-k3, k3, -k3], [-k3, -k3, k3], [-k3, -k3, -k3]];
+    const whole = (x, u, r) => { const side = Un.rock(x[0], Math.max(x[1], 0.02), x[2]), h = P.fit * r; for (const d of DIRS) { const p = toX([u[0] + d[0] * h, u[1] + d[1] * h, u[2] + d[2] * h]); if (Un.rock(p[0], Math.max(p[1], 0.02), p[2]) !== side) return false; } return true; };
+    const seeds = []; let failed = 0; for (const r of rs) { let ok = false; for (let k = 0; k < (Un ? 80 : 40) && !ok; k++) { const x = [0, 1, 2].map((i) => box[i][0] + (box[i][1] - box[i][0]) * q()), u = toU(x); ok = seeds.every((s) => Math.hypot(u[0] - s.u[0], u[1] - s.u[1], u[2] - s.u[2]) >= P.apart * s.r + 0.3 * r) && (!Un || !(P.fit > 0) || whole(x, u, r)); if (ok) seeds.push({ u, r, w: r * r, uu: dot(u, u) }); } if (!ok) failed++; }
     // the box, in the grain's own measure, and each body as what is left of it once every neighbour has had its say
     const C = (i, j, k) => toU([box[0][i], box[1][j], box[2][k]]), box0 = [{ pts: [C(0, 0, 1), C(1, 0, 1), C(1, 1, 1), C(0, 1, 1)], nb: -1 }, { pts: [C(0, 0, 0), C(1, 0, 0), C(1, 1, 0), C(0, 1, 0)], nb: -2 }, { pts: [C(0, 0, 0), C(0, 1, 0), C(0, 1, 1), C(0, 0, 1)], nb: -3 }, { pts: [C(1, 0, 0), C(1, 1, 0), C(1, 1, 1), C(1, 0, 1)], nb: -4 }, { pts: [C(0, 1, 0), C(1, 1, 0), C(1, 1, 1), C(0, 1, 1)], nb: -5 }, { pts: [C(0, 0, 0), C(1, 0, 0), C(1, 0, 1), C(0, 0, 1)], nb: -6 }];
     const finish = (raw) => { const faces = raw.map((g) => { const a = farea(g.pts); return { pts: g.pts, nb: g.nb, area: Math.hypot(a[0], a[1], a[2]) / 2 }; }).filter((g) => g.area > 1e-7);
@@ -73,7 +81,7 @@
     //  4. A body left with more than `loose` of its surface bare falls.
     // 2 to 4 again until nothing changes. Nothing is cut anywhere.
     const live = bodies.filter(Boolean), gone = (k) => k >= 0 && bodies[k] && bodies[k].fell, open0 = (k) => k === -1 || (P.top && k === -5) || gone(k);
-    for (const b of live) if (Un ? !Un.rock(b.c[0], b.c[1], b.c[2]) : b.front && !b.held) b.fell = 1;
+    for (const b of live) if (Un ? !Un.rock(b.c[0], Math.max(b.c[1], 0.02), b.c[2]) : b.front && !b.held) b.fell = 1;
     const weakLump = new Set(cores.slice(0, Math.round(P.weak * cores.length))), members = new Map(); for (const b of live) { if (!members.has(b.lump)) members.set(b.lump, []); members.get(b.lump).push(b); }
     for (let pass = 2, ch = true; ch && pass < 300; pass++) { ch = false;
       for (const b of live) { if (b.fell || b.held || !weakLump.has(b.lump) || !b.faces.some((g) => open0(g.nb))) continue; for (const m of members.get(b.lump)) if (!m.fell && !m.held) m.fell = 2; ch = true; }
@@ -145,7 +153,7 @@
     const pos = [], nrm = [], col = [], idx = []; let nv = 0;
     for (const { b, g } of B.shown) { const v = b.tone, tone = [0.37 * v, 0.385 * v, 0.42 * v], n = dir(g.n), v0 = nv; for (const p of g.pts) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(tone[0], tone[1], tone[2]); nv++; } for (let i = 1; i < g.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
     // a dark sheet at the hill line, so that a gap that opens as deep as that shows rock behind it and not soil
-    { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.T1 - P.rise - 0.1], [-P.W, B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
+    { const c = [0.1, 0.105, 0.12], n = dir([0, 0, 1]), v0 = nv; for (const p of [[-P.W, B.T0], [P.W, B.T0], [P.W, B.under ? P.H - 0.05 : B.T1 - P.rise - 0.1], [-P.W, B.under ? P.H - 0.05 : B.T1 - P.rise - 0.1]].map((v) => [v[0], v[1], Math.min(P.hill - 0.03, -0.85)])) { const w = at(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(c[0], c[1], c[2]); nv++; } idx.push(v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3); }
     const meshes = [{ name: 'mass', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }];
     // BEHIND (`o.behind`: the size of the player, 0.6 if only `true`). Along one line of sight (from world point O along D,
     // D not unit), the length that runs through places a player could get in or behind (see Nooks). Also a post 1.8 tall

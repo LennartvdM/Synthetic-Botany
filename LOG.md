@@ -14244,3 +14244,61 @@ rocks round it, right the same with the layer in red):
 - The layer's own folds are broad swells and hollows. Few turn over,
   and one cut in eight shows the layer crossing itself.
 - Slow in the page: about a minute for nine pictures.
+
+## Under: the fold layer as the outside, rocks fitted into it (`fit`)
+
+**Ruling:** "the fold mesh should be the exterior not the rebar. It's a
+mesh in which you fit the rocks, which allows for large rocks as well.
+And sure you're allowed a tolerance there's no need to fit it
+perfectly because the folds themselves aren't that interesting".
+
+In the last entry a body stood if its middle was behind the sheet, so
+every body at the face stood half out of it: the sheet was a frame
+inside the rock. Now it is the skin.
+
+**The rule** (`fit` on a mass spec with `under`, 0.7): no body may sit
+astride the sheet. A centre is only set down where its core (`fit` of
+its strength, in the grain's measure, tried in 14 directions) lies
+wholly on one side, in rock or in air. The box has room in front of
+and above the sheet, so the air has bodies too. Bodies on the two
+sides press on each other across the sheet, and when the air's bodies
+go, the walls they leave lie near it. Still nothing is cut. A large
+body goes wherever the rock is deep enough to hold its core.
+
+**Measured** (`tools/fitcheck.cjs`; rock standing outside the sheet,
+and sheet left unfilled, each as a mean thickness over the sheet's
+surface; seeds 3, 7, 13):
+
+| `fit` | outside | unfilled |
+|---|---|---|
+| 0 (astride) | 0.25, 0.14, 0.19 | 0.15, 0.23, 0.28 |
+| 0.5 | 0.10, 0.10, 0.11 | 0.17, 0.15, 0.15 |
+| 0.7 | 0.10, 0.06, 0.08 | 0.11, 0.16, 0.13 |
+| 0.9 | 0.11, 0.09, 0.11 | 0.11, 0.15, 0.12 |
+
+(The first three rows were measured before the fix for stones at the
+foot; the 0.7 row after it.) 0.5 to 0.9 are much alike. The cuts say
+the same and more plainly (`exp/under04-fit-cuts.png`, seed 3, the
+sheet's line in red; top row astride, bottom row fitted): fitted, the
+outline of the rock runs along the red line with bodies inside it;
+astride, bodies stand through it.
+
+`exp/under03-fit.png`: three seeds, from the side and from in front;
+fold layer, rocks fitted into it, the same with the layer in red.
+
+**Broke on the way:** stones lying loose on the ground in front of the
+cliff (bodies with their middle below the ground counted as rock
+wherever they were; now only under where rock stands). A black
+rectangle above the cliff (the dark backing rose with the taller box).
+
+**Weak:**
+
+- It reads as a wall of stacked stones more than as a cliff: the
+  bodies at the face are mostly small and middling, all much alike.
+  The large bodies are there, but deep, because a large core only
+  rarely lands just inside the sheet. So "large rocks as well" is not
+  yet seen at the face.
+- The top is a row of points.
+- The red is no longer telling anything: the layer lies just behind
+  the rock nearly everywhere, so nearly everything is red.
+- The fold layer is as it was: broad swells, few turned over.

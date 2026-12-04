@@ -13248,3 +13248,58 @@ the wall's top at the left, where a body bent up past its neighbour.
 
 **Default now** `slip` 4. `slip: 0` gives the one shared curve of the
 entry above.
+
+## rocks, crag: outside review; a body keeps its own facing, not only its own bend
+
+**Ruling.** "Gemini?" An outside model was given the generator, the
+two sheets of the entry above and the list of what is weak, and asked
+to riff. Taken as a riff, not as verdicts.
+
+**What it said that checked out against the code:**
+
+- The form of `slip` in the entry above held each body to the shared
+  curve in place AND in facing and slope at its middle. That leaves
+  only the difference in how sharply the two stretches bend, a few
+  hundredths across a body. This is why it could not be seen. Also,
+  turning each body's stretch with the body's grain scrambled the one
+  direction that the wall shares.
+- Large fronts read as flat sheets by construction: the wider a block,
+  the less its front may turn (`recede / w`), and every large block is
+  set at nearly the same depth (`proud * g`, g close to 1).
+- Sorting goes by a block's middle only, so a large block just outside
+  the band reaches over the line and buries it. That is why the broken
+  rock is a patch and not a trace of the meeting.
+- The two dividing lines lean little off upright, so nearly every
+  cliff is three upright bays; two lines can cross inside the wall and
+  make a fourth small body; and nothing makes neighbours differ.
+- The wall's own outline is a ruled box: level top, upright ends.
+
+**Not taken:** that the bend should move blocks one by one and leave
+their edges straight. Tried in thought before the bend was built: at a
+few degrees a block-by-block turn is lost in the blocks' own scatter;
+the long curved edge is what shows.
+
+**Changed, one thing:** `slip`. A body is still left standing where
+the shared curve puts its middle, but it now faces and slopes as its
+own stretch does, and the stretch lies on the same folds as the
+wall's. (`held: true` gives the form of the entry above, which is
+retracted as the default: too slight to see.)
+
+**Predicted:** at a meeting, lines change direction by a few degrees
+and one front stands off the other in depth. Feared again: gaps.
+
+**What came out** (`exp/crag28-slip-own-facing.png`, same layout as
+`crag26`; `exp/crag29-slip-own-facing-seeds.png`).
+
+- At 8 it can now be seen without the comparison, where a long edge
+  meets a neighbour: seed 13's long slab lies a few degrees off the
+  line of the mass beside it, where under the shared curve the two
+  lean together.
+- At 15 the bodies stand visibly at odds: seed 13's left body is
+  turned up toward the right and stands off the ground at its far
+  end; seed 11's bodies lean apart at the top.
+- No gap between bodies in six seeds at 8, from in front or the side.
+
+**Weak / open:** still slight at 8 on cliffs with no long edge near a
+meeting (seed 7). The other points above are not acted on; each is a
+rule of its own.

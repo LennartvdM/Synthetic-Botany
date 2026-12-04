@@ -25,7 +25,7 @@
   function Build(spec, seed) {
     const P = Object.assign({ W: 6, H: 4.5, ang: 80, alpha: 1.0, amin: 0.15, amax: 0.3, cover: 3, grid: 0.7, tall: 0.7,
       yaw: 16, yawVar: 7, recede: 1.2, side: 2.2, sideVar: 0.5, drop: 9, lean: 4, leanVar: 7, dip: 3, dipVar: 2.5, pitchVar: 3, ledge: 4.5, under: 2.2,
-      proud: 1.0, rough: 0.25, gridAt: null, press: 0, passes: 4, rival: 0.35, turn: 0, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, plain: 0.55, bodies: 3, bodyTilt: 10, bodyStep: 0.4, faultLean: 30, sort: 1, band: 0.7, bigFrom: 1.0, sway: 8, bow: 8, slip: 4, swayLen: [1.2, 3], morph: 0, joints: 0.7, jointMin: 1.0, bendTurn: 6, fold: 0.07, taper: 0.06, jointSkew: 8, more: 0, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
+      proud: 1.0, rough: 0.25, gridAt: null, press: 0, passes: 4, rival: 0.35, turn: 0, lift: 0.6, maxLift: 0.3, maxTurn: 30, chip: 0, chipSkew: 8, chipFall: [0.4, 2.5], crush: 0, kidMin: 0.05, kidMax: 0.25, kidTurn: 10, kidTries: 12, stand: 0.35, maxKids: 400, shatter: 0, aim: 'own', uneven: 0.8, minBreak: 0.1, breaks: 2, grain: 1.7, crack: 0.05, wall: 5, sink: 0.4, drag: 0.15, jostle: 0.06, skew: 12, point: 45, plain: 0.55, bodies: 3, bodyTilt: 10, bodyStep: 0.4, faultLean: 30, sort: 1, band: 0.7, bigFrom: 1.0, sway: 8, bow: 8, slip: 4, held: false, swayLen: [1.2, 3], morph: 0, joints: 0.7, jointMin: 1.0, bendTurn: 6, fold: 0.07, taper: 0.06, jointSkew: 8, more: 0, cutDir: 'free', setVar: 5, cutAt: [0.2, 0.8], cut: [0.3, 4], deep: 1.6 }, spec);
     const q = rng(seed * 31 + 11), gs = () => Math.sqrt(-2 * Math.log(1 - q() * 0.999)) * Math.cos(2 * PI * q());
     const T0 = -0.4, T1 = (P.H + 0.15) / Math.sin(P.ang * rad), TT = T1 + 0.45, HH = T1 - T0, tot = 2 * P.W * HH, amx = P.amax * tot;
     const turn = q() < 0.5 ? -1 : 1, blocks = [], qc = rng(seed * 211 + 17), setDirs = [(qc() < 0.5 ? -1 : 1) * (10 + 20 * qc()), (qc() < 0.5 ? -1 : 1) * (5 + 15 * qc())];
@@ -223,16 +223,18 @@
     const D0 = disp(fS, fB);
     // SLIP. The rock was bent first and broke into its bodies afterwards, and each body has since turned and slid. So a body
     // does not carry the stretch of the curve that lies where it now stands, but another stretch: the one `slip` further
-    // along (half to one and a half times that, in any direction), turned as far as the body's grain is turned. Each body is
-    // left standing where the whole cliff's curve puts its middle, and facing as that curve turns it there; what differs is
-    // how it is bent about its middle. So the curve no longer runs on from one body into the next: across a meeting it may
-    // bend the other way, more, or hardly. Each body is drawn whole, and where two now overlap the one in front shows.
+    // along (half to one and a half times that, in any direction), on the same folds. Each body is left standing where the
+    // whole cliff's curve puts its middle, but it faces and slopes as its own stretch does. So the curve does not run on
+    // from one body into the next: at a meeting the lines change direction and the two fronts stand at different depths.
+    // Each body is drawn whole, and where two now overlap the one in front shows. (`held`: the first form of this, kept as
+    // a record: the body's facing and slope are held to the shared curve too, and its stretch is turned with its grain;
+    // what is left over is then too slight to see.)
     const fieldOf = new Map(), field = (id) => { if (!B.apart || id === null) return D0; if (fieldOf.has(id)) return fieldOf.get(id);
       const bl = B.blocks.filter((b) => b.body === id), aa = bl.reduce((x, b) => x + b.a, 0), c = [bl.reduce((x, b) => x + b.a * b.sc, 0) / aa, clamp(bl.reduce((x, b) => x + b.a * b.tc, 0) / aa, B.T0, B.T1)], rho = bl[0].rho0;
       const r = rng(seed * 283 + id * 19 + 7), ph = 2 * PI * r(), l = P.slip * (0.5 + r()), sh = [l * Math.cos(ph), l * Math.sin(ph)];
-      const along = (g, a) => 2 * PI / g[1] * (sh[0] * Math.cos(g[0] + a) + sh[1] * Math.sin(g[0] + a)), Dk = disp(mk(P.sway, rS[0] + rho, rS[1], rS[2] + along(rS, rho)), mk(P.bow, rB[0] + rho, rB[1], rB[2] + along(rB, rho)));
+      const along = (g, a) => 2 * PI / g[1] * (sh[0] * Math.cos(g[0] + a) + sh[1] * Math.sin(g[0] + a)), tw = P.held ? rho : 0, Dk = disp(mk(P.sway, rS[0] + tw, rS[1], rS[2] + along(rS, tw)), mk(P.bow, rB[0] + tw, rB[1], rB[2] + along(rB, tw)));
       const e = 0.05, lin = (D) => { const b0 = D(c), s1 = D([c[0] + e, c[1]]), s0 = D([c[0] - e, c[1]]), t1 = D([c[0], c[1] + e]), t0 = D([c[0], c[1] - e]); return (x) => [0, 1, 2].map((i) => b0[i] + (s1[i] - s0[i]) / (2 * e) * x[0] + (t1[i] - t0[i]) / (2 * e) * x[1]); }, Lk = lin(Dk), L0 = lin(D0);
-      const F = (w) => { const x = [w[0] - c[0], w[1] - c[1]], d = Dk(w), a = Lk(x), b = L0(x); return [d[0] - a[0] + b[0], d[1] - a[1] + b[1], d[2] - a[2] + b[2]]; }; F.c = c; F.sh = sh; fieldOf.set(id, F); return F; };
+      const z = [0, 0], F = P.held ? (w) => { const x = [w[0] - c[0], w[1] - c[1]], d = Dk(w), a = Lk(x), b = L0(x); return [d[0] - a[0] + b[0], d[1] - a[1] + b[1], d[2] - a[2] + b[2]]; } : (w) => { const d = Dk(w), a = Lk(z), b = L0(z); return [d[0] - a[0] + b[0], d[1] - a[1] + b[1], d[2] - a[2] + b[2]]; }; F.c = c; F.sh = sh; fieldOf.set(id, F); return F; };
     // the bend may not lift the foot of the wall off the ground: the whole wall is let down by as much as its foot rose most
     let rise = 0; if (bent) for (const c of (B.apart ? B.apart.flat() : B.pieces)) { const D = field(B.apart ? c.b.body : null); for (const w of c.Q) if (w[1] < B.T0 + 0.02) rise = Math.max(rise, D(w)[1]); }
     let SH = D0; const warp = (w, d) => { if (!bent) return [w[0], w[1], d]; const m = SH(w); return [w[0] + m[0], w[1] + m[1] - rise, d + m[2]]; };

@@ -16486,6 +16486,79 @@ them. What a picture shows depended far more on where the eye stood than on whic
 - Pieces of rock hang in the air off the land's edge (283). Found: they are bodies standing just outside the
   land's cut side, where the rock goes on by its rule but the land does not. Not yet dealt with in these pictures.
   The dark pieces under the land's base in the cuts are the same thing downward.
+  **RETRACTED (see "Terrain: rock the earth ran out from under").** The pieces in the air are not bodies seeded
+  past the cut side. They are the land's own rock, with bodies on it. The pieces under the base are a different
+  thing: the builder's floor lies under the land's.
 - Some standing views are still too near the rock to read (286, 288, 290, 320).
 - Seed 13 has no second place under rock, seed 7 with beds at reach 1 neither (343–345, 314 are empty).
 - Only one range of bed thickness and three seeds.
+
+## Terrain: rock the earth ran out from under
+
+Pictures 355–376, `runs/030-terrain/exp/land27.jpg`. Before on the left, after on the right. Smooth hollow, seeds 3
+and 13 (seed 7 had nothing hanging and its land is the same as before, box for box).
+
+**What I had said, and it was wrong.** The last entry gave the pieces in the air of 283 as bodies standing just
+outside the land's cut side. That is retracted there. I acted on it twice before looking properly:
+
+1. *Rock asked at the land's edge for a point past it.* Predicted: a body seeded past the side stands only if the
+   land is rock at the side. Result: more of them stood, as slabs up the cut side, and the pieces of 283 were where
+   they had been. Not kept.
+2. *No centre set past a side of the box* (in the builder, for lands only; the cliffs' three signatures unchanged).
+   Bodies seeded past a side: 29, 25, 27 on seeds 3, 7, 13, then 0. The pieces of 283 were where they had been, to
+   the corner. And before the change no body seeded past a side had drawn a face more than 3 m from rock. It mended
+   nothing that could be seen. Not kept: `mass.js` is as it was.
+
+A measure misled again. "Standing bodies with no rock of the land at or round their middle" read 0 on seed 3 with
+the pieces plainly in the picture. It asked whether the bodies were by rock. They were. It was the rock that was in
+the air. What showed it was the picture in the diagnostic colours: the pieces have the land's dark backing inside
+them.
+
+**What it was.** The land's rule "nothing hangs in the air" lets rock be joined to the ground through rock or
+through earth, and asked the earth as it lay at first. Then the earth settles. A piece of a layer that was held
+only by earth beside or under it can have that earth run out, and it stayed where it was. Counted after settling
+(joined to the base through rock, or earth as it now lies, box to box by their faces):
+
+| seed | pieces | boxes (1 m) | where |
+|---|---|---|---|
+| 3 | 3 | 37, 47, 91 | two at the cut side 8 m over the lip (283, 355, 357, 359); one a block 5 m tall about a metre over a hill-top (361) |
+| 7 | 0 | 0 | |
+| 13 | 1 | 261 | 13 m by 9 m and 5 m thick, with earth and grass on it, beyond a brow (363, 365) |
+
+**The rule now.** After the earth has come to rest the rock is asked again, with the earth as it lies. Rock joined
+to the ground neither way is gone, the earth is laid and settled afresh without it, and so on until nothing is
+left hanging (`hungLater` in the land's counts: 175, 0, 261 boxes). One round was enough on both seeds.
+
+**And under the base.** A separate thing. The builder's own floor lies 1.5 m under the land's, and the land's cut
+sides are drawn from 1 m up, so bodies showed under the land in every cut (367, 369): 3,397, 3,201 and 2,548
+corners drawn below zero on seeds 3, 7, 13. Faces of bodies are now cut off at the level where the land's sides
+begin. The first cut, at zero, left thin points showing between zero and 1 m; the picture showed them, the count
+of corners below zero did not.
+
+**Result.**
+- The pieces are gone in every view of them (356, 358, 360, 362, 364, 366), and the cuts end in a straight line
+  (368, 370).
+- The slab that sweeps overhead on seed 13 (346–354) is still there. It was never one of these.
+- The piece cut off by the picture's edge at the left of 371 and 372 is not hanging: it is a slab of the upper
+  layer joined to the hill at one end and standing out over the slope for most of its length (375, 376).
+- Land, before to after. Seed 3: ground 8,304 to 8,323 m², bare rock top 935 to 894. Seed 13: ground 7,349 to
+  7,353, under rock 115 to 111, bare rock top 1,852 to 1,807.
+- Dark backing showing, seed 3, six views, before and after: 0.08–0.63% and 0.04–0.77% of the picture. No worse.
+
+**Surprised.**
+- The block over the hill-top (361) did not read as hanging at all. It read as a standing stone, with a shadow
+  under it, and I would have kept it if asked from the picture. It is a metre clear of the ground all round. The
+  rule takes it with the others.
+- How much of the land's rock rests on earth and nothing else. Joined through rock alone, seed 3 has 43,978 boxes
+  not joined to the base, in four large pieces; seed 7 119,882; seed 13 74,192. Whole layers lie on the earth
+  between them. That is as the layers were made, and it is why this could happen: the earth is the only thing
+  holding most of the rock up, and the earth moves.
+
+**Weak or broken.**
+- On the two lands that changed, every boulder is different again from pictures 245–354, though only 175 and 261
+  boxes of rock went. The filling stops after 60 misses in a row, which is chance: standing bodies went from 4,058
+  to 3,799 on seed 3 and from 5,108 to 5,568 on seed 13. A count that swings 6 to 9% on nothing is a weak stopping
+  rule.
+- "Joined" is box to box by faces. A piece touching earth along one row of boxes counts as held.
+- Earth that lay on a piece that went is not set down anywhere. It is gone with it.
+- Checked on three seeds and one setting of the hollow.

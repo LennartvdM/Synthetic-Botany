@@ -15472,3 +15472,60 @@ no neighbour is near in a direction (`alone`).
 - Some sides are very long where a piece runs down to the rock under
   deep deposit.
 - Not the default. `foam` is off as set.
+
+## Sediment: the foam, conjoined
+
+Ruling: "the foam isn't conjoined enough." Read as: the pieces stand
+apart, with open clefts and gaps between them, where they should be
+one sheet with creases.
+
+**Prediction.** Two things keep them apart, and they are separate. The
+seams did not agree where three pieces meet, which leaves openings;
+and each seam lay deep under the surface with steep sides, so every
+piece stood alone on its own foot. Close the first, raise the second,
+and the pieces should fuse. The risk: fused far enough it stops being
+stones and is a lumpy ground.
+
+**Changed, one at a time** (`runs/029-rocks/exp/join01`, same centres
+in every panel):
+- *Seams that close* (`share: 'power'`): where the seam lies between
+  two pieces is now such that the seams of three meet in one point. A
+  side of its own is put only where a piece has no neighbour in that
+  direction, at `alone` 0.75 of its size. Squares with no piece over
+  them at all: 11 to 16% before, 3 to 7% now, six seeds. What is left
+  is thin deposit at the border where no piece is set.
+- *The seam's height* (`groove`): from 0.3 of a piece's size under the
+  surface, through 0.1 and 0, to 0.08 over it.
+- *How far the sides lean in* (`flank`): 8 to 30 degrees, 20 to 45,
+  35 to 60; and nearly upright, where tops touch edge to edge.
+- *Tops nearer one height* (`lift` 0.1 to 0.25 of the size).
+
+Taken for the other sheets (`join02` to `join05`): seam 0.08 over the
+surface, sides 20 to 45, tops 0.1 to 0.25. Not the default.
+
+| largest of sizes | pieces | triangles |
+|---|---|---|
+| tenth | 51 to 71 | 605 to 812 |
+| quarter | 77 to 118 | 972 to 1317 |
+| half | 135 to 186 | 1704 to 2388 |
+
+**What came out.** With the seam at or over the surface and the sides
+leaning 20 degrees or more the pieces read as one crumpled sheet,
+creased where they meet (`join01` e, h). With upright sides and tops
+touching it reads as set paving on a slope (`join01` g). The prediction
+held on both counts; where stones end and lumpy ground begins is
+between `join01` e and f.
+
+**What broke.** Sides that lean in spread going down. A piece that ran
+down to the rock came out of the side of the deposit as a blade a
+metre and more long (seen on whole cliffs, not in the close view). A
+piece now goes only `keel` 0.3 of its size under the surface. Largest
+triangle 0.9 to 1.7 square metres before, 0.5 to 1.1 after.
+
+**Weak.**
+- A few blades and flat flags are left (`join04` c, lower left; a,
+  right of the middle).
+- The pieces are still separate solids pushed through each other, not
+  one mesh with shared corners. It looks joined; it could not be
+  thinned or smoothed as one surface.
+- Still the cliff's grey; told from the cliff by piece size only.

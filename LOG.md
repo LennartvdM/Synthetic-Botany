@@ -15339,3 +15339,69 @@ the deposit (`view07`, `view08`).
 a sloping rock face its border is saw-toothed, a flat sheet with teeth
 a square wide lying out on the rock (`view02`, right of the middle;
 `view07`, b and c). Blocks only does not have it (`view07`, d).
+
+## Sediment: a material of its own
+
+Ruling: "This sediment looks texturally too much like the cliffs and
+thus it disappears." An outside opinion was asked for, as a riff; what
+it said and what was taken from it is below. Geometry is not touched
+here: every panel of `mat01` to `mat04` is the same mesh.
+
+**Prediction, before running.** A change of tone alone would not be
+enough, because block and cliff are both flat grey facets of the same
+size, and that likeness is in the facets, not the grey. Something
+smaller than a facet, drawn inside the faces, would be what separates
+them.
+
+**What was tried, one at a time** (`runs/029-rocks/exp/mat01`):
+- *Tone* (`soil`, `top`, `bvar`): the soft surface and the upward
+  faces of blocks go toward a warmer, lighter colour between the cliff
+  and the ground; blocks differ from each other more.
+- *Contact* (`foot`, `seam`): a block is darker where it goes into the
+  deposit; the soft surface is darker where it is thin, along its
+  border.
+- *Grain* (`sedimentLook` in the scene, drawn per pixel): packed cells
+  in world space, `grain` of them to the metre, three tones, dark
+  between cells, optional fine dots (`stipple`), light turned a little
+  by each cell (`bump`), a second lot `finer` times smaller, all faded
+  out with distance. On the soft surface only (`grainOn: 'soft'`) or on
+  the blocks too.
+
+None of this is the default yet. With no `sedimentLook` and the look
+options at 0 the picture is as before.
+
+**What came out.**
+- Tone and contact alone (`mat01` b, c; `mat03` b, `mat04` b): the
+  deposit can be found, but it still reads as more facets, some of
+  them beige. The prediction held.
+- Grain on the soft surface only (`mat01` d): almost no change. The
+  soft surface is hidden by design, so a material that lives on it has
+  nowhere to show.
+- Grain on the blocks too (`mat01` e, `mat03` c to e, `mat04` c to e):
+  the deposit separates from the cliff at once, close and at whole
+  cliff. Each block stops reading as one stone and reads as a lump of
+  packed smaller ones.
+- The grain alone, with no change of tone (`mat01` f), already does
+  most of it.
+- Range (`mat02`): 14 to the metre reads as fist-sized stones, 28 as
+  coarse gravel, 50 without dots as grit that turns to an even grey a
+  few metres off; two sizes at once (9 and 31) reads as mixed debris
+  and holds up best at whole-cliff distance.
+
+**What surprised.** That the grain does not need the tone. And that
+putting it on the blocks changes what a block is: with it, the blocks
+are no longer the large shards in the putty but pieces of the putty.
+
+**What broke, and is weak.**
+- On the upright sides of blocks the coarser grains read as a faced
+  wall of set stones, regular and mortared (`mat01` e, `mat02` a).
+- The grain is one size everywhere, whatever the size of the block.
+- Cost is not measured. It is 27 cell look-ups a pixel, twice that
+  with two sizes, only on the deposit's pixels. Baking it into a tiling
+  picture would be the cheap form.
+- The outside opinion's main point was not taken: show the soft
+  surface over most of the deposit and halve the blocks. That is
+  against the ruling that the soft body is largely hidden, and is left
+  with the user.
+- Not tried: slope-dependent variation on the soft surface; darkening
+  the cliff itself next to the deposit.

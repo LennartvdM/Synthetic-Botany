@@ -12,6 +12,10 @@
 //     whether a place is rock, the shears are undone, last first. Under everything there is rock (the lowest 3 m), and
 //     no rock comes nearer the hills' surface than `cover`. There are no feather edges: where a layer is less than
 //     `least` through it is not there, and rock less than three boxes of the grid through, or joined to nothing, is gone.
+//     NOT ALL ALIKE (off unless asked for). `layers` 0: as many layers as the hills hold. `skew` over 0: thicknesses, gaps and
+//     benches are drawn by ratio with most near the low end of their range, so a few are large. `swell`: a layer thins and
+//     thickens along itself, by up to that share, never to under `thinnest`. `clear`: a layer stands back from the one below
+//     by what the earth between them needs to come to rest, besides its bench.
 //   THE VALLEY. A line wanders across the land (`wander`). The land is taken away from it down to `floor`, but each
 //     layer only as far as its own FACE: the lowest `bed` from the line, each one over it a `bench` further still, more
 //     in some stretches and less in others (`along`), now and then not at all, so that it stands over the one below.
@@ -34,7 +38,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -45,19 +49,24 @@
     const sh = []; for (const ch of P.order) { const a = 'xyz'.indexOf(ch); if (a < 0) continue; const l = pick(P.wave); if (a === 1) { const w = plan([l, l]); sh.push([1, w[0], w[1], w[2], (0.7 + 0.6 * q()) * P.steep * l / TAU]); } else sh.push([a, TAU / l, (q() < 0.5 ? -1 : 1) * TAU / pick([60, 140]), q() * TAU, (0.7 + 0.6 * q()) * P.steep * l / TAU]); }
     const unfold = (x, y, z) => { for (let k = sh.length - 1; k >= 0; k--) { const s = sh[k]; if (s[0] === 1) y -= s[4] * Math.sin(s[1] * x + s[2] * z + s[3]); else if (s[0] === 2) z -= s[4] * Math.sin(s[1] * y + s[2] * x + s[3]); else x -= s[4] * Math.sin(s[1] * y + s[2] * z + s[3]); } return [x, y, z]; };
     // the layers: [middle, half thickness, dip along x, dip along z, its lens, its bench, how the bench runs along, its undercut, how that runs along]
-    const ly = []; { let b = P.first; for (let j = 0; j < P.layers; j++) { const t = pick(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? pick(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along)]); b += t + pick(P.gap); } }
-    const cutAt = 2 * P.lens - 1, lastBench = pick(P.bench), lastAlong = plan(P.along);
+    // (`skew` 0: a thickness, a gap or a bench is drawn evenly from its range. Over 0: by ratio, and the more `skew` the more of them near the low end, so a few are large and most are not. `layers` 0: as many as the hills hold.)
+    const draw = (r) => (P.skew > 0 ? r[0] * Math.pow(r[1] / r[0], Math.pow(q(), P.skew)) : pick(r));
+    // (`clear` over 0: a layer stands back from the one below by its bench AND by what the earth between the two needs to come to rest, the gap run out at `rest`, `clear` of that (1: all). Without it a tall gap over a narrow bench pours over the face below and buries it.)
+    const ly = []; { let b = P.first, gp = 0; for (let j = 0; P.layers ? j < P.layers : b < P.base + P.relief; j++) { const t = draw(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? draw(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along), P.clear * gp / Math.tan(P.rest * rad)]); gp = draw(P.gap); b += t + gp; } }
+    const cutAt = 2 * P.lens - 1, lastBench = draw(P.bench), lastAlong = plan(P.along);
     // the valley's line, and how far from it a place lies
     const vl = pick([90, 160]), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
+    // a layer is not the same thickness all along (`swell`: by how much of itself it thins, at most, but not to under `thinnest`): half its thickness here
+    const sw = ly.map(() => plan([50, 120])), half = (k, x, z) => (P.swell > 0 ? Math.max(Math.min(ly[k][1], P.thinnest / 2), ly[k][1] * (1 - P.swell * (0.5 + 0.5 * wv(sw[k], x, z)))) : ly[k][1]);
     // how far from the line layer `k` breaks off, here: the floor's half width, and a bench for every layer under it. (`k` = the number of layers: where the earth over the last one stands.)
-    const face = (k, x, z) => { let D = ly[0][5] * (0.75 + 0.25 * wv(ly[0][6], x, z)); for (let j = 1; j <= k; j++) D += j < ly.length ? ly[j][5] * Math.max(-0.15, 0.35 + 0.75 * wv(ly[j][6], x, z)) : lastBench * (0.6 + 0.4 * wv(lastAlong, x, z)); return D; };
+    const face = (k, x, z) => { let D = ly[0][5] * (0.75 + 0.25 * wv(ly[0][6], x, z)); for (let j = 1; j <= k; j++) D += j < ly.length ? ly[j][5] * Math.max(-0.15, 0.35 + 0.75 * wv(ly[j][6], x, z)) + ly[j][9] * (0.8 + 0.3 * wv(ly[j][6], x, z)) : lastBench * (0.6 + 0.4 * wv(lastAlong, x, z)); return D; };
     // the level of a place: how many layers' tops lie under it (by the unfolded place)
-    const level = (u) => { let k = 0; while (k < ly.length && u[1] > ly[k][0] + ly[k][2] * u[0] + ly[k][3] * u[2] + ly[k][1]) k++; return k; };
+    const level = (u) => { let k = 0; while (k < ly.length && u[1] > ly[k][0] + ly[k][2] * u[0] + ly[k][3] * u[2] + half(k, u[0], u[2])) k++; return k; };
     // is the earth gone from here? Above the floor, and nearer the line than the face of the layer over it and that layer's undercut besides.
     const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])) : 0); };
     // rock: positive inside, by about how far
     const rockAt = (x, y, z) => { let r = 3 - y; const cap = S0(x, z) - P.cover - y; if (cap <= r) return r; const u = unfold(x, y, z), aw = away(u[0], u[2]);
-      for (let k = 0; k < ly.length; k++) { const l = ly[k], w = Math.max(0, Math.min(1, (wv(l[4], u[0], u[2]) - cutAt) / P.blunt)); const th = l[1] * w * w * (3 - 2 * w), dy = u[1] - l[0] - l[2] * u[0] - l[3] * u[2]; let v = th - Math.abs(dy); if (v <= r) continue;
+      for (let k = 0; k < ly.length; k++) { const l = ly[k], w = Math.max(0, Math.min(1, (wv(l[4], u[0], u[2]) - cutAt) / P.blunt)); const th = half(k, u[0], u[2]) * w * w * (3 - 2 * w), dy = u[1] - l[0] - l[2] * u[0] - l[3] * u[2]; let v = th - Math.abs(dy); if (v <= r) continue;
         // no feather edges: where the layer, between its bottom and its top or the hill's surface if that is lower, is less than `least` through, it is not there
         v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(aw - face(k, u[0], u[2]), P.floor - y)); if (v > r) r = v; } return r; };
 
@@ -96,7 +105,7 @@
     const slopeOf = (s) => { const c = col[s], i = (c / nz) | 0, k = c - i * nz, si = F[s] + H[s]; let g = 0; for (let a = 0; a < 4; a++) { const i2 = i + NB[a][0], k2 = k + NB[a][1]; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteAt(i2 * nz + k2, Math.min(si, C[s]) - 1e-3); if (t < 0) continue; g = Math.max(g, Math.abs(si - F[t] - H[t]) / d); } return g; };
     const tanW = Math.tan(P.walk * rad); let ground = 0, onShelf = 0, underRock = 0, both = 0, bare = 0; for (let s = 0; s < NS; s++) { if (C[s] - F[s] - H[s] < 2) continue; if (H[s] < 0.2) { if (C[s] > 1e8) bare++; continue; } if (slopeOf(s) > tanW) continue; ground++; let sh2 = false; for (let t = cs[col[s]]; t < s; t++) if (C[t] - F[t] - H[t] >= 2) sh2 = true; const ur = C[s] < 1e8; if (sh2) onShelf++; if (ur) underRock++; if (sh2 && ur) both++; }
     const a2 = d * d, stat = { columns: nx * nz, stretches: NS, thin, hung, earthBefore: Math.round(v0), earth: Math.round(vol()), sweeps: [n1, n2], ground: Math.round(ground * a2), onShelf: Math.round(onShelf * a2), underRock: Math.round(underRock * a2), shelfUnderRock: Math.round(both * a2), bareRockTop: Math.round(bare * a2), ms: Date.now() - t0 };
-    return { P, nx, ny, nz, d, RV, cs, F, C, H, col, siteAt, S0, rockAt, gone, line: (x) => P.wander * Math.sin(TAU * x / vl + vp), stat }; }
+    return { P, nx, ny, nz, d, RV, cs, F, C, H, col, siteAt, S0, rockAt, gone, layers: ly.map((l) => [+(l[0] - l[1]).toFixed(1), +(2 * l[1]).toFixed(1), +l[5].toFixed(1)]), line: (x) => P.wander * Math.sin(TAU * x / vl + vp), stat }; }
 
   const earthCol = (P, ny) => (ny > Math.cos(P.walk * rad) ? [0.5, 0.6, 0.36] : ny > Math.cos((P.rest + 4) * rad) ? [0.43, 0.5, 0.31] : [0.66, 0.56, 0.42]);
   // THE SURFACE. One closed surface round all that is rock or earth: a point in every box of the grid the surface passes through,
@@ -124,7 +133,9 @@
   // `skin` metres from the air (earth is not air), and in air or earth no more than `near` from rock. A body stands if it is
   // held or holds on to one that is: held are those where the earth was not taken, and those at the land's four sides, where
   // the rock goes on.
-  function rocks(T, R0, seed) { const R = Object.assign({ scale: 2.5, skin: 6, near: 5, inset: 3 }, R0), s = R.scale, L = T.P.L, d = T.d, { nx, ny, nz } = T, zref = L - 2 * s, M = node ? require('../029-rocks/mass.js') : root.Mass, t0 = Date.now();
+  // Two things happen to standing bodies afterwards, both off unless asked for: lips let bodies go and they are set down below
+  // (`shed`), and bodies under thin earth come up through it (`heave`). See below, where each is done.
+  function rocks(T, R0, seed) { const R = Object.assign({ scale: 2.5, skin: 6, near: 5, inset: 3, shed: 0, shedAlong: [25, 60], keep: 1.5, far: 4, stop: 22, sink: [0.2, 0.45], heave: 0, heaveAlong: [15, 40], thinEarth: 1, light: 2.5, proud: [0.3, 0.6], lean: 25 }, R0), s = R.scale, L = T.P.L, d = T.d, { nx, ny, nz } = T, zref = L - 2 * s, M = node ? require('../029-rocks/mass.js') : root.Mass, t0 = Date.now();
     // how far every box of the grid is from open air, and from rock (counted along the grid)
     const N = nx * nz * ny, BIG = 1e4, dA = new Float32Array(N).fill(BIG), dR = new Float32Array(N).fill(BIG);
     for (let c = 0; c < nx * nz; c++) { let t = T.cs[c]; for (let j = 0; j < ny; j++) { const y = (j + 0.5) * d, v = c * ny + j; if (T.RV[v] > 0) { dR[v] = 0; continue; } while (t < T.cs[c + 1] - 1 && y >= T.C[t]) t++; if (y >= T.F[t] + T.H[t]) dA[v] = 0; } }
@@ -134,12 +145,40 @@
     const near = (x, y, z) => { const h = 0.04; for (let it = 0; it < 8; it++) { const v = g(x, y, z); if (Math.abs(v) < 0.005) break; const dx = (g(x + h, y, z) - v) / h, dy = (g(x, y + h, z) - v) / h, dz = (g(x, y, z + h) - v) / h, m = dx * dx + dy * dy + dz * dz; if (m < 1e-9) break; const st = Math.max(-1, Math.min(1, v / Math.sqrt(m))) / Math.sqrt(m); x -= dx * st; y -= dy * st; z -= dz * st; } return [x, Math.max(0, y), z]; };
     const skip = (x, y, z) => { const i = Math.floor((s * x + L) / d), j = Math.floor(s * y / d), k = Math.floor((zref + s * z + L) / d); if (i < 0 || i >= nx || j < 0 || j >= ny || k < 0 || k >= nz) return true; const v = (i * nz + k) * ny + j; return dA[v] > R.skin || (g(x, y, z) >= 0 && dR[v] > R.near); };
     const env = { P: { H: T.P.top / s - 1.2, deep: 2 * L / s - 2 }, g, rock: (x, y, z) => g(x, y, z) < 0, near, skip, ymax: T.P.top / s - 1.2, zmax: 0.5, field: true, held: (c, fs, x) => { const w = toW(x); return !T.gone(w[0], w[1] - 0.5, w[2]) || fs.some((f) => f.nb === -1 || f.nb === -2 || f.nb === -3 || f.nb === -4); } };
+    // WHAT A LIP LETS GO (`shed`: the share of the land where lips are shedding, in stretches `shedAlong` long). There, a body of
+    // a lip with open air straight under it lets go, and whatever then holds on to nothing goes with it.
+    const qs = rng(seed * 911 + 7), pw = (r) => { const l = r[0] + (r[1] - r[0]) * qs(), th = qs() * 6.2832; return [6.2832 / l * Math.cos(th), 6.2832 / l * Math.sin(th), qs() * 6.2832]; }, wS = pw(R.shedAlong), wS2 = pw([R.shedAlong[0] * 0.4, R.shedAlong[1] * 0.4]), wH = pw(R.heaveAlong), wH2 = pw([R.heaveAlong[0] * 0.4, R.heaveAlong[1] * 0.4]);
+    const patch = (w1, w2, share, x, z) => 0.7 * Math.sin(w1[0] * x + w1[1] * z + w1[2]) + 0.3 * Math.sin(w2[0] * x + w2[1] * z + w2[2]) > Math.cos(Math.PI * share);
+    const span = (b) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const f of b.faces) for (const p of f.pts) for (let a = 0; a < 3; a++) { if (p[a] < lo[a]) lo[a] = p[a]; if (p[a] > hi[a]) hi[a] = p[a]; } return [lo, hi]; };
+    if (R.shed > 0) env.shed = (b) => { if (b.air) return false; const w = toW([b.c[0], span(b)[0][1], b.c[2]]); if (!patch(wS, wS2, R.shed, w[0], w[2])) return false; const v1 = cellOf(w[0], w[1] - 0.75, w[2]), v2 = cellOf(w[0], w[1] - 2.5, w[2]); return v1 >= 0 && v2 >= 0 && dA[v1] === 0 && dA[v2] === 0; };
     { const q = rng(seed * 577 + 3), W = L / s; let n = 0; for (let a = 0; a < 40000; a++) if (!skip(-W + 2 * W * q(), -0.6 + (T.P.top / s + 0.6) * q(), -env.P.deep + (env.P.deep + 2) * q())) n++; env.share = n / 40000; }
     const B = M.Build(Object.assign({ W: L / s, split: 0, airMax: 1.2, under: { env } }, R.mass || {}), seed), pos = [], nrm = [], col = [], idx = []; let nv = 0;
     // a face that lies wholly inside the land, every corner of it more than a box of the grid from the open air, is not drawn
     const under = (w) => { const v = cellOf(w[0], w[1], w[2]); return v >= 0 && dA[v] > 1.5 * d; };
-    let buried = 0; for (const { b, g: f } of B.shown) { if (f.nb < 0 && f.nb >= -4) continue; if (f.pts.every((p) => under(toW(p)))) { buried += f.pts.length - 2; continue; } const v = b.tone, v0 = nv; for (const p of f.pts) { const w = toW(p); pos.push(w[0], w[1], w[2]); nrm.push(f.n[0], f.n[1], f.n[2]); col.push(0.37 * v, 0.385 * v, 0.42 * v); nv++; } for (let i = 1; i < f.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
-    return { R, mesh: { name: 'rocks', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }, stat: { share: +env.share.toFixed(3), centres: B.stat.centres, notSet: B.stat.notSet, standing: B.stat.standing, fellBy: B.stat.fellBy, held: B.stat.hill, tris: idx.length / 3, buried, ms: Date.now() - t0 } }; }
+    // WHAT COMES UP (`heave`: the share of the land where it happens, in patches `heaveAlong` across). A standing body with no more than
+    // `thinEarth` of earth over its top and open sky over that may come up through it, the lighter the likelier (`light`: a body that size
+    // comes up half the time): it stands `proud` of its own height out of the ground, leaning by up to `lean` degrees.
+    // WHAT WAS LET GO is set down: it falls straight to the ground under it and goes on down the steepest way while that is steeper than
+    // `stop` degrees, for `far` times its own size at most, so the heavy ones go furthest. It lies turned over, sunk in by `sink` of its
+    // height. A body smaller than `keep` metres is not set down: it has gone to pieces.
+    const { cs, F, C, H } = T, qd = rng(seed * 353 + 11), moved = [], rot = (ax, an) => { const c = Math.cos(an), sn = Math.sin(an), t = 1 - c, [x, y, z] = ax; return [[t * x * x + c, t * x * y - sn * z, t * x * z + sn * y], [t * x * y + sn * z, t * y * y + c, t * y * z - sn * x], [t * x * z - sn * y, t * y * z + sn * x, t * z * z + c]]; }, mul = (m, p) => [m[0][0] * p[0] + m[0][1] * p[1] + m[0][2] * p[2], m[1][0] * p[0] + m[1][1] * p[1] + m[1][2] * p[2], m[2][0] * p[0] + m[2][1] * p[1] + m[2][2] * p[2]];
+    const below = (c, y) => { let best = -1; for (let t = cs[c]; t < cs[c + 1]; t++) { const sf = F[t] + H[t]; if (sf <= y + 0.5 && C[t] > sf + 0.5 && (best < 0 || sf > F[best] + H[best])) best = t; } return best; }, NB8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    let nShed = 0, nDown = 0, nSmall = 0, nUp = 0, farthest = 0;
+    const put = (b, M, at, ymin) => { const c0 = toW(b.c), fs = b.faces.map((f) => ({ n: mul(M, f.n), pts: f.pts.map((p) => { const w = toW(p); return mul(M, [w[0] - c0[0], w[1] - c0[1], w[2] - c0[2]]); }) })); let lo = 1e9, hi = -1e9; for (const f of fs) for (const p of f.pts) { if (p[1] < lo) lo = p[1]; if (p[1] > hi) hi = p[1]; } const dy = ymin(hi - lo) - lo; moved.push({ b, fs: fs.map((f) => ({ n: f.n, pts: f.pts.map((p) => [p[0] + at[0], p[1] + dy, p[2] + at[1]]) })) }); };
+    for (const b of B.live) { if (b.air || b.fell < 3) continue; nShed++; const [lo, hi] = span(b), size = s * Math.cbrt((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2])); if (size < R.keep) { nSmall++; continue; }
+      const w = toW([b.c[0], lo[1], b.c[2]]); let i = Math.floor((w[0] + L) / d), k = Math.floor((w[2] + L) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) continue; let t = below(i * nz + k, w[1]); if (t < 0) continue; let gy = F[t] + H[t], run = R.far * size * (0.3 + 0.7 * qd()), went = 0; const tanS = Math.tan(R.stop * Math.PI / 180);
+      for (let n = 0; n < 300; n++) { let bt = -1, bs = tanS, bi = 0, bk = 0, bd = 0; for (const [a, c] of NB8) { const i2 = i + a, k2 = k + c; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const dd = d * Math.hypot(a, c); for (let t2 = cs[i2 * nz + k2]; t2 < cs[i2 * nz + k2 + 1]; t2++) { const sf = F[t2] + H[t2]; if (sf >= gy || C[t2] <= gy + 0.5) continue; const sl = (gy - sf) / dd; if (sl > bs) { bs = sl; bt = t2; bi = i2; bk = k2; bd = dd; } } }
+        if (bt < 0 || (run <= 0 && bs < 1.2)) break; i = bi; k = bk; t = bt; gy = F[t] + H[t]; run -= bd; went += bd; }
+      if (went > farthest) farthest = went; const ax = [2 * qd() - 1, 2 * qd() - 1, 2 * qd() - 1], al = Math.hypot(ax[0], ax[1], ax[2]) || 1, sk = R.sink[0] + (R.sink[1] - R.sink[0]) * qd();
+      put(b, rot(ax.map((v) => v / al), Math.PI * qd()), [-L + (i + 0.2 + 0.6 * qd()) * d, -L + (k + 0.2 + 0.6 * qd()) * d], (h) => gy - sk * h); nDown++; }
+    if (R.heave > 0) for (const b of B.live) { if (b.fell) continue; const [lo, hi] = span(b), size = s * Math.cbrt((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2])), w = toW([b.c[0], hi[1], b.c[2]]); if (!patch(wH, wH2, R.heave, w[0], w[2])) continue;
+      const i = Math.floor((w[0] + L) / d), k = Math.floor((w[2] + L) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) continue; const c = i * nz + k, t = cs[c + 1] - 1; if (t < cs[c] || C[t] < 1e8) continue; const sf = F[t] + H[t], e = sf - w[1]; if (e > R.thinEarth || e < -0.5 || F[t] > w[1] + 1) continue;
+      const u1 = qd(), u2 = qd(), u3 = qd(), u4 = qd(); if (u1 > (1 - Math.max(0, e) / R.thinEarth) / (1 + (size / R.light) * (size / R.light))) continue; const th = 6.2832 * u2, c0 = toW(b.c);
+      put(b, rot([Math.cos(th), 0, Math.sin(th)], R.lean * Math.PI / 180 * u3), [c0[0], c0[2]], (h) => sf + (R.proud[0] + (R.proud[1] - R.proud[0]) * u4) * h - h); b.cameUp = 1; nUp++; }
+    const shedBy = (k) => k >= 0 && B.bodies[k] && B.bodies[k].fell >= 3;
+    let buried = 0; for (const { b, g: f } of B.shown) { if (f.nb < 0 && f.nb >= -4) continue; if (b.cameUp) continue; if (!shedBy(f.nb) && f.pts.every((p) => under(toW(p)))) { buried += f.pts.length - 2; continue; } const v = b.tone, v0 = nv; for (const p of f.pts) { const w = toW(p); pos.push(w[0], w[1], w[2]); nrm.push(f.n[0], f.n[1], f.n[2]); col.push(0.37 * v, 0.385 * v, 0.42 * v); nv++; } for (let i = 1; i < f.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
+    for (const { b, fs } of moved) for (const f of fs) { const v = b.tone, v0 = nv; for (const w of f.pts) { pos.push(w[0], w[1], w[2]); nrm.push(f.n[0], f.n[1], f.n[2]); col.push(0.37 * v, 0.385 * v, 0.42 * v); nv++; } for (let i = 1; i < f.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
+    return { R, mesh: { name: 'rocks', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }, stat: { share: +env.share.toFixed(3), centres: B.stat.centres, notSet: B.stat.notSet, standing: B.stat.standing, fellBy: B.stat.fellBy, held: B.stat.hill, shed: nShed, setDown: nDown, tooSmall: nSmall, farthest: +farthest.toFixed(1), cameUp: nUp, tris: idx.length / 3, buried, ms: Date.now() - t0 } }; }
 
   function scene(o) { const T = Build(o.terrain === true ? {} : o.terrain, o.seed || 1), m = mesh(T), L = T.P.L, meshes = [m]; T.stat.tris = m.idx.length / 3;
     if (o.rocks) { const K = rocks(T, o.rocks === true ? {} : o.rocks, o.seed || 1), e = 0.6; meshes.push(K.mesh); T.stat.rocks = K.stat;

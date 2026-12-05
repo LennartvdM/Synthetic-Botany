@@ -16179,3 +16179,93 @@ deep in the hill.
 - One valley. Away from it the hills are untouched and have no rock showing.
 - Teeth 1 m wide on the edges of earth. No rubble in the land yet.
 - 64 to 100 s for a land; 340 s with the grain lying.
+
+## Terrain: layers that are not all alike
+
+**Question** (on `land04`–`07`): "It looks great already but my main worry is that the even bands are suspiciously
+exactly what we've been developing the cliffs on, do we need variety in band-width or cliff height."
+
+The worry was right. Layers 7 to 11 m thick with 4 to 7 m between was a range I had narrowed to what was known to work.
+
+Prediction: the boulders take any height of face from 4.5 to 26 m, and nothing else in the land minds.
+
+**What was changed, one thing at a time** (all off unless asked for; the land of the last entry is unchanged):
+1. Heights between layers: `layers` 0 (as many as the hills hold), `thick` 4.5 to 26, `gap` 2 to 12, drawn by ratio with
+   most near the low end (`skew` 1.3), so a few are large.
+2. Along one layer: it thins by up to 0.6 of itself and thickens again (`swell`), never to under 6 m (`thinnest`).
+3. Step widths drawn from 4 to 36 m. Dropped: once (4) was in, step width already varied with the gap.
+
+**What broke, and it was not the boulders** (`exp/land11.jpg`, pictures 83–88):
+- Seed 3 drew a layer 22 m thick with 11 m of earth over it. That earth, cut back only as far as a narrow bench,
+  slumped over the face and buried it: almost no rock left showing. The even land had hidden this: with 5 m of earth
+  on a 15 m bench the earth stays on the bench. Now (4) `clear` 1: a layer stands back from the one below by its bench
+  and by what the earth between them needs to come to rest.
+- A lip thinner than about 6 m came out as a smooth black slab with a few boulders on it. Cause: a strong centre can
+  only be set down where the rock is deep enough for it, so it goes elsewhere, and thin rock is left with the few weak
+  ones that happened to fall there; and since each body now starts from a box its own size, they no longer grow to
+  fill what is empty. Now (5) a second pass in the builder (`sat`, `satMin`): any place in rock near the open, and the
+  strongest centre that will still go there, until 60 places in a row are found full. Not below 0.45 of the
+  builder's metres (1.1 m here): without that floor a small land went from 381 boulders to 5,038.
+  Cliffs come out the same to the last point.
+
+**What came out** (`exp/land08.jpg` seed 7, `land09.jpg` seed 3, `land10.jpg` seed 13; pictures 29–82; columns: even,
+heights varied with `clear`, and that with `swell` and the fill):
+- Seed 7 (4.6, 13.1, 7.6, 12.0 m): a wall 13 m high over a ledge under 5 m, thinner bands above. The boulders stand
+  as well on the ledge as on the wall.
+- Seed 3 (22.1, 7.8 m): two walls about 20 m high facing each other across the valley, and little else.
+- Seed 13 (16.9, 5.8, 4.7, 9.5 m): one tall face and three low ones.
+- With the fill: seed 7 from 3,048 boulders and 56,872 triangles to 4,529 and 88,017, 97 s to 173 s. Seed 3: 1,659
+  and 25,592 to 2,281 and 38,087. Seed 13: 2,803 and 50,915 to 4,380 and 92,518.
+
+**Surprised me.** That the even look rested on two things I had not seen: thin gaps on wide benches, and rock always
+thick enough for the big centres. The prediction was half right: the boulders did not mind, the land did.
+
+**Weak or broken.**
+- Lips under about 4.5 m are still black where the fill's smallest body will not go (pictures 127, 128).
+- The fill half again to twice the triangles, and near twice the time.
+- Varied lands show more plain earth slope than even ones; seed 3 is mostly that.
+- `swell` alone changes little that can be seen from 64 m.
+
+## Terrain: what a lip lets go lies below it, and stones come up above it
+
+**Asked for:** "Another separate feature is the percolation top and bottom. Scattered rocks above but also, heavier rocks
+dropped down, so you can see where the overhang hangs above they dropped parts of itself through erosion in a streak
+below".
+
+Both are done to the boulders already standing, after the build (`shed`, `heave` in `rocks`; off unless asked for).
+
+**Below** (`shed` 0.5: on half the land, in stretches 25 to 60 m long). There, a body of a lip with open air straight
+under it lets go, and whatever then holds on to nothing goes with it. Each falls straight to the ground under it, goes
+on down the steepest way while that is steeper than 22°, for up to 4 times its own size, and lies turned over, sunk in
+by 0.2 to 0.45 of its height. A body under 1.5 m is not set down. The walls it left behind are drawn.
+Prediction: under a shedding stretch a line of blocks down the fall of the ground, the largest furthest, and a bite
+out of the lip over them.
+
+**Above** (`heave` 0.5: on half the land, in patches 15 to 40 m across). A standing body with less than 1 m of earth
+over its top and open sky over that may come up, the lighter the likelier: it stands 0.3 to 0.6 of its height out of
+the ground, leaning up to 25°.
+Prediction: stones on the shelf tops and along the brows, thinning out where the earth deepens.
+
+**What came out** (seed 7, even layers: `exp/land12.jpg` nothing against shed, pictures 89–100; `land13.jpg` come up,
+and both, 101–112. All together on the varied lands: `land14.jpg` seed 7, `land15.jpg` seed 3, `land16.jpg` seed 13,
+pictures 113–130):
+- Shed, seed 7: 80 let go, 77 set down, the farthest 7.7 m from where it fell. Under the lower band a row of blocks
+  along the foot (picture 100); in the band a dark notch with a slab under it (98).
+- Come up, seed 7: 62. On the shelf tops and at the brows (106, 110).
+- Together on varied layers: seed 7, 137 let go, 102 set down, 102 came up; seed 3, 53, 26, 71; seed 13, 124, 105, 139.
+
+**Tried and changed.** With up to 2 m of earth allowed, stones came up all over the open hills, far from any face,
+because rock lies 1.5 m under the hills everywhere a layer is. At 1 m they keep to the shelves and brows.
+
+**A change to every land:** a body that falls for want of anything to hold on to (9 to 28 a land) used to vanish. It is
+now set down like the rest, if it is large enough.
+
+**Weak or broken.**
+- The blocks gather at the foot of the earth under a lip, in a row along it. A streak running down, with the largest
+  furthest, I cannot show: not measured, and not plain in the pictures.
+- Where a body left a lip the recess is black.
+- A stone that has come up keeps the flat top it had under the earth and the flat sides it shared with its
+  neighbours, so it reads as a cut block. A few still stand alone far out on a hill (picture 102).
+- A block is turned once at random and may rest on an edge. It does not press the earth down, and may stand in a wall.
+- In "both", the stones that came up are not the same ones as in "come up" alone: the two draw from one run of chances.
+- The close views were not aimed at the shedding stretches.

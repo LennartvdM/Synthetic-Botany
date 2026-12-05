@@ -15589,3 +15589,48 @@ none on six whole cliffs.
 - About 400 triangles more than the foam the ruling liked.
 - Small dark openings beside large pieces are still there in places
   (`size01` e, middle).
+
+## Sediment: the approved foam is the default. Large pieces cut in two
+
+"Looks good." Three sizes about a third each, one piece in seven
+taller, is now what `sediment: true` gives (`foam: true, body: false`,
+seam 0.08 over the surface, sides 20 to 45, tops 0.1 to 0.25). The
+blocks over a soft surface are still there as `foam: false, body: true,
+classes: null`, and give the numbers they gave.
+
+Ruling: "it'd be cool if some of the large blocks are cut in half but
+only offset by a tiny amount in position and scale but not angle. It
+implies a water crack but the rock is heavy and lodged enough to bear
+it stable."
+
+**The rule** (`crack`: that share of the pieces of the largest size).
+The piece is cut across its top near the middle, in a direction taken
+at random. The cut is a narrow cleft a quarter of the piece's size
+deep, its walls leaning apart by 4 to 8 degrees. The second half is
+moved by 3 to 8 hundredths of the size up or down and half that along
+the cut, and made between 7% smaller and 5% larger. Neither half is
+turned: the two tops stay parallel.
+
+**Prediction.** Read as one stone broken while the tops stay parallel
+and the step is small; read as two stones as soon as either gives.
+
+**What came out** (`runs/029-rocks/exp/crack01` to `crack04`). Ten
+triangles a cut piece. Half of the large pieces cut: 7 to 9 pieces a
+cliff, 1442 to 1949 triangles against 1361 to 1883.
+- On a tall piece seen from the side it reads as meant: one block, a
+  dark line down its top and face, one half a little proud
+  (`crack01` c, d).
+- With the halves not moved at all the cleft alone already says it
+  (`crack01` e). Moved three times as far it is two stones
+  (`crack01` f). The prediction held.
+
+**Weak.**
+- On low pieces seen from above the cut is a thin line in grey on
+  grey and is hard to find; on five of six seeds I could not pick it
+  out with certainty in the close view aimed at it (`crack02`). At
+  whole-cliff distance it does not show at all.
+- Which large pieces are cut is by chance. A tall one shows it best.
+- `crack` is off as set.
+
+The viewer's cameras can now name the point looked at directly (a
+seventh number).

@@ -15836,3 +15836,48 @@ gathers against the large ones.
   the cut is seldom on the largest body in view.
 - A sliding half still goes a little into its neighbours; thin
   slivers show along some joins.
+
+## Cliff: the cut's edge chipped, not grooved
+
+**Ruling.** "There shouldn't be air between the cracks. clipping the
+edges means clipping the corner. And maybe you can clip both sides as
+long as you clip it unevenly, so a segmented clipping with some
+variation".
+
+**What was wrong.** The even clip took as much off the cut face as off
+the outer face, the whole length of the cut. Seen side on, at the
+body's outline, that was a notch of sky between the two halves
+(`split09`, 17). The even clip is retracted.
+
+**The rule now** (CHIPPED in `mass.js`). The edge where a cut face
+comes out into the open is taken stretch by stretch, from one corner
+of the cut face to the next. On each stretch either half may lose its
+corner (nine times in ten). A chip is a wedge: nothing at a point part
+way along the stretch, widening to 8 to 20 cm across the outer face at
+one end, where it takes the corner off too. It goes 0.6 of that into
+the cut. On one stretch the two halves are chipped toward opposite
+ends, so where one is wide the other is narrow or whole.
+
+**Prediction.** No sky between the halves except at a chip's wide end
+seen exactly side on. The line is uneven, and fainter from far off
+than the even groove was, since most of its length is now narrow.
+
+**What came out** (`runs/029-rocks/exp/split10` to `split12`).
+- Close (13 to 24): the cut is a tight line with dark wedges along it,
+  of different lengths and on either side (seed 3, 13; seed 7, 15;
+  seed 13, 17). No sky between the halves on the spire of seed 34
+  (21), where there was before.
+- Tried first at 0.35 deep and 6 to 16 cm: the chips' flats lay too
+  nearly in the outer face to shade differently and the cut all but
+  vanished. 0.6 and 8 to 20 cm is what reads.
+- From the whole-cliff view (1 to 12) the cut is fainter than with the
+  even groove, as predicted; on seeds 21 and 55 I find it only with
+  the coloured copy.
+- 3223 to 9112 triangles a cliff with three cuts, against 3079 to
+  8928 with none. Sediment unchanged.
+
+**Weak.**
+- Faint from far off. The chip is what shows; between chips the cut is
+  shut and has no line at all unless the slide leaves a step.
+- A stretch is one face-edge of the cut; on a body with few large
+  faces there are only two or three chips.

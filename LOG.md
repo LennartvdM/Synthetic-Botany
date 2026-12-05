@@ -15945,3 +15945,33 @@ Weak or broken:
   at a steeper tilt than it settled at, and flat faces are bent a little (5 cm in most places, more at the very tips).
 - The ground on top follows the envelope, not the bodies: where a body is missing under it, its edge hangs.
 - One band only. Several up one hill, and bands that are not straight, are not tried.
+
+## New chapter: terrain. Hills and rock made to fit each other (opened, nothing built)
+
+The rock band in a hillside was accepted as good enough. The user's brief for what comes next, in their words:
+
+> start a new chapter where we think about terrain topology hills matching with rocks such that we can start
+> generating actual terrain. I think this is a balancing act where we have to avoid swinging too far either: in a
+> terragen like terrain world which is boring; too abstract, animal crossing or RTS like terrain. The holy grail sits
+> in something in between, like modern zelda and world of warcraft like terrain where there's confident choices that
+> also have to negotiate with nature.
+
+Read as geometry (my reading, not yet agreed):
+- The one extreme is ground of every steepness everywhere, with no place different in kind from the next.
+- The other is level floors at a few fixed heights joined by walls of one height, with nothing bent.
+- Between them: ground of only two kinds, gentle enough to stand on or too steep to, with little in between; where
+  each lies is decided firmly, and the lines between them, the heights and the floors themselves are bent by the hill.
+
+What is in hand: a line along which the ground steps down by a height that changes along it and dies out at its ends,
+with rock on the step and a bench before it. Where the height is nothing, the ground is whole and can be walked through.
+
+Proposed first rule, not yet tried: ground steeper than it can stand does not stay ground. A smooth hill is given; where
+it is steeper than a set angle it gives way into a nearly level bench and a riser, the riser taking the height the
+bench did not lose. Then the lines of the risers are not drawn by anyone: they run where the hill is steep, lie one
+above another where it is steepest, and end where it eases. One number, the height a riser is allowed, should run the
+range from many low steps to a few high walls.
+
+Open:
+- A rock band is built along a straight line 20 m long. Risers will curve and run for hundreds of metres.
+- A band is 3,000 to 5,000 triangles. Terrain needs many; whether each is built or a few are reused is undecided.
+- Whether the ways through between levels come out often enough by themselves, or have to be a rule of their own.

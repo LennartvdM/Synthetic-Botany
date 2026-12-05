@@ -15327,3 +15327,15 @@ Time is unchanged, 0.06 to 0.14 s. Pictures:
   the rock and can come out as one very large flat face (`caps01`, f).
 - Not decided here: which of the three is kept. As set it is caps over
   the soft surface.
+
+## Sediment: whole cliffs, large
+
+Asked for a better view of the cliffs. One cliff a frame, from the
+front and both sides, six seeds (`runs/029-rocks/exp/view01` to
+`view06`), and seeds 7 and 34 bare against the three ways of drawing
+the deposit (`view07`, `view08`).
+
+**Seen at this size, and weak.** Where the coarse soft surface crosses
+a sloping rock face its border is saw-toothed, a flat sheet with teeth
+a square wide lying out on the rock (`view02`, right of the middle;
+`view07`, b and c). Blocks only does not have it (`view07`, d).

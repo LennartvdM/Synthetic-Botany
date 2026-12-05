@@ -15,7 +15,8 @@
 //     NOT ALL ALIKE (off unless asked for). `layers` 0: as many layers as the hills hold. `skew` over 0: thicknesses, gaps and
 //     benches are drawn by ratio with most near the low end of their range, so a few are large. `swell`: a layer thins and
 //     thickens along itself, by up to that share, never to under `thinnest`. `clear`: a layer stands back from the one below
-//     by what the earth between them needs to come to rest, besides its bench.
+//     by what the earth between them needs to come to rest, besides its bench. `tread`: a bench is as wide as the face under it is
+//     high, times a ratio, and the valley's floor goes by the lowest face.
 //   THE VALLEY. A line wanders across the land (`wander`). The land is taken away from it down to `floor`, but each
 //     layer only as far as its own FACE: the lowest `bed` from the line, each one over it a `bench` further still, more
 //     in some stretches and less in others (`along`), now and then not at all, so that it stands over the one below.
@@ -38,7 +39,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -52,8 +53,10 @@
     // (`skew` 0: a thickness, a gap or a bench is drawn evenly from its range. Over 0: by ratio, and the more `skew` the more of them near the low end, so a few are large and most are not. `layers` 0: as many as the hills hold.)
     const draw = (r) => (P.skew > 0 ? r[0] * Math.pow(r[1] / r[0], Math.pow(q(), P.skew)) : pick(r));
     // (`clear` over 0: a layer stands back from the one below by its bench AND by what the earth between the two needs to come to rest, the gap run out at `rest`, `clear` of that (1: all). Without it a tall gap over a narrow bench pours over the face below and buries it.)
-    const ly = []; { let b = P.first, gp = 0; for (let j = 0; P.layers ? j < P.layers : b < P.base + P.relief; j++) { const t = draw(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? draw(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along), P.clear * gp / Math.tan(P.rest * rad)]); gp = draw(P.gap); b += t + gp; } }
-    const cutAt = 2 * P.lens - 1, lastBench = draw(P.bench), lastAlong = plan(P.along);
+    // (`tread` [least, most]: width goes by height. A bench is that many times the thickness of the layer it lies on, and the floor's half width half as many times the lowest layer's; where in its range, by the same chance that drew it before.)
+    const ly = []; { let b = P.first, gp = 0; for (let j = 0; P.layers ? j < P.layers : b < P.base + P.relief; j++) { const t = draw(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? draw(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along), P.clear * gp / Math.tan(P.rest * rad)]); gp = draw(P.gap); b += t + gp; }
+      if (P.tread) for (let j = ly.length - 1; j >= 0; j--) { const r = j ? P.bench : P.bed, u = (ly[j][5] - r[0]) / (r[1] - r[0]), k = P.tread[0] + (P.tread[1] - P.tread[0]) * u; ly[j][5] = j ? k * 2 * ly[j - 1][1] : 0.5 * k * 2 * ly[0][1]; } }
+    const cutAt = 2 * P.lens - 1, lastBench0 = draw(P.bench), lastBench = P.tread ? (P.tread[0] + (P.tread[1] - P.tread[0]) * (lastBench0 - P.bench[0]) / (P.bench[1] - P.bench[0])) * 2 * ly[ly.length - 1][1] : lastBench0, lastAlong = plan(P.along);
     // the valley's line, and how far from it a place lies
     const vl = pick([90, 160]), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
     // a layer is not the same thickness all along (`swell`: by how much of itself it thins, at most, but not to under `thinnest`): half its thickness here

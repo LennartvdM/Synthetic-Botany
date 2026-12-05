@@ -16269,3 +16269,34 @@ now set down like the rest, if it is large enough.
 - A block is turned once at random and may rest on an edge. It does not press the earth down, and may stand in a wall.
 - In "both", the stones that came up are not the same ones as in "come up" alone: the two draw from one run of chances.
 - The close views were not aimed at the shedding stretches.
+
+## Terrain: a step as wide as its face is high
+
+**Said** (on `land08`–`16`): "I get the feeling that more height should imply more width as well".
+
+So far a step's width was drawn without regard to the face under it: seed 7's wall of 13 m had the same step on it as
+the ledge of under 5 m, and seed 3's two walls of 20 m faced each other across a floor 20 m wide.
+
+**The rule** (`tread` [1.2, 2.5]; off unless asked for). A bench is that many times the thickness of the layer it lies
+on. The floor's half width is half as many times the lowest layer's. Where in the range, by the same chance that drew
+the width before, so the layers themselves are the same as in the last entry. (The earth's run-out, `clear`, is still
+added.)
+
+Prediction: tall faces with broad steps on them and a broad floor before them, low ledges with narrow ones; seed 3's
+two walls stand further apart.
+
+**What came out** (everything of the last entry on, with and without `tread`: `exp/land17.jpg` seed 7, `land18.jpg`
+seed 3, `land19.jpg` seed 13; pictures 131–166):
+- Seed 3 (22.1, 7.8 m): step on the tall layer 13 m before, 33 m now; floor half width 10 m, now 17 m. The walls stand
+  apart and more of each shows (144, 148, 150). 2,248 boulders before, 3,276 now.
+- Seed 7 (4.6, 13.1, 7.6, 12.0 m): steps 13, 13, 10 m before; 7, 19, 9 m now. The wall has the broad step, the ledge
+  the narrow one. The floor, going by the 4.6 m ledge, is now 4 m to a side: a slot (136, 142).
+- Seed 13 (16.9, 5.8, 4.7, 9.5 m): steps 24, 12, 23 m before; 42, 8, 11 m now. Little to see of it: the widths are
+  what the rule says but the land reads much as it did.
+
+**Weak or broken.**
+- A low lowest layer makes the valley's floor a slot. Whether the floor should go by the lowest face alone is open.
+- Only the step and the floor go by height. How far a lip reaches (`under`), and how long a stretch of face runs
+  before it changes (`along`), are still drawn apart from it.
+- On seed 13 the close views show mostly plain slope, as before.
+- Seed 7 with everything on is crowded with loose blocks (127 set down, 135 came up).

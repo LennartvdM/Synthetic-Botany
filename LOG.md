@@ -15529,3 +15529,63 @@ triangle 0.9 to 1.7 square metres before, 0.5 to 1.1 after.
   one mesh with shared corners. It looks joined; it could not be
   thinned or smoothed as one surface.
 - Still the cliff's grey; told from the cliff by piece size only.
+
+## Sediment: sizes in classes, and a few pieces taller
+
+Ruling, on the conjoined foam: "I like this though. I do want a bit
+more variance in size. But I'm starting to think discrete size
+categories are better unless you have a satisfying size curve. And the
+foam could probably cheat a bit further by making a few blocks slightly
+taller to make it a bit more noisy."
+
+**Why the sizes were even.** Sizes came off one curve in no order. A
+large centre set late finds neighbours already close on every side and
+its piece is cut down to their size, so whatever the curve says the
+pieces come out much alike.
+
+**Prediction.** It is the order, more than the curve. A few sizes set
+largest first should show as sizes; a curve set largest first would
+too, and would cost about the same.
+
+**Sizes** (`classes: [[size, share], ...]`, `jitter`). Each size is set
+until its share of what shows lies under it, then the next smaller.
+Six seeds, `runs/029-rocks/exp/size01`:
+
+| | pieces | triangles |
+|---|---|---|
+| one curve, no order (before) | 77 to 118 | 923 to 1347 |
+| 0.5, 0.3, 0.17, about a third each | 116 to 154 | 1344 to 1862 |
+| the same, more of the small | 131 to 178 | 1507 to 2211 |
+| two sizes, 0.5 and 0.2 | 120 to 163 | 1432 to 1931 |
+| four sizes, each spread, a quarter each | 118 to 162 | 1385 to 1888 |
+| three sizes, the largest 0.7 | 76 to 110 | 897 to 1273 |
+
+- The prediction held: set largest first, the sizes show (`size01` b
+  against a). Three sizes read as three; two read as stones in gravel;
+  four spread sizes are the nearest thing here to a curve and do not
+  look better for it, to my eye.
+- The cost is the small ones. A third of the surface under the
+  smallest size is two thirds of the pieces.
+- With the largest at 0.7 the large pieces are slabs the size of the
+  cliff's faces and read as cliff (`size01` f).
+
+**A few taller** (`tall`, `tallBy`, `tallFlank`). That share of the
+pieces have their tops 0.45 to 0.7 of their size up, where the rest
+have 0.1 to 0.25, and steeper sides. `size02`: one in ten, five, three;
+much taller; sides leaning like the rest; sides upright. It costs
+nothing, the pieces are the same.
+
+Taken for the other sheets (`size03` to `size05`): three sizes about a
+third each, one in seven taller. 116 to 154 pieces, 1361 to 1883
+triangles. Not the default.
+
+**What surprised.** The blades went with the smaller largest size:
+none on six whole cliffs.
+
+**Weak.**
+- A large piece made taller is a block half a metre across standing
+  out of the deposit (`size02` c, lower right). Which pieces are made
+  taller is by chance, not by size.
+- About 400 triangles more than the foam the ruling liked.
+- Small dark openings beside large pieces are still there in places
+  (`size01` e, middle).

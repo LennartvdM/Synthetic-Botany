@@ -15697,3 +15697,56 @@ the thin-half rule removed most. One thin blade still shows on seed
   uncovered strip shows.
 - An upper half slid outward overhangs: a face that looks down, which
   the sediment otherwise never has.
+
+## Cliff: a clean cut through a large body, the half above slid along it
+
+**A misreading, corrected.** The two entries before this put the cut
+in the sediment's half-metre pieces. The ruling, with a drawing over a
+whole cliff: "This is what I mean, a full cut throughout. ... Then the
+two halves shift, but only slightly". The lines drawn cross the
+cliff's own large bodies, metres long. The sediment's `crack` stays in
+the code, off; it is not what was asked for.
+
+**The rule** (`split` in `mass.js`: how many bodies; 0 as set). After
+the wedges, the standing bodies of which most can be seen from
+straight in front, that many of them, are each cut clean through by
+one flat cut through the middle. The cut comes out through the face as
+a line at any angle and leans up to 25 degrees out of square to the
+face. The half above the cut slides along the cut by 4 to 8% of the
+length of the cut across the face, down the cut's slope where it has
+one and aside by chance. Neither half is turned; the two cut faces
+stay against each other. The sliding half is moved as it is, so it
+goes a little into its neighbours on one side and leaves a slot as
+wide as the slide on the other. `splitMark` colours the two halves so
+they can be found.
+
+**Prediction.** At 4 to 8% the slide is 10 to 30 cm on a body metres
+across. With no gap, the cut shows as a thin line where one half
+stands a little proud, and as a notch where the line meets the body's
+outline. Findable on a whole cliff, but not at a glance.
+
+**What came out** (`runs/029-rocks/exp/split01` to `split03`). Three
+bodies cut on six cliffs: 3 more standing bodies and 80 to 150 more
+triangles a cliff (3161 to 9044 against 3079 to 8928).
+- The cut shows as predicted: a fine line across the body with a small
+  step, clearest where the step is in shade (seed 7, picture 3; seed
+  55, picture 17). At 3% it is at the edge of what can be found; at
+  12% the halves read as two bodies leaning on each other (2 to 4).
+- Six cuts on one cliff break up the large plain masses that carry it
+  (6). One to three keeps them.
+
+**What broke.**
+- Choosing by the area a body turns to the front chose bodies standing
+  behind others. Now a point of a face counts only if nothing stands
+  between it and the front.
+- The sediment is settled on the cliff as cut, and a cut body changes
+  where it lies and how much: 111 to 150 pieces against 116 to 154,
+  and differently placed. The slots the slide opens take material.
+
+**Weak.**
+- Some chosen bodies are still half hidden (seed 3), so their cut is
+  mostly out of sight.
+- Where the sliding half goes into a neighbour, thin slivers of face
+  show along the join.
+- The cut passes near the middle whatever the body's form; on a long
+  body it can take off an end.

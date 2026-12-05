@@ -16011,3 +16011,53 @@ Broken, and it is the point of the try:
   earth. The hill's ground is still a separate sheet drawn by the viewer, and that is what has to change first.
 - It is slid down with the rock by the bench's last shear, after it has settled level, so it is not at rest.
 - 9,000 to 13,000 triangles as drawn: the surface is the settling grid, 18 cm squares, far finer than earth needs.
+
+## Terrain: a whole piece of land of rock and earth, with ground on shelves and under them (`runs/030-terrain`)
+
+**Ruling** on the earth try: "I think you're starting too small. A hillscape that is also able to lean on rocks which
+means yes, barely natural realms are possible, meadows on an overhanging lip with meadows underneath. Just an example.
+Hard task, as this has no obvious solutions".
+
+So not one band with earth on it, but a piece of land, 120 m square, in which ground can lie over ground.
+
+**How the land is kept.** No height for a place. Every place in plan has a column, and a column holds any number of
+open stretches one above another, each with rock under it, rock or sky over it, and its own depth of earth. (The
+sediment already kept its deposit this way; here it is the whole land, on 1 m squares.)
+
+**The rules** (`terrain.js`):
+- The land before: smooth hills, all earth, except where there is rock.
+- The rock: layers lying in the hills one above another, each tilted a little and each a lens, thinned away to nothing
+  over part of the land; then folded by a few shears, undone to ask about a place, as in the cliff.
+- The cut: a valley taken out along a wandering line. Earth goes as far as the valley is wide. Rock does not: in rock
+  the valley is only `hard` of that width. Between the two the layers are left standing out, with the earth gone from
+  over, between and under them.
+- Earth stands no steeper than 33°. Where it is steeper toward a neighbouring column it runs that way, onto whatever
+  open stretch lies at that height: a shelf, the ground under a shelf, or down a drop. Never through rock.
+- A little comes back down on everything open to the sky (0.3 m) and settles again.
+
+**Prediction:** with rock cut as wide as earth, a plain valley with rock showing in stripes flush with its sides. As
+rock is cut less, first ledges, then shelves with ground on them and ground under their lips.
+
+**What came out** (`hard` 1, 0.7, 0.45, 0.25; seeds 3, 7, 13; `runs/030-terrain/exp/land01.jpg` to `land03.jpg`): as
+predicted, on all three seeds. Ground on a shelf (gentle earth with at least 2 m of air somewhere under it), in m² of
+plan: seed 3: 6, 627, 1935, 3029; seed 7: 5, 722, 2093, 3048; seed 13: 21, 454, 1593, 2429. Gentle ground with rock
+over it: 6, 201, 534, 816; 20, 181, 356, 635; 7, 93, 171, 455. The pictures agree with the counts: at 0.45 and 0.25
+there are lips of rock several metres thick standing ten to twenty metres out over the valley, green on top and
+green or tan under them. Built and drawn in about 3 s; 80,000 to 137,000 triangles as drawn.
+
+**Surprised by:** how little it took. The staircase that failed as bare rock is here without being asked for: the
+layers are the risers and the earth lying on each one is the tread.
+And the land's cut sides: the layers inside the hills can be read off them.
+
+**Weak or broken:**
+- The rock is a smooth skin found on a 1 m grid: rounded tongues, no boulders, no faces. The cliff's fitted bodies
+  are not in it yet. This is the land's arrangement only.
+- Lips stand out twenty metres with nothing under them. Nothing here asks whether rock can carry itself.
+- Ground that is both on a shelf and under another lip, the user's own example, is rare: 0 to 31 m². The layers stand
+  out by about the same distance, so the one above seldom reaches over the one below.
+- Steep earth is a flat ramp at exactly 33° everywhere. Nothing rounds it.
+- Earth 0.3 m deep on a 1 m grid colours the rock tops in patches.
+- The valley is the only choice made, and it is one smooth trough. The view from inside is one fixed camera and sits
+  badly on seeds 7 and 13.
+- The earlier try (earth rained on the one band) and the hill band's own ground on top are other answers to the same
+  question and are not joined to this.

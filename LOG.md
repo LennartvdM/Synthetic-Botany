@@ -16207,6 +16207,8 @@ Prediction: the boulders take any height of face from 4.5 to 26 m, and nothing e
   strongest centre that will still go there, until 60 places in a row are found full. Not below 0.45 of the
   builder's metres (1.1 m here): without that floor a small land went from 381 boulders to 5,038.
   Cliffs come out the same to the last point.
+  (RETRACTED IN PART, see "Terrain: what the black was": that was not the cause in thin layers. There the search for
+  the nearest rock surface found nothing, so no body was ever set down, weak or strong.)
 
 **What came out** (`exp/land08.jpg` seed 7, `land09.jpg` seed 3, `land10.jpg` seed 13; pictures 29–82; columns: even,
 heights varied with `clear`, and that with `swell` and the fill):
@@ -16222,6 +16224,7 @@ thick enough for the big centres. The prediction was half right: the boulders di
 
 **Weak or broken.**
 - Lips under about 4.5 m are still black where the fill's smallest body will not go (pictures 127, 128).
+  (RETRACTED, see "Terrain: what the black was": the smallest body would go; it was never tried there.)
 - The fill half again to twice the triangles, and near twice the time.
 - Varied lands show more plain earth slope than even ones; seed 3 is mostly that.
 - `swell` alone changes little that can be seen from 64 m.
@@ -16353,9 +16356,136 @@ below it is rock overhead.
   nearest thing in the land rule to shape put in. A rule that would give it instead: beds of differing hardness
   inside one layer, the soft ones eaten further.
 - Black openings under the roofs where the boulders do not reach back to the eaten face (181, 190, 210, 216).
+  (RETRACTED, see "Terrain: what the black was": the boulders reached; the openings had three other causes.)
 - With both rules on, seen from the cameras found for the wide-step land, the hollow is less plain than alone
   (184, 187 against 183, 186): the cameras stand further off, on the broad step.
 - Seed 13 shows little of it. Its close views are plain slope in all three (236–238).
 - H and J differ from T in more than the one rule only where said; but H is hollow without wide steps, so T against
   J is the comparison with one rule changed.
 - Seed 7's fourth low view of H is not on a sheet.
+
+## Terrain: what the black was
+
+**Said**: "Yeah I like this just work wherever you want to take this". Every picture I had picked as good had a black
+opening in it, so that first.
+
+**How I looked.** A count first, and it misled: for every point of the land's smooth rock, is there a boulder within
+1.5 m? It said 120 m² of 10,257 were bare on seed 7, about 1%, and I took the black for something else. Then the
+pictures themselves with the dark surface behind the boulders painted red and the reverse sides of faces blue: one
+view was 12% red. The count was too easy on distance, and the views look where the bare rock is. From then on the
+measure was the share of a picture that is red, read beside the picture.
+
+**Four causes, none of them what I had written before.**
+1. *Layers hardly thicker than `least` took no bodies at all.* The land tells the builder how deep in the rock a
+   place is, and for a layer 4.6 m thick with `least` 4 that figure stops rising 0.6 m in. A body is set down on the
+   line back from the nearest rock surface, the surface is found by stepping down that figure, and where the figure
+   is level the search stopped where it stood and the body was refused. So seed 7's ledge stood as bare dark rock
+   10 m long (245, 247). Now, where stepping fails: the nearest way out along fourteen straight lines.
+2. *The fill stopped before it found the thin rock.* It ends when 60 places in a row are found full, and thin rock
+   is a small share of all rock. Now the land also hands the builder every other box of its grid that is rock one
+   box in from the open air (`spots`), each to be tried once. 176 to 644 more bodies a land.
+3. *A body that let go left a hole with nothing behind it.* Bodies are only made near the open, and a large one is
+   as deep as that whole skin. Tried and retracted the same day: the dark surface drawn back past the place the body
+   left (it tore into spikes); bodies made deeper under shedding lips, and only bodies with bodies behind them let
+   go (69 of 155 were refused on seed 7 and the holes that remained were as bare). Now a body that lets go BREAKS,
+   along a plane through its middle that faces the nearest way out of the rock. The half toward the open is set
+   down below. The other half stays, and its broken side is the scar.
+4. *Faces left out as buried that were not.* A face was left out if all its corners lay more than 1.5 m inside the
+   land's smooth rock. But the bodies of the air reach into that rock in places, and a face looking into such a
+   bite is in the open. Now: a body of the air is open if its middle lies in open air or it borders an open one, and
+   a face toward an open one, with a corner well inside the rock, is drawn.
+
+**What came out** (`exp/land23.jpg`, pictures 245–264: the same lands from the same cameras, before and after).
+Share of the picture that is the dark surface, before and after:
+
+| view | before | after |
+|---|---|---|
+| seed 7 hollowed, low view u (245, 246) | 11.6% | 0.5% |
+| seed 7 hollowed, low view w (247, 248) | 12.5% | 0.8% |
+| seed 7 hollowed, from above a (251, 252) | 1.5% | 0.1% |
+| seed 3 hollowed, low view u (253, 254) | 2.8% | 0.4% |
+| seed 3 hollowed, low view v (255, 256) | 1.6% | 0.3% |
+| seed 3 both, from above b (257, 258) | 1.5% | 0.4% |
+
+What it costs, same lands: seed 3 from 3,410 standing bodies and 65,212 triangles to 4,058 and 76,306, 122 s to
+147 s; seed 7 from 4,905 and 99,216 to 6,225 and 130,604, 198 s to 260 s; seed 13 from 4,097 and 87,424 to 5,108 and
+118,768, 185 s to 214 s. The cliffs of 029 come out the same to the last point.
+
+**Surprised.** That the thin ledges had never been a matter of size. I had explained them twice (strong centres
+want deep rock; the smallest body will not go) and both explanations fitted the pictures.
+
+**Weak or broken.**
+- Every land with boulders now comes out with other boulders than before. The pictures up to 244 cannot be remade
+  exactly.
+- Small dark openings are left (246, middle). One view went the other way before cause 4 was dealt with (seed 3 both,
+  low view u, 0.2% to 1.2%) and was not measured again after.
+- A broken body's neighbours show their plain walls where the half went; those walls do not open into wedges as
+  other borders do.
+- More bodies, more triangles: a quarter to a third.
+
+## Terrain: the hollow bed by bed, and the land seen standing on it
+
+In the last entry but one I wrote that how the hollow falls off from foot to top was a profile I had chosen, the
+nearest thing in the land rule to shape put in, and that beds of differing hardness would give it from a rule.
+
+**The rule** (`beds` [4, 10], with `hollow` now meaning reach; off unless asked for). A layer is a pile of beds, each
+drawn 4 to 10 m thick by ratio, the last taking what is left, each with a softness drawn evenly from 0 to 1. A bed is
+eaten back by its softness, times `hollow`, times the rock that lies over it in its own layer: a roof reaches no
+further than there is rock in it to carry it. So the top bed is never eaten, and a layer too thin for two beds keeps
+its face. Along the face the eating comes and goes as before.
+
+Prediction: tall faces in two to four flat-fronted bands; under a harder bed a hollow with a level roof; where a hard
+bed lies under a softer one, a ledge part way up; the top band always furthest out; hollows above the foot stay open,
+where the smooth hollow's deepest part is buried by earth; low ledges unchanged.
+
+**What came out** (the smooth hollow at 0.6, beds at reach 1, beds at reach 2; everything else on, and the boulders
+as after the last entry; `exp/land24.jpg` seed 3, `land25.jpg` seed 7, `land26.jpg` seed 13; pictures 265–354):
+
+| land | ground m² | on a shelf | under rock | standing bodies | triangles | let go | set down | came up | s |
+|---|---|---|---|---|---|---|---|---|---|
+| seed 3 smooth | 8,304 | 484 | 165 | 4,058 | 76,306 | 93 | 48 | 156 | 147 |
+| seed 3 beds 1 | 8,133 | 470 | 133 | 3,961 | 76,315 | 83 | 44 | 152 | 131 |
+| seed 3 beds 2 | 8,049 | 554 | 204 | 4,246 | 84,048 | 92 | 60 | 135 | 142 |
+| seed 7 smooth | 13,190 | 819 | 266 | 6,225 | 130,604 | 212 | 149 | 185 | 260 |
+| seed 7 beds 1 | 13,457 | 718 | 228 | 5,890 | 125,974 | 207 | 144 | 181 | 228 |
+| seed 7 beds 2 | 13,067 | 800 | 236 | 6,216 | 136,951 | 207 | 162 | 197 | 255 |
+| seed 13 smooth | 7,349 | 852 | 115 | 5,108 | 118,768 | 83 | 58 | 163 | 214 |
+| seed 13 beds 1 | 7,365 | 826 | 102 | 5,780 | 123,682 | 73 | 47 | 171 | 293 |
+| seed 13 beds 2 | 7,406 | 859 | 116 | 5,708 | 126,488 | 77 | 50 | 169 | 271 |
+
+- The piles: seed 3's 22.1 m layer is 7.0 m (softness 0.62), 5.6 m (0.13), 9.5 m. Seed 7's 13.1 m layer is 4.1 m
+  (0.39) under 9.0 m; its 12.0 m layer 7.3 m (0.78) under 4.7 m. Seed 13's 16.9 m layer is 7.3 m (0.50) under 9.6 m.
+  Every other layer is one bed.
+- In the cut, a tall block now has a square notch at its foot under an upright upper part, where the smooth hollow
+  gives a slant (270 against 268; 329, 330 against 328). That much of the prediction held.
+- **No ledge part way up, anywhere.** The rule multiplies a bed's softness by the rock over it, and that grows toward
+  the foot, so the foot bed is nearly always the one eaten furthest. In the four layers with more than one bed, none
+  has an upper bed eaten further than the one below it. The rule gave back the shape I had drawn by hand: deepest at
+  the foot, nothing at the top.
+- From above and from across the land the three cannot be told apart (274–279, 304–309, 334–339). Ground under
+  rock is a little less with beds at reach 1 than with the smooth hollow, and about the same at reach 2 except on
+  seed 3.
+
+**Standing views** (new: `tools/standing.cjs`, and the viewer now takes how many degrees high a view is). The eye
+2 m over ground a person could stand on, 45° high, looking nearly level. Every such place is tried in twelve
+directions with a fan of sight lines; kept are views with rock, sky and ground all in them, most of all where rock is
+met from beneath. The first run of it did not know the boulders, and half its views looked into a loose block a few
+metres off; now the boulders are built there too and marked on the grid. Places under rock that pass are few: 2 to 8
+a land, against 1,000 to 1,300 in the open.
+
+**Surprised.** The strongest forms in these pictures are not the hollows. They are the thinner layers higher up,
+standing out past the earth under them as slabs with open air beneath: seed 3's 7.8 m layer seen from under it
+(280–282, 287, 289), and on seed 13 a slab that sweeps overhead with grass under it and beyond it (346–354). Those
+were in the land all along, from the lip's undercut and the earth settling away, and no view from above had shown
+them. What a picture shows depended far more on where the eye stood than on which of the three rules made the land.
+
+**Weak or broken.**
+- The beds rule earns little as it stands: it replaces a curve I chose by a rule, and the rule returns the same
+  curve in steps. Ledges part way up need softness to count for more than the weight above, or beds whose softness
+  is far apart (hard or soft, little between).
+- Pieces of rock hang in the air off the land's edge (283). Found: they are bodies standing just outside the
+  land's cut side, where the rock goes on by its rule but the land does not. Not yet dealt with in these pictures.
+  The dark pieces under the land's base in the cuts are the same thing downward.
+- Some standing views are still too near the rock to read (286, 288, 290, 320).
+- Seed 13 has no second place under rock, seed 7 with beds at reach 1 neither (343–345, 314 are empty).
+- Only one range of bed thickness and three seeds.

@@ -74,8 +74,8 @@ window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; 
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
   window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined, sediment: s.sediment || undefined, soil: s.soil || undefined, terrain: s.terrain || undefined };
   return window.__stat; };
-// [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]; a seventh, if set: the three are the point looked at itself, [.., y, x, z, 1]
-window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, t = c[6] ? [lx, dy, dz] : [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];
+// [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]; a seventh, if set: the three are the point looked at itself, [.., y, x, z, 1]; an eighth, if set: how many degrees high the view is (32 if not)
+window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, fov = c[7] || 32; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } const t = c[6] ? [lx, dy, dz] : [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];
   cam.position.set(t[0] + di * Math.sin(po) * Math.sin(az), t[1] + di * Math.cos(po), t[2] + di * Math.sin(po) * Math.cos(az)); cam.lookAt(...t); renderer.render(scene, cam); return behind(); };
 resize(); window.addEventListener('resize', resize); window.__ready = true;
 </script>

@@ -15,7 +15,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('./geology.js') : root.Geology;
   const { rng, Stage } = G, PI = Math.PI, rad = PI / 180;
-  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5, fit: 0.7, hug: true, split: 3, splitDip: 25, splitOff: 0.15, splitSlip: [0.04, 0.08], splitStray: 0.5, splitClip: 0.08, splitMark: false };
+  const DEF = { W: 6, H: 4.5, ang: 80, front: 5.8, hill: 0.3, back: -1.3, rise: 0.3, top: true, grip: 0.05, heldBy: 'centre', weak: 0.6, alpha: 2, rmin: 0.22, rmax: 1.6, fill: 0.9, apart: 0.8, tall: 1.5, thin: 0.8, tilt: 10, dip: 6, loose: 0.5, gape: 22, rain: 1, bite: [0.35, 0.8], cling: 1.5, crumble: 0.5, fit: 0.7, hug: true, split: 3, splitDip: 25, splitOff: 0.15, splitSlip: [0.04, 0.08], splitStray: 0.5, splitClip: 0.08, splitLeast: 1.5, splitLater: false, splitMark: false };
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   // keep the part of a convex solid (a list of faces) where n.x <= c; the new face is marked `nb`
   function cut(faces, n, c, nb) { const out = [], cap = []; let any = false, E = 1e-9;
@@ -126,35 +126,43 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // normal to either side). The cut comes out through the face as a line at any angle, and leans up to `splitDip` degrees out of
     // square to the face. The half above the cut then slides along the cut by `splitSlip` of the length of the cut across the face:
     // down the cut's slope where it has one, and aside by chance (`splitStray`). Neither half is turned and the two cut faces stay
-    // against each other, with no gap. Both halves keep the body's tone (`splitMark` colours them instead, so they can be found: a way of looking). The sliding half is moved as it is: it goes a little into
+    // against each other, with no gap. A body of which less than `splitLeast` square metres can be seen is never cut, and where sediment is
+    // laid (see `scene`) a body is left whole, and the next one taken, if sediment lies on the cut itself or on both of its halves; if it lies on the half over
+    // the cut only, the half under the cut is the one that moves, the other way. So the sediment covers and is never cracked or left in the air. Both halves keep the body's tone (`splitMark` colours them instead, so they can be found: a way of looking). The sliding half is moved as it is: it goes a little into
     // whatever stands beside it on one side and leaves a slot as wide as the slide on the other. The edges of the cut are lightly clipped
     // where they come out into the open (`splitClip`), so the cut is a shallow notch along its whole length and can be seen.
-    let splits = 0; const splitAt = []; if (P.split > 0) { const ext = (f, d) => { let lo = 1e9, hi = -1e9; for (const g of f) for (const p of g.pts) { const s = dot(d, p); if (s < lo) lo = s; if (s > hi) hi = s; } return hi - lo; };
+    let splits = 0, left = 0, didSplit = false; const splitAt = [], split = (avoid) => { if (didSplit || !(P.split > 0)) return; didSplit = true; const ext = (f, d) => { let lo = 1e9, hi = -1e9; for (const g of f) for (const p of g.pts) { const s = dot(d, p); if (s < lo) lo = s; if (s > hi) hi = s; } return hi - lo; };
       const st = live.filter((b) => !b.fell).map((b) => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const g of b.faces) for (const p of g.pts) for (let k = 0; k < 3; k++) { if (p[k] < lo[k]) lo[k] = p[k]; if (p[k] > hi[k]) hi[k] = p[k]; } return { b, lo, hi, pl: b.faces.map((g) => [g.n[0], g.n[1], g.n[2], dot(g.n, g.pts[0])]) }; });
-      // the rim of a cut face, where it meets a face that stands in the open air, is clipped: a narrow flat `splitClip` metres wide on each of the two faces
+      // the rim of a cut face, where it meets a face that stands in the open air, is clipped: a narrow flat `splitClip` metres wide on each of the two faces. Only the half under the cut is clipped
       const clipRim = (raw0, tag) => { const F0 = finish(raw0), cp = F0.faces.find((g) => g.nb === tag); if (!cp || !(P.splitClip > 0)) return raw0; let f = F0.faces.map((g) => ({ pts: g.pts, nb: g.nb })); const near = (u, v) => Math.abs(u[0] - v[0]) + Math.abs(u[1] - v[1]) + Math.abs(u[2] - v[2]) < 1e-6;
         for (let i = 0; i < cp.pts.length; i++) { const u = cp.pts[i], v = cp.pts[(i + 1) % cp.pts.length], adj = F0.faces.find((g) => g !== cp && g.pts.some((q) => near(q, u)) && g.pts.some((q) => near(q, v))); if (!adj || !air(adj.nb)) continue;
           const m0 = [0, 1, 2].map((k) => cp.n[k] + adj.n[k]), ml = Math.hypot(m0[0], m0[1], m0[2]); if (ml < 0.3) continue; const m = m0.map((x) => x / ml), f2 = cut(f, m, dot(m, u) - P.splitClip * Math.sqrt(Math.max(0, 1 - ml * ml / 4)), -100000); if (f2.length >= 4) f = f2; } return f; };
       // seen from straight in front: a point of a face counts if nothing standing lies between it and the front
       const seen = (p, self) => { for (const o of st) { if (o.b === self || p[0] < o.lo[0] || p[0] > o.hi[0] || p[1] < o.lo[1] || p[1] > o.hi[1] || o.hi[2] < p[2]) continue; let t0 = 1e-4, t1 = 1e9; for (const f of o.pl) { const num = f[3] - f[0] * p[0] - f[1] * p[1] - f[2] * p[2]; if (f[2] > 1e-9) t1 = Math.min(t1, num / f[2]); else if (f[2] < -1e-9) t0 = Math.max(t0, num / f[2]); else if (num < 0) { t1 = -1; break; } } if (t0 <= t1) return false; } return true; };
       const big = []; for (const { b } of st) { let fa = 0; for (const g of b.faces) { if (!air(g.nb) || g.n[2] <= 0.1) continue; const cg = [0, 1, 2].map((k) => g.pts.reduce((o, q) => o + q[k], 0) / g.pts.length), sm = [cg].concat(g.pts.map((q) => [0, 1, 2].map((k) => cg[k] + 0.6 * (q[k] - cg[k])))); fa += g.area * g.n[2] * sm.filter((q) => seen(q, b)).length / sm.length; } if (fa > 0) big.push([fa, b]); } big.sort((x, y) => y[0] - x[0] || x[1].id - y[1].id);
-      for (const [, b] of big.slice(0, P.split)) { const r = rng(seed * 4513 + b.id * 277 + 29);
+      let made = 0; for (const [fa, b] of big) { if (made >= P.split || fa < P.splitLeast) break; const r = rng(seed * 4513 + b.id * 277 + 29);
         const ph = r() * PI, dp = P.splitDip * rad * (2 * r() - 1), n = [Math.cos(ph) * Math.cos(dp), Math.sin(ph) * Math.cos(dp), Math.sin(dp)], raw = b.faces.map((g) => ({ pts: g.pts, nb: g.nb }));
         const c = dot(n, b.c) + P.splitOff * (2 * r() - 1) * ext(raw, n), id2 = bodies.length, fA = cut(raw, n, c, id2), fB = cut(raw, n.map((x) => -x), -c, b.id); if (fA === raw || fB === raw || fA.length < 4 || fB.length < 4) continue;
+        // what is laid on this body: on the cut itself (then the body is left whole), on the half under it, on the half over it
+        let onA = 0, onB = 0, onCut = 0; if (avoid) { const pl = b.faces.map((g) => [g.n, dot(g.n, g.pts[0])]); for (const [x, m] of avoid) { if (!pl.every((f) => dot(f[0], x) - f[1] <= m)) continue; const h = dot(n, x) - c; if (Math.abs(h) <= m + 0.1) onCut++; else if (h < 0) onA++; else onB++; } }
+        if (onCut || (onA && onB)) { left++; continue; } const mvA = onB > 0;
         let e1 = cross(n, [0, 0, 1]); const l1 = Math.hypot(e1[0], e1[1], e1[2]); e1 = l1 > 1e-6 ? e1.map((x) => x / l1) : [1, 0, 0]; const e2 = cross(n, e1), a = r() * 2 * PI, gp = [n[1] * n[0], n[1] * n[1] - 1, n[1] * n[2]];
-        let d = [0, 1, 2].map((k) => gp[k] + P.splitStray * (Math.cos(a) * e1[k] + Math.sin(a) * e2[k])); const dl = Math.hypot(d[0], d[1], d[2]) || 1, sl = (P.splitSlip[0] + (P.splitSlip[1] - P.splitSlip[0]) * r()) * ext(raw, e1); d = d.map((x) => x * sl / dl);
-        const FA = finish(clipRim(fA, id2)), FB = finish(clipRim(fB, b.id).map((g) => ({ nb: g.nb, pts: g.pts.map((q) => [q[0] + d[0], q[1] + d[1], q[2] + d[2]]) }))); if (FA.faces.length < 4 || FB.faces.length < 4) continue;
-        const cap = FA.faces.find((g) => g.nb === id2); b.faces = FA.faces; b.c = FA.c; b.isCut = 1; const b2 = Object.assign({}, b, { id: id2, faces: FB.faces, c: FB.c, half: b.id, isCut: 2 }); bodies.push(b2); live.push(b2); splits++;
-        if (cap) splitAt.push([0, 1, 2].map((k) => +(cap.pts.reduce((o, q) => o + q[k], 0) / cap.pts.length).toFixed(2)).concat([+sl.toFixed(2), Math.round(ph / rad)])); } }
+        let d = [0, 1, 2].map((k) => gp[k] + P.splitStray * (Math.cos(a) * e1[k] + Math.sin(a) * e2[k])); const dl = Math.hypot(d[0], d[1], d[2]) || 1, sl = (P.splitSlip[0] + (P.splitSlip[1] - P.splitSlip[0]) * r()) * ext(raw, e1); d = d.map((x) => x * sl / dl); const dA = mvA ? d.map((x) => -x) : [0, 0, 0], dB = mvA ? [0, 0, 0] : d;
+        const FA = finish(clipRim(fA, id2).map((g) => ({ nb: g.nb, pts: g.pts.map((q) => [q[0] + dA[0], q[1] + dA[1], q[2] + dA[2]]) }))), FB = finish(fB.map((g) => ({ nb: g.nb, pts: g.pts.map((q) => [q[0] + dB[0], q[1] + dB[1], q[2] + dB[2]]) }))); if (FA.faces.length < 4 || FB.faces.length < 4) continue;
+        const cap = FA.faces.find((g) => g.nb === id2); b.faces = FA.faces; b.c = FA.c; b.isCut = 1; const b2 = Object.assign({}, b, { id: id2, faces: FB.faces, c: FB.c, half: b.id, isCut: 2 }); bodies.push(b2); live.push(b2); splits++; made++;
+        if (cap) splitAt.push([0, 1, 2].map((k) => +(cap.pts.reduce((o, q) => o + q[k], 0) / cap.pts.length).toFixed(2)).concat([+sl.toFixed(2), Math.round(ph / rad)])); } };
+    if (!P.splitLater) split(null);
     // what is drawn: every face of every standing body (two bodies still shut against each other hide their shared wall between them)
-    const shown = []; for (const b of live) { if (b.fell) continue; for (const g of b.faces) { if (g.nb === -2 || g.nb === -6) continue; g.open = air(g.nb) || (g.nb < 0 && g.nb > -100); shown.push({ b, g }); } }
+    const shown = [], show = () => { shown.length = 0; for (const b of live) { if (b.fell) continue; for (const g of b.faces) { if (g.nb === -2 || g.nb === -6) continue; g.open = air(g.nb) || (g.nb < 0 && g.nb > -100); shown.push({ b, g }); } } }; show();
     // measures (to look at beside the pictures, not to judge by)
     const corner = (g) => { const p = g.pts, m = 0.12 * Math.sqrt(g.area); let o = p.slice(), chg = true; while (chg && o.length > 3) { chg = false; for (let i = 0; i < o.length; i++) { const u = o[(i + o.length - 1) % o.length], v = o[i], w = o[(i + 1) % o.length], e1 = sub(v, u), e2 = sub(w, v), l1 = Math.hypot(...e1), l2 = Math.hypot(...e2), cr = cross(e1, e2); if (l1 < m || Math.hypot(...cr) < 0.17 * l1 * l2) { o.splice(i, 1); chg = true; break; } } }
       let sharp = 180; for (let i = 0; i < o.length; i++) { const u = o[(i + o.length - 1) % o.length], v = o[i], w = o[(i + 1) % o.length], e1 = sub(u, v), e2 = sub(w, v); sharp = Math.min(sharp, Math.acos(Math.max(-1, Math.min(1, dot(e1, e2) / (Math.hypot(...e1) * Math.hypot(...e2))))) / rad); } return [o.length, sharp]; };
     const fr = shown.filter((x) => x.g.open && x.g.n[2] > 0.1), all = fr.reduce((o, x) => o + x.g.area * x.g.n[2], 0), by = new Map(); let ptA = 0, tri = 0, nf = 0; const cn = [0, 0, 0, 0, 0, 0, 0, 0, 0];
     for (const x of fr) { const a = x.g.area * x.g.n[2]; by.set(x.b.id, (by.get(x.b.id) || 0) + a); if (x.g.area < 0.03) continue; nf++; const c = corner(x.g); cn[Math.min(c[0], 8)]++; if (c[0] === 3) tri++; if (c[1] < 45) ptA += a; }
     const top = [...by.values()].sort((a, b) => b - a), standing = live.filter((b) => !b.fell);
-    return { P, bodies, live, shown, T0, T1, under: Un, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, fellBy: [1, 2, 3, 4].map((k) => live.filter((b) => b.fell === k).length), hill: live.filter((b) => b.held).length, standing: standing.length, wedges, splits, splitAt, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } }; }
+    const Rv = { P, bodies, live, shown, T0, T1, under: Un, stat: { centres: seeds.length, notSet: failed, bodies: live.length, fell: live.length - standing.length, fellBy: [1, 2, 3, 4].map((k) => live.filter((b) => b.fell === k).length), hill: live.filter((b) => b.held).length, standing: standing.length, wedges, splits, splitAt, lumps: new Set(standing.map((b) => b.lump)).size, lumpsSeen: new Set(fr.map((x) => x.b.lump)).size, biggestLump: Math.max(...[...standing.reduce((m, b) => m.set(b.lump, (m.get(b.lump) || 0) + 1), new Map()).values()]), seen: by.size, faces: nf, corners: cn.slice(3).join('/'), tri, pointedShare: +(ptA / all).toFixed(3), top3: +((top[0] + (top[1] || 0) + (top[2] || 0)) / all).toFixed(2), depth: [+Math.min(...fr.map((x) => Math.min(...x.g.pts.map((p) => p[2])))).toFixed(2), +Math.max(...fr.map((x) => Math.max(...x.g.pts.map((p) => p[2])))).toFixed(2)] } };
+    // the cut can be left until later (`splitLater`), so that it can keep clear of what has been laid on the rock: `avoid` is a list of [place, reach] of what lies there
+    Rv.split = (avoid) => { split(avoid); show(); Rv.stat.splits = splits; Rv.stat.splitLeft = left; Rv.stat.splitAt = splitAt; Rv.stat.standing = live.filter((b) => !b.fell).length; return Rv; }; return Rv; }
 
   // NOOKS. A way of looking, not a rule: where could a body the size of a player get IN or BEHIND the rock?
   // The air round the standing rock is cut into small cells (`cell`). A ball `fit` across (the player, crawling) is
@@ -191,7 +199,11 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     places.sort((a, b) => b.vol - a.vol);
     return { h, nx, ny, nz, x0, y0, z0, val, rock, stat: { behind: +(nb * h * h * h).toFixed(2), under: +(nu * h * h * h).toFixed(2), places: places.length, largest: places.slice(0, 3) } }; }
 
-  function scene(o) { const seed = o.seed || 1, B = Build(o.mass === true ? {} : o.mass, seed), P = B.P, th = P.ang * rad;
+  // where the sediment's pieces lie, and how far each reaches: for the cuts to keep clear of
+  const touched = (D) => D.cells.filter((c) => c.s.c !== 3 || D.P.floor).map((c) => [c.s.ce, 0.5 * c.s.r + 0.05]);
+  function scene(o) { const seed = o.seed || 1, sedOn = !!(o.sediment && o.mass && o.mass !== true && o.mass.under), B = Build(sedOn ? Object.assign({}, o.mass, { splitLater: true }) : o.mass === true ? {} : o.mass, seed), P = B.P, th = P.ang * rad;
+    // the sediment is laid on the rock while it is whole; the cuts come after, in bodies it does not lie on
+    let Sd = null; if (sedOn && B.under) { Sd = (node ? require('./sediment.js') : root.Sediment).Build(B, Object.assign({ floor: !!o.sedimentFloor }, o.sediment === true ? {} : o.sediment), seed); B.split(touched(Sd)); }
     const st = B.under ? { xmin: -P.W, xmax: P.W, zmin: P.back - 2, zmax: 3.5, Show: (x, z) => (z < P.hill + 0.02 ? P.H : 0) } : Stage({ front: 3, steps: [{ run: 2.5, rise: P.H, ang: P.ang }, { run: 3 }], W: P.W, roll: 0.03, wob: 0, back: 1.0 }, seed), z0 = B.under ? 0 : st.zOf(st.R[0].p) + 0.15;
     const e2 = [0, Math.sin(th), -Math.cos(th)], nn = [0, Math.cos(th), Math.sin(th)], at = (p) => [p[0], e2[1] * p[1] + nn[1] * p[2], z0 + e2[2] * p[1] + nn[2] * p[2]], dir = (n) => [n[0], e2[1] * n[1] + nn[1] * n[2], e2[2] * n[1] + nn[2] * n[2]];
     const pos = [], nrm = [], col = [], idx = []; let nv = 0;
@@ -213,9 +225,9 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // DEBRIS (`debris` on a scene): the small stones come off the standing rock and lie where they stop (see debris.js).
     // The ones that lie on the floor are not drawn unless `debrisFloor` is set: a way of looking, not a rule.
     let debris = null; if (o.debris && B.under) { const D = (node ? require('./debris.js') : root.Debris).Build(B, o.debris === true ? {} : o.debris, seed); meshes.push(D.mesh(o.debrisFloor ? null : (e) => !e.floor)); debris = D.stat; }
-    let sediment = null; if (o.sediment && B.under) { const D = (node ? require('./sediment.js') : root.Sediment).Build(B, Object.assign({ floor: !!o.sedimentFloor }, o.sediment === true ? {} : o.sediment), seed); meshes.push(D.mesh()); sediment = D.stat; }
+    let sediment = null; if (Sd) { meshes.push(Sd.mesh()); sediment = Sd.stat; }
     return { stage: st, mass: B, meshes, debris, sediment, ymin: 0, ymax: P.H, look: [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
-  const api = { Build, scene, Nooks, cut };
+  const api = { Build, scene, Nooks, cut, touched };
   if (node) module.exports = api; else root.Mass = api;
 })(typeof self !== 'undefined' ? self : this);

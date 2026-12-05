@@ -15790,3 +15790,49 @@ otherwise.
 - A body chosen can still be half hidden.
 - Thin slivers show where the sliding half goes into a neighbour.
 - The flat is one width whatever the size of the body.
+
+## Cliff: the cut clipped on one half; the sediment is laid first and the cuts keep clear of it
+
+**Rulings.** "It makes the crack too wide. Only one side should clip,
+I don't care which." And: "Sediment should cover and not crack, if it
+obfuscates the crack then leave the crack altogether if you can get
+away, it's all not high stakes, we're just adding flourish".
+
+**Retracted and removed.** The cut in the sediment's own pieces
+(`crack` in `sediment.js`, the two entries headed "Sediment: ... cut
+in two" and "the cleft is retracted") is taken out of the code: the
+sediment is not cracked. `crack01` to `crack08` stay as the record.
+
+**What changed.**
+- Only the half under the cut has its rim clipped. The notch is half
+  as wide.
+- Order. The sediment is now settled on the rock while it is whole,
+  and the cuts are made after. A body is left whole, and the next one
+  taken, if a piece of sediment lies on the line of the cut or on both
+  halves; if it lies on the half over the cut only, the half under the
+  cut is the one that moves, the other way, which looks the same. So
+  no piece of sediment is on a cut, moved, or left in the air.
+- A body of which less than 1.5 square metres can be seen is not cut.
+
+**Prediction.** The sediment comes out exactly as on the uncut cliff.
+Some of the most-seen bodies will be passed over, since sediment
+gathers against the large ones.
+
+**What came out** (`runs/029-rocks/exp/split07` to `split09`).
+- Sediment: 116 to 154 pieces, 1361 to 1883 triangles, the same
+  numbers as with no cuts at all. Held.
+- Three cuts on each of six cliffs; 1 to 8 bodies passed over to get
+  them (8 on seed 7, where the hollow in the middle is full of
+  sediment). The cuts that remain are more often on bodies at the
+  sides and the foot than on the ones in the middle of the picture.
+- Clipped on one half, the cut is a thin line that can still be
+  followed across the body in the whole-cliff view (1, 3, 9) and is
+  plain nearer (13 to 18).
+- 3211 to 9100 triangles a cliff with three cuts, against 3079 to
+  8928 with none.
+
+**Weak.**
+- Because the bodies with most sediment against them are passed over,
+  the cut is seldom on the largest body in view.
+- A sliding half still goes a little into its neighbours; thin
+  slivers show along some joins.

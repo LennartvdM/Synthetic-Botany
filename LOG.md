@@ -15405,3 +15405,70 @@ are no longer the large shards in the putty but pieces of the putty.
   with the user.
 - Not tried: slope-dependent variation on the soft surface; darkening
   the cliff itself next to the deposit.
+
+## Sediment: the grain is retracted. The surface itself as fitted pieces
+
+**Retracted, by ruling:** the per-pixel grain of the entry above. The
+ruling: no textures, and if anything were ever baked it would be baked
+from the many-sided rubble itself so the two agree. "What I want is
+cheap rubble. And that does mean actual polygon detail and no
+textures." The grain is taken out of the viewer (it is in commit
+ee36f41); `mat01` to `mat04` stay as the record. The tone options stay,
+off.
+
+The ruling goes on: the soft body is the cheap way to get where fine
+rubble lies without sifting particles; the deposit is a material that
+fills crevasses, and "it's top surface is rocks. If the sediment is
+placed properly the rocks don't require physics, it's just a deep
+voronoi foam or crinkled sheet."
+
+**The rule** (`foam: true`, with `body: false`). The settling is as it
+was. Centres are set over the settled surface as the blocks were, each
+no nearer another than `pack` of the mean of their two sizes. Then each
+piece is cut as the room its centre has among those beside it: a top of
+its own, lifted and tipped; toward each neighbour a side that starts
+under the surface on the line between the two and leans in, so that two
+pieces meet in a cleft; where there is no neighbour near, a side a
+little way out. No underside, no soft surface. Nothing is stacked or
+settled piece by piece.
+
+**Expected, before the first picture.** Cheaper than blocks over a soft
+surface, since the surface goes. And a worry: with level tops it would
+read as paving.
+
+**What came out** (`runs/029-rocks/exp/foam01` to `foam05`), six seeds:
+
+| | pieces | triangles |
+|---|---|---|
+| before: blocks over the soft surface | 67 to 88 | 1364 to 1941 |
+| fitted, largest tenth of sizes | 51 to 70 | 679 to 952 |
+| fitted, largest quarter | 76 to 118 | 1058 to 1588 |
+| fitted, largest half | 133 to 184 | 2002 to 2723 |
+| fitted, largest quarter, soft surface under | the same | 2085 to 3030 |
+
+About fourteen triangles a piece. Time as before, about 0.1 s.
+
+- At the largest tenth the pieces are the size of the cliff's own
+  faces and the deposit reads as more cliff (`foam01` b).
+- At the largest quarter it reads as packed stones with stepped tops
+  and clefts between (`foam01` c). At the largest half the small
+  pieces stand as a field of stubs (`foam01` d).
+- It did not come out as paving: tops at different heights and tipped
+  are enough. With tops not tipped it begins to (`foam02` g).
+- With the soft surface under it the clefts are filled level and the
+  pieces stand out of a smooth floor (`foam01` f), at twice the cost.
+
+**What surprised.** The first run let a piece with nothing beside it
+run out to its full size, twice what a piece among others gets, and
+those lay on the cliff as large flat faces. A side is now put wherever
+no neighbour is near in a direction (`alone`).
+
+**What broke, and is weak.**
+- Small dark openings where three pieces do not quite close, with
+  rock in shadow behind (`foam01` c, middle).
+- It is the cliff's grey and the cliff's kind of facet. Only the size
+  of piece tells it from the cliff, and on seeds 3, 21 and 55 the
+  close views are hard to read for that reason (`foam03` c to h).
+- Some sides are very long where a piece runs down to the rock under
+  deep deposit.
+- Not the default. `foam` is off as set.

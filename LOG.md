@@ -16061,3 +16061,36 @@ And the land's cut sides: the layers inside the hills can be read off them.
   badly on seeds 7 and 13.
 - The earlier try (earth rained on the one band) and the hill band's own ground on top are other answers to the same
   question and are not joined to this.
+
+## Terrain: the cliff's boulders put into the land's rock, in one window
+
+**Ruling:** "Let's roll with a his for a moment and apply our rocks" (read: roll with this).
+
+The cliff's builder (`029-rocks/mass.js`) reads only six things from its envelope: is a place rock, the nearest place
+on the face, how high and how far out the rock reaches, how deep the block is, and its height. So it can be handed any
+envelope (`under.env`). Here it is handed the land's rock inside a window on one side of the valley (`rocks` in
+`terrain.js`): 24 m along the valley, 30 m back into the hill, 40 m tall. The builder works at its own size and the
+window is `scale` of its metres to one, so its numbers stay as they were set for the cliff. Inside the window the land's
+smooth rock is drawn back 1.2 m and darkened, as what shows behind a gap. Earth is left as it is and laps onto the
+boulders. A boulder face wholly under the earth is not drawn.
+
+Prediction: lips and ledges made of fitted boulders, opened along their borders, joining the smooth rock at the
+window's ends without a step.
+
+**What came out** (`hard` 0.45; seed 3 window at x −32, seed 7 at x 20; `runs/030-terrain/exp/rocks01.jpg`):
+- At three times a cliff's size the lips came out with almost nothing in them. Not looked into further; at twice it works.
+- At twice, first run: the lips inside the window were gone and their backing showed as black slabs. 142 boulders had
+  fallen for want of anything to hold on to: the window's back wall was still inside the zone where the earth is taken,
+  so no boulder of a lip reached a held one. Now a boulder at the window's back or ends is held, because the rock goes
+  on there. None fall for that reason since.
+- As it stands: the lips in the window are stacks of boulders, undersides and all, with the earth lying on them and
+  under them as before. 951 and 936 boulders standing; 33,730 and 37,277 triangles; 12 to 15 s for the one window.
+  A count on seed 3: of rock that is in the open, 88% lies inside a standing boulder; of rock under earth, 90%.
+
+**Weak or broken:**
+- One window. The whole of one valley side would be five of them and a minute to build; all the land's rock, far more.
+  The builder's time grows faster than the number of boulders (3,000 centres: 14 s; 1,400: 3.5 s).
+- Black ovals on the lips' tops, a few metres across: places no boulder fills, with the backing showing. They read as holes.
+- The join at the window's ends is a change from facets to smooth skin, plain to see.
+- Most of the triangles are boulders deep in the hill that only just reach the open. Nothing says "only make what shows".
+- The boulders know nothing of the layers: a lip three metres thick is filled with lumps, not with slabs lying along it.

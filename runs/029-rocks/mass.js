@@ -40,7 +40,8 @@
     // the sheet, in the rock or in the air. Bodies on the two sides then press on each other across the sheet, and the
     // walls between them, which are the face once the air's bodies have gone, lie near it. A large body is set down
     // wherever the rock is deep enough to hold its core. (`fit` 0: centres fall anywhere, and bodies straddle.)
-    let Un = null; if (P.under && P.under.by === 'shear') Un = (node ? require('./shear.js') : root.Shear).Build(Object.assign({ W: P.W, H: P.H }, P.under), seed);   // the folds from shears: no sheet, nothing to settle (shear.js)
+    let Un = P.under && P.under.env ? P.under.env : null;   // an envelope made elsewhere and handed in (`under.env`): the land's own rock (030-terrain)
+    if (!Un && P.under && P.under.by === 'shear') Un = (node ? require('./shear.js') : root.Shear).Build(Object.assign({ W: P.W, H: P.H }, P.under), seed);   // the folds from shears: no sheet, nothing to settle (shear.js)
     if (P.under) { Un = Un || (node ? require('./fold.js') : root.Fold).Build(Object.assign({ W: P.W, H: P.H, cell: 0.3, plates: 14, rmin: 1.5, rmax: 3.5, thick: 1, open: 0.5, roof: 0.3, more: 2, moreAlong: 0.575, stiff: 1, steps: 40, its: 6, rest: 60, skip: 2 }, P.under === true ? {} : P.under), seed);
       P.H = Un.P.H; P.ang = 90; P.hill = -Un.P.deep; P.back = -Un.P.deep - (P.behind == null ? 0 : P.behind); P.front = Un.zmax + 1.5; P.weak = 0; P.loose = P.crumble = 2; P.dip = 0; if (!spec || spec.rmax == null) P.rmax = 2.2; }
     const T0 = -0.6, T1 = Un ? Un.ymax + 1.2 : (P.H + 0.15) / Math.sin(P.ang * rad) + 0.2 + P.rise, box = [[-P.W, P.W], [T0, T1], [P.back, P.front]];
@@ -79,7 +80,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     const bodies = []; seeds.forEach((s, i) => { const order = seeds.map((t, j) => [j, (t.u[0] - s.u[0]) ** 2 + (t.u[1] - s.u[1]) ** 2 + (t.u[2] - s.u[2]) ** 2 - t.w]).filter((o) => o[0] !== i).sort((a, b) => a[1] - b[1]); let f = box0;
       for (const [j] of order) { const t = seeds[j]; f = cut(f, [2 * (t.u[0] - s.u[0]), 2 * (t.u[1] - s.u[1]), 2 * (t.u[2] - s.u[2])], t.uu - s.uu - t.w + s.w, j); if (f.length < 4) break; }
       if (f.length < 4) { bodies.push(null); return; } const F = finish(f.map((g) => ({ pts: g.pts.map(toX), nb: g.nb })));
-      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: P.heldBy === 'reach' ? F.lo < P.hill : F.c[2] < P.hill, front: F.faces.some((g) => g.nb === -1), top: F.faces.some((g) => g.nb === -5), bottom: F.faces.some((g) => g.nb === -6), tone: 0.86 + 0.24 * q(), fell: 0, air: !!s.air }); });
+      bodies.push({ id: i, r: s.r, c: F.c, faces: F.faces, surf: F.faces.reduce((o, g) => o + g.area, 0), lo: F.lo, hi: F.hi, held: Un && Un.held ? Un.held(F.c, F.faces) : P.heldBy === 'reach' ? F.lo < P.hill : F.c[2] < P.hill, front: F.faces.some((g) => g.nb === -1), top: F.faces.some((g) => g.nb === -5), bottom: F.faces.some((g) => g.nb === -6), tone: 0.86 + 0.24 * q(), fell: 0, air: !!s.air }); });
     // WELDED. Not every border is a break. A body is welded to the strongest body pressing on it, if that one is at least
     // `cling` times as strong as itself; the strongest in a neighbourhood is welded to nothing and is the core of a LUMP:
     // itself and everything welded on to it, directly or through others. Inside a lump the borders stay shut for good

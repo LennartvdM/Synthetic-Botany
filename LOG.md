@@ -15750,3 +15750,43 @@ triangles a cliff (3161 to 9044 against 3079 to 8928).
   show along the join.
 - The cut passes near the middle whatever the body's form; on a long
   body it can take off an end.
+
+## Cliff: the cut's edges clipped; three cuts are the default
+
+**Rulings.** "Sediment is allowed to cover the crack, that's
+realistic." So the sediment settling differently on a cut cliff, and
+into the slots, is not a fault; that line of the last entry's "what
+broke" stands as a description only. "I think the cracks should get
+their edges lightly clipped, that would make it more readable." And:
+"overall, this looks great".
+
+**The rule added** (`splitClip`, metres; 0.08 as set). Where the rim
+of a cut face meets a face that stands in the open air, the edge
+between them is clipped by a narrow flat, the same width on both
+faces. Both halves get it, so the cut is a shallow notch along the
+whole length it shows.
+
+**Prediction.** The notch's two flats face away from the faces beside
+them, so one of them is shaded differently whatever the light: the
+cut should read as a line along its whole length, not only where the
+slide leaves a step.
+
+**What came out** (`runs/029-rocks/exp/split04` to `split06`).
+- It held. Unclipped, the cut on seed 7 shows only where the step is
+  shaded (1, 2). At 4 cm it is a thin line (3, 4), at 8 cm a line
+  that can be followed across the body from the whole-cliff view
+  (5, 6), at 15 cm a groove wide enough to read as a gap between two
+  bodies (7, 8).
+- On six cliffs at 8 cm the cuts can be found in the plain pictures
+  without the coloured copy (9 to 20), except where the body is
+  mostly behind others (seed 3, the middle one).
+- 80 to 130 more triangles a cliff for the clipping (3284 to 9152
+  with three clipped cuts, against 3079 to 8928 uncut).
+
+`split` is now 3 as set: every cliff has three cut bodies unless told
+otherwise.
+
+**Weak.**
+- A body chosen can still be half hidden.
+- Thin slivers show where the sliding half goes into a neighbour.
+- The flat is one width whatever the size of the body.

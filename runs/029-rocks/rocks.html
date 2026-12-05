@@ -56,7 +56,7 @@ function behind() { const w = cv.width, h = cv.height; red.width = w; red.height
 // is already seen: the part of a fold that has gone round the back of the rock in front of it. It casts no shadow.
 const behindMat = new T.MeshBasicMaterial({ color: 0xe0281c, transparent: true, opacity: 0.45, side: T.DoubleSide, depthFunc: T.GreaterDepth, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8 });
 // the stage: a plain heightfield, the ground the rocks sit in
-function ground(st) { const dx = 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) / dx) + 1, nz = Math.ceil((st.zmax - st.zmin + 6) / dx) + 1, x0 = st.xmin - 3, z0 = st.zmin - 3;
+function ground(st) { const dx = st.dx || 0.035, nx = Math.ceil((st.xmax - st.xmin + 6) / dx) + 1, nz = Math.ceil((st.zmax - st.zmin + 6) / dx) + 1, x0 = st.xmin - 3, z0 = st.zmin - 3;
   const pos = new Float32Array(nx * nz * 3), idx = [];
   for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = x0 + i * dx, z = z0 + k * dx, q = (k * nx + i) * 3; pos[q] = x; pos[q + 1] = st.Show(x, z); pos[q + 2] = z; }
   for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { const a = k * nx + i; idx.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1); }
@@ -67,8 +67,10 @@ window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; 
   let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), m.behind ? behindMat : rockMat); if (m.behind) mm.renderOrder = 5; else { mm.castShadow = true; mm.receiveShadow = true; } group.add(mm); if (o.wire && (o.wire === true || m.name === o.wire)) { const w = new T.LineSegments(new T.WireframeGeometry(mm.geometry), new T.LineBasicMaterial({ color: 0x14161a })); group.add(w); } tris += m.idx.length / 3; }
   nookOf = o.behind && s.nook ? s.nook : null;
   scene.add(group); look = s.look ? [s.look[0], (s.ymin + s.ymax) / 2, s.look[2]] : [0, (s.ymin + s.ymax) / 2, (s.stage.zmin + s.stage.zmax) / 2];
+  // a scene larger than one cliff says how far it reaches (`span`): the sun and its shadows are then set about its middle and take all of it in
+  { const r = s.span || 0, c = r ? look : [0, 0, 0], k = r ? r / 7 : 1; sun.position.set(c[0] + 4 * k, c[1] + 9 * k, c[2] + 6 * k); sun.target.position.set(c[0], c[1], c[2]); scene.add(sun.target); Object.assign(sun.shadow.camera, { left: -7 * k, right: 7 * k, top: 7 * k, bottom: -7 * k, near: 1, far: 40 * k }); sun.shadow.camera.updateProjectionMatrix(); }
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
-  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined, sediment: s.sediment || undefined };
+  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined, sediment: s.sediment || undefined, soil: s.soil || undefined };
   return window.__stat; };
 // [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]; a seventh, if set: the three are the point looked at itself, [.., y, x, z, 1]
 window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, t = c[6] ? [lx, dy, dz] : [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];

@@ -15881,3 +15881,67 @@ than the even groove was, since most of its length is now narrow.
   shut and has no line at all unless the slide leaves a step.
 - A stretch is one face-edge of the cut; on a body with few large
   faces there are only two or three chips.
+
+## Terraces: a bare flight of rock steps does not read (kept in the code, off; not the direction)
+
+Asked for: terrain from the cliffs, terraced slopes. First reading, wrong: a staircase made wholly of rock. The block in
+`shear.js` became a flight of blocks (`steps`, `rise`, `tread`), each standing on the one before and set back from it.
+
+Prediction: at a tread about one body deep (1.8 to 3.4 m) the steps are swallowed; from about twice a body (4.5 m up)
+they read as level benches.
+
+What came out (three steps; treads 2–3, 4–5.5, 6.5–8.5 m; seeds 3, 7, 13; `exp/terrace01.jpg`, cross-sections in
+`exp/terrace02.png`): the prediction fails at every depth. No tread is level anywhere. Before the shears the flight is
+three clean steps; after them its top is a row of peaks and hollows two metres up and down. The up-and-down shears were
+made to fold a face; they die away only toward the back of the block, so on a tread, which is all top and far from the
+back, they act at full strength. A single cliff hides this: its top is three metres deep and the hill begins behind it.
+
+## Cliff: walls shut against each other are not drawn
+
+Counted while the flight was heavy: about 70% of a cliff's triangles were walls between two standing bodies that still
+lie against each other. A body's wall is now left out when all of it lies flat against what is left of the neighbour's
+wall toward it (`shut`, on). Where one of the two has drawn back further, or a half has slid, the wall is kept whole.
+
+Six plain cliffs with their three cuts, before and after: 4810 → 3383, 3223 → 2224, 5299 → 3332, 9112 → 4427,
+5844 → 4038, 4632 → 2844 triangles. A three-step flight: 19161 → 7903.
+Checked by rendering both ways from three sides and comparing the pictures: 300 to 700 pixels of 1.1 million differ,
+in patches of at most 85; the ones looked at are hairlines of light at a foot and one facet a shade lighter. No hole seen.
+Build time is unchanged: the bodies are all still made.
+
+## Terrain: a rock band in a hillside
+
+The user's drawing: a hill, smooth ground above and below, and a band of rock where the hill steps down, the band
+pinching out where the two slopes meet. Three rules, none of which touches how the rock itself is made.
+
+1. The block's height dies out toward its ends (`die`, `ends`, `gone` in `shear.js`): steeply at the very end, evenly
+   into the full height. The shears move it less where it is low. So the cliff does not end in a wall.
+2. Ground lies on top of the rock (`hill.soil` in the scene): at the block's height, out over the rock wherever there
+   is rock no deeper than 0.6 m under it, rolling over into the rock a little short of where that rock ends.
+3. The cliff stands in a bench cut into a smooth slope (`hill.slope`, `tread`, `lean`, `roll`). Behind the hill line the
+   ground is the hill. The block's top, its foot and the ground before the foot fall only a quarter as steeply, so the
+   ground before the foot runs out nearly level until the hill has come down to it. For the rock this is one last
+   shear, straight down by the block's height there: upright stays upright.
+   Also: the up-and-down shears now start a metre behind the face and not at the back (`under.hill: 2`), so the top is
+   level for most of its depth.
+
+Tried first and dropped: sliding everything up by the slope alone. That raises the ground behind the cliff by the
+cliff's height for as far back as the ground goes, so the hill had a loaf-shaped welt on it with rock on one side.
+Tried and dropped: letting bodies go that stand mostly outside the rock, to be rid of blades at the ends. At half it
+did nothing to them; at 0.7 it took rock from under the ground on top and left that hanging.
+
+What came out (20 m long, 4.5 m high, hill 25°; seeds 3, 7, 13, 21, 34, 55; `exp/hill01.jpg` from in front,
+`hill02.jpg` from the side and above, `hill03.jpg` from one end): a band of rock in a scoop on a smooth slope, highest
+in the middle and down to nothing at both ends, ground above it coming forward between the rocks to the brow.
+Rock 2897 to 5182 triangles, rubble 1613 to 2316, built in 0.7 to 2 s. The ground on top is 2400 to 2800 triangles of
+a plain grid and is terrain, not part of the rock.
+
+Surprised by: the ground on top comes down over the brow in tongues between the rocks, which nobody asked for and
+which does the job of the overlap in the drawing.
+
+Weak or broken:
+- Rocks along the brow stand one to two metres proud of the hill, some as blades, most at the ends (seeds 3, 7).
+- The bench is a smooth scoop with a ruled look; its lip is a plain crease.
+- Toward the ends everything is slid down by a height that changes quickly along the cliff, so the rubble there lies
+  at a steeper tilt than it settled at, and flat faces are bent a little (5 cm in most places, more at the very tips).
+- The ground on top follows the envelope, not the bodies: where a body is missing under it, its edge hangs.
+- One band only. Several up one hill, and bands that are not straight, are not tried.

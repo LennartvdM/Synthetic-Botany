@@ -98,7 +98,7 @@
       const l = Math.hypot(n[0], n[1], n[2]); if (l < 2e-9) continue; n = n.map((v) => v / l); let pts = p; if (dot(n, sub(p[0], c)) < 0) { n = n.map((v) => -v); pts = p.slice().reverse(); } faces.push({ pts, nb: g.nb, n, area: l / 2 }); } return { faces, c }; };
 
   function Build(B, spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 577 + 13), M = B.P, W = M.W, cut = (node ? require('./mass.js') : root.Mass).cut;
-    const t0 = Date.now(), tanR = Math.tan(P.rest * rad), cosR = Math.cos(P.rest * rad), d = P.grid, rmax = P.size[1], ground = (z) => (z < M.hill ? M.H : 0);
+    const t0 = Date.now(), tanR = Math.tan(P.rest * rad), cosR = Math.cos(P.rest * rad), d = P.grid, rmax = P.size[1], HT = B.under && B.under.top ? B.under.top : () => M.H, ground = (z, x) => (z < M.hill ? HT(x) : 0);
     // the standing rock, each body as its walls, looked up through a coarse grid
     const rocks = B.live.filter((b) => !b.fell).map((b) => { const pl = []; let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const g of b.faces) { pl.push(g.n[0], g.n[1], g.n[2], g.n[0] * g.pts[0][0] + g.n[1] * g.pts[0][1] + g.n[2] * g.pts[0][2]); for (const p of g.pts) for (let i = 0; i < 3; i++) { if (p[i] < lo[i]) lo[i] = p[i]; if (p[i] > hi[i]) hi[i] = p[i]; } } return { pl, lo, hi }; });
     const gh = 0.5, rm = 0.8, g0 = [0, 1, 2].map((i) => Math.min(...rocks.map((r) => r.lo[i])) - rm - gh), gn = [0, 1, 2].map((i) => Math.ceil((Math.max(...rocks.map((r) => r.hi[i])) + rm + gh - g0[i]) / gh) + 1), bins = new Map(), cell = (i, j, k) => (k * gn[1] + j) * gn[0] + i;
@@ -107,7 +107,7 @@
     const inRock = (x, y, z) => { const L = nearRocks(x, y, z); if (!L) return false; for (const o of L) { if (x < o.lo[0] || x > o.hi[0] || y < o.lo[1] || y > o.hi[1] || z < o.lo[2] || z > o.hi[2]) continue; const pl = o.pl; let out = false; for (let i = 0; i < pl.length; i += 4) if (pl[i] * x + pl[i + 1] * y + pl[i + 2] * z > pl[i + 3]) { out = true; break; } if (!out) return true; } return false; };
     // can the weather get at a place: a clear way out to the front, or up, or between the two
     const top = Math.max(...rocks.map((r) => r.hi[1])), fro = Math.max(...rocks.map((r) => r.hi[2])), ways = [[0, 1], [1, 0], [0.7071, 0.7071]];
-    const bare = (x, y, z) => { for (const [dy, dz] of ways) { let ok = true; for (let t = 0.15; ok; t += 0.15) { const yy = y + dy * t, zz = z + dz * t; if (yy > top || zz > fro) break; if (inRock(x, yy, zz) || (zz < M.hill && yy < M.H)) ok = false; } if (ok) return true; } return false; };
+    const bare = (x, y, z) => { for (const [dy, dz] of ways) { let ok = true; for (let t = 0.15; ok; t += 0.15) { const yy = y + dy * t, zz = z + dz * t; if (yy > top || zz > fro) break; if (inRock(x, yy, zz) || (zz < M.hill && yy < HT(x))) ok = false; } if (ok) return true; } return false; };
 
     // THE FLOORS. Over every square of a level grid, what is rock and what is open, going up: each open stretch has a
     // floor `F` (the top of the rock or ground under it) and a roof `C` (the underside of the rock over it, if any).
@@ -116,7 +116,7 @@
       const upright = (x, z, gr) => { const iv = [[-1e9, gr]]; for (const o of b2[Math.min(bz - 1, Math.max(0, Math.floor((z - zA) / bw))) * bx + Math.min(bx - 1, Math.max(0, Math.floor((x + W) / bw)))] || []) { if (x < o.lo[0] || x > o.hi[0] || z < o.lo[2] || z > o.hi[2]) continue; const pl = o.pl; let a = -1e9, b = 1e9, ok = true; for (let j = 0; j < pl.length && ok; j += 4) { const e = pl[j + 3] - pl[j] * x - pl[j + 2] * z, ny = pl[j + 1]; if (Math.abs(ny) < 1e-9) { if (e < 0) ok = false; } else if (ny > 0) b = Math.min(b, e / ny); else a = Math.max(a, e / ny); } if (ok && b > a + 1e-6) iv.push([a, b]); }
         iv.sort((p, r) => p[0] - r[0]); const L = []; let cur = iv[0].slice(); for (let j = 1; j < iv.length; j++) { if (iv[j][0] <= cur[1] + clr) cur[1] = Math.max(cur[1], iv[j][1]); else { L.push(cur); cur = iv[j].slice(); } } L.push(cur); return L; };
       const both = (A, Bv) => { const L = []; let a = 0, b = 0; while (a < A.length && b < Bv.length) { const l = Math.max(A[a][0], Bv[b][0]), h = Math.min(A[a][1], Bv[b][1]); if (h > l + 1e-6) L.push([l, h]); if (A[a][1] < Bv[b][1]) a++; else b++; } return L; };
-      for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = -W + (i + 0.5) * d, z = zA + (k + 0.5) * d, gr = ground(z), e = P.wide * d / 2; let L = upright(x, z, gr); if (e > 0) for (const [a, b] of [[-e, -e], [e, -e], [-e, e], [e, e]]) L = both(L, upright(x + a, z + b, gr));
+      for (let k = 0; k < nz; k++) for (let i = 0; i < nx; i++) { const x = -W + (i + 0.5) * d, z = zA + (k + 0.5) * d, gr = ground(z, x), e = P.wide * d / 2; let L = upright(x, z, gr); if (e > 0) for (const [a, b] of [[-e, -e], [e, -e], [-e, e], [e, e]]) L = both(L, upright(x + a, z + b, gr));
         for (let j = 0; j < L.length; j++) { Fa.push(L[j][1]); Ca.push(j + 1 < L.length ? L[j + 1][0] : 1e9); La.push(j === 0 && L[0][1] <= gr + 1e-6 ? 1 : 0); sc.push(k * nx + i); } cs[k * nx + i + 1] = Fa.length; } }
     const F = Float64Array.from(Fa), C = Float64Array.from(Ca), FL = Uint8Array.from(La), H = new Float64Array(F.length), NS = F.length;
     const siteOf = (c, y) => { let t = cs[c]; const te = cs[c + 1] - 1; while (t < te && y >= C[t]) t++; return t; };   // the open stretch a height belongs to (with the rock under it)
@@ -126,7 +126,7 @@
     const stat = { came: 0, onRock: 0, onFloor: 0, noRoom: 0, shutIn: 0 }; let gone = 0;
     const settle = (i, k, s) => { for (let m = 0; m < P.moves; m++) { const si = F[s] + H[s], o = (q() * 8) | 0; let best = -2, bs = tanR, bi = 0, bk = 0;
         for (let e = 0; e < 8; e++) { const a = (e + o) & 7, i2 = i + NB[a][0], k2 = k + NB[a][1]; if (i2 < 0 || i2 >= nx) continue;
-          if (k2 < 0 || k2 >= nz) { const sl = (si - (k2 < 0 ? M.H : 0)) / ND[a]; if (sl > bs) { bs = sl; best = -1; } continue; }   // off the edge of what is kept: the ground goes on there
+          if (k2 < 0 || k2 >= nz) { const sl = (si - (k2 < 0 ? HT(-W + (i + 0.5) * d) : 0)) / ND[a]; if (sl > bs) { bs = sl; best = -1; } continue; }   // off the edge of what is kept: the ground goes on there
           const t = siteOf(k2 * nx + i2, si + 0.5 * un), st = F[t] + H[t]; if (C[t] - Math.max(si, st) < un) continue; const sl = (si - st) / ND[a]; if (sl > bs) { bs = sl; best = t; bi = i2; bk = k2; } }
         if (best === -1) { gone++; return; } if (best === -2) { if (C[s] - si >= un) H[s] += un; else stat.noRoom++; return; } s = best; i = bi; k = bk; }
       if (C[s] - F[s] - H[s] >= un) H[s] += un; };
@@ -258,12 +258,12 @@
       let open = 0; if (P.foam) for (const t of sitesD) { if (!shows[t]) continue; const c = sc[t], i = c % nx, k = (c - i) / nx, px = -W + (i + 0.5) * d, pz = zA + (k + 0.5) * d; let hit = false; for (const cl of cells) { let lo = -1e9, hi = 1e9; for (const g of cl.faces) { const e = dot(g.n, g.pts[0]) - g.n[0] * px - g.n[2] * pz; if (g.n[1] > 1e-9) hi = Math.min(hi, e / g.n[1]); else if (g.n[1] < -1e-9) lo = Math.max(lo, e / g.n[1]); else if (e < 0) { hi = -1e9; break; } } if (hi > lo && hi > y[t] - 0.5 && lo < y[t] + 0.5) { hit = true; break; } } if (!hit) open++; }
       stat.open = open;
       Object.assign(stat, { squares: sitesD.length, shows: showN, under: showN ? +(cov / showN).toFixed(2) : 0, lumps, slabs: slabs.length, notSet, surfaceTris: mt, tris, culled, down, msSettle: tSettle, ms: Date.now() - t0 });
-      const cls = (x, yy, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return yy > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, yy); if (yy > (inD[t] ? y[t] + bump[t] : top[t])) return 1; if (!inD[t]) return 4; return PF[t] ? 3 : 2; };
+      const cls = (x, yy, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return yy > ground(z, x) ? 1 : 4; const t = siteOf(k * nx + i, yy); if (yy > (inD[t] ? y[t] + bump[t] : top[t])) return 1; if (!inD[t]) return 4; return PF[t] ? 3 : 2; };
       return { P, stat, mesh: () => ({ name: 'sediment', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), aux: new Float32Array(aux), idx: new Uint32Array(idx) }), cells, seeds: [], cls, inRock }; }
 
     const hmin = P.stones ? un : Math.max(un, P.thin);
     // what is at a place, by the grid: 1 open air, 2 sediment whose floor is rock, 3 sediment whose floor is the ground, 4 rock or ground
-    const cls = (x, y, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return y > ground(z) ? 1 : 4; const t = siteOf(k * nx + i, y); if (y > F[t] + H[t]) return 1; if (H[t] < hmin) return 4; return PF[t] ? 3 : 2; };
+    const cls = (x, y, z) => { const i = Math.floor((x + W) / d), k = Math.floor((z - zA) / d); if (i < 0 || i >= nx || k < 0 || k >= nz) return y > ground(z, x) ? 1 : 4; const t = siteOf(k * nx + i, y); if (y > F[t] + H[t]) return 1; if (H[t] < hmin) return 4; return PF[t] ? 3 : 2; };
     // THE CENTRES. Through the sediment that is to be drawn, and through whatever is within `air` large pieces of it.
     const Sg = P.grain === 'cliff' ? [1, M.tall, M.thin] : P.stones ? [1, P.flat, 1] : [1, 1, 1], ct = P.grain === 'cliff' ? Math.cos(M.tilt * rad) : 1, sn = P.grain === 'cliff' ? Math.sin(M.tilt * rad) : 0, R = [[ct, -sn, 0], [sn, ct, 0], [0, 0, 1]];
     const toX = (u) => [0, 1, 2].map((i) => R[i][0] * Sg[0] * u[0] + R[i][1] * Sg[1] * u[1] + R[i][2] * Sg[2] * u[2]), toU = (x) => [0, 1, 2].map((j) => (R[0][j] * x[0] + R[1][j] * x[1] + R[2][j] * x[2]) / Sg[j]);
@@ -312,7 +312,7 @@
       for (const o of near) { const pl = o.pl; let bd = -1e9, bj = -1; for (let j = 0; j < pl.length; j += 4) { const e = pl[j] * x[0] + pl[j + 1] * x[1] + pl[j + 2] * x[2] - pl[j + 3]; if (e > bd) { bd = e; bj = j; } } if (bd <= 0) { dead = true; break; }
         let f2 = f; for (let j = 0; j < pl.length && f2.length >= 4; j += 4) f2 = cut(f2, [pl[j], pl[j + 1], pl[j + 2]], pl[j + 3], -9); if (f2.length < 4) continue;
         f = cut(f, [-pl[bj], -pl[bj + 1], -pl[bj + 2]], -(pl[bj + 3] - Math.min(P.sink * s.r, 0.8 * bd)), -7); if (f.length < 4) break; }
-      if (dead || f.length < 4) continue; if (P.stones) { f = cut(f, [0, -1, 0], -(ground(x[2]) - P.sink * s.r), -8); if (f.length < 4) continue; }
+      if (dead || f.length < 4) continue; if (P.stones) { f = cut(f, [0, -1, 0], -(ground(x[2], x[0]) - P.sink * s.r), -8); if (f.length < 4) continue; }
       cells.push({ s, raw: f }); }
     // open: a side with nothing drawn against it. A stone with no open side is buried and is not drawn.
     const isOpen = (nb) => nb === -1 || (nb >= 0 && !built(seeds[nb])), key = (p) => Math.round(p[0] * 1e5) + ',' + Math.round(p[1] * 1e5) + ',' + Math.round(p[2] * 1e5), ek = (a, b) => { const p = key(a), r = key(b); return p < r ? p + '|' + r : r + '|' + p; };

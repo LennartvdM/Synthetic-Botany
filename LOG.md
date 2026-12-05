@@ -15965,6 +15965,8 @@ Read as geometry (my reading, not yet agreed):
 What is in hand: a line along which the ground steps down by a height that changes along it and dies out at its ends,
 with rock on the step and a bench before it. Where the height is nothing, the ground is whole and can be walked through.
 
+**Retracted** (the two paragraphs from here to "Open"): this treats the ground as one height for each place, and so did the first experiment proposed with it, in plan and height only. Ruling: "Heightmaps won't work, the terrain will have too much overhang, we've ran lots of experiments on this alreayd". The cliff itself is already made without one.
+
 Proposed first rule, not yet tried: ground steeper than it can stand does not stay ground. A smooth hill is given; where
 it is steeper than a set angle it gives way into a nearly level bench and a riser, the riser taking the height the
 bench did not lose. Then the lines of the risers are not drawn by anyone: they run where the hill is steep, lie one
@@ -15975,3 +15977,37 @@ Open:
 - A rock band is built along a straight line 20 m long. Risers will curve and run for hundreds of metres.
 - A band is 3,000 to 5,000 triangles. Terrain needs many; whether each is built or a few are reused is undecided.
 - Whether the ways through between levels come out often enough by themselves, or have to be a rule of their own.
+
+## Terrain: rock is one material; earth is the next, and the main one
+
+**Ruling:** "We just built a material, an important one, nowt we need the framework and other materials with earth,
+soil being the main one".
+
+Read as: the cliff work made one material, rock. Terrain is several materials and a way for them to share a place.
+Proposed, not agreed:
+- Every material answers the same three things: where it is, given what is already there; what it will not do; how
+  its surface is drawn. Rock: wherever the folded block is; it holds any steepness and stands over hollows; drawn as
+  fitted bodies. Rubble: where what comes off steep rock settles; drawn as a foam of pieces. Earth: comes down
+  everywhere and settles; it holds nothing steeper than its angle of rest and never hangs; drawn as one smooth body.
+- They are laid one after another, each on what the ones before left. Rock first.
+- Where rock shows is then nobody's choice: it shows where earth cannot stay. One number, how much earth there is,
+  should run from bare rock, through rock with earth in its hollows and on its ledges, to rock all but buried.
+
+**First try at earth** (`from: 'above'` in `sediment.js`, `o.earth` in the scene; both off unless asked): the
+sediment's own settling, which already keeps several floors over one place and so works under rock that hangs over,
+but supplied from above everywhere alike, at 33°, and drawn as the soft body alone with no pieces.
+
+Prediction: a little fills hollows on top and lies on ledges; more buries the top and banks up the foot; much leaves
+only the steepest and proudest rock.
+
+What came out (the hill band, seeds 7 and 13; none, 20, 70, 200 m³; `exp/earth01.jpg` from in front, `earth02.jpg`
+from one end): from in front the range is as predicted. At 20 the rock is hardly changed; at 70 a mantle lies on the
+top and comes down between the rocks; at 200 only the proudest third of the band shows.
+
+Broken, and it is the point of the try:
+- The earth is a tray. It rains on the squares the sediment keeps, and the level floor before the cliff holds all of
+  it, so it lies there as a slab with a bank round its border; six sevenths of it is on the floor. On the hill that
+  slab is lifted off the ground at the ends. A deposit must have no outer border: the ground it lies on is the same
+  earth. The hill's ground is still a separate sheet drawn by the viewer, and that is what has to change first.
+- It is slid down with the rock by the bench's last shear, after it has settled level, so it is not at rest.
+- 9,000 to 13,000 triangles as drawn: the surface is the settling grid, 18 cm squares, far finer than earth needs.

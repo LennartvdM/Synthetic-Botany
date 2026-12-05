@@ -241,6 +241,8 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
     // The ones that lie on the floor are not drawn unless `debrisFloor` is set: a way of looking, not a rule.
     let debris = null; if (o.debris && B.under) { const D = (node ? require('./debris.js') : root.Debris).Build(B, o.debris === true ? {} : o.debris, seed); meshes.push(D.mesh(o.debrisFloor ? null : (e) => !e.floor)); debris = D.stat; }
     let sediment = null; if (Sd) { meshes.push(Sd.mesh()); sediment = Sd.stat; }
+    // EARTH (`o.earth`: its numbers; `amount` in cubic metres). A second deposit, made by the sediment's own settling but come down from above, everywhere alike, and drawn as one smooth body with no pieces in it.
+    let earth = null; if (o.earth && B.under) { const E = (node ? require('./sediment.js') : root.Sediment).Build(B, Object.assign({ from: 'above', rest: 33, body: true, foam: false, cover: 0, floor: true, soil: [0.769, 0.733, 0.678] }, o.earth), seed + 101); const m = E.mesh(); m.name = 'earth'; meshes.push(m); earth = E.stat; }
     // ON A HILL (`o.hill`: true, or its numbers). Two things, and neither touches the rock.
     //   GROUND ON TOP (`soil`). The hill's ground does not stop at the hill line. It lies on at the block's own height,
     //     out over the rock, wherever there is rock no deeper than `soil` under it, and `back` short of where that
@@ -267,7 +269,7 @@ const k3 = Math.sqrt(1 / 3), DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0
       const y00 = P.H + at2 * zh, Sh = (x, z) => { let v = y00 - a * (z - zh) + b * x; for (const w of wv) v += w[3] * Math.sin(w[0] * x + w[1] * z + w[2]); return v; }, Sc = (x, z) => Sh(x, zh) - topAt(x) - at2 * (z - zh);
       for (const m of meshes) for (let i = 0; i < m.pos.length; i += 3) { const x = m.pos[i], z = m.pos[i + 2], sx = (Sc(x + 0.02, z) - Sc(x - 0.02, z)) / 0.04, ny = m.nrm[i + 1], n0 = m.nrm[i] - sx * ny, n2 = m.nrm[i + 2] + at2 * ny, l = Math.hypot(n0, ny, n2) || 1; m.pos[i + 1] += Sc(x, z) - (m.name === 'soil' ? 0 : Hl.cover); m.nrm[i] = n0 / l; m.nrm[i + 1] = ny / l; m.nrm[i + 2] = n2 / l; }
       const run = P.H / Math.max(0.05, a - at2); st.Show = (x, z) => (z < zh + 0.02 ? Sh(x, z) : Math.min(Sc(x, z), Sh(x, z))); st.dx = 0.07; st.xmin -= Hl.apron - 3; st.xmax += Hl.apron - 3; st.zmin -= Hl.apron; st.zmax = Math.max(st.zmax, zh + run) + Hl.apron - 3; span = 0.5 * Math.hypot(st.xmax - st.xmin + 6, P.H + a * (st.zmax - st.zmin + 6), st.zmax - st.zmin + 6) + 1; hillLook = [0, (st.zmin + st.zmax) / 2]; }
-    return { stage: st, mass: B, meshes, debris, sediment, soil, ymin: 0, ymax: P.H, span, look: hillLook ? [0, 0, hillLook[1]] : [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
+    return { stage: st, mass: B, meshes, debris, sediment, earth, soil, ymin: 0, ymax: P.H, span, look: hillLook ? [0, 0, hillLook[1]] : [0, 0, B.under ? P.hill / 2 + 0.6 : z0 - 0.4 + Math.max(0, (P.front - 1.4) / 2)], at, nook,
       boulders: { L: B.live, worst: () => B.stat.top3, passes: B.stat.fell } }; }
   const api = { Build, scene, Nooks, cut, touched };
   if (node) module.exports = api; else root.Mass = api;

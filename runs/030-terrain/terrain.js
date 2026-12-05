@@ -16,7 +16,8 @@
 //     benches are drawn by ratio with most near the low end of their range, so a few are large. `swell`: a layer thins and
 //     thickens along itself, by up to that share, never to under `thinnest`. `clear`: a layer stands back from the one below
 //     by what the earth between them needs to come to rest, besides its bench. `tread`: a bench is as wide as the face under it is
-//     high, times a ratio, and the valley's floor goes by the lowest face.
+//     high, times a ratio, and the valley's floor goes by the lowest face. `hollow`: a face is eaten back from its foot by a share
+//     of its own height, under the lip left at its top.
 //   THE VALLEY. A line wanders across the land (`wander`). The land is taken away from it down to `floor`, but each
 //     layer only as far as its own FACE: the lowest `bed` from the line, each one over it a `bench` further still, more
 //     in some stretches and less in others (`along`), now and then not at all, so that it stands over the one below.
@@ -39,7 +40,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -61,17 +62,20 @@
     const vl = pick([90, 160]), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
     // a layer is not the same thickness all along (`swell`: by how much of itself it thins, at most, but not to under `thinnest`): half its thickness here
     const sw = ly.map(() => plan([50, 120])), half = (k, x, z) => (P.swell > 0 ? Math.max(Math.min(ly[k][1], P.thinnest / 2), ly[k][1] * (1 - P.swell * (0.5 + 0.5 * wv(sw[k], x, z)))) : ly[k][1]);
+    // HOLLOWED FROM THE FOOT (`hollow`: how deep, as a share of the layer's own thickness; 0: not). A face is eaten back most at its foot and less and less
+    // toward its top, where the lip is left standing; in some stretches along the valley and not in others. So a tall face has a deep hollow under a far lip.
+    const hw = ly.map(() => plan(P.along)), eaten = (k, u) => { if (!(P.hollow > 0)) return 0; const l = ly[k], h = half(k, u[0], u[2]), t = Math.max(0, Math.min(1, (u[1] - l[0] - l[2] * u[0] - l[3] * u[2] + h) / (2 * h))); return P.hollow * 2 * l[1] * Math.max(0, wv(hw[k], u[0], u[2])) * (1 - t) * (1 - t); };
     // how far from the line layer `k` breaks off, here: the floor's half width, and a bench for every layer under it. (`k` = the number of layers: where the earth over the last one stands.)
     const face = (k, x, z) => { let D = ly[0][5] * (0.75 + 0.25 * wv(ly[0][6], x, z)); for (let j = 1; j <= k; j++) D += j < ly.length ? ly[j][5] * Math.max(-0.15, 0.35 + 0.75 * wv(ly[j][6], x, z)) + ly[j][9] * (0.8 + 0.3 * wv(ly[j][6], x, z)) : lastBench * (0.6 + 0.4 * wv(lastAlong, x, z)); return D; };
     // the level of a place: how many layers' tops lie under it (by the unfolded place)
     const level = (u) => { let k = 0; while (k < ly.length && u[1] > ly[k][0] + ly[k][2] * u[0] + ly[k][3] * u[2] + half(k, u[0], u[2])) k++; return k; };
     // is the earth gone from here? Above the floor, and nearer the line than the face of the layer over it and that layer's undercut besides.
-    const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])) : 0); };
+    const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? Math.max(ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])), eaten(k, u)) : 0); };
     // rock: positive inside, by about how far
     const rockAt = (x, y, z) => { let r = 3 - y; const cap = S0(x, z) - P.cover - y; if (cap <= r) return r; const u = unfold(x, y, z), aw = away(u[0], u[2]);
       for (let k = 0; k < ly.length; k++) { const l = ly[k], w = Math.max(0, Math.min(1, (wv(l[4], u[0], u[2]) - cutAt) / P.blunt)); const th = half(k, u[0], u[2]) * w * w * (3 - 2 * w), dy = u[1] - l[0] - l[2] * u[0] - l[3] * u[2]; let v = th - Math.abs(dy); if (v <= r) continue;
         // no feather edges: where the layer, between its bottom and its top or the hill's surface if that is lower, is less than `least` through, it is not there
-        v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(aw - face(k, u[0], u[2]), P.floor - y)); if (v > r) r = v; } return r; };
+        v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(aw - face(k, u[0], u[2]) - eaten(k, u), P.floor - y)); if (v > r) r = v; } return r; };
 
     // THE COLUMNS. Rock is asked for at the middle of every box of the grid; each column's open stretches follow from it.
     const RV = new Float32Array(nx * nz * ny), cs = new Int32Array(nx * nz + 1), Fa = [], Ca = [], Ha = [], col = [];

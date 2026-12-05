@@ -16300,3 +16300,62 @@ seed 3, `land19.jpg` seed 13; pictures 131–166):
   before it changes (`along`), are still drawn apart from it.
 - On seed 13 the close views show mostly plain slope, as before.
 - Seed 7 with everything on is crowded with loose blocks (127 set down, 135 came up).
+
+## Terrain: a face hollowed under its lip
+
+**Said** (on `land17`–`19`): "Width could also mean concave if you take a generous lip".
+
+A tall face had so far only one way to be wide: a broad step on top of it. The other way is depth: the top of the
+layer left standing as a lip, and the face under it eaten back.
+
+**The rule** (`hollow` 0.6; off unless asked for). A layer's face is eaten back by up to that share of the layer's
+own thickness. The eating is greatest at the layer's foot and nothing at its top, and it comes and goes along the face
+in stretches (the same kind of stretches a lip's reach is drawn in); where a stretch has none the face is as before.
+Where the layer already has an undercut the deeper of the two holds. Earth is taken from the hollow as it is from an
+undercut, and settles back into it at its angle of rest.
+
+Prediction: a tall face leans out over a hollow at its foot as deep as 0.6 of its height (13 m under seed 3's 22 m
+layer), with earth lying in the hollow; a low ledge hardly changes; the boulders hold in the roof.
+
+**What came out** (everything of the earlier entries on; T = wide steps as in the last entry, H = hollowed without
+wide steps, J = both; `exp/land20.jpg` seed 3, `land21.jpg` seed 7, `land22.jpg` seed 13; pictures 167–244):
+
+| land | ground m² | on a shelf | under rock | boulders | triangles | let go | set down | came up | s |
+|---|---|---|---|---|---|---|---|---|---|
+| T3 | 7,838 | 419 | 57 | 3,276 | 61,709 | 59 | 30 | 113 | 109 |
+| H3 | 10,573 | 289 | 209 | 3,051 | 49,604 | 60 | 43 | 67 | 97 |
+| J3 | 8,304 | 484 | 165 | 3,410 | 65,212 | 83 | 60 | 135 | 122 |
+| T7 | 13,440 | 700 | 202 | 4,974 | 98,721 | 169 | 127 | 135 | 192 |
+| H7 | 11,411 | 538 | 138 | 4,528 | 95,293 | 140 | 120 | 94 | 173 |
+| J7 | 13,190 | 819 | 266 | 4,905 | 99,216 | 189 | 158 | 132 | 198 |
+| T13 | 7,273 | 804 | 102 | 4,448 | 93,189 | 52 | 41 | 121 | 218 |
+| H13 | 9,852 | 1,096 | 320 | 4,303 | 97,269 | 136 | 110 | 139 | 190 |
+| J13 | 7,349 | 852 | 115 | 4,097 | 87,424 | 65 | 52 | 112 | 185 |
+
+- In the cut the tall layers are no longer upright blocks: their faces run back toward the foot, so the block is
+  wider at its top than at its base (171, 172 against 170; 198, 201 against 197, 200).
+- Seed 3, the 22 m layer, seen from the ground: a wall of boulders that leans out over the viewer and arches
+  overhead (183, 186), where the wide-step land has an upright wall (182, 185). Ground under rock 57 m² with wide
+  steps, 209 m² hollowed, 165 m² with both.
+- Seed 7: the two tall layers (13.1, 12.0 m) overhang along their length, and the low ledge is unchanged, as said
+  (213, 216). Ground under rock went down in H7 (138 against 202 m²) and up in J7 (266): H7 is without the wide
+  steps, and its floor is a different width, so the two are not the same land with one rule changed.
+- The boulders held in the roofs: no more let go than the land's own differences explain, except seed 13, where H
+  let go 136 against 52.
+
+**Surprised.** The hollow shows more from the ground than in the cut. In the cut it is a slant of some degrees; from
+below it is rock overhead.
+
+**Weak or broken.**
+- Earth settles into the foot of the hollow at its angle of rest, so the deepest part of each hollow is buried. The
+  13 m the rule eats at the foot of seed 3's tall layer is mostly earth again; what is left open is the upper part.
+- The fall-off from foot to top (the square of the share of height left above) is a profile I chose. It is the
+  nearest thing in the land rule to shape put in. A rule that would give it instead: beds of differing hardness
+  inside one layer, the soft ones eaten further.
+- Black openings under the roofs where the boulders do not reach back to the eaten face (181, 190, 210, 216).
+- With both rules on, seen from the cameras found for the wide-step land, the hollow is less plain than alone
+  (184, 187 against 183, 186): the cameras stand further off, on the broad step.
+- Seed 13 shows little of it. Its close views are plain slope in all three (236–238).
+- H and J differ from T in more than the one rule only where said; but H is hollow without wide steps, so T against
+  J is the comparison with one rule changed.
+- Seed 7's fourth low view of H is not on a sheet.

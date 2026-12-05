@@ -15634,3 +15634,66 @@ cliff, 1442 to 1949 triangles against 1361 to 1883.
 
 The viewer's cameras can now name the point looked at directly (a
 seventh number).
+
+## Sediment: the cleft is retracted. One flat cut, the upper half slid along it
+
+**Retracted, by ruling.** The cut of the last entry was a narrow
+V-shaped cleft with the halves nudged apart. It was first not findable
+("It's hard to spot at all I can't find any"), and when made findable
+by a deeper cleft with darkened walls (tried, never committed) it was
+not what was asked: "I didn't want a cleft. I want a cut through a
+large boulder and then have one side offset on the other, like two
+stacked books misaligned slightly. But the cut can be any angle it's
+still an airtight fit." The cleft, `crackDeep`, `crackLean` and the
+darkened walls are gone from the code. `crack01` to `crack04` show the
+retracted cleft.
+
+**The rule now** (`crack`, a share of the largest pieces, still off as
+set). One flat cut through the piece, at any angle between level with
+the piece's top and straight through it (`crackTip`), through a point
+part way up what shows (`crackUp`) and near the middle (`crackOff`).
+The half over the cut is slid along the cut, up or down its slope and
+up to 30 degrees aside (`crackSkew`), by 14 to 22% of the piece's size
+(`crackSlip`), and made up to 5% larger or smaller about the middle of
+the cut face. It is not turned and does not leave the cut: the two
+faces stay against each other with no gap. A cut that would take off
+less than 12% of the size is not made (`crackThin`). `crackMark`
+colours cut pieces so they can be found; it is a way of looking.
+
+**Prediction.** With no gap to go dark, the cut shows only as the
+strip of cut face the slide uncovers: a ledge on one side, an overhang
+on the other. Expected to read on tall pieces, whose sides show, and
+only where that strip is shaded differently from the faces beside it;
+under about 5% slide not findable, over about 25% two stones.
+
+**What came out** (`runs/029-rocks/exp/crack05` to `crack08`). Half
+the large pieces cut: 6 to 8 a cliff, 1452 to 1981 triangles against
+1361 to 1883 uncut.
+- On a tall piece seen close, slide against angle (`crack05`): a cut
+  straight through the top gives a dark strip across the face at every
+  slide, widening with it (3, 6, 9). A cut level with the top gives a
+  plate lying on the piece, its edge a thin line, findable from 12%
+  (4, 7). At 45 degrees the strip faces the light and is the weakest
+  of the three (2, 5, 8). At 22% the piece is still one block in two
+  parts; the upper bound of the prediction was not reached.
+- On six cliffs, close (`crack06`): where the uncovered strip is an
+  overhang it is plain (seed 13, right piece). On most other cut
+  pieces it is grey on grey and I can find it only with the coloured
+  copy beside it. The prediction held, and more narrowly than hoped.
+- On whole cliffs (`crack07`, `crack08`) cut pieces cannot be told
+  from uncut ones.
+
+**What broke on the way.** Sliding in a direction taken at random
+within the cut spent half the slide along the cut's own line, where
+it uncovers nothing; it now goes up or down the slope. Level cuts
+near the top of a low piece took off wafers that stuck out as blades;
+the thin-half rule removed most. One thin blade still shows on seed
+34 (18).
+
+**Weak.**
+- Findable without help only on some pieces, by the light. The strip
+  is 7 to 11 cm on a half-metre block and the same grey as the rest.
+- Each cut adds a whole cut face to both halves though only the
+  uncovered strip shows.
+- An upper half slid outward overhangs: a face that looks down, which
+  the sediment otherwise never has.

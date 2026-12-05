@@ -5,15 +5,22 @@
 //
 //   THE LAND BEFORE. Hills: a smooth surface made of two long waves (`base`, `relief`, `hills`). Everything under it
 //     is earth, except where there is rock.
-//   THE ROCK. Layers lying in the hills one above another (`layers`, the lowest at `first`, `gap` apart, `thick`),
-//     each tilted a little (`dip`) and each a lens: thick in some stretches and thinned away to nothing in others
-//     (`lens`: how much of the land a layer is missing from). Then the whole is folded by a few shears, as the cliff
-//     is (`order`, `steep`, `wave`): up and down by where a place lies in plan, sideways by how high it lies. To ask
-//     whether a place is rock, the shears are undone, last first. Under everything there is rock (the lowest 3 m).
-//   THE CUT. A valley is taken out along a line that wanders across the land (`wander`): `deep` at the line, nothing
-//     `wide` to either side. Earth goes as far as that. Rock does not: in rock the valley is only `hard` of that
-//     width. So between the two, the layers are left standing out from the valley's sides with the earth gone from
-//     over them, between them and under them. With `hard` 1 rock and earth are cut alike.
+//   THE ROCK. Layers lying in the hills one above another (`layers`, the lowest starting at `first`, each `thick`, with
+//     `gap` of earth between one and the next), each tilted a little (`dip`). A layer is missing from part of the land
+//     (`lens`: how much) and ends bluntly there (`blunt`). Then the whole is folded by a few shears, as the cliff is
+//     (`order`, `steep`, `wave`): up and down by where a place lies in plan, sideways by how high it lies. To ask
+//     whether a place is rock, the shears are undone, last first. Under everything there is rock (the lowest 3 m), and
+//     no rock comes nearer the hills' surface than `cover`. There are no feather edges: where a layer is less than
+//     `least` through it is not there, and rock less than three boxes of the grid through, or joined to nothing, is gone.
+//   THE VALLEY. A line wanders across the land (`wander`). The land is taken away from it down to `floor`, but each
+//     layer only as far as its own FACE: the lowest `bed` from the line, each one over it a `bench` further still, more
+//     in some stretches and less in others (`along`), now and then not at all, so that it stands over the one below.
+//     A face is square to its layer (it is set in the unfolded rock, so the folds lean it in and out). The earth goes
+//     further than the rock: everything over a layer's top is gone as far as the face of the next layer up, and `under`
+//     beyond that, in under its lip. So the height of the valley's sides is carried by the faces of the layers, and
+//     between one face and the next the ground is the top of a layer.
+//     (Before this the valley was one smooth trough, `deep` and `wide`, cut less wide in rock than in earth by `hard`:
+//     that left layers 3 to 6 m thick standing 20 m out as rounded tongues. Retracted; see LOG.)
 //   THE EARTH SETTLES. Earth stands no steeper than `rest`. Where its surface is steeper toward a neighbouring column,
 //     it runs that way: onto whatever open stretch of that column lies at that height, a shelf, the ground under a
 //     shelf, or down a drop. It cannot pass through rock, and it cannot hang.
@@ -21,14 +28,14 @@
 //     far as the shelf holds it; over the shelf's edge it falls to the next one down and runs in under the lip.
 //
 // What is drawn: one surface round rock and earth together, found on the grid (`d`), with the land's four sides cut
-// straight so that the inside can be seen. Rock grey; earth one colour where it is gentle enough to stand on
-// (`walk`, degrees) and another where it is steeper. The colours are a way of looking, nothing more.
+// straight so that the inside can be seen. Rock grey; earth one green where it is gentle enough to stand on
+// (`walk`, degrees), a darker one where it lies steeper, up to its rest, and tan where it is steeper still. The colours are a way of looking, nothing more.
 (function (root) {
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 60, top: 64, d: 1, base: 34, relief: 8, hills: [70, 150], layers: 5, first: 9, gap: [7, 11], thick: [3, 6], lens: 0.3, dip: 0.05, order: 'yzyx', steep: 0.45, wave: [30, 80],
-    deep: 30, wide: 42, hard: 0.45, wander: 14, rest: 33, back: 0.3, sweeps: 500, walk: 28 };
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+    floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
     const plan = (r) => { const l = pick(r), th = q() * TAU; return [TAU / l * Math.cos(th), TAU / l * Math.sin(th), q() * TAU]; }, wv = (w, x, z) => Math.sin(w[0] * x + w[1] * z + w[2]);
@@ -36,29 +43,50 @@
     const h1 = plan(P.hills), h2 = plan([P.hills[0] * 0.5, P.hills[1] * 0.5]), S0 = (x, z) => P.base + P.relief * (0.65 * wv(h1, x, z) + 0.35 * wv(h2, x, z));
     // the shears: [axis, a, b, phase, amount]
     const sh = []; for (const ch of P.order) { const a = 'xyz'.indexOf(ch); if (a < 0) continue; const l = pick(P.wave); if (a === 1) { const w = plan([l, l]); sh.push([1, w[0], w[1], w[2], (0.7 + 0.6 * q()) * P.steep * l / TAU]); } else sh.push([a, TAU / l, (q() < 0.5 ? -1 : 1) * TAU / pick([60, 140]), q() * TAU, (0.7 + 0.6 * q()) * P.steep * l / TAU]); }
-    // the layers: [middle, half thickness, dip along x, dip along z, its lens]
-    const ly = []; { let m = P.first; for (let j = 0; j < P.layers; j++) { ly.push([m, pick(P.thick) / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140])]); m += pick(P.gap); } }
-    const cutAt = 2 * P.lens - 1;
-    const rockAt = (x, y, z) => { let r = 3 - y; for (let k = sh.length - 1; k >= 0; k--) { const s = sh[k]; if (s[0] === 1) y -= s[4] * Math.sin(s[1] * x + s[2] * z + s[3]); else if (s[0] === 2) z -= s[4] * Math.sin(s[1] * y + s[2] * x + s[3]); else x -= s[4] * Math.sin(s[1] * y + s[2] * z + s[3]); }
-      for (const l of ly) { const w = Math.max(0, Math.min(1, (wv(l[4], x, z) - cutAt) / 0.5)), v = l[1] * w * w * (3 - 2 * w) - Math.abs(y - l[0] - l[2] * x - l[3] * z); if (v > r) r = v; } return r; };
-    // the valley
-    const vl = pick([90, 160]), vp = q() * TAU, bump = (u) => (u < 1 ? (1 - u * u) * (1 - u * u) : 0);
-    const cuts = (x, z) => { const u = Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp)), s = S0(x, z); return [s, Math.max(3.5, s - P.deep * bump(u / P.wide)), Math.max(3.5, s - P.deep * bump(u / (P.wide * P.hard)))]; };
+    const unfold = (x, y, z) => { for (let k = sh.length - 1; k >= 0; k--) { const s = sh[k]; if (s[0] === 1) y -= s[4] * Math.sin(s[1] * x + s[2] * z + s[3]); else if (s[0] === 2) z -= s[4] * Math.sin(s[1] * y + s[2] * x + s[3]); else x -= s[4] * Math.sin(s[1] * y + s[2] * z + s[3]); } return [x, y, z]; };
+    // the layers: [middle, half thickness, dip along x, dip along z, its lens, its bench, how the bench runs along, its undercut, how that runs along]
+    const ly = []; { let b = P.first; for (let j = 0; j < P.layers; j++) { const t = pick(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? pick(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along)]); b += t + pick(P.gap); } }
+    const cutAt = 2 * P.lens - 1, lastBench = pick(P.bench), lastAlong = plan(P.along);
+    // the valley's line, and how far from it a place lies
+    const vl = pick([90, 160]), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
+    // how far from the line layer `k` breaks off, here: the floor's half width, and a bench for every layer under it. (`k` = the number of layers: where the earth over the last one stands.)
+    const face = (k, x, z) => { let D = ly[0][5] * (0.75 + 0.25 * wv(ly[0][6], x, z)); for (let j = 1; j <= k; j++) D += j < ly.length ? ly[j][5] * Math.max(-0.15, 0.35 + 0.75 * wv(ly[j][6], x, z)) : lastBench * (0.6 + 0.4 * wv(lastAlong, x, z)); return D; };
+    // the level of a place: how many layers' tops lie under it (by the unfolded place)
+    const level = (u) => { let k = 0; while (k < ly.length && u[1] > ly[k][0] + ly[k][2] * u[0] + ly[k][3] * u[2] + ly[k][1]) k++; return k; };
+    // is the earth gone from here? Above the floor, and nearer the line than the face of the layer over it and that layer's undercut besides.
+    const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])) : 0); };
+    // rock: positive inside, by about how far
+    const rockAt = (x, y, z) => { let r = 3 - y; const cap = S0(x, z) - P.cover - y; if (cap <= r) return r; const u = unfold(x, y, z), aw = away(u[0], u[2]);
+      for (let k = 0; k < ly.length; k++) { const l = ly[k], w = Math.max(0, Math.min(1, (wv(l[4], u[0], u[2]) - cutAt) / P.blunt)); const th = l[1] * w * w * (3 - 2 * w), dy = u[1] - l[0] - l[2] * u[0] - l[3] * u[2]; let v = th - Math.abs(dy); if (v <= r) continue;
+        // no feather edges: where the layer, between its bottom and its top or the hill's surface if that is lower, is less than `least` through, it is not there
+        v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(aw - face(k, u[0], u[2]), P.floor - y)); if (v > r) r = v; } return r; };
 
     // THE COLUMNS. Rock is asked for at the middle of every box of the grid; each column's open stretches follow from it.
     const RV = new Float32Array(nx * nz * ny), cs = new Int32Array(nx * nz + 1), Fa = [], Ca = [], Ha = [], col = [];
-    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const c = i * nz + k, x = -L + (i + 0.5) * d, z = -L + (k + 0.5) * d, cu = cuts(x, z), o = c * ny; cs[c] = Fa.length;
-      for (let j = 0; j < ny; j++) { const y = (j + 0.5) * d; RV[o + j] = Math.min(rockAt(x, y, z), cu[2] - y); }
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const c = i * nz + k, x = -L + (i + 0.5) * d, z = -L + (k + 0.5) * d, o = c * ny;
+      for (let j = 0; j < ny; j++) { const y = (j + 0.5) * d; RV[o + j] = rockAt(x, y, z); } }
+    // NOTHING THIN. Rock less than three boxes of the grid through, any way, is gone: a skin or a feather edge of rock does not last.
+    let thin = 0; { const N = nx * nz * ny, sx = nz * ny, sz = ny, er = new Uint8Array(N), R = (i, k, j) => i < 0 || i >= nx || k < 0 || k >= nz || j < 0 || j >= ny || RV[(i * nz + k) * ny + j] > 0;
+      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) if (R(i, k, j) && R(i - 1, k, j) && R(i + 1, k, j) && R(i, k - 1, j) && R(i, k + 1, j) && R(i, k, j - 1) && R(i, k, j + 1)) er[(i * nz + k) * ny + j] = 1;
+      const E = (i, k, j) => i < 0 || i >= nx || k < 0 || k >= nz || j < 0 || j >= ny || er[(i * nz + k) * ny + j] === 1;
+      for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) { const v = (i * nz + k) * ny + j; if (!(RV[v] > 0)) continue; let ok = false; for (let a = -1; a <= 1 && !ok; a++) for (let b = -1; b <= 1 && !ok; b++) for (let c = -1; c <= 1 && !ok; c++) if (E(i + a, k + b, j + c)) ok = true; if (!ok) { er[v] = 2; thin++; } }
+      for (let v = 0; v < N; v++) if (er[v] === 2) RV[v] = -0.5; }
+    // NOTHING HANGS IN THE AIR. Rock that is not joined to the ground under the land, through rock or through earth that was not taken, is gone as well.
+    let hung = 0; { const N = nx * nz * ny, seen = new Uint8Array(N), st = new Int32Array(N); let n = 0; const solid = (v) => { if (RV[v] > 0) return true; const c = (v / ny) | 0, j = v - c * ny, i = (c / nz) | 0, k = c - i * nz, x = -L + (i + 0.5) * d, z = -L + (k + 0.5) * d, y = (j + 0.5) * d; return y < S0(x, z) && !gone(x, y, z); };
+      for (let c = 0; c < nx * nz; c++) { seen[c * ny] = 1; st[n++] = c * ny; } const sx = nz * ny, sz = ny;
+      while (n) { const v = st[--n], c = (v / ny) | 0, j = v - c * ny, i = (c / nz) | 0, k = c - i * nz; for (let a = 0; a < 6; a++) { if ((a === 0 && i === 0) || (a === 1 && i === nx - 1) || (a === 2 && k === 0) || (a === 3 && k === nz - 1) || (a === 4 && j === 0) || (a === 5 && j === ny - 1)) continue; const w = v + [-sx, sx, -sz, sz, -1, 1][a]; if (seen[w]) continue; seen[w] = 1; if (solid(w)) st[n++] = w; } }
+      for (let v = 0; v < N; v++) if (RV[v] > 0 && !seen[v]) { RV[v] = -0.5; hung++; } }
+    for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) { const c = i * nz + k, x = -L + (i + 0.5) * d, z = -L + (k + 0.5) * d, s0 = S0(x, z), o = c * ny; cs[c] = Fa.length;
       for (let j = 0; j < ny; j++) { if (RV[o + j] > 0) continue; let j1 = j; while (j1 < ny && RV[o + j1] <= 0) j1++;
         const F = j === 0 ? 0 : (j - 0.5 + RV[o + j - 1] / (RV[o + j - 1] - RV[o + j])) * d, C = j1 >= ny ? 1e9 : (j1 - 0.5 + RV[o + j1 - 1] / (RV[o + j1 - 1] - RV[o + j1])) * d;
-        Fa.push(F); Ca.push(C); Ha.push(Math.max(0, Math.min(cu[1], C) - F)); col.push(c); j = j1; } }
+        let e = Math.min(C, s0); for (let y = (Math.floor(F / d) + 0.5) * d; y < e; y += d) if (y > F && gone(x, y, z)) { e = y - 0.5 * d; break; } Fa.push(F); Ca.push(C); Ha.push(Math.max(0, e - F)); col.push(c); j = j1; } }
     cs[nx * nz] = Fa.length; const F = Float64Array.from(Fa), C = Float64Array.from(Ca), H = Float64Array.from(Ha), NS = F.length;
     const siteAt = (c, y) => { for (let t = cs[c]; t < cs[c + 1]; t++) if (y >= F[t] && y < C[t]) return t; return -1; };
 
     // SETTLING. Each stretch in turn: toward whichever neighbour its surface stands steepest over, more than `rest` allows, it gives up most of the surplus.
     const tanR = Math.tan(P.rest * rad), NB = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]], ND = NB.map((v) => d * Math.hypot(v[0], v[1]));
     const settle = () => { let n = 0; for (; n < P.sweeps; n++) { let moved = 0; for (let u = 0; u < NS; u++) { const s = n & 1 ? NS - 1 - u : u; if (H[s] < 1e-4) continue; const c = col[s], i = (c / nz) | 0, k = c - i * nz, si = F[s] + H[s]; let best = -1, be = 0.02;
-          for (let a = 0; a < 8; a++) { const i2 = i + NB[a][0], k2 = k + NB[a][1]; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteAt(i2 * nz + k2, Math.min(si, C[s]) - 1e-3); if (t < 0) continue; const e = si - F[t] - H[t] - tanR * ND[a]; if (e > be && C[t] - F[t] - H[t] > 1e-3) { be = e; best = t; } }
+          for (let a = 0; a < 8; a++) { const i2 = i + NB[a][0], k2 = k + NB[a][1]; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const c2 = i2 * nz + k2; for (let t = cs[c2]; t < cs[c2 + 1]; t++) { if (C[t] <= F[s] + 1e-3 || F[t] >= si - 1e-3) continue; const e = si - F[t] - H[t] - tanR * ND[a]; if (e > be && C[t] - F[t] - H[t] > 1e-3) { be = e; best = t; } } }
           if (best < 0) continue; const m = Math.min(H[s], 0.4 * be, C[best] - F[best] - H[best]); H[s] -= m; H[best] += m; moved += m; } if (moved < 0.5) break; } return n; };
     const vol = () => { let v = 0; for (let s = 0; s < NS; s++) v += H[s]; return v * d * d; };
     const v0 = vol(), n1 = settle(); if (P.back > 0) for (let c = 0; c < nx * nz; c++) { const t = cs[c + 1] - 1; if (t >= cs[c] && C[t] > 1e8) H[t] += P.back; } const n2 = P.back > 0 ? settle() : 0;
@@ -67,9 +95,10 @@
     // "on a shelf": such ground with 2 m of air somewhere under it in the same column. "under rock": such ground with rock over it.
     const slopeOf = (s) => { const c = col[s], i = (c / nz) | 0, k = c - i * nz, si = F[s] + H[s]; let g = 0; for (let a = 0; a < 4; a++) { const i2 = i + NB[a][0], k2 = k + NB[a][1]; if (i2 < 0 || i2 >= nx || k2 < 0 || k2 >= nz) continue; const t = siteAt(i2 * nz + k2, Math.min(si, C[s]) - 1e-3); if (t < 0) continue; g = Math.max(g, Math.abs(si - F[t] - H[t]) / d); } return g; };
     const tanW = Math.tan(P.walk * rad); let ground = 0, onShelf = 0, underRock = 0, both = 0, bare = 0; for (let s = 0; s < NS; s++) { if (C[s] - F[s] - H[s] < 2) continue; if (H[s] < 0.2) { if (C[s] > 1e8) bare++; continue; } if (slopeOf(s) > tanW) continue; ground++; let sh2 = false; for (let t = cs[col[s]]; t < s; t++) if (C[t] - F[t] - H[t] >= 2) sh2 = true; const ur = C[s] < 1e8; if (sh2) onShelf++; if (ur) underRock++; if (sh2 && ur) both++; }
-    const a2 = d * d, stat = { columns: nx * nz, stretches: NS, earthBefore: Math.round(v0), earth: Math.round(vol()), sweeps: [n1, n2], ground: Math.round(ground * a2), onShelf: Math.round(onShelf * a2), underRock: Math.round(underRock * a2), shelfUnderRock: Math.round(both * a2), bareRockTop: Math.round(bare * a2), ms: Date.now() - t0 };
-    return { P, nx, ny, nz, d, RV, cs, F, C, H, col, siteAt, S0, rockAt, cuts, line: (x) => P.wander * Math.sin(TAU * x / vl + vp), stat }; }
+    const a2 = d * d, stat = { columns: nx * nz, stretches: NS, thin, hung, earthBefore: Math.round(v0), earth: Math.round(vol()), sweeps: [n1, n2], ground: Math.round(ground * a2), onShelf: Math.round(onShelf * a2), underRock: Math.round(underRock * a2), shelfUnderRock: Math.round(both * a2), bareRockTop: Math.round(bare * a2), ms: Date.now() - t0 };
+    return { P, nx, ny, nz, d, RV, cs, F, C, H, col, siteAt, S0, rockAt, gone, line: (x) => P.wander * Math.sin(TAU * x / vl + vp), stat }; }
 
+  const earthCol = (P, ny) => (ny > Math.cos(P.walk * rad) ? [0.5, 0.6, 0.36] : ny > Math.cos((P.rest + 4) * rad) ? [0.43, 0.5, 0.31] : [0.66, 0.56, 0.42]);
   // THE SURFACE. One closed surface round all that is rock or earth: a point in every box of the grid the surface passes through,
   // set where the surface crosses the box's edges, and a four-sided face across every edge of the grid that has ground at one end and air at the other.
   function mesh(T) { const { P, nx, ny, nz, d, RV, cs, F, H } = T, L = P.L, NX = nx + 2, NY = ny + 1, NZ = nz + 2, V = new Float32Array(NX * NY * NZ).fill(-1), E = new Uint8Array(NX * NY * NZ);
@@ -86,32 +115,44 @@
       if (a > 0 && c > 0 && s0 !== (V[id(a, b + 1, c)] > 0)) quad(cell[id(a - 1, b, c - 1)], cell[id(a - 1, b, c)], cell[id(a, b, c)], cell[id(a, b, c - 1)], !s0);
       if (a > 0 && b > 0 && s0 !== (V[id(a, b, c + 1)] > 0)) quad(cell[id(a - 1, b - 1, c)], cell[id(a, b - 1, c)], cell[id(a, b, c)], cell[id(a - 1, b, c)], !s0); }
     const P3 = new Float32Array(pos), N3 = new Float32Array(pos.length); for (let t = 0; t < idx.length; t += 3) { const A = idx[t] * 3, B = idx[t + 1] * 3, Cc = idx[t + 2] * 3, ux = P3[B] - P3[A], uy = P3[B + 1] - P3[A + 1], uz = P3[B + 2] - P3[A + 2], wx = P3[Cc] - P3[A], wy = P3[Cc + 1] - P3[A + 1], wz = P3[Cc + 2] - P3[A + 2], n = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx]; for (const o of [A, B, Cc]) { N3[o] += n[0]; N3[o + 1] += n[1]; N3[o + 2] += n[2]; } }
-    const col = new Float32Array(pos.length), cw = Math.cos(P.walk * rad); for (let v = 0; v < pos.length; v += 3) { const l = Math.hypot(N3[v], N3[v + 1], N3[v + 2]) || 1; N3[v] /= l; N3[v + 1] /= l; N3[v + 2] /= l; const c = mat[v / 3] ? (N3[v + 1] > cw ? [0.5, 0.6, 0.36] : [0.66, 0.56, 0.42]) : [0.37, 0.385, 0.42]; col[v] = c[0]; col[v + 1] = c[1]; col[v + 2] = c[2]; }
+    const col = new Float32Array(pos.length), cw = Math.cos(P.walk * rad); for (let v = 0; v < pos.length; v += 3) { const l = Math.hypot(N3[v], N3[v + 1], N3[v + 2]) || 1; N3[v] /= l; N3[v + 1] /= l; N3[v + 2] /= l; const c = mat[v / 3] ? earthCol(P, N3[v + 1]) : [0.37, 0.385, 0.42]; col[v] = c[0]; col[v + 1] = c[1]; col[v + 2] = c[2]; }
     return { name: 'terrain', pos: P3, nrm: N3, col, idx: new Uint32Array(idx), mat }; }
 
-  // THE ROCKS (`rocks`: one window or a list). Inside a window on one side of the valley the land's rock is handed to the
-  // cliff's own builder (029-rocks/mass.js) as its envelope: bodies fitted inside it, opened along their borders, a few cut
-  // through. The window is `long` along the valley about `x`, on the side `side` (-1 or 1), from `near` the valley's line
-  // back `deep` into the hill, and `tall`. The builder works at its own size; `scale` is how many metres one of its metres
-  // is here, so at 3 its bodies are three times a cliff's. A body stands if it is held or holds on to one that is: held
-  // are those where the earth was not taken, those on the rock under everything, and those at the window's back and ends,
-  // where the rock goes on.
-  function rocks(T, R0, seed) { const R = Object.assign({ x: 0, side: -1, long: 30, near: 6, deep: 36, tall: 42, scale: 3, inset: 1.2 }, R0), s = R.scale, o = -R.side, zf = T.line(R.x) + R.side * R.near, zref = zf - o * 2 * s, M = node ? require('../029-rocks/mass.js') : root.Mass;
-    const toW = (p) => [R.x + s * p[0], s * p[1], zref + o * s * p[2]], g = (x, y, z) => { const wx = R.x + s * x, wy = s * y, wz = zref + o * s * z; return -Math.min(T.rockAt(wx, wy, wz), T.cuts(wx, wz)[2] - wy) / s; };
+  // THE ROCKS (`rocks`). The land's rock is handed to the cliff's own builder (029-rocks/mass.js) as its envelope: bodies fitted
+  // inside it, opened along their borders. The builder works at its own size; `scale` is how many metres one of its metres is
+  // here, so at 2.5 its bodies are two and a half times a cliff's. Bodies are made only near the open: in rock no more than
+  // `skin` metres from the air (earth is not air), and in air or earth no more than `near` from rock. A body stands if it is
+  // held or holds on to one that is: held are those where the earth was not taken, and those at the land's four sides, where
+  // the rock goes on.
+  function rocks(T, R0, seed) { const R = Object.assign({ scale: 2.5, skin: 6, near: 5, inset: 3 }, R0), s = R.scale, L = T.P.L, d = T.d, { nx, ny, nz } = T, zref = L - 2 * s, M = node ? require('../029-rocks/mass.js') : root.Mass, t0 = Date.now();
+    // how far every box of the grid is from open air, and from rock (counted along the grid)
+    const N = nx * nz * ny, BIG = 1e4, dA = new Float32Array(N).fill(BIG), dR = new Float32Array(N).fill(BIG);
+    for (let c = 0; c < nx * nz; c++) { let t = T.cs[c]; for (let j = 0; j < ny; j++) { const y = (j + 0.5) * d, v = c * ny + j; if (T.RV[v] > 0) { dR[v] = 0; continue; } while (t < T.cs[c + 1] - 1 && y >= T.C[t]) t++; if (y >= T.F[t] + T.H[t]) dA[v] = 0; } }
+    const sweep = (D) => { const sx = nz * ny, sz = ny; for (let i = 0; i < nx; i++) for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) { const v = (i * nz + k) * ny + j; let m = D[v]; if (i && D[v - sx] + d < m) m = D[v - sx] + d; if (k && D[v - sz] + d < m) m = D[v - sz] + d; if (j && D[v - 1] + d < m) m = D[v - 1] + d; D[v] = m; }
+      for (let i = nx - 1; i >= 0; i--) for (let k = nz - 1; k >= 0; k--) for (let j = ny - 1; j >= 0; j--) { const v = (i * nz + k) * ny + j; let m = D[v]; if (i < nx - 1 && D[v + sx] + d < m) m = D[v + sx] + d; if (k < nz - 1 && D[v + sz] + d < m) m = D[v + sz] + d; if (j < ny - 1 && D[v + 1] + d < m) m = D[v + 1] + d; D[v] = m; } }; sweep(dA); sweep(dR);
+    const toW = (p) => [s * p[0], s * p[1], zref + s * p[2]], cellOf = (wx, wy, wz) => { const i = Math.floor((wx + L) / d), j = Math.floor(wy / d), k = Math.floor((wz + L) / d); return i < 0 || i >= nx || j < 0 || j >= ny || k < 0 || k >= nz ? -1 : (i * nz + k) * ny + j; }, g = (x, y, z) => { const wx = s * x, wy = s * y, wz = zref + s * z, r = T.rockAt(wx, wy, wz); if (r > 0) { const v = cellOf(wx, wy, wz); if (v >= 0 && T.RV[v] === -0.5) return 0.5 / s; } return -r / s; };
     const near = (x, y, z) => { const h = 0.04; for (let it = 0; it < 8; it++) { const v = g(x, y, z); if (Math.abs(v) < 0.005) break; const dx = (g(x + h, y, z) - v) / h, dy = (g(x, y + h, z) - v) / h, dz = (g(x, y, z + h) - v) / h, m = dx * dx + dy * dy + dz * dz; if (m < 1e-9) break; const st = Math.max(-1, Math.min(1, v / Math.sqrt(m))) / Math.sqrt(m); x -= dx * st; y -= dy * st; z -= dz * st; } return [x, Math.max(0, y), z]; };
-    const env = { P: { H: R.tall / s - 1.2, deep: R.deep / s - 2 }, g, rock: (x, y, z) => g(x, y, z) < 0, near, ymax: R.tall / s - 1.2, zmax: 0.5, field: true, held: (c, fs) => { const w = toW(c); return w[1] < T.cuts(w[0], w[2])[1] + 0.5 || fs.some((f) => f.nb === -2 || f.nb === -3 || f.nb === -4); } };
-    const t0 = Date.now(), B = M.Build(Object.assign({ W: R.long / (2 * s), under: { env } }, R.mass || {}), seed), pos = [], nrm = [], col = [], idx = []; let nv = 0;
-    // a face wholly under the earth is not drawn
-    const under = (w) => { const i = Math.floor((w[0] + T.P.L) / T.d), k = Math.floor((w[2] + T.P.L) / T.d); if (i < 0 || i >= T.nx || k < 0 || k >= T.nz) return false; const t = T.siteAt(i * T.nz + k, w[1]); return t >= 0 && w[1] < T.F[t] + T.H[t] - 0.4; };
-    let buried = 0; for (const { b, g: f } of B.shown) { if (f.nb === -3 || f.nb === -4) continue; if (f.pts.every((p) => under(toW(p)))) { buried += f.pts.length - 2; continue; } const v = b.tone, v0 = nv, n = [f.n[0], f.n[1], o * f.n[2]]; for (const p of f.pts) { const w = toW(p); pos.push(w[0], w[1], w[2]); nrm.push(n[0], n[1], n[2]); col.push(0.37 * v, 0.385 * v, 0.42 * v); nv++; } for (let i = 1; i < f.pts.length - 1; i++) if (o > 0) idx.push(v0, v0 + i, v0 + i + 1); else idx.push(v0, v0 + i + 1, v0 + i); }
-    const box = [R.x - R.long / 2, R.x + R.long / 2, Math.min(zf, zf + R.side * R.deep), Math.max(zf, zf + R.side * R.deep), R.tall];
-    return { R, box, mesh: { name: 'rocks', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }, stat: { centres: B.stat.centres, standing: B.stat.standing, fellBy: B.stat.fellBy, held: B.stat.hill, splits: B.stat.splits, tris: idx.length / 3, buried, line: +T.line(R.x).toFixed(1), ms: Date.now() - t0 } }; }
+    const skip = (x, y, z) => { const i = Math.floor((s * x + L) / d), j = Math.floor(s * y / d), k = Math.floor((zref + s * z + L) / d); if (i < 0 || i >= nx || j < 0 || j >= ny || k < 0 || k >= nz) return true; const v = (i * nz + k) * ny + j; return dA[v] > R.skin || (g(x, y, z) >= 0 && dR[v] > R.near); };
+    const env = { P: { H: T.P.top / s - 1.2, deep: 2 * L / s - 2 }, g, rock: (x, y, z) => g(x, y, z) < 0, near, skip, ymax: T.P.top / s - 1.2, zmax: 0.5, field: true, held: (c, fs, x) => { const w = toW(x); return !T.gone(w[0], w[1] - 0.5, w[2]) || fs.some((f) => f.nb === -1 || f.nb === -2 || f.nb === -3 || f.nb === -4); } };
+    { const q = rng(seed * 577 + 3), W = L / s; let n = 0; for (let a = 0; a < 40000; a++) if (!skip(-W + 2 * W * q(), -0.6 + (T.P.top / s + 0.6) * q(), -env.P.deep + (env.P.deep + 2) * q())) n++; env.share = n / 40000; }
+    const B = M.Build(Object.assign({ W: L / s, split: 0, airMax: 1.2, under: { env } }, R.mass || {}), seed), pos = [], nrm = [], col = [], idx = []; let nv = 0;
+    // a face that lies wholly inside the land, every corner of it more than a box of the grid from the open air, is not drawn
+    const under = (w) => { const v = cellOf(w[0], w[1], w[2]); return v >= 0 && dA[v] > 1.5 * d; };
+    let buried = 0; for (const { b, g: f } of B.shown) { if (f.nb < 0 && f.nb >= -4) continue; if (f.pts.every((p) => under(toW(p)))) { buried += f.pts.length - 2; continue; } const v = b.tone, v0 = nv; for (const p of f.pts) { const w = toW(p); pos.push(w[0], w[1], w[2]); nrm.push(f.n[0], f.n[1], f.n[2]); col.push(0.37 * v, 0.385 * v, 0.42 * v); nv++; } for (let i = 1; i < f.pts.length - 1; i++) idx.push(v0, v0 + i, v0 + i + 1); }
+    return { R, mesh: { name: 'rocks', pos: new Float32Array(pos), nrm: new Float32Array(nrm), col: new Float32Array(col), idx: new Uint32Array(idx) }, stat: { share: +env.share.toFixed(3), centres: B.stat.centres, notSet: B.stat.notSet, standing: B.stat.standing, fellBy: B.stat.fellBy, held: B.stat.hill, tris: idx.length / 3, buried, ms: Date.now() - t0 } }; }
 
-  function scene(o) { const T = Build(o.terrain === true ? {} : o.terrain, o.seed || 1), m = mesh(T), L = T.P.L, meshes = [m], rk = []; T.stat.tris = m.idx.length / 3;
-    for (const R0 of o.rocks ? (Array.isArray(o.rocks) ? o.rocks : [o.rocks]) : []) { const K = rocks(T, R0, o.seed || 1), b = K.box, e = 0.5; meshes.push(K.mesh); rk.push(K.stat);
-      // inside the window the land's own smooth rock is drawn back by `inset` and darkened: it is what shows behind the bodies wherever a gap goes right through
-      for (let v = 0; v < m.mat.length; v++) { if (m.mat[v]) continue; const q = v * 3, x = m.pos[q], y = m.pos[q + 1], z = m.pos[q + 2]; if (x < b[0] + e || x > b[1] - e || z < b[2] + e || z > b[3] - e || y > b[4] - e) continue; m.pos[q] -= K.R.inset * m.nrm[q]; m.pos[q + 1] -= K.R.inset * m.nrm[q + 1]; m.pos[q + 2] -= K.R.inset * m.nrm[q + 2]; m.col[q] = 0.1; m.col[q + 1] = 0.105; m.col[q + 2] = 0.12; } }
-    if (rk.length) T.stat.rocks = rk;
+  function scene(o) { const T = Build(o.terrain === true ? {} : o.terrain, o.seed || 1), m = mesh(T), L = T.P.L, meshes = [m]; T.stat.tris = m.idx.length / 3;
+    if (o.rocks) { const K = rocks(T, o.rocks === true ? {} : o.rocks, o.seed || 1), e = 0.6; meshes.push(K.mesh); T.stat.rocks = K.stat;
+      // BEHIND THE BODIES. The land's own smooth rock is drawn back into the rock by up to `inset` metres and darkened: it is what shows wherever a gap between bodies goes right through.
+      // It goes back only as long as that takes it deeper into the rock, so in a thin lip it stops at the middle. (Not on the land's four cut sides.)
+      // A face of the surface with earth at any corner is drawn twice: once where it is, as earth all over, so the earth ends in an edge of its own over the bodies; and once dark, from that edge back to the drawn-back rock, so nothing is left open between the two.
+      const nv0 = m.mat.length, twin = new Int32Array(nv0).fill(-1), ap = [], an = [], ac = [], more = [], cw = Math.cos(T.P.walk * Math.PI / 180), idx = m.idx, DK = [0.17, 0.178, 0.2]; let nv = nv0;
+      const copy = (v, c) => { if (twin[v] < 0) { twin[v] = nv++; const q = v * 3; ap.push(m.pos[q], m.pos[q + 1], m.pos[q + 2]); an.push(m.nrm[q], m.nrm[q + 1], m.nrm[q + 2]); ac.push(c[0], c[1], c[2]); } return twin[v]; };
+      for (let t = 0; t < idx.length; t += 3) { const tri = [idx[t], idx[t + 1], idx[t + 2]], ne = m.mat[tri[0]] + m.mat[tri[1]] + m.mat[tri[2]]; if (ne === 0 || ne === 3) continue;
+        for (let c = 0; c < 3; c++) { const v = tri[c]; if (m.mat[v]) more.push(copy(v, DK)); else { more.push(v); idx[t + c] = copy(v, earthCol(T.P, m.nrm[v * 3 + 1])); } } }
+      for (let v = 0; v < nv0; v++) { if (m.mat[v]) continue; const q = v * 3; let x = m.pos[q], y = m.pos[q + 1], z = m.pos[q + 2]; if (Math.abs(x) > L - e || Math.abs(z) > L - e || y < e) continue; m.col[q] = DK[0]; m.col[q + 1] = DK[1]; m.col[q + 2] = DK[2];
+        let r = T.rockAt(x, y, z); for (let a = 0; a < K.R.inset; a += 0.5) { const x2 = x - 0.5 * m.nrm[q], y2 = y - 0.5 * m.nrm[q + 1], z2 = z - 0.5 * m.nrm[q + 2], r2 = T.rockAt(x2, y2, z2); if (r2 < r + 0.1) break; x = x2; y = y2; z = z2; r = r2; } m.pos[q] = x; m.pos[q + 1] = y; m.pos[q + 2] = z; }
+      const join = (A, B, Ty) => { const o = new Ty(A.length + B.length); o.set(A); o.set(B, A.length); return o; }; m.pos = join(m.pos, ap, Float32Array); m.nrm = join(m.nrm, an, Float32Array); m.col = join(m.col, ac, Float32Array); m.idx = join(m.idx, more, Uint32Array); }
     return { stage: { xmin: -L, xmax: L, zmin: -L, zmax: L, Show: () => 0 }, terrain: T.stat, meshes, ymin: 0, ymax: T.P.top * 0.8, span: 0.5 * Math.hypot(2 * L, T.P.top, 2 * L) + 2, look: [0, 0, 0], noGround: true, boulders: { L: [], worst: () => 0, passes: 0 } }; }
 
   const api = { Build, mesh, rocks, scene };

@@ -16020,6 +16020,11 @@ Hard task, as this has no obvious solutions".
 
 So not one band with earth on it, but a piece of land, 120 m square, in which ground can lie over ground.
 
+> **Retracted in part** (see "Terrain: the land leans on its rock", below). The way the land is kept, as columns of
+> open stretches, stands. The valley rule in this entry does not: one smooth trough, cut less wide in rock than in
+> earth by `hard`. It left layers 3 to 6 m thick standing 20 m out as rounded tongues, which is not rock a boulder
+> can be fitted into. The code for it is in commit ea7e5cd.
+
 **How the land is kept.** No height for a place. Every place in plan has a column, and a column holds any number of
 open stretches one above another, each with rock under it, rock or sky over it, and its own depth of earth. (The
 sediment already kept its deposit this way; here it is the whole land, on 1 m squares.)
@@ -16064,6 +16069,10 @@ And the land's cut sides: the layers inside the hills can be read off them.
 
 ## Terrain: the cliff's boulders put into the land's rock, in one window
 
+> **Retracted** (see "Terrain: the land leans on its rock", below). Ruling on the picture: "Forget slow it looks
+> terrible". The window, the smooth rock beside it and the rounded tongues it was cut into are all gone. What stands
+> from this entry: the cliff's builder can be handed any envelope.
+
 **Ruling:** "Let's roll with a his for a moment and apply our rocks" (read: roll with this).
 
 The cliff's builder (`029-rocks/mass.js`) reads only six things from its envelope: is a place rock, the nearest place
@@ -16094,3 +16103,79 @@ window's ends without a step.
 - The join at the window's ends is a change from facets to smooth skin, plain to see.
 - Most of the triangles are boulders deep in the hill that only just reach the open. Nothing says "only make what shows".
 - The boulders know nothing of the layers: a lip three metres thick is filled with lumps, not with slabs lying along it.
+
+## Terrain: the land leans on its rock
+
+**Ruling** (on `runs/030-terrain/exp/rocks01.jpg`): "Forget slow it looks terrible".
+
+**Why it looked terrible.** Not the boulders. The land's rock was layers 3 to 6 m thick, standing 20 m out of one
+smooth trough as rounded tongues. A boulder's middle has to lie wholly inside the rock, so only the smallest fitted,
+and they crusted a tube. The hill band read well because its rock was a block 4.5 m high and several deep. So the
+rock was changed first, and the boulders put back after.
+
+**The rule now.** (The `hard` trough is retracted; see the note under the land's first entry.)
+- Layers are thick: 7 to 11 m, with 4 to 7 m of earth between (`thick`, `gap`).
+- There is no trough. Each layer breaks off at its own face, a distance from the valley's line: `bed` for the lowest,
+  and a `bench` more for each one above, both changing along the valley (`along`). An upper layer may stand at most
+  0.15 of a bench past the one below.
+- Faces are set in the rock before it is folded, so the folds lean them. Folds are gentler (`steep` 0.2).
+- Earth over a layer's top is gone as far as the next face up, and `under` further (3 to 9 m), in under its lip.
+- A layer ends blunt, not as a feather edge (`blunt`, `least` 4 m). Rock thinner than about 2 m, and rock that nothing
+  holds up, is taken away. Rock stays 1.5 m under the hills' surface (`cover`).
+- Earth settles as before, now looking at every stretch of the column beside it that it could run into.
+
+Prediction: valley sides as steps of thick rock with square faces and flat ground on each step, lips a few metres deep
+with ground under them, and faces a boulder can be fitted into.
+
+**Boulders on the whole land** (`rocks` in `terrain.js`; no windows). One build for the land. Centres are set down
+only near the open: within `skin` 6 m of open air for rock, within `near` 5 m of rock for the air and earth beside it.
+Each body starts as a box a little larger than its own strength, so one at the edge of the filled part cannot grow
+into the empty part. A boulder face with every corner more than 1.5 m from open air is not drawn. The land's smooth
+rock is drawn back up to 3 m and darkened, as what shows behind a gap; where earth meets rock the earth is drawn where
+it is and a dark copy goes back to that backing.
+
+**What came out** (seeds 3, 7, 13, each 160 m square: `exp/land04.jpg`, `land05.jpg`, `land06.jpg`):
+- The valley's sides are bands of rock 7 to 11 m high with near-square faces built of boulders, flat ground on each
+  band's top, green slopes of earth where a layer is missing. Seed 7 is the strongest: two and three bands one above
+  another, curving with the valley, with a separate block standing off the land's edge.
+- Seed 3: 2,230 boulders standing, 44,765 triangles drawn (51,630 not drawn), 64 s in all. Seed 7: 3,111; 55,883
+  (74,413); 80 s. Seed 13: 2,871; 56,522 (68,641); 100 s. The land's smooth surface is 168,000 to 175,000 triangles,
+  three times the rock.
+- Ground in m², seeds 3, 7, 13: in all 13,063, 14,186, 9,489; on a shelf 885, 703, 902; under rock 97, 187, 110;
+  both on a shelf and under a lip 2, 5, 2.
+
+**One change after: which way the grain runs** (`exp/land07.jpg`, seed 7). With the grain standing (`tall` 1.5, as
+on the cliff) a face is tall posts with dark gaps between. With it lying (`tall` 0.75) a face is rounder blocks stacked
+in courses, the gaps mostly shut, the dark recess under the lower band gone. It costs nearly twice the boulders
+(5,715; 95,091 triangles) and five times the building time (320 s against 60).
+
+**Tried on the way and dropped.**
+- Layers standing square out of the old smooth trough (`out`): the trough was steeper than earth can stand, earth
+  slumped over everything and the rock hardly showed.
+- `steep` 0.45 with layers tapering to nothing: layers curled up like petals.
+- Backing 1.2 m behind the surface: it stood in front of the second row of boulders and showed as black hollows.
+
+**Mistakes of mine found here.**
+- An old flaw in the cliff's builder: a centre that fell exactly on the sheet gave a line of no length, and once such
+  a centre was taken every later one was refused. The first full land set down two boulders. Guarded; the cliffs
+  come out the same to the last point (seeds 3, 7, 13).
+- The rule against thin rock read its own marks as rock that had passed, so only the first box of a thin patch went;
+  and the rule for the least thickness had a sign wrong. Together they left a black lattice hanging over seed 13's valley.
+- Boulders at the edge of the filled part grew 20 to 30 m into empty air, until each was given a box to start from.
+- Close cameras chosen by a clear sight line alone sat within a metre or two of rock. They now want clear air all round.
+
+**Surprised me.** How much of the look was the rock's shape and how little the boulders: the same builder, the same
+numbers, and the faces read as walls once the rock was thick and square. And that half or more of the triangles were
+deep in the hill.
+
+**Weak or broken.**
+- Earth where a layer is missing, and over the top layer, is a flat ramp at 33°. On seed 13 these ramps are most of
+  what the close views show.
+- Dark recesses under some lips, where the backing shows across several metres.
+- A body nothing cuts keeps flat sides of its starting box. That is a shape put in, and it shows on the largest ones.
+- Standing grain: tall blades on faces, small shards poking through the meadows. The strongest boulders are as tall as
+  a layer, 14 to 16 m.
+- Ground both on a shelf and under a lip is still rare, 2 to 5 m².
+- One valley. Away from it the hills are untouched and have no rock showing.
+- Teeth 1 m wide on the edges of earth. No rubble in the land yet.
+- 64 to 100 s for a land; 340 s with the grain lying.

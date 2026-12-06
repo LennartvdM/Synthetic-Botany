@@ -35,6 +35,7 @@ canvas { display: block; width: 100%; height: 100%; }
 <script src="runs/040-flesh-steps/flesh8.js"></script>
 <script src="runs/041-flesh-network/flesh9.js"></script>
 <script src="runs/043-flesh-rocks/fleshrocks.js"></script>
+<script src="runs/045-strata/strata.js"></script>
 <script>
 // The rock bench: the stage as a plain ground, the cliffs and boulders grown on it, lit as the trees are lit.
 const T = THREE, cv = document.getElementById('view');
@@ -75,7 +76,7 @@ function ground(st) { const dx = st.dx || 0.035, nx = Math.ceil((st.xmax - st.xm
   for (let k = 0; k < nz - 1; k++) for (let i = 0; i < nx - 1; i++) { const a = k * nx + i; idx.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: GROUND, roughness: 1 })); m.receiveShadow = true; m.castShadow = true; return m; }
-window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; if (o.sb !== undefined) sun.shadow.bias = o.sb; if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = o.fleshrocks ? FleshRocks.scene(o) : o.flesh9 ? Flesh9.scene(o) : o.flesh8 ? Flesh8.scene(o) : o.flesh7 ? Flesh7.scene(o) : o.flesh6 ? Flesh6.scene(o) : o.flesh5 ? Flesh5.scene(o) : o.flesh4 ? Flesh4.scene(o) : o.flesh3 ? Flesh3.scene(o) : o.flesh2 ? Flesh2.scene(o) : o.flesh ? Flesh.scene(o) : o.bodies ? Bodies.scene(o) : o.land ? Land.scene(o) : o.terrain ? Terrain.scene(o) : o.fold ? Fold.scene(o) : o.mass ? Mass.scene(o) : o.crag ? Crag.scene(o) : o.wall ? Wall.scene(o) : o.face ? Face.scene(o) : o.facets || o.blocks ? Facets.scene(o) : o.slate ? Slate.scene(o) : Geology.scene(o);
+window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; if (o.sb !== undefined) sun.shadow.bias = o.sb; if (group) scene.remove(group); group = new T.Group(); const t0 = performance.now(), s = o.strata ? Strata.scene(o) : o.fleshrocks ? FleshRocks.scene(o) : o.flesh9 ? Flesh9.scene(o) : o.flesh8 ? Flesh8.scene(o) : o.flesh7 ? Flesh7.scene(o) : o.flesh6 ? Flesh6.scene(o) : o.flesh5 ? Flesh5.scene(o) : o.flesh4 ? Flesh4.scene(o) : o.flesh3 ? Flesh3.scene(o) : o.flesh2 ? Flesh2.scene(o) : o.flesh ? Flesh.scene(o) : o.bodies ? Bodies.scene(o) : o.land ? Land.scene(o) : o.terrain ? Terrain.scene(o) : o.fold ? Fold.scene(o) : o.mass ? Mass.scene(o) : o.crag ? Crag.scene(o) : o.wall ? Wall.scene(o) : o.face ? Face.scene(o) : o.facets || o.blocks ? Facets.scene(o) : o.slate ? Slate.scene(o) : Geology.scene(o);
   if (!o.noGround && !s.noGround) group.add(ground(s.stage));
   cam.near = s.span > 30 ? 1 : 0.05; cam.far = s.span > 30 ? 3000 : 200; cam.updateProjectionMatrix();
   let tris = 0; for (const m of s.meshes) { if (!m.idx.length) continue; const mm = new T.Mesh(geo(m), m.behind ? behindMat : rockMat); if (m.behind) mm.renderOrder = 5; else { mm.castShadow = true; mm.receiveShadow = true; } group.add(mm); if (o.wire && (o.wire === true || m.name === o.wire)) { const w = new T.LineSegments(new T.WireframeGeometry(mm.geometry), new T.LineBasicMaterial({ color: 0x14161a })); group.add(w); } tris += m.idx.length / 3; }
@@ -84,7 +85,7 @@ window.__scene = (o) => { if (o.nb !== undefined) sun.shadow.normalBias = o.nb; 
   // a scene larger than one cliff says how far it reaches (`span`): the sun and its shadows are then set about its middle and take all of it in
   { const r = s.span || 0, c = r ? look : [0, 0, 0], k = r ? r / 7 : 1; sun.position.set(c[0] + 4 * k, c[1] + 9 * k, c[2] + 6 * k); sun.target.position.set(c[0], c[1], c[2]); scene.add(sun.target); Object.assign(sun.shadow.camera, { left: -7 * k, right: 7 * k, top: 7 * k, bottom: -7 * k, near: 1, far: 40 * k }); sun.shadow.camera.updateProjectionMatrix(); }
   document.getElementById('tag').textContent = (o.tag || '') + ' s' + (o.seed || 1);
-  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined, sediment: s.sediment || undefined, soil: s.soil || undefined, terrain: s.terrain || undefined };
+  window.__stat = { ms: Math.round(performance.now() - t0), meshes: s.meshes.length, tris, blocks: s.boulders.L.length, worst: +s.boulders.worst().toFixed(2), passes: s.boulders.passes, debris: s.debris || undefined, sediment: s.sediment || undefined, soil: s.soil || undefined, terrain: s.terrain || undefined, strata: s.strata || undefined };
   return window.__stat; };
 // [azimuth, polar, distance, look-at height offset, look-at x, look-at z offset]; a seventh, if set: the three are the point looked at itself, [.., y, x, z, 1]; an eighth, if set: how many degrees high the view is (32 if not)
 window.__cam = (c) => { const [az, po, di, dy, lx, dz] = c, fov = c[7] || 32; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } const t = c[6] ? [lx, dy, dz] : [look[0] + (lx || 0), look[1] + (dy || 0), look[2] + (dz || 0)];

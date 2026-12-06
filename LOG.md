@@ -17623,3 +17623,72 @@ What broke or is weak:
 - Fewer walls in all. Where a fence was, there is now a green slope, and some views are softer and emptier (1335).
 - Where a sunk strip joins the land, the turf runs down a long ramp.
 - The scale is unchanged: still 2 to 4 times too small for the rocks (ruling on 043).
+
+## 045 Strata: a new family of cliffs, many parallel beds bent together (`runs/045-strata/strata.js`)
+
+**Asked for**, beside the 044 work: a new family of cliffs. The cliffs so far are bodies of rock fitted into an
+envelope, evenly shaped and clipped. This one is layered: "the layers are parallel but the direction can vary and
+wave", like a layered cake, with two pictures of tilted and stepped layered rock as the sense of it.
+
+**The rule.** A field: any place can be asked whether it is rock, as with the shears (`shear.js`); nothing is built
+first. In order:
+
+1. **The stack.** A list of beds along one coordinate `b`: a hard bed and a soft one in turn (thicknesses `hard`
+   0.12–0.4 m, `soft` 0.15–0.7 m), in bundles of 3 to 8 pairs that swell and thin together, now and then a hard bed 3
+   to 6 times the rest (`thick` 0.08). 238 beds, 119 hard.
+2. **Their lie.** `dip` from level and `strike` against the cliff's line.
+3. **Bent together.** Every bed is pushed along the stack's direction by the same amount, which depends only on where
+   a place lies in the beds' plane: three long waves (`fold` 8–26 m), the shears' three wave shapes, strong along some
+   stretches and weak along others. All beds move together at any one place, so a bed is as thick in a trough as on a
+   crest. This is one shear, along the beds' normal.
+4. **The ground it was in.** A block 16 m long and 6 high, its front leaning back at 78 degrees and wandering in and out
+   by about a metre, a round brow, the height dying out over 2.5–4.5 m at each end, and a level floor in front.
+5. **Worn bed by bed.** Each bed is its own solid: its slab, cut where the block is at the bed's upper side, so a bed
+   ends in a wall square to itself. The rock is the union of a place's own bed and the one each side. No bed stands out
+   past the block by more than half its thickness (`over`), and each slab's edges are round, by 0.3 of its thickness.
+6. **Soft beds go deeper** (`bite` 0.35 m at the softest, more along some stretches), their walls sloping in.
+7. **Joints.** A hard bed is cracked square across into blocks 1.5 to 4 times its thickness long; each block has gone
+   back by its own amount (most hardly, a few by up to half the bed's thickness), and each crack is a narrow groove.
+8. Colour by hardness, pale for hard and dark for soft, each bed a shade of its own.
+
+**Prediction.** Flat beds give a stepped face of ledges over notches. Beds on end, running into the cliff, give ribs
+down the face and the same ribs continuing across the floor. Bent beds show as bands that curve together on the face
+and as closed loops on the floor where it cuts through a fold.
+
+**What came out** (`exp/strata01-range-a.jpg`, `-b.jpg`; scenes in `exp-range.json`; each from three-quarters and low
+near the foot):
+
+- dip 4 (seed 3): not flat. The folds alone tilt beds by up to about 20 degrees, so the block is a low dome of ledges.
+  The floor cuts the dome in rings. The face is a stack of ledges over dark notches, with one thick pale bed standing as
+  a plain wall two metres high.
+- dip 30 (seed 3): the beds come down across the face in curves; on the floor they fan out as a set of arcs.
+- dip 75, strike 70 (seeds 3 and 7): upright ribs, pale and proud, dark grooves between, running from the top of the
+  cliff down into the floor and out across it as long parallel ridges. Seed 7 bends them into a recumbent S on the face.
+- dip 60 with short folds (6–14 m) and steeper limbs (seed 7): bands nested round a tight fold on the face; on the
+  floor, ribs in swirls.
+- dip 20, strike -80 (seed 13): beds running along the face and bent into a broad trough: long ledges and notches that
+  rise and fall together along the cliff.
+
+**Broke on the way, and mended:**
+
+- Asking each place only about its own bed made the field jump at every boundary between beds, and the mesher drew
+  every step as a comb. Each bed as its own solid, joined to its neighbours, gives walls square to the bed with no comb.
+- A thick bed lying across the block's face stood out of it by its whole thickness, leaving flakes in the air above the
+  top and on the floor. Limited to half its thickness (`over`).
+- Teeth along every thin lip. Not in the field: slices at 1 cm are smooth. Not the mesher skipping far cells (turning
+  the skip off changed no triangle), nor too coarse a mesh (they survive at 3 cm), nor the joints. It is the mesher's one
+  point per cell stepping a sharp lip, made much worse by shading: neighbouring points' facings, taken over a quarter of
+  a cell, flip between a lip's top and its side. Now (`relax`, `nw`) each point goes twice to the middle of its
+  neighbours and is put back on the surface, and facing is taken over a whole cell
+  (`exp/strata02-teeth.jpg`: as it was, and now). Over two cells the lips go soft.
+
+**Cost:** 18 to 25 s a cliff in the page, 300 to 430 thousand triangles; about two thirds of it the relaxing. Not
+worked on.
+
+**Weak:**
+
+- At one end of seed 7 a single thick pale bed stands as a tall plain slab where the cliff should have died out.
+- Tops are flat: the block's top cuts every bed at one height. Nothing lies on top.
+- The floor is all one level of rock under one flat sand; its ribs are 10 cm high.
+- Soft beds are darker in tone only; they are not rougher, nor do they slump into slopes; nothing falls from the face.
+- The beds' thicknesses are close to the mesh's cell (5 cm) at their thinnest.

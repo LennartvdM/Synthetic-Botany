@@ -1,0 +1,6 @@
+[{"n":"flat","o":{"seed":3,"strata":{"dip":4,"strike":10}}},
+ {"n":"tilt30","o":{"seed":3,"strata":{"dip":30,"strike":20}}},
+ {"n":"end75","o":{"seed":3,"strata":{"dip":75,"strike":70}}},
+ {"n":"end75s7","o":{"seed":7,"strata":{"dip":75,"strike":70}}},
+ {"n":"wave60","o":{"seed":7,"strata":{"dip":60,"strike":40,"fold":[6,14],"steep":0.7}}},
+ {"n":"face20","o":{"seed":13,"strata":{"dip":20,"strike":-80}}}]

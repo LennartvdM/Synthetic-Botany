@@ -43,7 +43,7 @@
 //   is taken away (`float` of it), so it can tilt and bend but not sink or rise without end.
 (function (root) {
   const TAU = 2 * Math.PI, rad = Math.PI / 180;
-  const DEF = { L: 80, d: 1, base: 20, relief: 8, hills: [90, 150], stress: [70, 160], throw: 30, push: 20, reach: 25, open: 0, twist: 0.5, gape: 12, depth: 30, climb: 1, bend: 90, over: 'leg', brow: 'fit', cap: 0.5, bulge: 0, count: 6, stop: 0, space: 20, shade: 10, float: 1, hold: 0, back: 0.6, tiers: 4, cuts: 'one', turn: null, walk: 33, spots: 0, sag: 0, blot: 12 };
+  const DEF = { L: 80, d: 1, base: 20, relief: 8, hills: [90, 150], stress: [70, 160], throw: 30, push: 20, reach: 25, open: 0, twist: 0.5, gape: 12, depth: 30, climb: 1, bend: 90, over: 'leg', brow: 'fit', cap: 0.5, bulge: 0, count: 6, stop: 0, space: 20, shade: 10, float: 1, hold: 0, back: 0.6, tiers: 4, cuts: 'one', turn: null, walk: 33, spots: 0, sag: 0, blot: 12, slump: 0, fence: 0 };
   const rng = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const segX = (ax, az, bx, bz, cx, cz, dx, dz) => { const rx = bx - ax, rz = bz - az, sx = dx - cx, sz = dz - cz, den = rx * sz - rz * sx; if (Math.abs(den) < 1e-12) return null;
     const t = ((cx - ax) * sz - (cz - az) * sx) / den, u = ((cx - ax) * rz - (cz - az) * rx) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null; };
@@ -163,7 +163,39 @@
         // held back: the strip on the far side of b (if a overrides) or a's own strip (if b overrides) is squeezed and rises
         const h = Math.max(0, ov0[j] - o); if (P.bulge && h > 0 && e.under < 0) r2[e.a] += d * P.bulge * h * P.depth / Math.max(2, wid[j]) / (2 * P.reach); });
       even(r2); floatUp(r2); for (let a = 0; a < N; a++) r2[a] += rhs[a]; u = solve(r2); }
-    if (post) post(u, X, n, sideOf); for (const e of BK) { const o = ov(e); if (o < 0.5 || e.s !== verg(e.o)) continue; overLen++; if (u[e.a] - u[e.b] < 0.5) flapLen++; }
+    if (post) post(u, X, n, sideOf);
+    // GRAVITY AT THE WALL (`slump`). The high side of a wall has nothing beside it on its open side, so its edge is pulled
+    // down by its height over the low side times `slump`; the low side is not pulled. A strip with an open face on both
+    // sides is pulled down from both and sinks most; a trench's floor is never pulled; a single step is held by the land
+    // behind it. Solved again until it settles (the pull lasts only while the side is still the higher).
+    // (Each pulled edge is tied to the low side's height as it stood the round before, inside the solve; a load alone
+    // overshot, since the sheet gives far more to a load along a whole free edge than at one node.)
+    const solveD = (b, D) => { const x = new Float64Array(N), r = Float64Array.from(b), p = Float64Array.from(b), Ap = new Float64Array(N); let rr = r.reduce((a, v) => a + v * v, 0), r0 = rr || 1;
+        for (let k = 0; k < 6000 && rr > 1e-14 * r0; k++) { Amul(p, Ap); for (let a = 0; a < N; a++) Ap[a] += D[a] * p[a]; let pAp = 0; for (let a = 0; a < N; a++) pAp += p[a] * Ap[a]; const al = rr / pAp; let rn = 0; for (let a = 0; a < N; a++) { x[a] += al * p[a]; r[a] -= al * Ap[a]; rn += r[a] * r[a]; } const be = rn / rr; rr = rn; for (let a = 0; a < N; a++) p[a] = r[a] + be * p[a]; } return x; };
+    let slumpRounds = 0; if (P.slump) { const u0 = Float64Array.from(u); let du = new Float64Array(N);
+      for (let r = 0; r < 30; r++) { const D = new Float64Array(N), f = new Float64Array(N);
+        for (const e of BK) { const lo = u0[e.b] + du[e.b]; if (u0[e.a] + du[e.a] > lo) { D[e.a] += P.slump; f[e.a] += P.slump * (lo - u0[e.a]); } }
+        const nd = solveD(f, D); let ch = 0; for (let a = 0; a < N; a++) ch = Math.max(ch, Math.abs(nd[a] - du[a])); du = nd; slumpRounds = r + 1; if (ch < 0.02) break; }
+      for (let a = 0; a < N; a++) u[a] = u0[a] + du[a]; }
+    // NO FENCES (`fence`: the widest strip that counts, in metres). From the high side of a wall, straight across the strip
+    // to the next crack. If that crack drops again going the same way, the strip stands above both its sides, which
+    // nothing holds up: it sinks to the level of the higher side (by the lower of the two walls). A trench is never touched.
+    // Three passes, so a strip that was a fence's shoulder and is now a fence itself goes down in turn.
+    let fenceSunk = 0; if (P.fence) { const nodeOf = (x, z) => { const i = Math.round((x + L) / d), k = Math.round((z + L) / d); return i < 0 || k < 0 || i >= n || k >= n ? -1 : k * n + i; };
+      const Hn = (x, z) => { const a = nodeOf(x, z); return a < 0 ? NaN : S(X(a % n), X((a / n) | 0)) + u[a]; };
+      for (let pass = 0; pass < 3; pass++) { const sink = new Float64Array(N);
+        CU.forEach((c, ci) => { const pts = c.pts; for (let i = 0; i + 1 < pts.length; i++) for (const t of [0, 0.5]) { const tx = pts[i + 1][0] - pts[i][0], tz = pts[i + 1][1] - pts[i][1], tl = Math.hypot(tx, tz) || 1, nx = -tz / tl, nz = tx / tl, px = pts[i][0] + t * tx, pz = pts[i][1] + t * tz;
+          const j = Hn(px + 1.5 * nx, pz + 1.5 * nz) - Hn(px - 1.5 * nx, pz - 1.5 * nz); if (!(Math.abs(j) > 1)) continue; const sx = Math.sign(j) * nx, sz = Math.sign(j) * nz;
+          let x = px + 0.4 * sx, z = pz + 0.4 * sz, hit = null; const path = [[x, z]]; for (let w = 0; w < P.fence; w += 0.5) { const x2 = x + 0.5 * sx, z2 = z + 0.5 * sz, hh = hitSeg(x, z, x2, z2); if (hh) { hit = [x + hh.t * 0.5 * sx, z + hh.t * 0.5 * sz, hh.c]; break; } path.push([x2, z2]); x = x2; z = z2; }
+          if (!hit || hit[2] === ci) continue; const jB = Hn(hit[0] + 1.5 * sx, hit[1] + 1.5 * sz) - Hn(hit[0] - 1.5 * sx, hit[1] - 1.5 * sz); if (!(jB < -1)) continue;
+          const e = Math.min(Math.abs(j), -jB); for (const [qx, qz] of path) { const a = nodeOf(qx, qz); if (a < 0 || hitSeg(qx, qz, X(a % n), X((a / n) | 0))) continue; if (e > sink[a]) sink[a] = e; } } });
+        // nodes the walks passed between take the most of their neighbours on the same side of every crack
+        for (let it = 0; it < 2; it++) { const add = []; for (let a = 0; a < N; a++) { if (sink[a]) continue; const i = a % n, k = (a / n) | 0; let m = 0; for (const [di, dk] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const i2 = i + di, k2 = k + dk; if (i2 < 0 || k2 < 0 || i2 >= n || k2 >= n) continue; const b = k2 * n + i2; if (sink[b] > m && !hitSeg(X(i), X(k), X(i2), X(k2))) m = sink[b]; } if (m) add.push([a, m]); } for (const [a, m] of add) sink[a] = m; }
+        // the strip is tied down by its sink and the sheet solved, so the sink fades out where the strip joins the land
+        // instead of stopping dead (a sink placed node by node left sheer curtains of skin at a strip's ends)
+        let any = 0; const D = new Float64Array(N), f = new Float64Array(N); for (let a = 0; a < N; a++) if (sink[a]) { D[a] = 2; f[a] = -2 * sink[a]; any++; } fenceSunk += any; if (!any) break;
+        const du = solveD(f, D); for (let a = 0; a < N; a++) u[a] += du[a]; } }
+    for (const e of BK) { const o = ov(e); if (o < 0.5 || e.s !== verg(e.o)) continue; overLen++; if (u[e.a] - u[e.b] < 0.5) flapLen++; }
 
     // a weighted plane through the nodes near (x, z) that can be seen from the node (hx, hz) without crossing a cut,
     // read at (x, z): returned as weights on those nodes
@@ -248,7 +280,7 @@
     let over = 0; { const pp = WALL.pos, ii = WALL.idx; for (let t = 0; t < ii.length; t += 3) { const a = ii[t], b = ii[t + 1], c = ii[t + 2], ux = pp[3 * b] - pp[3 * a], uy = pp[3 * b + 1] - pp[3 * a + 1], uz = pp[3 * b + 2] - pp[3 * a + 2], wx = pp[3 * c] - pp[3 * a], wy = pp[3 * c + 1] - pp[3 * a + 1], wz = pp[3 * c + 2] - pp[3 * a + 2];
       const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz); if (l > 0 && ny / l < -0.1) over += l / 2; } }
     const mid = Math.floor(n / 2) * n + Math.floor(n / 2);
-    const stat = { ms: Date.now() - t0, iters: it, tris: meshes.reduce((a, m) => a + m.idx.length / 3, 0), wallLength: Math.round(wallLen), meanHeight: +(wallArea / Math.max(1, wallLen)).toFixed(1), tallest: +tallest.toFixed(1), opens: +widest.toFixed(1), overlaps: +(-closest).toFixed(1), overhang: Math.round(over), held: +held.toFixed(0), heldMax: +heldMax.toFixed(1), capped, plates: sizes.length, flaps: overLen ? +(flapLen / overLen).toFixed(2) : 0, sides: [...V.keys()].sort((x, y) => x - y).map((k) => verg(k) > 0 ? '+' : '-').join(''), riseAtMiddle: +u[mid].toFixed(1), riseRange: [+Math.min(...u).toFixed(1), +Math.max(...u).toFixed(1)] };
+    const stat = { ms: Date.now() - t0, iters: it, tris: meshes.reduce((a, m) => a + m.idx.length / 3, 0), wallLength: Math.round(wallLen), meanHeight: +(wallArea / Math.max(1, wallLen)).toFixed(1), tallest: +tallest.toFixed(1), opens: +widest.toFixed(1), overlaps: +(-closest).toFixed(1), overhang: Math.round(over), held: +held.toFixed(0), heldMax: +heldMax.toFixed(1), capped, plates: sizes.length, flaps: overLen ? +(flapLen / overLen).toFixed(2) : 0, sides: [...V.keys()].sort((x, y) => x - y).map((k) => verg(k) > 0 ? '+' : '-').join(''), riseAtMiddle: +u[mid].toFixed(1), slumpRounds, fenceSunk, riseRange: [+Math.min(...u).toFixed(1), +Math.max(...u).toFixed(1)] };
     const at = (x, z) => { const i = Math.round((x + L) / d), k = Math.round((z + L) / d); return (i < 0 || k < 0 || i >= n || k >= n) ? NaN : u[k * n + i]; };
     return { meshes, ymin, ymax, stat, rise: at, rest: S, turn, brow: [...BROW.values()], CU, sideOf, X, n, L, nBase: CU.length - (extra || []).length, hit: (ax, az, bx, bz) => hitSeg(ax, az, bx, bz, undefined, true), verg: new Map([...V.keys()].map((k) => [k, verg(k)])) };
   }

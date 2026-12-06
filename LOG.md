@@ -17578,3 +17578,48 @@ only problem." Looking again at 1326 for the rest:
 - Stray stones lie on the turf, and needles stand.
 - All of it is one dark grey under flat light. Lit faces and shaded gaps barely differ.
 - Too many narrow parallel steps: busy and striped, close to the "too diffuse and noisy" ruled against earlier.
+
+## 044 No fences (flesh9, `fence`; `runs/044-flesh-fences`)
+
+**Ruling**, with two drawn cross-sections: "trenches work (so one cut down and followed by one cut up). But fences (one
+cut up, one cut down, or one cut up, one cut up, one cut down, one cut down) don't work. Nature doesn't do fences.
+Gravity abhors it."
+
+Counted first, along straight lines every 2 m across the land: in the 042 lands a wall pair less than 40 m apart is a
+fence (the strip between them higher than both sides) about as often as a trench: 95 to 259 fences per land, 4 m
+tall on average. Mapped, they are not scattered. Whole strips between two neighbouring cracks stand up, next to
+strips that are sunk. Each crack takes its high side from the stress where it runs, so two cracks side by side often
+face away from each other.
+
+First rule, dropped: gravity at the wall (`slump`, kept in the code, off). A wall's high edge is pulled down by its
+height. As a load it blew up at every strength (heights of 1e20 and more): the sheet gives far more to a load along a
+whole free edge than at one node, so each round overshot. With the edge tied to the low side inside the solve it was
+stable, but it took fences, trenches and single steps down together. At 0.03, fences fell from 259 to 49, but walls
+fell from 1,108 to 610 and the tallest from 24 m to 16 m. At 1 there were no walls. It does not tell a fence from a step.
+
+The rule kept (`fence`: the widest strip that counts). From the high side of a wall, walk straight across the strip
+to the next crack. If that crack drops again going the same way, the strip stands above both sides: it sinks by the
+lower of the two walls, to the level of its higher side. A trench is never touched. Three passes, so a stack goes
+down one strip at a time. The first version lowered each node of the strip by its own amount, and a strip's ends,
+where its crack stops, stood as sheer curtains of stretched turf. Now the strip is tied down to its sunk height and
+the sheet is solved, so the sink fades out where the strip joins the land. Applied in both builds, so the steps are
+measured on the land without fences. About 0.1 s.
+
+Rule varied: `fence` 0, 20, 40, 80 m; seeds 1 and 4.
+
+Prediction: the cross-sections lose their raised blocks and spikes and keep steps, trenches and sawtooth.
+
+What came out (sections 1327, 1328; views 1329–1352):
+- At 20 and 40 m the sections read like the drawing that works: steps down, trenches, sawtooth (1327). Seed 1's
+  arched crest from 042 is gone. In its place the land steps down from a plateau (1334, 1335).
+- Seed 4's standing slabs sink into a stepped trench (land110).
+- 20 and 40 m differ little. 80 m sinks whole wide blocks and leaves new bumps and spikes (1328, second line).
+- The transect count was no judge here. It went up, because it counts any drop over 2 m between nodes, crack or no
+  crack. The sections and pictures show the fences gone.
+
+What broke or is weak:
+- A few narrow fences remain (seed 4, 1328, third line, about 11 m wide). The walk stops at the first crack it meets,
+  and a step crack with a small drop can hide the wall behind it.
+- Fewer walls in all. Where a fence was, there is now a green slope, and some views are softer and emptier (1335).
+- Where a sunk strip joins the land, the turf runs down a long ramp.
+- The scale is unchanged: still 2 to 4 times too small for the rocks (ruling on 043).

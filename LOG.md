@@ -17511,3 +17511,41 @@ What broke:
 
 Open: spots only near cracks, or scaled by distance to one, so the walls vary and the open land stays smooth;
 steps measured after the spots.
+
+## 043 The cliff's boulders in a flesh land (`runs/043-flesh-rocks/fleshrocks.js`)
+
+Asked: put the rocks on one of the flesh lands first. Land: seed 1, 6 grown cracks, hold 6, sag 6 (042). The land is
+grown as before and not changed. The cliff's builder (029-rocks/mass.js) is handed an envelope made from it, as the
+terrain's rock was in 030:
+- Inside the land: a line straight up from a place crosses the skin and walls an odd number of times (1 m boxes).
+- Rock: inside, within `band` of a wall, within `open` of open air beside it (level with it, not above), and more
+  than `cover` 1.2 m under the surface straight above. Open air is air wider than `slot` 2 m and joined to the sky.
+  The rest of the inside is earth, drawn as the green skin, which laps over the rock's top.
+- The builder at 3.5 m to its unit. The land's wall is kept 1.5 m back as a darker backing for the gaps.
+
+Prediction: walls become faces of fitted boulders, with turf coming over their brows. The tallest walls are built of
+the largest bodies.
+
+Three tries, all of seed 1 (`exp/land105.jpg`, 1311–1325; `land106.jpg`, 1326):
+- First: rock was anything within 6 m of a wall and 4 m of any air, with the builder at 2.5 m. That made 30,000
+  centres, 13,700 boulders and 306,000 triangles, and took 9.5 minutes. A cross-section showed why. Many cracks are
+  1 m slots running 30 m down, and rock lined them all the way down. Air pockets shut inside the land grew rock too.
+  The meadows by small step cracks had rock under them, because the sky over them counted as open. At 3.5 m to the
+  unit and with rock only within 4 m of air, it was 3,700 boulders and 48 s, but grey shards still stood all over
+  the meadows and the backing showed as black holes.
+- Second: only air beside a place counts, and only air in slots at least 2 m wide that are joined to the sky.
+  76,000 m³ of rock, 793 boulders, 25,000 triangles, 18 s. The meadow shards are gone. Most walls are stacked
+  boulders with turf over the brow (1317, 1323).
+- Third (kept as default): 7 m of rock behind a face, within 8 m of a wall. 143,000 m³, 1,792 boulders, 42,000
+  triangles, 23 s. Walls fill out further, and the tall arched wall gets large boulders on its lower half (1315, 1321).
+
+Surprised by: how much of the first try's cost was rock nobody could see, down the sides of narrow cracks.
+
+What broke or is weak:
+- The upper curve of the tallest wall (the arched crest from 042) stays smooth backing. Its rock is a thin wedge
+  under a face that leans back, and the builder sets a body only where its core fits in the rock.
+- A few shards still come up through the turf near step cracks, more with 7 m of rock than with 4.
+- The largest bodies are 8–10 m and read as single giant stones at the foot of walls (1315). That may suit the
+  chunky style, but it was not chosen.
+- Needles from 040–041 still stand.
+- One land only.

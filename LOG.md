@@ -17692,3 +17692,6 @@ worked on.
 - The floor is all one level of rock under one flat sand; its ribs are 10 cm high.
 - Soft beds are darker in tone only; they are not rougher, nor do they slump into slopes; nothing falls from the face.
 - The beds' thicknesses are close to the mesh's cell (5 cm) at their thinnest.
+
+**Ruling** on the first range (`exp/strata01-range-a.jpg`, `-b.jpg`): "beautiful, I was about to come back and mention
+the galapagos coast but you're already nailing it".

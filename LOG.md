@@ -16820,3 +16820,82 @@ steps.
 - Seed 13 at ×2 and ×3 still lost 3,500 to 4,000 boxes to the hang check after settling. I have not looked at
   which.
 - Boulders tried at one setting on two lands.
+
+## Terrain: the rock folded with the hills
+
+Pictures 582–626, `runs/030-terrain/exp/land44.jpg` to `land47.jpg`.
+
+Asked: the walls do not play with the hills. Looking at the rule, they cannot. The hills are two long waves of
+earth. The rock is flat layers (a little tilt, and three small folds of their own with waves 30 to 80 m and a lift
+of 1 to 2.5 m) that the hills merely cut. Where a face stands is set by its distance from the valley's line. So a
+face crosses a hill-top and a hollow alike, and the hill is earth lying on it.
+
+**The rule** (`fold`, a share; off unless asked for, and with it off the land is as before, box for box, checked on
+seeds 3 and 13). Before the shears, the rock is lifted and lowered by the hills' own two waves, that share of
+them. A layer then arches over a hill as the ground does. With `layers` 0 the layers are counted up to
+`base + relief × (1 − fold)` in place of `base + relief`, so that no layer is counted that would lie wholly above
+the ground.
+
+**Predicted, before any picture.** Where the valley crosses a hill the faces rise in an arch and come down to the
+valley's floor on either side, pinching out in the hollows. The grass on top of a face is the hill's own slope
+carried on. Faces step back one behind another like nested shells. At 1.5 the rock arches more than the hill and
+comes through on the crests. With the hills only ±8 m against faces up to 22 m, 0.5 may hardly show.
+
+**Bare land** (plain is 377–380, 486–489, 502–505):
+
+| land | pictures | thin | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|
+| seed 3 plain | 377–380 | 528 | 175 | 8,323 | 484 | 165 | 894 |
+| seed 3 fold 0.5 | 582–585 | 409 | 913 | 7,764 | 441 | 100 | 888 |
+| seed 3 fold 1.0 | 586–589 | 297 | 655 | 7,006 | 344 | 28 | 1,024 |
+| seed 3 fold 1.5 | 590–593 | 247 | 401 | 6,177 | 271 | 33 | 1,541 |
+| seed 7 plain | 486–489 | 168 | 0 | 13,190 | 819 | 266 | 1,376 |
+| seed 7 fold 0.5 | 594–597 | 140 | 0 | 12,131 | 542 | 301 | 1,377 |
+| seed 7 fold 1.0 | 598–601 | 182 | 0 | 11,014 | 333 | 275 | 1,235 |
+| seed 7 fold 1.5 | 602–605 | 252 | 0 | 10,352 | 199 | 207 | 1,674 |
+| seed 13 plain | 502–505 | 585 | 261 | 7,353 | 845 | 111 | 1,807 |
+| seed 13 fold 0.5 | 606–609 | 443 | 2,326 | 6,816 | 467 | 105 | 1,485 |
+| seed 13 fold 1.0 | 610–613 | 361 | 2,414 | 6,352 | 408 | 116 | 1,756 |
+| seed 13 fold 1.5 | 614–617 | 371 | 2,834 | 5,804 | 300 | 131 | 2,138 |
+
+- 0.5 hardly shows, as predicted.
+- At 1.0 on seed 7 the bands sweep: each face's top edge rises over the hill and comes down again, the face swelling
+  and thinning along its length, and two bands one over the other run in the same curve (600, 601). This is the
+  nearest to what was asked. Seed 3 at 1.0: the tall face's top edge sags in its middle and rises at both ends, and
+  the upper face is a curved lip with a hollow under it (588).
+- The arch coming down to the valley floor in the hollows: only in places. The bands thin along their length more
+  than they end.
+- At 1.5 the rock comes through as predicted, but not as faces: as broad bare slabs lying on the slope, the top of a
+  layer with the earth gone off it (seed 3 592, seed 13 614–616, three-cornered grey sheets). The hills' slopes are
+  near 36 degrees at their steepest; the rock under them, bent by 1.5 of that, lies steeper than earth will rest,
+  so the earth slides off it.
+- Ground falls as the fold grows on every land (seed 3 8,323 to 6,177 m²), and shelves with it.
+- On the land's cut sides the layers can be seen bending (624, lower left).
+
+**With the boulders** (`land47.jpg`, 618–626, fold 1.0):
+
+| land | pictures | standing bodies | triangles | let go | set down | came up | s |
+|---|---|---|---|---|---|---|---|
+| seed 3 plain | 465–467 | 3,799 | 72,403 | 89 | 41 | 147 | 113 |
+| seed 3 fold 1.0 | 618–620 | 3,322 | 61,062 | 60 | 29 | 142 | 148 |
+| seed 7 plain | 621–623 | 6,225 | 126,071 | 212 | 149 | 185 | 325 |
+| seed 7 fold 1.0 | 624–626 | 5,345 | 108,489 | 138 | 100 | 166 | 276 |
+
+- 625 against 622: the plain band is a level wall along the hill; the folded band rises up over the hill in an S and
+  comes down past it, with the band under it following the same curve. Fewer triangles than plain, not more.
+- 620: a face running along the side of a hill, its top following the hill's slope down.
+
+**Surprised.**
+- That the bare slabs at 1.5 look like a thing of their own and not a fault: the rock's top surface, not its cut
+  edge, showing as smooth tilted sheets.
+- That folding costs triangles instead of adding them: less rock is cut open, because more of it lies under the
+  hills' slopes.
+
+**Weak or broken.**
+- The fold uses the hills' own function. That is the point of it, but it means the rock does not make the hills:
+  both are drawn from the same waves.
+- The hills are ±8 m. The arches are as gentle as the hills are. Nothing was tried with larger hills.
+- Seed 13 lost 2,300 to 2,800 boxes to the hang check after settling, against 261 plain. Not looked into.
+- Ground falls by up to a quarter at 1.5.
+- The bare slabs are smooth tops with nothing on them; the boulders were not tried there.
+- One rule, alone. Not tried with the master joints.

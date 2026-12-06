@@ -10,7 +10,9 @@
 //     (`lens`: how much) and ends bluntly there (`blunt`). Then the whole is folded by a few shears, as the cliff is
 //     (`order`, `steep`, `wave`): up and down by where a place lies in plan, sideways by how high it lies. To ask
 //     whether a place is rock, the shears are undone, last first. Under everything there is rock (the lowest 3 m), and
-//     no rock comes nearer the hills' surface than `cover`. There are no feather edges: where a layer is less than
+//     no rock comes nearer the hills' surface than `cover`. FOLDED WITH THE HILLS (`fold`, off unless asked for): before the shears the rock
+//     is lifted and lowered by the hills' own two waves, that share of them, so a layer arches over a hill as the ground does.
+//     There are no feather edges: where a layer is less than
 //     `least` through it is not there, and rock less than three boxes of the grid through, or joined to nothing, is gone.
 //     NOT ALL ALIKE (off unless asked for). `layers` 0: as many layers as the hills hold. `skew` over 0: thicknesses, gaps and
 //     benches are drawn by ratio with most near the low end of their range, so a few are large. `swell`: a layer thins and
@@ -44,7 +46,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, joints: 0, uneven: 0, master: 0, fray: 0, gully: 0, lean: 0, ramp: 0, steps: 0, bends: [90, 160], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, joints: 0, uneven: 0, master: 0, fold: 0, fray: 0, gully: 0, lean: 0, ramp: 0, steps: 0, bends: [90, 160], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -53,13 +55,13 @@
     const h1 = plan(P.hills), h2 = plan([P.hills[0] * 0.5, P.hills[1] * 0.5]), S0 = (x, z) => P.base + P.relief * (0.65 * wv(h1, x, z) + 0.35 * wv(h2, x, z));
     // the shears: [axis, a, b, phase, amount]
     const sh = []; for (const ch of P.order) { const a = 'xyz'.indexOf(ch); if (a < 0) continue; const l = pick(P.wave); if (a === 1) { const w = plan([l, l]); sh.push([1, w[0], w[1], w[2], (0.7 + 0.6 * q()) * P.steep * l / TAU]); } else sh.push([a, TAU / l, (q() < 0.5 ? -1 : 1) * TAU / pick([60, 140]), q() * TAU, (0.7 + 0.6 * q()) * P.steep * l / TAU]); }
-    const unfold = (x, y, z) => { for (let k = sh.length - 1; k >= 0; k--) { const s = sh[k]; if (s[0] === 1) y -= s[4] * Math.sin(s[1] * x + s[2] * z + s[3]); else if (s[0] === 2) z -= s[4] * Math.sin(s[1] * y + s[2] * x + s[3]); else x -= s[4] * Math.sin(s[1] * y + s[2] * z + s[3]); } return [x, y, z]; };
+    const unfold = (x, y, z) => { for (let k = sh.length - 1; k >= 0; k--) { const s = sh[k]; if (s[0] === 1) y -= s[4] * Math.sin(s[1] * x + s[2] * z + s[3]); else if (s[0] === 2) z -= s[4] * Math.sin(s[1] * y + s[2] * x + s[3]); else x -= s[4] * Math.sin(s[1] * y + s[2] * z + s[3]); } if (P.fold) y -= P.fold * (S0(x, z) - P.base); return [x, y, z]; };
     // the layers: [middle, half thickness, dip along x, dip along z, its lens, its bench, how the bench runs along, its undercut, how that runs along]
     // (`skew` 0: a thickness, a gap or a bench is drawn evenly from its range. Over 0: by ratio, and the more `skew` the more of them near the low end, so a few are large and most are not. `layers` 0: as many as the hills hold.)
     const draw = (r) => (P.skew > 0 ? r[0] * Math.pow(r[1] / r[0], Math.pow(q(), P.skew)) : pick(r));
     // (`clear` over 0: a layer stands back from the one below by its bench AND by what the earth between the two needs to come to rest, the gap run out at `rest`, `clear` of that (1: all). Without it a tall gap over a narrow bench pours over the face below and buries it.)
     // (`tread` [least, most]: width goes by height. A bench is that many times the thickness of the layer it lies on, and the floor's half width half as many times the lowest layer's; where in its range, by the same chance that drew it before.)
-    const ly = []; { let b = P.first, gp = 0; for (let j = 0; P.layers ? j < P.layers : b < P.base + P.relief; j++) { const t = draw(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? draw(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along), P.clear * gp / Math.tan(P.rest * rad)]); gp = draw(P.gap); b += t + gp; }
+    const ly = []; { let b = P.first, gp = 0; for (let j = 0; P.layers ? j < P.layers : b < P.base + P.relief * (1 - Math.min(1, P.fold)); j++) { const t = draw(P.thick); ly.push([b + t / 2, t / 2, P.dip * (2 * q() - 1), P.dip * (2 * q() - 1), plan([60, 140]), j ? draw(P.bench) : pick(P.bed), plan(P.along), pick(P.under), plan(P.along), P.clear * gp / Math.tan(P.rest * rad)]); gp = draw(P.gap); b += t + gp; }
       if (P.tread) for (let j = ly.length - 1; j >= 0; j--) { const r = j ? P.bench : P.bed, u = (ly[j][5] - r[0]) / (r[1] - r[0]), k = P.tread[0] + (P.tread[1] - P.tread[0]) * u; ly[j][5] = j ? k * 2 * ly[j - 1][1] : 0.5 * k * 2 * ly[0][1]; } }
     const cutAt = 2 * P.lens - 1, lastBench0 = draw(P.bench), lastBench = P.tread ? (P.tread[0] + (P.tread[1] - P.tread[0]) * (lastBench0 - P.bench[0]) / (P.bench[1] - P.bench[0])) * 2 * ly[ly.length - 1][1] : lastBench0, lastAlong = plan(P.along);
     // the valley's line, and how far from it a place lies

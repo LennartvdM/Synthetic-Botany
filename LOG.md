@@ -16739,3 +16739,84 @@ slanting across both must step at every block. The slab is lost as before.
 - Boulders tried on seed 3 only, six settings of twenty-one. Cameras `a` and `v` of the first pass showed little
   and were dropped for two at middle distance; the plan view is cut to the land.
 - Every rule tried alone. Nothing here says what two of them do together.
+
+## Terrain: master joints, to take the stair out of a jointed face
+
+Pictures 534–581, `runs/030-terrain/exp/land40.jpg` to `land43.jpg`.
+
+The last entry found that joints make a stair of any face running slantwise across both sets, and that uneven
+spacing does not mend it: the stair comes of two fixed directions and a block kept or lost whole.
+
+**The rule** (`master` [how many times further apart the cross set is; degrees]; needs `joints`; off unless asked
+for, and with it off every land is as before, box for box, checked on seeds 7 and 13). The first set is the
+master joints and lies within that many degrees of the valley's run: a valley follows its master joints. The
+cross joints are that many times further apart than the master joints. So a block is long along the valley and
+short across it.
+
+The direction is tied to the valley. That is close to putting the shape in, and it is the reason the rule works.
+The reading I give it is the other way round: the joints were there first, and the valley found them.
+
+**Predicted, before any picture.** Faces in long straight runs along the valley, with a step at each cross joint.
+Where the valley's line bends the steps get deeper and fewer, so a bend is a few large corners. At ratio 5 the
+tall face might be one straight wall, flatter than the plain one. On seed 13 the stair gives way to a few large
+steps.
+
+**Bare land** (joints 0.5, spread 20; left column of each sheet is the even joints from 385–388, 490–493,
+506–509):
+
+| land | pictures | thin | hung at first | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|---|
+| seed 3 cross ×2 | 534–537 | 497 | 0 | 167 | 7,879 | 769 | 68 | 1,014 |
+| seed 3 cross ×3 | 538–541 | 680 | 154 | 277 | 8,015 | 918 | 379 | 1,019 |
+| seed 3 cross ×5 | 542–545 | 434 | 0 | 76 | 7,600 | 679 | 218 | 1,020 |
+| seed 7 cross ×2 | 546–549 | 332 | 0 | 0 | 12,738 | 1,182 | 242 | 1,617 |
+| seed 7 cross ×3 | 550–553 | 269 | 0 | 0 | 12,332 | 1,244 | 200 | 1,703 |
+| seed 7 cross ×5 | 554–557 | 183 | 0 | 0 | 12,244 | 1,112 | 282 | 1,575 |
+| seed 13 cross ×2 | 558–561 | 719 | 35 | 4,019 | 7,486 | 907 | 198 | 1,798 |
+| seed 13 cross ×3 | 562–565 | 599 | 0 | 3,521 | 7,663 | 849 | 243 | 1,972 |
+| seed 13 cross ×5 | 566–569 | 514 | 102 | 10,214 | 6,717 | 546 | 165 | 1,560 |
+
+- As predicted on all three lands, the faces run long and straight along the valley and step at the cross joints.
+  On seed 13 the stair is gone at ×3 and ×5 (562, 566 against 506). At ×2 some of it is left (558, lower left).
+- Seed 3: the two pointed noses of the even joints (387) become one long flat face meeting another at a single
+  corner (540). At ×5 the tall face's front is one straight wall with one step in it (545): the flatter wall I
+  predicted, though it is not quite flat.
+- Seed 7 at ×5: a large square recess with a nose beside it (556). In plan the land is drawn in right-ish angles
+  (554).
+- Seed 13: the slab that stands out over the slope at the top left, lost to the even joints, is back at ×2 and ×3
+  (560, 564) and lost again at ×5 (568).
+
+**With the boulders** (`land43.jpg`, 570–581, cross ×3; seed 3 plain and even are 465–470):
+
+| land | pictures | standing bodies | triangles | let go | set down | came up | s |
+|---|---|---|---|---|---|---|---|
+| seed 3 plain | 465–467 | 3,799 | 72,403 | 89 | 41 | 147 | 113 |
+| seed 3 even | 468–470 | 4,391 | 81,767 | 95 | 59 | 162 | 150 |
+| seed 3 cross ×3 | 570–572 | 4,466 | 91,704 | 143 | 87 | 163 | 215 |
+| seed 13 plain | 573–575 | 5,568 | 119,799 | 76 | 54 | 172 | 326 |
+| seed 13 even | 576–578 | 6,552 | 135,205 | 265 | 200 | 166 | 439 |
+| seed 13 cross ×3 | 579–581 | 6,939 | 152,250 | 278 | 208 | 188 | 457 |
+
+- Seed 3 (571): the tall face is two long flat walls meeting at one corner, with boulders filling the corner's
+  foot. The low face in front is in pieces. 572: a long straight wall with a single step back, the kind of wall I
+  was after.
+- Seed 13 (580): long straight runs of wall with steps at the cross joints and the slab at the top left kept. The
+  stair of 577 is gone.
+- 26 to 27% more triangles than plain on both lands.
+
+**Surprised.**
+- Seed 13's slab coming back at ×3. The even joints cut its one join to the hill; with longer blocks along the
+  valley the join falls inside a block.
+- How square seed 7 goes at ×5. The cross set lies 60 to 90 degrees from the master, and nearer 90 the land reads
+  as walls set out by hand.
+
+**Weak or broken.**
+- The master set's direction is taken from the valley. It is the rule that makes the faces follow the valley, so
+  it puts in something of the result.
+- Near right-angled corners at high ratios read as built, not grown. The cross set's angle (60 to 90) is the knob
+  for that and has not been tried.
+- The low faces break up into pieces under any jointing: a block that is half in front of the plain face goes
+  whole, and on a thin layer that is most of it.
+- Seed 13 at ×2 and ×3 still lost 3,500 to 4,000 boxes to the hang check after settling. I have not looked at
+  which.
+- Boulders tried at one setting on two lands.

@@ -44,7 +44,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, joints: 0, uneven: 0, fray: 0, gully: 0, lean: 0, ramp: 0, steps: 0, bends: [90, 160], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, joints: 0, uneven: 0, master: 0, fray: 0, gully: 0, lean: 0, ramp: 0, steps: 0, bends: [90, 160], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -84,6 +84,8 @@
     //   `joints` (a share of the face's height): the rock is crossed by two sets of upright planes, that far apart. A block between them is there whole or gone whole,
     //     by where its middle lies: so the face runs along the planes, in flat stretches that meet at corners.
     //   `uneven` (0 to 0.9; needs `joints`): each plane is moved from its even place by up to half that share of the spacing, so blocks are of differing widths.
+    //   `master` [how many times further apart the second set is; degrees] (needs `joints`): the first set is the master joints, lying within
+    //     that many degrees of the valley's run (a valley follows its master joints), and the cross joints are that many times further apart.
     //   `fray` (a share of the face's height; needs `joints`): each block holds out or gives way by its own chance, by up to that far before or behind the face:
     //     so blocks are missing from the face, and blocks stand in front of it.
     //   `gully` [how far back, as a share of the face's height; the slope of its floor in degrees; how far apart, in face heights]: at places along a face a notch
@@ -92,12 +94,12 @@
     //   `ramp` [degrees; width as a share of the face's height]: a ledge that wide climbs the face at that slope, from its foot to its top and down again, along the valley.
     //   `steps` [how many; how wide a tread is for a riser's height]: the face is that many risers, each standing back from the one below by a tread.
     //   (`bends`: how long the valley line's wave is; with `wander` it says how the valley winds.)
-    const shaped = P.joints > 0 || P.gully || P.lean > 0 || P.ramp || P.steps, q2 = rng(seed * 7001 + 3), jA = q2() * Math.PI, jB = jA + (60 + 30 * q2()) * rad, J1 = [Math.cos(jA), Math.sin(jA)], J2 = [Math.cos(jB), Math.sin(jB)], jDet = J1[0] * J2[1] - J1[1] * J2[0];
+    const shaped = P.joints > 0 || P.gully || P.lean > 0 || P.ramp || P.steps, q2 = rng(seed * 7001 + 3), MA = P.master || [1, 20], jA0 = q2(), jA = P.master ? Math.PI / 2 + (2 * jA0 - 1) * MA[1] * rad : jA0 * Math.PI, jB = jA + (60 + 30 * q2()) * rad, J1 = [Math.cos(jA), Math.sin(jA)], J2 = [Math.cos(jB), Math.sin(jB)], jDet = J1[0] * J2[1] - J1[1] * J2[0];
     const hsh = (a, b, c, e) => { let n = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 1274126177) + Math.imul(e, 1103515245) + Math.imul(seed, 974711)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
     const lineAt = (x) => P.wander * Math.sin(TAU * x / vl + vp), kept = new Map();
     const pl = (k, a, i) => i + P.uneven * (hsh(k, a, i, 41) - 0.5), cell = (k, a, p) => { let i = Math.floor(p); if (P.uneven > 0) { if (p < pl(k, a, i)) i--; else if (p >= pl(k, a, i + 1)) i++; } return i; };
-    const jointed = (k, x, z) => { const b = Math.max(4, P.joints * 2 * ly[k][1]), p1 = (J1[0] * x + J1[1] * z) / b, p2 = (J2[0] * x + J2[1] * z) / b, i = cell(k, 1, p1), j = cell(k, 2, p2), a1 = pl(k, 1, i), a2 = pl(k, 2, j), w1 = (pl(k, 1, i + 1) - a1) * b, w2 = (pl(k, 2, j + 1) - a2) * b, f1 = (p1 - a1) * b, f2 = (p2 - a2) * b;
-      const is = (i2, j2) => { const key = (k * 8192 + i2 + 4096) * 8192 + j2 + 4096; let v = kept.get(key); if (v === undefined) { const c1 = 0.5 * (pl(k, 1, i2) + pl(k, 1, i2 + 1)) * b, c2 = 0.5 * (pl(k, 2, j2) + pl(k, 2, j2 + 1)) * b, cx = (c1 * J2[1] - c2 * J1[1]) / jDet, cz = (c2 * J1[0] - c1 * J2[0]) / jDet; v = away(cx, cz) - face(k, cx, cz) - P.fray * 2 * ly[k][1] * (2 * hsh(k, i2, j2, 11) - 1) > 0 ? 1 : 0; kept.set(key, v); } return v; };
+    const jointed = (k, x, z) => { const b = Math.max(4, P.joints * 2 * ly[k][1]), b2 = MA[0] * b, p1 = (J1[0] * x + J1[1] * z) / b, p2 = (J2[0] * x + J2[1] * z) / b2, i = cell(k, 1, p1), j = cell(k, 2, p2), a1 = pl(k, 1, i), a2 = pl(k, 2, j), w1 = (pl(k, 1, i + 1) - a1) * b, w2 = (pl(k, 2, j + 1) - a2) * b2, f1 = (p1 - a1) * b, f2 = (p2 - a2) * b2;
+      const is = (i2, j2) => { const key = (k * 8192 + i2 + 4096) * 8192 + j2 + 4096; let v = kept.get(key); if (v === undefined) { const c1 = 0.5 * (pl(k, 1, i2) + pl(k, 1, i2 + 1)) * b, c2 = 0.5 * (pl(k, 2, j2) + pl(k, 2, j2 + 1)) * b2, cx = (c1 * J2[1] - c2 * J1[1]) / jDet, cz = (c2 * J1[0] - c1 * J2[0]) / jDet; v = away(cx, cz) - face(k, cx, cz) - P.fray * 2 * ly[k][1] * (2 * hsh(k, i2, j2, 11) - 1) > 0 ? 1 : 0; kept.set(key, v); } return v; };
       const me = is(i, j); let m = 1e9; if (is(i - 1, j) !== me) m = Math.min(m, f1); if (is(i + 1, j) !== me) m = Math.min(m, w1 - f1); if (is(i, j - 1) !== me) m = Math.min(m, f2); if (is(i, j + 1) !== me) m = Math.min(m, w2 - f2);
       if (m > 1e8) { for (const [a, c] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) if (is(i + a, j + c) !== me) m = Math.min(m, Math.hypot(a < 0 ? f1 : w1 - f1, c < 0 ? f2 : w2 - f2)); }
       if (m > 1e8) m = Math.max((1 - P.uneven) * b + Math.min(f1, w1 - f1, f2, w2 - f2), Math.abs(away(x, z) - face(k, x, z))); return me ? m : -m; };

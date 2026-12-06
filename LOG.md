@@ -16562,3 +16562,180 @@ of corners below zero did not.
 - "Joined" is box to box by faces. A piece touching earth along one row of boxes counts as held.
 - Earth that lay on a piece that went is not set down anywhere. It is gone with it.
 - Checked on three seeds and one setting of the hollow.
+
+## Terrain: the face is not a flat wall. Eight rules for it, each alone
+
+Pictures 377–533, `runs/030-terrain/exp/land28.jpg` to `land39.jpg`.
+
+The wall the boulders stand against is flat: in plan one smooth curve following the valley's line, in section
+upright over a hollow. So the boulders carry all of the form, or the wall has to carry a little of it. This entry
+tries eight ways for the wall to carry a little, each alone, each at three strengths, on the land as it stood
+(seed 3: faces 22.1 and 7.8 m high). Some come of a rule of the rock. Some were asked for as ways through the land
+and are put there. All are off unless asked for, and with all off the land is what it was, box for box (rock and
+earth compared on seeds 3 and 7).
+
+**The rules.** Each says where a layer's face stands, from two things about a place in the unfolded rock: how far
+it is behind the plain face, and how high over the layer's foot.
+
+- `joints` (a share of the face's height). Two sets of upright planes cross the rock, 60 to 90 degrees apart, that
+  far from one another, never under 4 m. A block between them is there whole or gone whole, by where its middle
+  lies to the plain face.
+- `uneven` (with `joints`). Each plane is moved from its even place by up to half that share of the spacing.
+- `fray` (with `joints`; a share of the face's height). Each block holds out or gives way by its own chance, up to
+  that far before or behind the face.
+- `gully` [how far back, as a share of the height; floor slope; how far apart in face heights]. At places along a
+  face a notch goes back into it, pointed in plan, its floor rising from the face's foot.
+- `lean` (degrees). The face stands back as it rises.
+- `ramp` [slope; width as a share of the height]. A ledge climbs the face from foot to top and down again.
+- `steps` [how many; tread per riser]. The face is so many risers, each a tread behind the one below.
+- `bends`, with `wander`. How far the valley's line swings and how long a swing is.
+
+`ramp`, `steps` and `bends` are shape put in. Nothing in the rock makes a ledge climb at 18 degrees. They are here
+because ways up and turns were asked for, and they should be read as choices laid on the land, not as findings.
+
+**Predicted, before any picture.**
+- Joints: straight stretches meeting at corners; fine teeth at 0.25, a few large corners at 1.0; and where a face
+  runs slantwise to both sets, an even sawtooth.
+- Fray: square recesses and blocks standing free, with the hollow eating the free blocks' feet.
+- Gully: pointed notches with sloping earth floors one could go up; the earth may bury them.
+- Lean: softer, the lip lost, earth taking the face over.
+- Ramp: a ledge crossing the tall face slantwise, the hollow biting at its foot; too thin to see on the low face.
+- Steps: terraces with earth on the treads; at five risers nothing left of a low face.
+- Winding: faces standing out from alternate sides, closing the view along the valley.
+- Uneven (written after the first pictures): that it would break the even sawtooth.
+- No prediction was written before the boulder versions.
+
+**The bare land, seed 3** (straight down, whole piece, and nearer from two sides; plain is 377–380):
+
+| land | pictures | thin | hung at first | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|---|
+| plain | 377–380 | 528 | 0 | 175 | 8,323 | 484 | 165 | 894 |
+| joints 0.25 | 381–384 | 610 | 49 | 90 | 8,679 | 715 | 279 | 1,020 |
+| joints 0.5 | 385–388 | 592 | 49 | 90 | 8,020 | 594 | 84 | 1,086 |
+| joints 1.0 | 389–392 | 705 | 58 | 109 | 8,353 | 952 | 369 | 984 |
+| joints 0.5, fray 0.3 | 393–396 | 603 | 61 | 90 | 8,397 | 758 | 189 | 1,190 |
+| fray 0.6 | 397–400 | 686 | 62 | 90 | 8,300 | 883 | 277 | 1,204 |
+| fray 1.0 | 401–404 | 1,024 | 277 | 64 | 8,583 | 1,021 | 537 | 1,490 |
+| gully back 0.5 | 405–408 | 739 | 0 | 175 | 8,093 | 517 | 128 | 917 |
+| gully back 1.0 | 409–412 | 591 | 1 | 157 | 7,995 | 545 | 120 | 919 |
+| gully back 2.0 | 413–416 | 712 | 0 | 147 | 7,548 | 554 | 81 | 928 |
+| lean 10 | 417–420 | 533 | 0 | 166 | 8,082 | 445 | 83 | 1,021 |
+| lean 20 | 421–424 | 543 | 15 | 131 | 7,966 | 418 | 61 | 1,137 |
+| lean 35 | 425–428 | 577 | 0 | 120 | 7,768 | 418 | 68 | 1,372 |
+| ledge at 12 | 429–432 | 547 | 1 | 161 | 8,009 | 430 | 123 | 1,034 |
+| ledge at 18 | 433–436 | 585 | 0 | 128 | 7,968 | 354 | 135 | 1,098 |
+| ledge at 26 | 437–440 | 648 | 0 | 128 | 7,836 | 390 | 125 | 1,068 |
+| 2 risers | 441–444 | 594 | 0 | 147 | 7,835 | 429 | 119 | 999 |
+| 3 risers | 445–448 | 646 | 3 | 124 | 7,704 | 414 | 67 | 1,088 |
+| 5 risers | 449–452 | 660 | 1 | 119 | 7,540 | 422 | 36 | 1,247 |
+| swing 28 m, 70–110 | 453–456 | 520 | 0 | 0 | 5,659 | 787 | 141 | 1,138 |
+| swing 45 m, 70–110 | 457–460 | 621 | 0 | 185 | 4,446 | 727 | 39 | 1,171 |
+| swing 45 m, 45–70 | 461–464 | 694 | 41 | 3,008 | 3,745 | 437 | 43 | 990 |
+
+What each does to the wall, by looking:
+
+- *Joints.* As predicted. The face runs in flat stretches that meet at corners, some standing out and some going
+  in. At 0.25 the teeth are fine and all alike. At 0.5 the tall face has one nose standing out and two corners
+  going in. At 1.0 there are a few large corners with a flat wall either side (391, 392), and a stretch of the low
+  face is gone, leaving a group standing alone before it.
+- *Fray.* At 0.3 square recesses and one or two blocks standing forward with grass on top. At 1.0 the face is no
+  longer a face: a field of separate blocks. The hollow goes in under some of the forward blocks (398), as
+  predicted; none is eaten through.
+- *Gully.* At 1.0 a notch divides the tall face into two faces at different angles with a slope of earth coming
+  down between them. At 2.0 the face is in pieces with earth between. The floors lie near 30 degrees, steeper than
+  the ground round them, and earth from above runs down them and over the feet of the faces beside.
+- *Lean.* At 10 degrees hardly to be told from plain. At 20 and 35 the earth above runs down over the slanting rock
+  and most of the face is covered. The wall goes; nothing comes in its place.
+- *Ledge.* Not as predicted. The ledge is covered by earth from above along its whole length. What is left to see
+  is a face whose top edge comes down slantwise until the face ends in a point, with a slope of earth past the
+  point. No way across the face can be seen.
+- *Steps.* Two risers: a wall with one level of grass part way up. Five: a hill of small risers, no wall. The low
+  face at 7.8 m in two risers of 3.9 m is mostly under earth.
+- *Winding.* It is not a change to the face at all. It is another land: long faces curving round, ground from
+  8,323 down to 3,745 m². At the tightest setting 3,008 boxes of rock were found hanging after the earth settled
+  and went.
+
+**With the boulders, seed 3** (`land35.jpg`, 465–485; whole piece and nearer from two sides):
+
+| land | pictures | standing bodies | triangles | let go | set down | came up | s |
+|---|---|---|---|---|---|---|---|
+| plain | 465–467 | 3,799 | 72,403 | 89 | 41 | 147 | 113 |
+| joints 0.5 | 468–470 | 4,391 | 81,767 | 95 | 59 | 162 | 150 |
+| joints 1.0 | 471–473 | 4,941 | 96,240 | 144 | 80 | 155 | 161 |
+| joints 0.5, fray 0.3 | 474–476 | 4,716 | 93,539 | 149 | 94 | 166 | 185 |
+| gully back 1.0 | 477–479 | 3,949 | 72,872 | 78 | 39 | 153 | 122 |
+| 2 risers | 480–482 | 3,488 | 63,874 | 34 | 23 | 99 | 93 |
+| ledge at 18 | 483–485 | 3,847 | 70,021 | 47 | 36 | 153 | 114 |
+
+- The corners of the jointed faces hold under the boulders. Where the plain wall is one plane of bodies side by
+  side (466), the jointed one has a nose with bodies on three sides of it and recesses with bodies facing each
+  other across them (469). It costs 13% more triangles at 0.5 and 33% at 1.0.
+- Fray at 0.3 is the heaviest-looking of the seven: separate standing masses with gaps between, some forward of
+  the line and some behind (475). It no longer reads as one wall with things against it.
+- The gully is the least change: the tall face in two parts with a strip of earth between (478). Triangles as plain.
+- Two risers lost rock. The long low face of 466 is gone in 481 but for two small groups: its two half-height
+  risers are under the earth. The tall face is two short walls one behind the other.
+- The ledge at 18 degrees gives the tall face as a three-cornered wall, full height at one end and coming down to
+  nothing at the other (484). The low face is gone but for one group round a hollow.
+
+**Other lands** (`land36.jpg` seed 7, 486–501; `land37.jpg` seed 13, 502–517; bare; joints 0.5, gully back 1.0,
+2 risers):
+
+| land | thin | hung at first | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|
+| seed 7 plain | 168 | 0 | 0 | 13,190 | 819 | 266 | 1,376 |
+| seed 7 joints | 311 | 1 | 0 | 12,710 | 1,142 | 316 | 1,592 |
+| seed 7 gully | 369 | 0 | 0 | 12,646 | 677 | 193 | 1,610 |
+| seed 7 2 risers | 470 | 0 | 0 | 12,133 | 530 | 184 | 1,795 |
+| seed 13 plain | 585 | 0 | 261 | 7,353 | 845 | 111 | 1,807 |
+| seed 13 joints | 782 | 148 | 9,920 | 7,350 | 585 | 184 | 1,734 |
+| seed 13 gully | 624 | 0 | 261 | 7,389 | 780 | 112 | 1,865 |
+| seed 13 2 risers | 690 | 0 | 83 | 7,187 | 670 | 92 | 2,222 |
+
+- Seed 7, joints: in plan the faces turn into runs at two fixed directions (490). It holds together.
+- Seed 13, joints: two things broke. The slab that stood out over the slope at the top left (504) is gone (508):
+  9,920 boxes were found hanging after settling. It was joined to the hill at one end only, and a block went from
+  that end. And the long straight faces that run slantwise to both sets of planes are an even stair in plan, tooth
+  after tooth alike (506, 507). The second was predicted.
+- Gully and two risers change both lands little and break nothing.
+
+**Uneven spacing** (`land38.jpg` seed 3, 518–529; `land39.jpg` seed 13, 530–533; joints 0.5; with it at 0 the
+jointed land is as before, box for box):
+
+| land | thin | hung at first | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|
+| seed 3 uneven 0.3 | 631 | 61 | 97 | 8,157 | 551 | 108 | 1,088 |
+| seed 3 uneven 0.6 | 705 | 71 | 98 | 8,074 | 535 | 148 | 1,072 |
+| seed 3 uneven 0.9 | 725 | 24 | 182 | 8,165 | 603 | 213 | 1,033 |
+| seed 13 uneven 0.9 | 779 | 114 | 9,902 | 7,021 | 576 | 192 | 1,704 |
+
+The prediction was wrong. On seed 3 the corners move a little and nothing else can be told apart. On seed 13 the
+slanting faces are still a stair; its teeth are of differing sizes and it is still a stair (506 against 530). The
+stair does not come of even spacing. It comes of two fixed directions and a block kept or lost whole: a face
+slanting across both must step at every block. The slab is lost as before.
+
+**Surprised.**
+- The ledge. I meant a way across a face and got a face that comes down to a point, which is nearer to the drawing
+  this chapter began with (a band of rock on a hillside that thins out to nothing) than anything made on purpose
+  for it.
+- How little a lean leaves. A few degrees off upright and the earth has the face.
+- Two risers read as nearly nothing on the bare land and took away most of a face once the boulders were on. The
+  bare picture did not say that the low risers were under earth.
+- Fray at 0.3 changed more with the boulders on than joints at 1.0 did.
+- Uneven spacing doing nothing to the stair.
+
+**Weak or broken.**
+- Joints make a stair of any face slanting across both sets, and uneven spacing does not mend it. Open: let a face
+  follow one set for a stretch and step only now and then; or turn the sets with the valley's line, which is
+  nearer to putting the shape in.
+- Joints can cut the one join of a slab that hangs by an end, and the whole slab goes (seed 13). The rule that
+  takes hanging rock is right to take it. What is weak is a slab held by one end.
+- Fray's free blocks stand to the full height of the face with flat tops. They are the layer cut by planes, and
+  they look it.
+- The gully's floor is a flat plane at a fixed slope, and no ground one could walk: steeper than the earth lies.
+- The ledge is covered by the earth above it. A ledge that stays open would need the earth above held back.
+- Steps bury low faces. Nothing stops a riser being lower than the earth is deep.
+- Winding at the tightest setting lost 3,008 boxes to the hang check. Not looked into.
+- Boulders tried on seed 3 only, six settings of twenty-one. Cameras `a` and `v` of the first pass showed little
+  and were dropped for two at middle distance; the plan view is cut to the land.
+- Every rule tried alone. Nothing here says what two of them do together.

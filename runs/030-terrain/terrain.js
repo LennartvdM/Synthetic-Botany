@@ -19,6 +19,9 @@
 //     high, times a ratio, and the valley's floor goes by the lowest face. `hollow`: a face is eaten back from its foot by a share
 //     of its own height, under the lip left at its top. `beds`: a layer is a pile of beds of differing softness, and the hollow goes
 //     bed by bed, each eaten by its softness times the rock over it: level roofs, and ledges part way up.
+//     THE FACE NEED NOT BE A FLAT WALL (all off unless asked for; set out where they are written, below): `joints` and `uneven`,
+//     `fray`, `gully`, `lean` come of a rule of the rock. `ramp`, `steps` and `bends` are put there because a way up or a turn
+//     was wanted: they are choices laid on the face, not things that came out of anything.
 //   THE VALLEY. A line wanders across the land (`wander`). The land is taken away from it down to `floor`, but each
 //     layer only as far as its own FACE: the lowest `bed` from the line, each one over it a `bench` further still, more
 //     in some stretches and less in others (`along`), now and then not at all, so that it stands over the one below.
@@ -41,7 +44,7 @@
   const node = typeof module !== 'undefined' && module.exports;
   const G = node ? require('../029-rocks/geology.js') : root.Geology;
   const { rng } = G, rad = Math.PI / 180, TAU = 2 * Math.PI;
-  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
+  const DEF = { L: 80, top: 72, d: 1, base: 42, relief: 8, hills: [70, 150], layers: 4, first: 4, gap: [4, 7], thick: [7, 11], skew: 0, swell: 0, thinnest: 6, clear: 0, tread: 0, hollow: 0, beds: 0, joints: 0, uneven: 0, fray: 0, gully: 0, lean: 0, ramp: 0, steps: 0, bends: [90, 160], lens: 0.3, blunt: 0.15, least: 4, cover: 1.5, dip: 0.05, order: 'yzyx', steep: 0.2, wave: [30, 80],
     floor: 5, bed: [8, 16], bench: [10, 24], along: [40, 90], under: [3, 9], wander: 14, rest: 33, back: 0.4, sweeps: 3000, walk: 28 };
 
   function Build(spec, seed) { const P = Object.assign({}, DEF, spec || {}), q = rng(seed * 1973 + 41), pick = (r) => r[0] + (r[1] - r[0]) * q(), L = P.L, d = P.d, nx = Math.round(2 * L / d), nz = nx, ny = Math.round(P.top / d), t0 = Date.now();
@@ -60,7 +63,7 @@
       if (P.tread) for (let j = ly.length - 1; j >= 0; j--) { const r = j ? P.bench : P.bed, u = (ly[j][5] - r[0]) / (r[1] - r[0]), k = P.tread[0] + (P.tread[1] - P.tread[0]) * u; ly[j][5] = j ? k * 2 * ly[j - 1][1] : 0.5 * k * 2 * ly[0][1]; } }
     const cutAt = 2 * P.lens - 1, lastBench0 = draw(P.bench), lastBench = P.tread ? (P.tread[0] + (P.tread[1] - P.tread[0]) * (lastBench0 - P.bench[0]) / (P.bench[1] - P.bench[0])) * 2 * ly[ly.length - 1][1] : lastBench0, lastAlong = plan(P.along);
     // the valley's line, and how far from it a place lies
-    const vl = pick([90, 160]), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
+    const vl = pick(P.bends), vp = q() * TAU, away = (x, z) => Math.abs(z - P.wander * Math.sin(TAU * x / vl + vp));
     // a layer is not the same thickness all along (`swell`: by how much of itself it thins, at most, but not to under `thinnest`): half its thickness here
     const sw = ly.map(() => plan([50, 120])), half = (k, x, z) => (P.swell > 0 ? Math.max(Math.min(ly[k][1], P.thinnest / 2), ly[k][1] * (1 - P.swell * (0.5 + 0.5 * wv(sw[k], x, z)))) : ly[k][1]);
     // HOLLOWED FROM THE FOOT (`hollow`: how deep, as a share of the layer's own thickness; 0: not). A face is eaten back most at its foot and less and less
@@ -76,13 +79,50 @@
     const face = (k, x, z) => { let D = ly[0][5] * (0.75 + 0.25 * wv(ly[0][6], x, z)); for (let j = 1; j <= k; j++) D += j < ly.length ? ly[j][5] * Math.max(-0.15, 0.35 + 0.75 * wv(ly[j][6], x, z)) + ly[j][9] * (0.8 + 0.3 * wv(ly[j][6], x, z)) : lastBench * (0.6 + 0.4 * wv(lastAlong, x, z)); return D; };
     // the level of a place: how many layers' tops lie under it (by the unfolded place)
     const level = (u) => { let k = 0; while (k < ly.length && u[1] > ly[k][0] + ly[k][2] * u[0] + ly[k][3] * u[2] + half(k, u[0], u[2])) k++; return k; };
+    // THE FACE IS NOT A FLAT WALL (each of these off unless asked for; with all off the land is what it was, box for box). Each says where a layer's face stands,
+    // by the place in the unfolded rock: how far behind the plain face it is (`fr`), and how high above the layer's foot (`h` of `H`).
+    //   `joints` (a share of the face's height): the rock is crossed by two sets of upright planes, that far apart. A block between them is there whole or gone whole,
+    //     by where its middle lies: so the face runs along the planes, in flat stretches that meet at corners.
+    //   `uneven` (0 to 0.9; needs `joints`): each plane is moved from its even place by up to half that share of the spacing, so blocks are of differing widths.
+    //   `fray` (a share of the face's height; needs `joints`): each block holds out or gives way by its own chance, by up to that far before or behind the face:
+    //     so blocks are missing from the face, and blocks stand in front of it.
+    //   `gully` [how far back, as a share of the face's height; the slope of its floor in degrees; how far apart, in face heights]: at places along a face a notch
+    //     goes back into it, pointed in plan, its floor rising from the face's foot at that slope.
+    //   `lean` (degrees): the face stands back by that much as it rises.
+    //   `ramp` [degrees; width as a share of the face's height]: a ledge that wide climbs the face at that slope, from its foot to its top and down again, along the valley.
+    //   `steps` [how many; how wide a tread is for a riser's height]: the face is that many risers, each standing back from the one below by a tread.
+    //   (`bends`: how long the valley line's wave is; with `wander` it says how the valley winds.)
+    const shaped = P.joints > 0 || P.gully || P.lean > 0 || P.ramp || P.steps, q2 = rng(seed * 7001 + 3), jA = q2() * Math.PI, jB = jA + (60 + 30 * q2()) * rad, J1 = [Math.cos(jA), Math.sin(jA)], J2 = [Math.cos(jB), Math.sin(jB)], jDet = J1[0] * J2[1] - J1[1] * J2[0];
+    const hsh = (a, b, c, e) => { let n = (Math.imul(a, 374761393) + Math.imul(b, 668265263) + Math.imul(c, 1274126177) + Math.imul(e, 1103515245) + Math.imul(seed, 974711)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); n ^= n >>> 16; return (n >>> 0) / 4294967296; };
+    const lineAt = (x) => P.wander * Math.sin(TAU * x / vl + vp), kept = new Map();
+    const pl = (k, a, i) => i + P.uneven * (hsh(k, a, i, 41) - 0.5), cell = (k, a, p) => { let i = Math.floor(p); if (P.uneven > 0) { if (p < pl(k, a, i)) i--; else if (p >= pl(k, a, i + 1)) i++; } return i; };
+    const jointed = (k, x, z) => { const b = Math.max(4, P.joints * 2 * ly[k][1]), p1 = (J1[0] * x + J1[1] * z) / b, p2 = (J2[0] * x + J2[1] * z) / b, i = cell(k, 1, p1), j = cell(k, 2, p2), a1 = pl(k, 1, i), a2 = pl(k, 2, j), w1 = (pl(k, 1, i + 1) - a1) * b, w2 = (pl(k, 2, j + 1) - a2) * b, f1 = (p1 - a1) * b, f2 = (p2 - a2) * b;
+      const is = (i2, j2) => { const key = (k * 8192 + i2 + 4096) * 8192 + j2 + 4096; let v = kept.get(key); if (v === undefined) { const c1 = 0.5 * (pl(k, 1, i2) + pl(k, 1, i2 + 1)) * b, c2 = 0.5 * (pl(k, 2, j2) + pl(k, 2, j2 + 1)) * b, cx = (c1 * J2[1] - c2 * J1[1]) / jDet, cz = (c2 * J1[0] - c1 * J2[0]) / jDet; v = away(cx, cz) - face(k, cx, cz) - P.fray * 2 * ly[k][1] * (2 * hsh(k, i2, j2, 11) - 1) > 0 ? 1 : 0; kept.set(key, v); } return v; };
+      const me = is(i, j); let m = 1e9; if (is(i - 1, j) !== me) m = Math.min(m, f1); if (is(i + 1, j) !== me) m = Math.min(m, w1 - f1); if (is(i, j - 1) !== me) m = Math.min(m, f2); if (is(i, j + 1) !== me) m = Math.min(m, w2 - f2);
+      if (m > 1e8) { for (const [a, c] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) if (is(i + a, j + c) !== me) m = Math.min(m, Math.hypot(a < 0 ? f1 : w1 - f1, c < 0 ? f2 : w2 - f2)); }
+      if (m > 1e8) m = Math.max((1 - P.uneven) * b + Math.min(f1, w1 - f1, f2, w2 - f2), Math.abs(away(x, z) - face(k, x, z))); return me ? m : -m; };
+    const tanL = Math.tan(P.lean * rad), cosL = Math.cos(P.lean * rad), GU = P.gully || [0, 30, 2.5], tanG = Math.tan(GU[1] * rad), cosG = Math.cos(GU[1] * rad), RA = P.ramp || [18, 0.3], ST = P.steps || [0, 1];
+    // the notch of a gully here: how far back it goes at this place along the face (0: none here)
+    const notch = (k, s, side, H) => { const g = GU[2] * H, c = Math.floor(s / g); let N = 0; for (let a = c - 1; a <= c + 1; a++) { if (hsh(k, a, side, 23) > 0.75) continue; const at = (a + 0.2 + 0.6 * hsh(k, a, side, 29)) * g, D = GU[0] * H * (0.5 + 0.5 * hsh(k, a, side, 31)), w = Math.min(0.5 * D, 0.45 * g); N = Math.max(N, D * (1 - Math.abs(s - at) / w)); } return N; };
+    // the height of the climbing ledge here
+    const ledge = (k, s, side, H) => { const run = 1.25 * H / Math.tan(RA[0] * rad), p = s / (2 * run) + hsh(k, side, 0, 37), f = p - Math.floor(p); return H * Math.max(0, Math.min(1, 1.25 * (1 - Math.abs(2 * f - 1)) - 0.125)); };
+    // where a place stands to the face of layer `k`: [how far behind the plain or jointed face, how high over the layer's foot, the layer's thickness here, which side of the line]
+    const stand = (k, u, aw) => { const l = ly[k], hf = half(k, u[0], u[2]); return [P.joints > 0 ? jointed(k, u[0], u[2]) : aw - face(k, u[0], u[2]), Math.max(0, Math.min(2 * hf, u[1] - l[0] - l[2] * u[0] - l[3] * u[2] + hf)), 2 * hf, u[2] >= lineAt(u[0]) ? 1 : 0]; };
+    // rock behind the face of layer `k`: positive inside, by about how far
+    const wallAt = (k, u, aw) => { if (!shaped) return aw - face(k, u[0], u[2]) - eaten(k, u); const [fr, h, H, side] = stand(k, u, aw), e = eaten(k, u); let v;
+      if (P.steps) { const n = ST[0], W = ST[1] * H / n; v = -1e9; for (let m = 0; m < n; m++) v = Math.max(v, Math.min(fr - m * W - e, m === n - 1 ? 1e9 : (m + 1) * H / n - h)); } else v = (fr - h * tanL) * cosL - e;
+      if (P.gully) { const N = notch(k, u[0], side, H); if (N > 0) v = Math.min(v, Math.max(fr - N, (fr * tanG - h) * cosG)); }
+      if (P.ramp) v = Math.min(v, Math.max(fr - Math.max(3.5, RA[1] * H), ledge(k, u[0], side, H) - h)); return v; };
+    // and the earth before it: is this place in front of the face of layer `k`, or in under its lip
+    const frontOf = (k, u, aw, und) => { const [fr, h, H, side] = stand(k, u, aw), set = P.steps ? Math.min(ST[0] - 1, Math.floor(h / H * ST[0])) * ST[1] * H / ST[0] : h * tanL; if (fr - set < Math.max(und, eaten(k, u))) return true;
+      if (P.gully) { const N = notch(k, u[0], side, H); if (fr < N && h > fr * tanG) return true; } return !!P.ramp && fr < Math.max(3.5, RA[1] * H) && h > ledge(k, u[0], side, H); };
     // is the earth gone from here? Above the floor, and nearer the line than the face of the layer over it and that layer's undercut besides.
-    const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? Math.max(ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])), eaten(k, u)) : 0); };
+    const gone = (x, y, z) => { if (y <= P.floor) return false; const u = unfold(x, y, z), k = level(u); if (shaped && k < ly.length) return frontOf(k, u, away(u[0], u[2]), ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2]))); return away(u[0], u[2]) < face(k, u[0], u[2]) + (k < ly.length ? Math.max(ly[k][7] * (0.5 + 0.5 * wv(ly[k][8], u[0], u[2])), eaten(k, u)) : 0); };
     // rock: positive inside, by about how far
     const rockAt = (x, y, z) => { let r = 3 - y; const cap = S0(x, z) - P.cover - y; if (cap <= r) return r; const u = unfold(x, y, z), aw = away(u[0], u[2]);
       for (let k = 0; k < ly.length; k++) { const l = ly[k], w = Math.max(0, Math.min(1, (wv(l[4], u[0], u[2]) - cutAt) / P.blunt)); const th = half(k, u[0], u[2]) * w * w * (3 - 2 * w), dy = u[1] - l[0] - l[2] * u[0] - l[3] * u[2]; let v = th - Math.abs(dy); if (v <= r) continue;
         // no feather edges: where the layer, between its bottom and its top or the hill's surface if that is lower, is less than `least` through, it is not there
-        v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(aw - face(k, u[0], u[2]) - eaten(k, u), P.floor - y)); if (v > r) r = v; } return r; };
+        v = Math.min(v, cap, Math.min(2 * th, th + dy + cap) - P.least, Math.max(wallAt(k, u, aw), P.floor - y)); if (v > r) r = v; } return r; };
 
     // THE COLUMNS. Rock is asked for at the middle of every box of the grid; each column's open stretches follow from it.
     const RV = new Float32Array(nx * nz * ny), cs = new Int32Array(nx * nz + 1), Fa = [], Ca = [], Ha = [], col = [];

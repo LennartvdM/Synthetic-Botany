@@ -17025,3 +17025,26 @@ family of cuts (planes and circular arcs), then move each piece by a rigid motio
 neighbour. A circular cut lets its piece turn about the arc's axis and stay flush: a slump, tilted back, with a half-moon
 face. The skin of each piece becomes hill, the exposed cut faces become wall, and the brow is where they meet. A sagged
 valley is many such turns toward one line.
+
+## Land as bodies laid down in order (set aside)
+
+The user asked for a new ontology, not a tweak of the two intersected surfaces: plateaus and hills that flow around and
+on top of each other, with the plateau that will not budge as only one setting of a parameter. First try, in
+`runs/032-bodies/bodies.js`: the land is bodies laid down in order (a bed, a mound, a slab disc). Each is written in its
+own coordinates, and a stiffness k says whose: at 1 the world's (it keeps its form and cuts into what is there), at 0
+the ground's beneath it (height is distance off that ground, plan place is the point on the ground below, so it drapes
+and its cut faces stand square to the ground). Every face is its own smooth field on a 3D grid, meshed by marching
+tetrahedra and clipped exactly against the others, so creases between faces stay sharp.
+
+Pictures 747–770 (`runs/032-bodies/exp/land58–59.jpg`): hill then plateau, and plateau then hill, the second body's k
+at 1, 0.66, 0.33, 0.
+
+- At k 1 both orders give the same land (747, 759): the old trick, as one end of the range. That part holds.
+- At k 0 the plateau rides up over the hill as a raised shell (756, 757), and the hill climbs onto the plateau and lies
+  against its wall (768, 769).
+- What broke: the draped faces are shredded and terraced (753, 756, 766, 769). The place on the ground below jumps
+  where the ground has a crease (the foot of the hill, the foot of the wall), and the nearest-seed distance carries
+  half-metre errors. A soft body also clings to a vertical wall as readily as to flat ground.
+- Set aside before fixing, because the user gave a better picture: the land as flesh under tension, where a cut
+  releases the tension and one lip rises and the other falls. That adds nothing on top; it releases what is there.
+  Next entry.

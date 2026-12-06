@@ -17564,3 +17564,17 @@ My reading of why, from the pictures:
   These walls are thin ribbons.
 
 The code stays in `runs/043-flesh-rocks` as a record. Boulders on the flesh land are set aside.
+
+Addendum. **Ruling:** "Indeed the terrain is at least 2 to 4 times too small compared to the rocks but that's not the
+only problem." Looking again at 1326 for the rest:
+- The rock sits in trenches. It fills the gaps between green ribbons instead of standing as faces, so the land reads
+  as strips of turf with rubble in the seams.
+- The turf is paper. At every brow it is a sheet of no thickness, curling over the rock as a thin lip.
+- The rock knows nothing of the land. Upright posts of random size are packed into curving bands, with no bedding and
+  nothing lying along the wall.
+- Nothing joins rock to ground. There is no scree at the foot and no soil banked against it: grass meets stone along
+  a hard line, or slides under it.
+- Many walls are left as they were. The step walls and thin walls stay smooth dark planes beside the stones.
+- Stray stones lie on the turf, and needles stand.
+- All of it is one dark grey under flat light. Lit faces and shaded gaps barely differ.
+- Too many narrow parallel steps: busy and striped, close to the "too diffuse and noisy" ruled against earlier.

@@ -16639,7 +16639,7 @@ What each does to the wall, by looking:
   going in. At 1.0 there are a few large corners with a flat wall either side (391, 392), and a stretch of the low
   face is gone, leaving a group standing alone before it.
 - *Fray.* At 0.3 square recesses and one or two blocks standing forward with grass on top. At 1.0 the face is no
-  longer a face: a field of separate blocks. The hollow goes in under some of the forward blocks (398), as
+  longer a face: a field of separate blocks. The hollow goes in under some of the forward blocks (399), as
   predicted; none is eaten through.
 - *Gully.* At 1.0 a notch divides the tall face into two faces at different angles with a slope of earth coming
   down between them. At 2.0 the face is in pieces with earth between. The floors lie near 30 degrees, steeper than

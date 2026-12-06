@@ -17338,3 +17338,44 @@ What broke:
   leg's wall.
 - With `cap`, the lip beneath may still slide under both neighbours (seed 4, 88: 1113). That is allowed: going
   under is not crossing.
+
+## Flesh: tiers, cliffs that cannot hold their height (runs/039-flesh-tiers, flesh7.js, sheets land91–94)
+
+Rule varied: `hold`, the tallest cliff the flesh can stand: none, 16 m, 10 m, 6 m. Where a cliff is taller, the higher
+side cracks behind its brow, `back` = 0.6 times its height back. The strip between crack and cliff is pressed down
+until the cliff in front holds. The crack's own step may then be too tall and crack again, up to four times. Nothing
+places a tier: where each crack goes and how far each strip sinks follow from the cliff heights. One curved stroke,
+pushed shut, climb 1, seeds 1, 3, 4.
+
+Prediction: a staircase descending to the cut, about height/hold steps, treads about 0.6 times the riser apart and
+following the cut's curve.
+
+Three tries before this one worked:
+1. The crack as a cut with a load on the strip, sized as the climb load is. A narrow strip is soft, so it sank about
+   five times too far and the cliffs grew (tallest 21.6 → 40).
+2. The crack as a set slip, the flesh kept joined across it. That splits evenly: the strip goes down half and the block
+   behind goes up half, so each tier fed the next and heights ran away (to 7 km).
+3. Parting the rise at the crack (not the sideways movement) and pressing only the strip, with each point's load reset
+   from what the cliff still has too much (secant, five rounds). That works, once the overriding sides are kept from the
+   first build. Otherwise a strip pressed low enough flips which lip overrides, and the climb then lifts the other side
+   without limit.
+
+What came out:
+- Seed 3 makes the staircase: one tier at 10 m and two at 6 m. Each wall is shorter than the last and follows the cut's
+  curve, with flat treads between (91: 1139, 1140; 92: 1175, 1176). The upper walls taper out sooner, because the
+  cliff is too tall over a shorter stretch each time, so the steps nest like lenses.
+- Seed 4's strip sinks below the lower side's foot, leaving the overriding lip as a flap over a trough. Behind it the
+  tiers climb away from the cut in steps of about 4–6 m (91: 1144). Up to four tiers at 6 m, short and stacked near the
+  edge of the land (92: 1180).
+- Seed 1's cliff is under 17 m, so nothing at 16 m. At 10 and 6 m its cracks appear on the far stretch of the stroke.
+
+What broke:
+- Seed 3 at 16 m: cracking freed the strip, the strip rose instead of falling, and the feedback stopped because pushing
+  did not lower the cliff. The result is a raised ridge strip behind an unchanged cliff (91: 1138; tallest 21.6 →
+  22.8). Freeing a strip lifts it before any load acts, and the rule has no answer for that yet.
+- Holds are only roughly met: tallest 8.8 m at hold 6, 12.8 at hold 10.
+- Slow: up to 25 builds, about 15 s for one landscape.
+
+Open: let the crack free the strip only downward (a strip that would rise stays joined), and try `back` as the varied
+rule, from narrow treads (steep stairs) to wide ones (broad benches). Layers (bands of harder and softer flesh at
+fixed heights, so walls step back where soft) are the other way to tiers, and the next thing to try.

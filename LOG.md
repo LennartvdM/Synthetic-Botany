@@ -17469,3 +17469,45 @@ What broke:
 - Shading is still flat, and wall faces read as one dark grey.
 
 Open: layers (strata) in the walls; ending ramps and needles; spreading cracks by more than distance.
+
+## 042 Sag and lift spots after the cuts (flesh9)
+
+Same file, `runs/041-flesh-network/flesh9.js`, new rule: `spots`, `sag`, `blot`. In 041 every wall kept nearly
+one height along its length. The stress that sets a wall's height varies over 70–160 m, so along any one crack
+it hardly changes. Here 30 soft round loads, each pushing down or pulling up, are laid on in the last solve, after the
+cracks and steps are in. Each has its own seed and is about 12 m across. On uncut ground a spot only dents or swells
+the hill. At a crack the two sides no longer share it, so the side it sits on moves more, and the wall there grows or
+shrinks. The cracks and steps are still found from the land without spots, so the spots do not move them.
+
+Rule varied: `sag` 0, 3, 6, 12 m; seeds 1, 3, 4; 6 grown cracks, hold 6.
+
+Prediction: walls swell and taper along their length by about `sag`, and some fade out and change sides. The ground
+between cracks gets gentle dents and swells.
+
+First try, broken: load set as `sag` times the sheet's ground spring. The sheet spreads a load over its 25 m reach,
+so a 12 m spot moved the ground by a tenth of `sag`. At 32 the taller walls (90th percentile) went only from 7 to
+10 m. Rescaled so a spot alone moves uncut ground by about `sag` (load 2·sag/R² at its centre).
+
+What came out (taller walls = 90th percentile of height along all cracks; at 0 they are 7–10 m):
+- 3: 8–12 m. Walls rise and fall gently along their length. Some fade into the slope at one end
+  (103: 1288, 1292; 104).
+- 6: 11–15 m. The clearest result. One wall in seed 1 swells into a tall arched crest and drops away at both ends
+  (103: 1289). Seed 3's nested walls grow tall at one end and die out at the other (103: 1293). Seed 4's
+  slabs vary in height from one to the next.
+- 12: 23–25 m, tallest 43–46 m. The spots take over. The land heaves into domes and pits about 50 m high, and the
+  cracks become creases in the lumps (103: 1290, 1294, 1298).
+- The coefficient of variation along a crack hardly moved (0.44 to 0.50 on seed 1). The steps already spread wall
+  heights between 0 and 6 m, which hides the swelling. The pictures and the taller-wall count show it; this number
+  does not.
+
+What broke:
+- At 6 and above the uncut land is visibly lumpy where spots sit away from any crack. Those spots do nothing for
+  the walls and only add bumps.
+- Step walls are no longer held to `hold`: the spots act after the steps were measured, so a stepped wall can be
+  12 m tall.
+- Ground cameras placed from the unspotted land ended up inside a wall (seed 3). Re-placed from each land's own
+  ground.
+- Needles and ramps from 040–041 remain.
+
+Open: spots only near cracks, or scaled by distance to one, so the walls vary and the open land stays smooth;
+steps measured after the spots.

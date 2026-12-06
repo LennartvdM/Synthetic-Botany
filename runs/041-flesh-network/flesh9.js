@@ -43,7 +43,7 @@
 //   is taken away (`float` of it), so it can tilt and bend but not sink or rise without end.
 (function (root) {
   const TAU = 2 * Math.PI, rad = Math.PI / 180;
-  const DEF = { L: 80, d: 1, base: 20, relief: 8, hills: [90, 150], stress: [70, 160], throw: 30, push: 20, reach: 25, open: 0, twist: 0.5, gape: 12, depth: 30, climb: 1, bend: 90, over: 'leg', brow: 'fit', cap: 0.5, bulge: 0, count: 6, stop: 0, space: 20, shade: 10, float: 1, hold: 0, back: 0.6, tiers: 4, cuts: 'one', turn: null, walk: 33 };
+  const DEF = { L: 80, d: 1, base: 20, relief: 8, hills: [90, 150], stress: [70, 160], throw: 30, push: 20, reach: 25, open: 0, twist: 0.5, gape: 12, depth: 30, climb: 1, bend: 90, over: 'leg', brow: 'fit', cap: 0.5, bulge: 0, count: 6, stop: 0, space: 20, shade: 10, float: 1, hold: 0, back: 0.6, tiers: 4, cuts: 'one', turn: null, walk: 33, spots: 0, sag: 0, blot: 12 };
   const rng = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const segX = (ax, az, bx, bz, cx, cz, dx, dz) => { const rx = bx - ax, rz = bz - az, sx = dx - cx, sz = dz - cz, den = rx * sz - rz * sx; if (Math.abs(den) < 1e-12) return null;
     const t = ((cx - ax) * sz - (cz - az) * sx) / den, u = ((cx - ax) * rz - (cz - az) * rx) / den; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null; };
@@ -136,6 +136,10 @@
     const big = sizes.indexOf(Math.max(...sizes)), floatUp = (r) => { if (!P.float || sizes.length < 2) return; const sum = new Float64Array(sizes.length); for (let a = 0; a < N; a++) sum[comp[a]] += r[a];
       for (let a = 0; a < N; a++) if (comp[a] !== big) r[a] -= P.float * sum[comp[a]] / sizes[comp[a]]; };
     even(rhs); even(rx); even(rz); floatUp(rhs);
+    // weights and lifts laid over the land once it is cut: soft round loads of either sign, from their own seed. Uncut, a spot
+    // only dents or swells the hill (by about `sag`); at a crack the two sides no longer share it, so the wall there grows or shrinks
+    if (P.spots && P.sag) { const q2 = rng(seed * 104729 + 5), SP = []; for (let j = 0; j < P.spots; j++) SP.push([(q2() * 2 - 1) * L, (q2() * 2 - 1) * L, (q2() < 0.5 ? -1 : 1) * P.sag * (0.5 + 0.5 * q2()), P.blot * (0.6 + 0.8 * q2())]); for (const sp of SP) sp[2] *= 2 * d * d / (sp[3] * sp[3]);
+      for (let k = 0; k < n; k++) for (let i = 0; i < n; i++) { let h = 0; for (const [sx, sz, A, R] of SP) h += A * Math.exp(-((X(i) - sx) ** 2 + (X(k) - sz) ** 2) / (R * R)); rhs[k * n + i] += h; } }
     let u = solve(rhs), vx = solve(rx), vz = solve(rz);
     // closing climbs: one overriding side per stroke, lifted by the overlap; the lip beneath pressed down
     const ov = (e) => Math.max(0, -((vx[e.b] - vx[e.a]) * e.di + (vz[e.b] - vz[e.a]) * e.dk)), V = new Map();
@@ -250,7 +254,7 @@
   }
 
   // grow, measure every cliff, place the cracks and drops that bring it down to `hold`, grow again with them
-  function Stepped(spec, seed) { const P = Object.assign({}, DEF, spec || {}); const R0 = Build(spec, seed); if (!P.hold) return R0;
+  function Stepped(spec, seed) { const P = Object.assign({}, DEF, spec || {}); if (!P.hold) return Build(spec, seed); const R0 = Build(Object.assign({}, spec, { spots: 0 }), seed);
     const cracks = [], zones = [];
     for (let c = 0; c < R0.nBase; c++) { const pts = R0.CU[c].pts, m = pts.length, H = [], NX = [], NZ = [];
       for (let i = 0; i < m; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(m - 1, i + 1)], tl = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / tl, nz = (b[0] - a[0]) / tl, [x, z] = pts[i];

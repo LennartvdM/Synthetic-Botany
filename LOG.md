@@ -17200,3 +17200,70 @@ The prediction held.
 Next: make closing feed climbing, so the lip shoved over has to ride up over the other (the push across the cut turns
 into lift on the side that overrides). That should both deepen the overhangs and end the flaps. And lay the released
 stress on the cut itself rather than on grid edges, to take the scallops out.
+
+## Flesh: closing climbs; cuts that turn corners or stop against each other
+
+The user: keep going. Intersection is what will not work well, because nature does not do intersection well, so allow
+sharp-cornered slices. Then, mid-run: or a cut stops at another cut, and the flesh sags or lifts right up against it,
+a hard connection but not an intersection. Crossing strokes are dropped. In `runs/036-flesh-climb/flesh4.js`:
+- The rule varied, CLIMB: where a cut is pushed shut, each stroke has one side that overrides along its whole length.
+  That side is the one which already stands higher, weighed by how far it is pushed over. Where the lips overlap, the
+  overriding lip is lifted and the one beneath pressed down, each by climb × overlap / 2, and the rise is solved
+  again.
+- New strokes:
+  - `corner`: two straight legs meeting at a 70° turn.
+  - `zigzag`: four legs turning ±60°.
+  - `tee`: a straight stroke, and a second that runs up to it and stops, overshooting by 0.3 m so the joint always
+    splits cleanly; the stub's slip is nothing at its tip.
+- Repair: the released stress is evened out along each cut over the neighbouring nodes on the same side.
+
+Prediction, before rendering:
+- At climb 0 the land is as last time, flaps and all.
+- As climb grows, the overriding lip rides higher along each stroke and the one beneath sags into a trough before it.
+  The flaps shrink.
+- At a corner, both legs override on the same side, so the slice inside the corner is lifted whole as a sharp-cornered
+  prow or pressed down beneath both legs.
+- At the tee, the stub's lip lifts or sags right up against the main cut and stops there, with no fin.
+
+Pictures 933–1004 (`runs/036-flesh-climb/exp/land75–80.jpg`):
+- 933–980: seed 3, mostly closing (open -0.6); rows smooth, corner, zigzag, tee; columns climb 0, 0.5, 1, 2; close,
+  close from the other side, far.
+- 981–988: sections, true scale.
+- 989–1004: corner and tee on seeds 1 and 4, closing and opening, climb 1.
+
+Measures, mostly closing, seeds 1 / 3 / 4: the share of the overlapping length where the overriding lip does not stand
+at least 0.5 m higher (skins passing through each other).
+
+| layout | climb 0 | climb 1 | climb 2 |
+|---|---|---|---|
+| smooth | 0.20 / 0 / 0.27 | 0.14 / 0 / 0.18 | 0.09 / 0 / 0.13 |
+| corner | 0.41 / 0.70 / 0.25 | 0.18 / 0.37 / 0.21 | 0 / 0.23 / 0.17 |
+| zigzag | 0.15 / 0.29 / 0.24 | 0.06 / 0.14 / 0.15 | 0 / 0.01 / 0.11 |
+| tee | 0.16 / 0.33 / 0.28 | 0.07 / 0.01 / 0.21 | – |
+
+Tallest wall on seed 3 goes 8 → 22 → 36 m on the smooth stroke from climb 0 to 2. Overhang area barely changes
+(6,370 → 5,319 m²): the lip rises and still leans out.
+
+- Climbing does what was predicted. In section (981–984) the overriding lip rises and leans over, its face undercut,
+  and the lower side is pressed down and tilts into the foot of the wall: a trough in front of the scarp, from one rule.
+- The flaps shrink but do not go: on seed 3's corner a quarter of the overlap still has the lips level at climb 2.
+  There the up-and-down shear leans hard the other way along one leg, and one side per stroke cannot suit both legs.
+- What surprised:
+  - The zigzag (941–944, 973–976) is a wall of flat panels meeting at sharp creases, each panel leaning its own way,
+    standing up taller with climb: a folded screen.
+  - The tee does what the user described. The slice between the stub and the main cut is lifted right up against the
+    main cut, so the main cut's wall is tall on the stub's side of the joint and low beyond it, changing height
+    abruptly at the joint (977–980, 945–948). On seed 4 the lifted slice ends at the joint in a sharp triangular prow
+    (995, 996). There is no fin and no crossing.
+  - Seen from the overriding side (961–964), the lifted lip is a smooth swelling of the hill rising to the brow and
+    then gone: the flesh lifted against the cut.
+- What broke:
+  - The scallops are not gone. Evening out the load did little, and they grow with climb (944, 952, 960, 964 top
+    edges), so they come from how heights are given to points on the cut, not from the load.
+  - Seed 1's tee (991, 992) has long dark steep strips across the skin, not looked into yet.
+  - Seed 1's corner shows almost nothing from this side (989, 990).
+- What is weak: one overriding side per stroke, even round a corner; the cut's depth is still a given number; strokes
+  are still drawn.
+
+Next: take the scallops out where they come from (give the points along a cut their heights from the cut, smoothed
+along it, not from single grid nodes); let a stroke's overriding side change at a corner; and look at seed 1's tee.

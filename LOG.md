@@ -17267,3 +17267,44 @@ Tallest wall on seed 3 goes 8 → 22 → 36 m on the smooth stroke from climb 0 
 
 Next: take the scallops out where they come from (give the points along a cut their heights from the cut, smoothed
 along it, not from single grid nodes); let a stroke's overriding side change at a corner; and look at seed 1's tee.
+
+## Flesh: corner sharpness (runs/037-flesh-corners, flesh5.js, sheets land81–87)
+
+Rule varied: how sharply one stroke turns. Two straight 70 m legs meet at the centre and turn 30°, 60°, 90°, 120°, 150°
+(150° leaves a 30° wedge between them). Seeds 1, 3, 4; pushed shut (open −0.6) and pulled open (+0.6); climb 1.
+Two changes made alongside, both to the model rather than varied:
+- The overriding side is chosen leg by leg (`over: 'leg'`), so it may switch at a corner.
+- Cliff tops: a point where skin meets a cut takes its values from a weighted plane fitted to the nodes near it on its
+  own side (`brow: 'fit'`), not from two nodes carried along one grid edge.
+
+Prediction, written before the run: gentle turns behave like one long stroke. As the turn sharpens, the tongue of flesh
+inside the corner is let go from two sides, so it moves as one piece: up into a pointed promontory or down into a
+pointed floor. The per-leg choice would switch sides more often at sharp turns. 150° would break at the point, where the
+tongue is a cell or two wide.
+
+What came out:
+- The tongue does move as one piece. Pushed shut: seed 3 lifts it about 20 m above both sides at 90° and 120°, a flat-topped
+  wedge with a square point (83: 1027, 1028); seed 4 drops it, so both outer sides stand over a pointed floor
+  (1032, 1033). Seed 1 switches sides at the corner at 60°, 120° and 150° (sides `-+`), and the tongue steps down from
+  one leg's cliff to the other's instead of rising or falling whole. Pulled open, seed 3 at 90° and 120° gives the same
+  raised wedge between two V slots (86: 1072, 1073).
+- At 30° the corner barely shows. Pulled open, seed 3 opens each leg as its own lens and the corner itself stays shut
+  (85: 1055).
+- Switches did not grow with sharpness. They follow the seed (seed 1 three of five, seeds 3 and 4 none when pushed).
+- 150° is the most interesting, not the most broken. Pulled open, the tongue 15 m from the point is a fin about 3 m
+  wide between two slots (86: 1069, 1074, 1079). Pushed shut, it is narrower still.
+- Cliff tops: the notches were not in the line of cliff-top points on average (mean wobble 0.03 m), only at single
+  points, up to 0.68 m, where the node behind lay across the cut and the old rule fell back to a flat value. The fit
+  takes the worst to 0.15 m and removes the vertical creases those notches drew down the walls (87). Read the worst
+  case, not the mean: the mean said there was nothing to fix.
+
+What broke:
+- At 150° pushed shut, the two legs' walls cross each other inside the tongue (83: 1024, 1029, 1034). Each leg's lips
+  override over more than the tongue is wide, so one wall passes through the other. The two legs do not know about
+  each other; their overlaps should be capped by the width of flesh between them.
+- One wall at seed 1, 30°, pulled open shows a pale vertical streak (85: 1050), probably a few wall faces turned the
+  wrong way. Not looked into.
+- Seed 1's tee junction strips (land80) were not looked at this round.
+
+Open: cap a lip's overlap by the flesh beside it, so a thin tongue cannot be pushed through its neighbour; then see
+whether a sharp wedge pushed shut gives a blade standing proud instead.

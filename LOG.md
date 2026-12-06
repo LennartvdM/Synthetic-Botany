@@ -17308,3 +17308,33 @@ What broke:
 
 Open: cap a lip's overlap by the flesh beside it, so a thin tongue cannot be pushed through its neighbour; then see
 whether a sharp wedge pushed shut gives a blade standing proud instead.
+
+## Flesh: lips that meet flesh (runs/038-flesh-contact, flesh6.js, sheets land88–90)
+
+Rule varied: how far a lip may go over the other side. Before, as far as the closing pushed it, so at a 150° corner
+the two outer lips crossed each other above the thin wedge between the legs (land83).
+- `free`: as before.
+- `cap`: a lip may go over at most half the width of flesh it goes over, measured from the cut to the next cut of
+  another leg. Where it would go further, a push on the lip going over holds it back. The push is solved again, up to
+  twelve rounds, and the worst excess left is 0.25 m.
+- `bulge`: as `cap`, but the overlap held back lifts the strip it was pushed against, by the overlap times depth over
+  the strip's width.
+Corners of 120° and 150°, seeds 1, 3, 4, pushed shut, climb 1.
+
+Prediction: the cap stops the crossing and leaves the wedge a narrow sunk strip. The bulge turns it into a blade.
+
+What came out:
+- The first try pushed both lips apart, the one going over and the one beneath. It blew up: the wedge, pushed from
+  both legs, is a thin strip with little holding it, and it slid further each round (rise range ±30 km). Pushing only
+  the lip that goes over, the one that has run into something, converges.
+- Cap: seed 3 at 150° no longer crosses. Two walls stand about 3 m apart with the wedge sunk between them (88: 1110).
+  At 120° almost nothing is held back (seed 3: none), because the wedge is wide enough there.
+- Bulge: seed 3 at 150° lifts the wedge about 10 m above the higher side, a blade with a sharp tip rising from the point
+  of the corner (88: 1111; 90: 1129). Seed 4 hardly rises, since its held-back overlap is smaller and its strip
+  wider. Seed 1 switches sides at the corner, so little is held back and nothing changes.
+
+What broke:
+- Small ragged skin pieces at the foot of seed 3's blade (90: 1129), where the lifted strip meets the end of the first
+  leg's wall.
+- With `cap`, the lip beneath may still slide under both neighbours (seed 4, 88: 1113). That is allowed: going
+  under is not crossing.

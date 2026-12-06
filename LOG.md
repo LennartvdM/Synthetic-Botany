@@ -17142,3 +17142,61 @@ the loop at reach 12, 30, 80, 250 (two views), and sections through the loop's m
   - The cuts are given: an arc, a cross, a loop.
   - Up and down only, so no gape and no overhang.
   - The pressure and shear are scaled by reach, so reach changes how much moves as well as how far.
+
+## Flesh: the release sideways too, open strokes only
+
+Asked for: the sideways release. No closed loops: a loop is the intersected plateau again, at more effort. In
+`runs/035-flesh-sideways/flesh3.js`:
+- The stress now also lies in the plane of the skin: a tension or compression (`open`, from -1 all compression to 1
+  all tension, with long waves of the other mixed in between) and a shear that turns with direction (`twist`).
+- The sideways move (vx, vz) is solved by the same equation as the rise, once per direction, with the plane stress
+  each face carried let go on it.
+- Each side now has its own cut face, from its brow down to the bottom of the cut (`depth`, 30 m), where both faces
+  meet. Each face bows like the side of a crack: steep from the brow, curving in to the bottom.
+- Two repairs on the way:
+  - Each point on a cut is now carried on from the two nodes behind it on its own side.
+  - Where a stroke ends inside a triangle, the two lips are bridged by skin and the wedge is closed by an end cap.
+    Before this, a slit showed at every tip, and one triangle stayed unsplit where the stroke passed exactly through a
+    node; strokes are now set off the nodes. The single stroke now closes with no open edge.
+
+Prediction, before rendering:
+- Under tension, the cut gapes into a V trench, widest at the stroke's middle and closing at its ends, with both faces
+  seen facing each other.
+- Under compression, the higher lip slides out over the lower and its face leans out over it.
+- Risk: where the up-and-down slip is near nothing but the lips are pushed together, the two skins pass through each
+  other almost flat.
+
+Pictures 849–932 (`runs/035-flesh-sideways/exp/land68–74.jpg`):
+- 849–884: one stroke, seeds 1, 3, 4 × open -1, -0.4, 0.4, 1; far, close, and close from the other side.
+- 885–896: sections across the cut's middle, at true scale.
+- 897–932: crossing, side-by-side and branching strokes on seed 3; far, close, and close from the other side.
+
+Measures for one stroke (seeds 1 / 3 / 4):
+- all tension: opens 15.1 / 7.2 / 10.3 m
+- all compression: overlaps 12.9 / 18.4 / 13.7 m, with 4,857 / 7,182 / 6,219 m² of face hanging over
+
+The prediction held.
+- Under tension each cut is a slot canyon: two faces leaning apart, meeting in a V at the bottom, widest at the middle
+  and pinched to nothing at the tips (864, 876; sections 887, 888, 891, 892, 895, 896).
+- Under compression, the faces cross in an X in section (885, 889, 893): the risen lip stands out over the lower
+  skin, which runs in under it, and its face is undercut. The first overhang in this work that comes from a rule.
+- What surprised:
+  - Where two strokes cross, the wedge between them stands up as a horn, a fin of rock taller than either wall
+    (921–924; from the front, a triangular prow 909–912).
+  - The wedge between a branch and its stroke becomes a leaf-shaped face (917–920).
+  - Two strokes side by side make two scarps stepping the same way, a stair of two, not a trench between them
+    (913–916).
+- What broke:
+  - The predicted risk. Where the lips are pushed together but the up-and-down slip passes through nothing (seed 1),
+    the two skins run through each other as flaps (861, 862). Nothing tells the lip that is shoved over that it has to
+    climb.
+  - The brows are scalloped at every grid step (865, 913). The released stress is laid on a staircase of grid edges, so
+    the nodes along a cut take uneven loads.
+  - White streaks inside some faces (869, 881), and the junction cracks remain.
+  - The cut's depth is a given number.
+- What is weak: the overhangs are lips a few metres deep; and from the higher side (the "other side" sheets) most of
+  this cannot be seen at all.
+
+Next: make closing feed climbing, so the lip shoved over has to ride up over the other (the push across the cut turns
+into lift on the side that overrides). That should both deepen the overhangs and end the flaps. And lay the released
+stress on the cut itself rather than on grid edges, to take the scallops out.

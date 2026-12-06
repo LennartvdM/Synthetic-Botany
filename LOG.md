@@ -17379,3 +17379,47 @@ What broke:
 Open: let the crack free the strip only downward (a strip that would rise stays joined), and try `back` as the varied
 rule, from narrow treads (steep stairs) to wide ones (broad benches). Layers (bands of harder and softer flesh at
 fixed heights, so walls step back where soft) are the other way to tiers, and the next thing to try.
+
+## Flesh: steps, measured then placed (runs/040-flesh-steps, flesh8.js, sheets land95–98)
+
+flesh7's tiers kept running away, so flesh8 grows the land once, measures every cliff, and works out the cracks and
+drops in one pass. Where a cliff is taller than `hold`, the high side breaks behind the brow into strips. Strip k drops
+by e_k = height − k·hold, and crack k sits `back`·e_k further back than crack k−1. Every step is `hold` tall except the
+last, and the strips narrow going up. The land is grown again with the cracks in it. A crack lets go of no stress: it
+parts the skin, and its drops are added to the rise after the solve. Built on flesh6 (the contact cap). Two builds,
+about 1.3 s.
+
+Before this, two more tries in flesh7's way failed and were dropped:
+- The load reset from a first move that was measured, not assumed: still ran away (heights of hundreds of metres to
+  tens of kilometres).
+- Fixing the strip's front a set distance below the block behind it: stable on one seed, wrong on another, and 90 s
+  per landscape.
+Measuring once and placing directly was the simpler answer and should have come first.
+
+Rule varied: `back`, 0.3, 0.6, 1.2, at hold 6 m; seeds 1, 3, 4; one stroke pushed shut, climb 1.
+
+Prediction: small `back` gives a steep stair of narrow ledges, large `back` broad benches; each wall about 6 m.
+
+What came out:
+- Walls are 6–9 m everywhere (tallest 8.0 to 9.2, against 16.9 to 31.4 without steps). Every ledge tilts back into the
+  hill, because each strip keeps the slope it had before it dropped (96: 1187, 1188). The top surface sloped away from
+  the brow, so the dropped strips slope back toward the higher land.
+- Seed 3 at back 1.2 is a stepped amphitheatre: three walls nested along the curve, with green ledges between
+  (95: 1200; 98: 1229).
+- Seed 4 gives four tiers whose upper walls fan out and end short, like layered shelves (95: 1203).
+- Seed 1's cliff is lower, and its steps form on the far stretch.
+
+What broke:
+- Points right at a crack first took the wrong drop (the rule's own sum and the crack polyline disagreed by
+  centimetres), which drew green spikes along every step. Fixed by reading the side from the crack itself within
+  2.5 m of it. Its first version compared against a point too far from the crack, and every point near a crack kept
+  its full height.
+- Green ramps: where a crack is cut short (by another cut or the land's edge) the drop still happens, so the skin
+  stretches down a slope instead of a wall (98: 1232, 1234).
+- With the bulge from flesh6, the corner sprouts a needle (98: 1236). The lift divides by the width left between the
+  legs, which goes to nothing at the point.
+- Pale slits remain at a few points along the step walls.
+
+Seen standing in the land (98): the steps read as stepped, ruined ground. But each landscape is still one feature on
+smooth hills, under flat shading. The next gain for the look is more than one cut working across the whole land, not
+more detail on one.

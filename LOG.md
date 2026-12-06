@@ -16899,3 +16899,74 @@ comes through on the crests. With the hills only ±8 m against faces up to 22 m,
 - Ground falls by up to a quarter at 1.5.
 - The bare slabs are smooth tops with nothing on them; the boulders were not tried there.
 - One rule, alone. Not tried with the master joints.
+
+## Terrain: larger hills under the fold, and less fold under larger hills
+
+Pictures 627–698, `runs/030-terrain/exp/land48.jpg` to `land53.jpg`. Bare land only from here on, as asked: the
+boulders take five to fifteen times as long to make and cover the form that is being judged. They come back once
+the land reads.
+
+**First: larger hills, fold 1.0** (`relief` 12, 16, 24 m either way; left column of each sheet is 8, from 586–617).
+
+Predicted, before any picture: the arches taller, and the bands coming down to the valley's floor in the hollows
+and ending there. But at 16 m the hills' steepest slopes are near 54 degrees, past the 33 at which earth rests, so
+the earth will run off the crests and leave the rock bare on the hills' flanks; at 24 m the hills may be more rock
+than earth.
+
+| land | pictures | thin | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|
+| seed 3 hills 12 | 627–630 | 401 | 700 | 4,124 | 157 | 23 | 1,542 |
+| seed 3 hills 16 | 631–634 | 302 | 673 | 2,314 | 47 | 37 | 2,148 |
+| seed 3 hills 24 | 635–638 | 311 | 725 | 1,125 | 25 | 28 | 3,506 |
+| seed 7 hills 12 | 639–642 | 219 | 141 | 7,117 | 184 | 187 | 1,566 |
+| seed 7 hills 16 | 643–646 | 285 | 73 | 3,365 | 76 | 186 | 2,592 |
+| seed 7 hills 24 | 647–650 | 500 | 1 | 790 | 41 | 77 | 4,538 |
+| seed 13 hills 12 | 651–654 | 226 | 2,559 | 5,471 | 407 | 144 | 2,265 |
+| seed 13 hills 16 | 655–658 | 262 | 2,702 | 4,587 | 354 | 152 | 2,902 |
+| seed 13 hills 24 | 659–662 | 367 | 3,014 | 2,037 | 256 | 168 | 3,983 |
+
+- Seed 7: as predicted. At 12 the bands rise over the hill and come down past it (641). At 16 the two bands rise to a
+  point over the hill and come down to nothing at either end, one inside the other (645, 646). At 24 the band is a
+  tall curved blade standing on the hill's flank (649), and the hills round it are peaks with bare grey flanks.
+- Seeds 3 and 13: not as predicted. The faces do not arch; the tops of the layers come bare, as broad tilted sheets
+  of rock (633, 637 a grey dish; 653, 657 a three-cornered sheet; 662 a long bare ramp). Where the valley runs
+  along a hill's flank there is no arch to cut, only the slope of the layer.
+- Ground falls fast: at 24 m a tenth to a quarter of what it was. The hills are too steep to stand on, rock or not.
+
+**Then: hills of 16 m, the rock folded less** (fold 0, 0.5, 0.75; right column of each sheet is 1.0).
+
+Predicted, before any picture: at 0 the bands stay level while the hills rise and fall in earth over them. At 0.5
+the bands arch half as much; the rock's top lies at about half the hills' slope, near 27 degrees, under 33, so the
+bare sheets go and the slopes stay green, while most of the arch is kept.
+
+| land | pictures | thin | hung after settling | ground m² | on a shelf | under rock | bare rock top |
+|---|---|---|---|---|---|---|---|
+| seed 3 fold 0 | 663–666 | 492 | 0 | 4,943 | 562 | 249 | 911 |
+| seed 3 fold 0.5 | 667–670 | 261 | 218 | 3,263 | 204 | 29 | 1,309 |
+| seed 3 fold 0.75 | 671–674 | 253 | 1,046 | 2,734 | 95 | 59 | 1,657 |
+| seed 7 fold 0 | 675–678 | 300 | 0 | 4,865 | 413 | 236 | 1,655 |
+| seed 7 fold 0.5 | 679–682 | 184 | 0 | 5,196 | 462 | 318 | 1,913 |
+| seed 7 fold 0.75 | 683–686 | 236 | 0 | 3,836 | 273 | 193 | 2,312 |
+| seed 13 fold 0 | 687–690 | 351 | 3,407 | 4,602 | 422 | 224 | 2,136 |
+| seed 13 fold 0.5 | 691–694 | 401 | 254 | 5,176 | 640 | 133 | 2,286 |
+| seed 13 fold 0.75 | 695–698 | 317 | 2,264 | 4,725 | 362 | 141 | 2,463 |
+
+- At 0, as predicted: level bands set into tall grassed hills (677). On seed 3 the tall face is a long level shelf
+  with a deep hollow under it, the hill rising behind (665).
+- At 0.5 the arch is kept on seed 7 (681): an S rising over the hill and ending in a point. The bare sheets are
+  fewer but not gone: bare rock top falls with less fold on every land, but at 0.5 it is still more than at 0, and
+  there is a broad bare patch beside the arch in 681. The prediction was half right.
+- 0.75 is hardly to be told from 1.0.
+- Ground stays near half of what the 8 m hills gave, at every fold. It is the hills that are steep, not the rock.
+
+**Surprised.**
+- 645: the shape that was asked for came, on one land of three. What makes it is the valley crossing a hill square
+  on. Where the valley runs along a hill (seeds 3 and 13) the fold gives bare sheets, not arches.
+- Fold 0 under big hills is not dull: level bands inside tall hills read as strongly as the arches, in another way.
+
+**Weak or broken.**
+- Whether a face arches depends on how the valley's line happens to cross the hills. Nothing ties the two.
+- The hills are two sine waves. At 16 m they read as a regular swell, the same everywhere (the stripes of light and
+  dark green straight down, 643, 675).
+- The bare sheets are smooth planes with nothing on them.
+- Seed 13 loses thousands of boxes to the hang check at most settings. Still not looked into.

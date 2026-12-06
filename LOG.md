@@ -16970,3 +16970,58 @@ bare sheets go and the slopes stay green, while most of the arch is kept.
   dark green straight down, 643, 675).
 - The bare sheets are smooth planes with nothing on them.
 - Seed 13 loses thousands of boxes to the hang check at most settings. Still not looked into.
+
+## Land as surfaces: one curve, two hill surfaces, the wall where they part
+
+The voxel land layered slabs and settled earth like clay. The user asked for clearer decisions between hill and wall,
+made mathematically, with a vocabulary beyond slabs: half moons, convex and concave. So a new start in
+`runs/031-land/land.js`, with no voxels. Bare land only, no boulders.
+
+- Two hill surfaces, each the sum of two long waves: a lower one D and an upper one U, standing `step` (14 m) over it.
+- A curve in plan, as a signed distance. Inside it the ground is max(U, D), outside it D.
+- The wall is the strip on the curve from D up to max(U, D). It is cut exactly on a 1 m grid by marching triangles; the
+  crossing points are shared by the three meshes (outside, inside, wall), which keep their own normals, so the brow and
+  foot are sharp creases.
+- The plan curves are given (edge, lobe, bay, half moon), as asked for: they are the vocabulary. What is not given is
+  the wall: its height and where it exists come from the two surfaces.
+
+Prediction, before rendering: with the lower ground flat, the wall stands at an even height along each curve. As the
+lower hills grow toward the step, the wall's height swings along its length. Past that, it pinches out to nothing in
+places and the lower hill rolls up onto the top with no wall; the edge is then crisp wall in stretches joined by smooth
+grass seams.
+
+Pictures 699–746 (`runs/031-land/exp/land54–57.jpg`): four curves, the lower hills at 0, 0.5, 1 and 1.5 of the step,
+three views each. Seed 3.
+
+| curve | wall length | mean height, lift 0 / 0.5 / 1 / 1.5 | tallest |
+|---|---|---|---|
+| edge | 170 m | 13.1 / 12.1 / 11.0 / 10.9 | 13.5 / 18.1 / 23.4 / 28.6 |
+| lobe | 286 m | 14.6 / 14.0 / 13.4 / 13.2 | 16.6 / 19.8 / 26.4 / 32.9 |
+| bay | 206 m | 13.0 / 12.3 / 11.6 / 10.9 | 15.0 / 19.4 / 26.3 / 33.3 |
+| moon | 398 m | 14.0 / 12.5 / 11.1 / 10.2 | 16.6 / 18.4 / 24.8 / 31.2 |
+
+About 52–55 thousand triangles each, 514–1,746 of them wall. Under 0.1 s to build.
+
+The prediction held. The decision between hill and wall is crisp everywhere: green or grey, never a smear between.
+Pinch-outs where a lower hill meets the top: the edge at 706 and 709, the bay at 730 and 733, and the half moon's
+horn at 744 and 745, where the horn goes into the hill and is gone.
+
+What surprised: the lobe at lift 1 and 1.5 (718, 721). Its wall becomes a deep face that is tallest in the middle and
+runs out to nothing at both ends, the outline of a half moon standing on its side, made by a round plan meeting a wave
+crossing under it. Nobody drew that crescent; it is the difference of two surfaces along a circle.
+
+What is weak:
+- Every wall is a vertical extrusion of its plan curve. It does not lean, overhang, bulge or hollow.
+- The brow and foot are hard right angles everywhere. No brow is rounded and no foot has a slope of fallen ground.
+- The upper surface is close to flat (swell 0.2), so each top reads as a plateau.
+- The hills are two sine waves: regular, the same everywhere.
+- Where the lower ground stands above the upper inside the curve, the ground just takes the higher. There is no
+  reverse wall, facing in.
+- The plan curves are given, not grown out of anything.
+- One seed.
+
+Next, toward the user's picture of a pile of apple parts, or a sagged pile for a valley: cut one smooth body with a
+family of cuts (planes and circular arcs), then move each piece by a rigid motion that keeps it fitted against its
+neighbour. A circular cut lets its piece turn about the arc's axis and stay flush: a slump, tilted back, with a half-moon
+face. The skin of each piece becomes hill, the exposed cut faces become wall, and the brow is where they meet. A sagged
+valley is many such turns toward one line.

@@ -17048,3 +17048,47 @@ at 1, 0.66, 0.33, 0.
 - Set aside before fixing, because the user gave a better picture: the land as flesh under tension, where a cut
   releases the tension and one lip rises and the other falls. That adds nothing on top; it releases what is there.
   Next entry.
+
+## Land as flesh under tension: one cut, the release reaching near or far
+
+The user's picture: the landscape starts as smooth hills with tension and forces already working under the skin. A
+scalpel cuts across, the force underneath at once pulls one side down or pushes it up, and there is the wall. In
+`runs/033-flesh/flesh.js`:
+
+- The skin is two long waves (8 m). The tension is a second smooth field.
+- The cut is one stroke, a gentle arc 130 m long. Along it the two sides slip past each other by the tension there
+  (at most 16 m). Which side rises follows the tension's sign; the slip is greatest at the stroke's middle and runs to
+  nothing at its ends, the way a cut opens.
+- Each side moves by half the slip at the cut, dying away into the tissue over `reach` metres.
+- The release is up and down only, so the wall is the upright strip of the cut between the two brows. Under 0.1 s.
+
+The rule varied: reach 5, 15, 40 m and the whole side. Seeds 1 (one side rises all along), 3 (the rising side changes
+once along the stroke), 4 (twice).
+
+Prediction, before rendering: the wall's height does not change with reach. At a short reach the risen side rolls up
+into a lip at the brow and falls back behind it, and the fallen side sags into a trough at the foot, both blending into
+the hills within a few reaches. At the whole side, each side moves as a tilted block with its hills intact. Where the
+tension changes sign the wall comes down to nothing and stands up again on the other side, and lip and trough swap.
+
+Pictures 771–797 (`runs/033-flesh/exp/land60–62.jpg`; 795–797 are sections across the cut's middle, height about
+twice true scale). Wall 130 m long on every run; mean height 7.1 / 4.5 / 5.4 m, tallest 11.5 / 12.5 / 14.3 m on seeds
+1 / 3 / 4, the same at every reach, as predicted.
+
+- The lip and the sag are there in section (797): at 5 m the risen side stands up in a sharp ridge right at the brow
+  and drops back to the rest skin within about 15 m; the fallen side bends down into the foot.
+- What surprised: the fallen side does not sag into a trough as such; it dives. The skin turns down steeply just before
+  the foot, so from the fallen side the wall reads taller than the slip and its foot is a rolled edge, not a crease
+  (771, 787: the dark band along the stroke). The brow stays a hard line; the foot goes soft. That is the flesh look.
+- Seed 1 seen from the fallen side (783–786): the wall's top follows the waves the cut passes through, so a wall of one
+  slip rides up and down as a winding band.
+- Seed 4 (779–782): the wall twists through nothing and stands up on the other side, as predicted.
+- What broke: "the whole side" is not a block. For one finite cut there is no side to move: the release has to fade
+  somewhere, and taking the place along the arc as its angle about the arc's centre puts a fold where that centre falls
+  inside the land (778, 782) and dark smears where the angle runs fast (774, 786, 790). A side can only move whole when
+  cuts close round it. The plateau that will not budge needs a piece cut free, not a long reach.
+- What is weak: at 16 m slip on a 160 m land the walls are slivers from far off; only one cut; up and down only, so no
+  gape and no overhang; the stroke's path is given, not found.
+
+Next, one at a time: several cuts that meet and close round pieces, so a piece can move whole (the plateau, and the
+pile of apple parts); then sideways release, so a cut can gape into a gorge or close into an overhang; then cuts that
+run where the tension tears, so the plan comes out of the forces.

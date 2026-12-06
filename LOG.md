@@ -17423,3 +17423,49 @@ What broke:
 Seen standing in the land (98): the steps read as stepped, ruined ground. But each landscape is still one feature on
 smooth hills, under flat shading. The next gain for the look is more than one cut working across the whole land, not
 more detail on one.
+
+## 041 Cracks across the whole land (flesh9)
+
+`runs/041-flesh-network/flesh9.js`. Up to now each landscape had one cut, placed by a stroke. Here the cracks are
+grown. The hill's own stress picks where they start and which way they run. Each crack seeds where the stress is
+strongest and at least `space` (20 m) from any crack already there. It grows in 1 m steps across the largest
+principal stress, from both ends. It stops at the land's edge or where it meets an earlier crack, and stepping just
+past makes a T. An earlier crack relieves the stress across itself within about `shade` (10 m), so the next crack
+turns to meet it square or runs alongside it. Then the steps of 040 (hold 6 m, back 0.6) are laid along every crack.
+
+Rule varied: crack count 3, 6, 12; seeds 1, 3, 4.
+
+Prediction: with more cracks the land breaks into blocks that meet in T's. Steps hold the walls near 6–9 m. At 12 the
+blocks become small enough that some float free of the rest.
+
+Fixes needed before it ran:
+- Stopping a crack where the drive faded left short, isolated slits. Growing to the edge or to a T, with the stress
+  shadow steering, gives cracks of 100–280 m.
+- Seed 4 at 12 cracks blew up (heights of 1e14). The contact cap and the climb fed each other inside enclosed
+  pieces. Now a cap round that makes the worst crossing worse is undone and the loop stops, and the climb respects
+  the cap. That brought it to 167 m.
+- Pieces cut off from the main body by cracks (plates) had no ground to stand on. Now each plate's mean lift is
+  taken out, so it floats at the level of its surroundings. That brought it to 46 m.
+
+What came out:
+- Long sweeping escarpments that bend with the hill, often two or three running side by side, and stepped bands
+  between them (99: 1238, 1239; 101: 1258, 1262).
+- Seed 3 gives a fan of curved cracks nested in one hollow. From the ground it is a curving wall with ledges stepping
+  up behind it (101: 1263, 1264).
+- Seed 4 pulls its cracks into one converging bundle that runs downhill. Many thin tilted slabs, standing like
+  shelves (99: 1243–1245; 101: 1269–1274).
+- Six cracks already crosses the whole land. Going to 12 mostly adds short cracks in the gaps (seeds 1 and 3 change
+  little from 6 to 12).
+- From the ground, this is the first round that reads as a landscape rather than one feature on a hill (101).
+
+What broke:
+- Seed 4 at 12 cracks is 46 m tall against a hold of 6. Steps are measured once, before the second build, and the
+  crowding of 45 crack runs there lets walls grow past what was measured.
+- Plates almost never enclose (32 in s4c12, 1 elsewhere). Most cracks run to the edge, so the land splits into
+  strips, not blocks. The prediction's blocks did not come.
+- Needle spikes at a few crack tips and corners (101: 1256, 1259, 1260).
+- Green ramps where a crack is cut short remain, as in 040.
+- Seed 4's cracks bunch: the stress there points one way over a wide area, and `space` alone does not spread them.
+- Shading is still flat, and wall faces read as one dark grey.
+
+Open: layers (strata) in the walls; ending ramps and needles; spreading cracks by more than distance.

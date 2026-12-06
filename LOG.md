@@ -17549,3 +17549,18 @@ What broke or is weak:
   chunky style, but it was not chosen.
 - Needles from 040–041 still stand.
 - One land only.
+
+## 043 ruling: the boulders on the flesh land look terrible
+
+**Ruling** (on `runs/043-flesh-rocks/exp/land105.jpg`, `land106.jpg`): "That looks terrible."
+
+My reading of why, from the pictures:
+- The flesh land's strength is long, smooth, sweeping walls. The boulders break each wall into a row of lumps, so the
+  sweep that made 041–042 read as landscape is lost.
+- The scale does not match. Walls are 6–15 m, and bodies 4–10 m, so a wall is one or two stones high: a heap, not a face.
+- Two drawing languages side by side: soft continuous turf, and hard faceted stones with dark gaps, shards and black
+  backing between them.
+- It is the same failure as 030 ("Forget slow it looks terrible"). The builder reads well only on thick, squarish rock.
+  These walls are thin ribbons.
+
+The code stays in `runs/043-flesh-rocks` as a record. Boulders on the flesh land are set aside.

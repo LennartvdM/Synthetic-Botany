@@ -17092,3 +17092,53 @@ twice true scale). Wall 130 m long on every run; mean height 7.1 / 4.5 / 5.4 m, 
 Next, one at a time: several cuts that meet and close round pieces, so a piece can move whole (the plateau, and the
 pile of apple parts); then sideways release, so a cut can gape into a gorge or close into an overhang; then cuts that
 run where the tension tears, so the plan comes out of the forces.
+
+## Flesh: the release solved, and cuts that meet and close round pieces
+
+The user is taken with the flesh model. The last entry's break said a side can only move whole when cuts close round
+it, so the next rule is several cuts. That needed the release to stop being drawn by hand, so it is now solved, in
+`runs/034-flesh-cuts/flesh2.js`:
+
+- The skin is an elastic sheet lying on soft tissue. Its rise u solves -lap(u) + u / reach^2 = 0 on a 1 m grid. Nodes
+  are joined to their neighbours except across a cut. This is solved by conjugate gradients in about 0.2 s.
+- Locked in the skin is a stress with two parts: a shear (`throw`) and a pressure from below (`push`). The shear's
+  divergence is the pressure, so the intact skin is in balance. A cut lets go on each face the stress it carried there.
+- No taper, no shape of release, no rule for which side rises. A stroke's slip dies at its ends because the sheet is
+  joined round them. A piece cut free rises, sinks or tips by the net push and twist on it.
+- The skin is split exactly along every cut that runs through a triangle. At a point on a cut, each side takes the
+  height of its nearest node on that side. The wall is the upright strip between the two brows.
+
+Prediction, before rendering:
+- One stroke tapers to nothing at its ends with no taper written in.
+- Two crossing strokes make four wedges that each go their own way, and the walls change height where they meet.
+- In a closed loop, the inside moves more and more as one piece as reach grows: nearly flat, up or down, with a ring
+  of opposite movement outside, tipped a little by the shear.
+- A loop with a stroke through it gives two halves that each go their own way.
+
+Pictures 798–848 (`runs/034-flesh-cuts/exp/land63–67.jpg`): the four layouts on seeds 1, 3, 4 at reach 25 (two views),
+the loop at reach 12, 30, 80, 250 (two views), and sections through the loop's middle at true scale.
+
+- The single stroke tapers by itself to a fine point at both ends (802, 814): the taper the last entry wrote by hand
+  is what the equation does.
+- Crossing strokes: the four wedges sit at four heights, and a wall steps where the strokes cross (807, 819).
+- The loop does become a piece. At reach 25, seed 3's piece stands up whole, its wall tallest on one side and running
+  out on the other: a tipped, raised disc (816). As reach grows the wall evens into a band of one height: the whole
+  piece offset from the land around it (827–829, 836–837; in section 847 the 250 m line runs parallel to the rest
+  skin inside the loop). The plateau that will not budge is a piece cut free with a long reach.
+- No ring of opposite movement shows at long reach: the outside's share is spread so wide it is nothing anywhere.
+- The loop split in two gives two pieces at two heights with a wall between them (805, 817). This is the first
+  apple-parts arrangement to come out of a rule, not out of placing.
+- What surprised: at a short reach (822, 826, 830, 834, 842) a free piece does not rise or tip. It twists. The wall
+  is tall where the inside stands over the outside, runs to nothing, and stands up again the other way, so the cut
+  reads as a ribbon turned through half a turn. In section (846, 847 at 12 m) both lips of every cut curl, the risen
+  one into a sharp crest at the brow and the fallen one into a hook: the lips of a wound.
+- What broke:
+  - At short reach the brows are ragged: the height at a cut point is copied from the nearest node on its side, and where
+    the sheet is steep that is a step. The 12 m sections show it as a saw edge at each lip.
+  - Thin white cracks open where a stroke meets the loop (813, 817): junction points take an average, not the true
+    height.
+  - Near a stroke's tips the skin pinches steeply, which shows as dark smears (798, 800, 801).
+- What is weak:
+  - The cuts are given: an arc, a cross, a loop.
+  - Up and down only, so no gape and no overhang.
+  - The pressure and shear are scaled by reach, so reach changes how much moves as well as how far.
